@@ -1,0 +1,58 @@
+name: Build and test
+
+on:
+  pull_request:
+    branches:
+      - develop
+  push:
+    branches:
+      - develop
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: [self-hosted, Linux, X64]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          # go.mod pins the toolchain; the runner sets GOTOOLCHAIN=local, so a
+          # hand-written version drifts from it and the build fails.
+          go-version-file: go.mod
+          cache: true
+
+      - name: Set up buf
+        uses: bufbuild/buf-setup-action@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      # The generated Go code is committed, so a .proto that no longer compiles
+      # (or imports something missing) would only be caught when someone
+      # regenerates it. Build the schemas here instead.
+      - name: Build the protobuf schemas
+        run: buf build
+
+      - name: Build
+        run: go build ./...
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test ./...
+
+      # The generated code must match the .proto sources: a handler that edits
+      # .pb.go by hand, or a proto change without buf generate, shows up here.
+      - name: Check the generated code is up to date
+        run: |
+          buf generate
+          if ! git diff --exit-code --stat -- 'pilab/**/*.pb.go' 'pilab/**/*.connect.go'; then
+            echo "::error::generated code is out of date; run buf generate and commit the result"
+            exit 1
+          fi
