@@ -1904,11 +1904,13 @@ func (x *GetVMConsoleResponse) GetConsoleType() string {
 }
 
 type UpdateVMResourcesRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	VmName        string                 `protobuf:"bytes,1,opt,name=vm_name,json=vmName,proto3" json:"vm_name,omitempty"`
-	CpuCores      *int32                 `protobuf:"varint,2,opt,name=cpu_cores,json=cpuCores,proto3,oneof" json:"cpu_cores,omitempty"`
-	MemoryMb      *int32                 `protobuf:"varint,3,opt,name=memory_mb,json=memoryMb,proto3,oneof" json:"memory_mb,omitempty"`
-	HotAdd        bool                   `protobuf:"varint,4,opt,name=hot_add,json=hotAdd,proto3" json:"hot_add,omitempty"`
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	VmName string                 `protobuf:"bytes,1,opt,name=vm_name,json=vmName,proto3" json:"vm_name,omitempty"`
+	// Only checked against VirtualMachine.resize-cpu when the caller sets it.
+	CpuCores *int32 `protobuf:"varint,2,opt,name=cpu_cores,json=cpuCores,proto3,oneof" json:"cpu_cores,omitempty"`
+	// Only checked against VirtualMachine.resize-memory when the caller sets it.
+	MemoryMb      *int32 `protobuf:"varint,3,opt,name=memory_mb,json=memoryMb,proto3,oneof" json:"memory_mb,omitempty"`
+	HotAdd        bool   `protobuf:"varint,4,opt,name=hot_add,json=hotAdd,proto3" json:"hot_add,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -8885,11 +8887,14 @@ const file_pilab_cli_v1_cli_service_proto_rawDesc = "" +
 	"\x14GetVMConsoleResponse\x12\x1f\n" +
 	"\vconsole_url\x18\x01 \x01(\tR\n" +
 	"consoleUrl\x12!\n" +
-	"\fconsole_type\x18\x02 \x01(\tR\vconsoleType\"\xac\x01\n" +
+	"\fconsole_type\x18\x02 \x01(\tR\vconsoleType\"\xd3\x01\n" +
 	"\x18UpdateVMResourcesRequest\x12\x17\n" +
-	"\avm_name\x18\x01 \x01(\tR\x06vmName\x12 \n" +
-	"\tcpu_cores\x18\x02 \x01(\x05H\x00R\bcpuCores\x88\x01\x01\x12 \n" +
-	"\tmemory_mb\x18\x03 \x01(\x05H\x01R\bmemoryMb\x88\x01\x01\x12\x17\n" +
+	"\avm_name\x18\x01 \x01(\tR\x06vmName\x122\n" +
+	"\tcpu_cores\x18\x02 \x01(\x05B\x10\xaa\xd4\x18\f\n" +
+	"\n" +
+	"resize-cpuH\x00R\bcpuCores\x88\x01\x01\x125\n" +
+	"\tmemory_mb\x18\x03 \x01(\x05B\x13\xaa\xd4\x18\x0f\n" +
+	"\rresize-memoryH\x01R\bmemoryMb\x88\x01\x01\x12\x17\n" +
 	"\ahot_add\x18\x04 \x01(\bR\x06hotAddB\f\n" +
 	"\n" +
 	"_cpu_coresB\f\n" +
