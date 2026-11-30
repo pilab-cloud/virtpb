@@ -76,6 +76,11 @@ message HostResourceReport {
   repeated HostDisk disks = 22;
   repeated HostNetworkAdapter network_adapters = 23;
   repeated HostPCIDeviceInfo pci_devices = 24;
+  // capabilities are the optional features this pivirtd build implements,
+  // e.g. "vm.create.hades-definition/v1". A pivirtd that predates the field
+  // reports none, which is how the agent knows to refuse instead of sending
+  // a request field the daemon would silently ignore.
+  repeated string capabilities = 25;
 }
 
 // HostDisk is one physical block device (not a partition).

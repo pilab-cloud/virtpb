@@ -1,0 +1,544 @@
+// Package pilab.hades.v1 is the protobuf port of pibase/pkg/hades.VirtualMachine
+// (a.k.a. hades.Spec): the hypervisor-agnostic VM definition shared by the Go
+// services and the TypeScript frontend.
+//
+// Wire compatibility notes:
+//   - json_name values follow the json tags of the hand-written Go model, so
+//     protojson output uses the same camelCase keys (e.g. "modelVendorID").
+//   - Free-form enumerations are plain strings; the allowed values are
+//     documented on each field.
+//   - Go pointers (*bool, *string, *uint, ...) that distinguish "unset" from
+//     zero map to proto3 `optional`. Pointers to maps become plain maps, so a
+//     pointer to an empty map reads back as unset.
+//   - The polymorphic hades DiskInterface is the Disk.kind oneof. In protojson
+//     a disk is {"local": {...}}, not the legacy flat {"type": "local", ...};
+//     the legacy shape is still parsed by the pibase hades Go types.
+//   - Go int/uint fields are 32-bit here so protojson keeps them JSON numbers.
+//     Converters reject values that do not fit.
+
+syntax = "proto3";
+
+package pilab.hades.v1;
+
+import "google/protobuf/struct.proto";
+
+option go_package = "go.pilab.hu/cloud/virtpb/v3/pilab/hades/v1;hadesv1";
+
+// VirtualMachine is the complete VM definition plus its identity metadata.
+message VirtualMachine {
+  // Name is the name of the virtual machine.
+  string name = 1;
+  // Title is the human title.
+  string title = 2;
+  // Description is the machine text description.
+  string description = 3;
+  // Metadata is the metadata of the virtual machine in XML format.
+  string metadata = 4;
+  // Uuid is the UUID of the virtual machine.
+  string uuid = 5;
+  // Emulator is the path to the emulator, e.g. "/usr/bin/qemu-system-x86_64".
+  string emulator = 6;
+  // QemuVersion selects the QEMU build ("8.2", "10.2", full version). Empty
+  // means the node default.
+  string qemu_version = 7;
+  CpuSpec cpu_spec = 8;
+  SysInfo sys_info = 9;
+  OperatingSystem os = 10;
+  Clock clock = 11;
+  StateActions state_actions = 12;
+  PowerManagement power_management = 13;
+  Features features = 14;
+  Devices devices = 15;
+  bool with_guest_agent = 16;
+  // UseCd is true if the virtual machine uses a CD-ROM.
+  bool use_cd = 17;
+  // Memory in MB.
+  int32 memory = 18;
+  // MaxMemory in MB, for hotplug.
+  int32 max_memory = 19;
+  // MemorySlots is the number of memory slots for hotplug.
+  int32 memory_slots = 20;
+  int32 vcpus = 21;
+  Tpm tpm = 22;
+  map<string, string> labels = 23;
+  map<string, string> annotations = 24;
+  // CreatedAt is an RFC3339 timestamp (free string, as in hades).
+  string created_at = 25;
+  // UpdatedAt is an RFC3339 timestamp (free string, as in hades).
+  string updated_at = 26;
+}
+
+message SysInfoSystem {
+  optional string manufacturer = 1;
+  optional string product = 2;
+  optional string version = 3;
+  optional string serial = 4;
+  optional string uuid = 5;
+  optional string sku = 6;
+  optional string family = 7;
+}
+
+message SysInfo {
+  // Type of system information, e.g. "smbios".
+  string type = 1;
+  SysInfoSystem system = 2;
+  map<string, string> oem_strings = 3;
+  map<string, string> fw_cfg = 4;
+}
+
+message CpuPinning {
+  int32 vcpu = 1;
+  // Cpuset is a host CPU list, e.g. "0-3", "4,5".
+  string cpuset = 2;
+}
+
+message NumaCell {
+  int32 id = 1;
+  // Cpus is a guest CPU list, e.g. "0-1".
+  string cpus = 2;
+  int32 memory_mb = 3;
+}
+
+message HugePages {
+  bool enabled = 1;
+  // PageSizeMb is 2 or 1024.
+  int32 page_size_mb = 2;
+}
+
+message CpuSpec {
+  // Mode: "custom", "host-model", "host-passthrough", "maximum".
+  string mode = 1;
+  // Match: "exact", "minimum", "strict".
+  string match = 2;
+  // Check: "none", "partial", "full".
+  string check = 3;
+  optional bool migratable = 4;
+  string vendor = 5;
+  string model = 6;
+  optional bool model_fallback = 7;
+  // ModelVendorID is the 12 character guest vendor id, e.g. "GenuineIntel".
+  string model_vendor_id = 8 [json_name = "modelVendorID"];
+  optional int32 sockets = 9;
+  optional int32 cores = 10;
+  optional int32 threads = 11;
+  int32 max_vcpus = 12;
+  // Features maps feature name to policy: force, require, optional, disable,
+  // forbid.
+  map<string, string> features = 13;
+  repeated CpuPinning pinning = 14;
+  repeated NumaCell numa = 15;
+  HugePages hugepages = 16;
+}
+
+message TimerConfig {
+  string tick_policy = 1;
+  string present = 2;
+  string track = 3;
+  uint64 frequency = 4;
+}
+
+message Clock {
+  // Offset: "utc", "localtime", "variable", "absolute".
+  string offset = 1;
+  map<string, TimerConfig> timer = 2;
+}
+
+// StateActions values are libvirt lifecycle actions (destroy, restart, ...).
+message StateActions {
+  string power_off = 1;
+  string reboot = 2;
+  string crash = 3;
+}
+
+message PowerManagement {
+  optional bool suspend_to_mem = 1;
+  optional bool suspend_to_disk = 2;
+}
+
+message BiosConfig {
+  optional bool use_serial = 1;
+  // RebootTimeout in ms, max 65535, -1 disables the reboot.
+  optional int32 reboot_timeout = 2;
+}
+
+message LoaderConfig {
+  optional bool readonly = 1;
+  optional bool secure = 2;
+  string type = 3;
+  string path = 4;
+  optional bool stateless = 5;
+  string format = 6;
+}
+
+message NvramConfig {
+  string template = 1;
+  string path = 2;
+  string format = 3;
+}
+
+message EfiConfig {
+  // Features maps a firmware feature name to a bool. A null value is a
+  // feature without explicit setting (hades map[string]*bool with a nil value).
+  map<string, google.protobuf.Value> features = 1;
+  LoaderConfig loader = 2;
+  NvramConfig nvram = 3;
+}
+
+message Boot {
+  string dev = 1;
+  string loadparm = 2;
+}
+
+message KernelConfig {
+  string kernel = 1;
+  string initrd = 2;
+  string cmdline = 3;
+}
+
+message OperatingSystem {
+  // Type is the OS type, e.g. "hvm".
+  string type = 1;
+  optional string arch = 2;
+  optional string machine = 3;
+  BiosConfig bios = 4;
+  optional string smbios_mode = 5;
+  string firmware = 6;
+  EfiConfig efi = 7;
+  repeated Boot boot = 8;
+  KernelConfig kernel = 9;
+}
+
+message Features {
+  bool acpi = 1;
+  bool apic = 2;
+  bool pae = 3;
+  bool hap = 4;
+  bool hpt = 5;
+  optional bool vm_core_info = 6;
+  bool priv_net = 7;
+  optional bool smm = 8;
+  optional bool vm_port = 9;
+}
+
+message Tpm {
+  // Socket is the path of a swtpm unix socket.
+  string socket = 1;
+}
+
+message DeviceAlias {
+  string name = 1;
+}
+
+message DeviceAddress {
+  string type = 1;
+  optional uint32 device = 2;
+  optional uint32 bus = 3;
+  string port = 4;
+  optional uint32 domain = 5;
+  optional uint32 slot = 6;
+  optional uint32 function = 7;
+  optional uint32 controller = 8;
+  optional uint32 target = 9;
+  optional uint32 unit = 10;
+  optional bool multi_function = 11;
+}
+
+message DiskTarget {
+  // Dev is the device name, e.g. vda, sda, hda.
+  string dev = 1;
+  // Bus: virtio, sata, scsi, ...
+  string bus = 2;
+  optional bool removable = 3;
+}
+
+message DiskDriver {
+  string name = 1;
+  string type = 2;
+  string discard = 3;
+  string cache = 4;
+  optional uint32 queues = 5;
+  optional uint32 queue_size = 6;
+}
+
+// LocalDisk is a machine-local disk (hades "local").
+message LocalDisk {
+  DeviceAddress address = 1;
+  DeviceAlias alias = 2;
+  DiskTarget target = 3;
+  DiskDriver driver = 4;
+  // FileType: "qcow2", "raw".
+  string file_type = 5;
+  string path = 6;
+  // DeviceType: "disk", "cdrom".
+  string device_type = 7;
+  optional bool readonly = 8;
+}
+
+message CephHostPort {
+  string host = 1;
+  string port = 2;
+}
+
+message CephAuth {
+  string username = 1;
+  string secret_uuid = 2 [json_name = "secretUUID"];
+}
+
+message CephDisk {
+  DeviceAddress address = 1;
+  DeviceAlias alias = 2;
+  DiskTarget target = 3;
+  DiskDriver driver = 4;
+  string image = 5;
+  CephAuth auth = 6;
+  string serial = 7;
+  uint32 index = 8;
+  repeated CephHostPort hosts = 9;
+}
+
+message NfsDisk {
+  DeviceAddress address = 1;
+  DeviceAlias alias = 2;
+  DiskTarget target = 3;
+  DiskDriver driver = 4;
+  string host = 5;
+  string path = 6;
+  string serial = 7;
+}
+
+message ZfsVolume {
+  DeviceAddress address = 1;
+  DeviceAlias alias = 2;
+  DiskTarget target = 3;
+  DiskDriver driver = 4;
+  string pool = 5;
+  string volume = 6;
+  string serial = 7;
+}
+
+message IscsiDisk {
+  DeviceAddress address = 1;
+  DeviceAlias alias = 2;
+  DiskTarget target = 3;
+  DiskDriver driver = 4;
+  string host = 5;
+  string iqn = 6;
+  uint32 lun = 7;
+  bool auth_enabled = 8;
+  string username = 9;
+  string secret_uuid = 10 [json_name = "secretUUID"];
+}
+
+// Disk is the polymorphic disk (hades DiskInterface). Exactly one kind must
+// be set.
+message Disk {
+  oneof kind {
+    LocalDisk local = 1;
+    CephDisk ceph = 2;
+    NfsDisk nfs = 3;
+    ZfsVolume zfs = 4;
+    IscsiDisk iscsi = 5;
+  }
+}
+
+message NetworkInterface {
+  DeviceAlias alias = 1;
+  DeviceAddress address = 2;
+  // Type: "network", "bridge", "openvswitch" (legacy), "direct".
+  string type = 3;
+  string source = 4;
+  // TargetDev is the host tap name, e.g. "vnet0".
+  string target_dev = 5 [json_name = "target"];
+  string mac = 6;
+  // Model: "virtio", "e1000", ...
+  string model = 7;
+  repeated string ips = 8;
+  // Mode: "bridge", "network" (legacy openvswitch type).
+  string mode = 9;
+  string port_group = 10;
+  string ovs_interface = 11;
+  string ovs_bridge = 12;
+  int32 vlan = 13;
+}
+
+message InputDevice {
+  DeviceAddress address = 1;
+  DeviceAlias alias = 2;
+  // Type: "tablet", "mouse", "keyboard".
+  string type = 3;
+  // Bus: "usb", "ps2".
+  string bus = 4;
+}
+
+message ControllerTarget {
+  string target_type = 1;
+  optional uint32 chassis = 2;
+  optional uint32 port = 3;
+}
+
+message Controller {
+  DeviceAddress address = 1;
+  DeviceAlias alias = 2;
+  ControllerTarget target = 3;
+  // Type: usb, pci, scsi, ccid, virtio-serial, sata, ide, ...
+  string type = 4;
+  optional uint32 index = 5;
+  string model = 6;
+}
+
+message Video {
+  DeviceAddress address = 1;
+  DeviceAlias alias = 2;
+  string type = 3;
+  uint32 heads = 4;
+  uint32 ram = 5;
+  uint32 vram = 6;
+  uint32 vram64 = 7;
+  uint32 vgamem = 8;
+  optional bool primary = 9;
+  string blob = 10;
+}
+
+message Sound {
+  DeviceAddress address = 1;
+  DeviceAlias alias = 2;
+  // Model: ich6, ich9, ac97, es1370, pcspk, hda.
+  string model = 3;
+}
+
+message Memballoon {
+  DeviceAddress address = 1;
+  DeviceAlias alias = 2;
+  // Model: virtio, none.
+  string model = 3;
+}
+
+message Watchdog {
+  DeviceAddress address = 1;
+  DeviceAlias alias = 2;
+  // Model: itco, i6300esb, virtio.
+  string model = 3;
+  // Action: reset, shutdown, poweroff, pause, destroy, inject-nmi.
+  string action = 4;
+}
+
+message Redirdev {
+  DeviceAddress address = 1;
+  DeviceAlias alias = 2;
+  string bus = 3;
+  // Model: spicevmc, tcp.
+  string model = 4;
+}
+
+message Audio {
+  // Type: spice.
+  string type = 1;
+  int32 id = 2;
+}
+
+message ConsoleTarget {
+  string type = 1;
+  optional uint32 port = 2;
+}
+
+message Console {
+  // Type: pty, tcp, unix.
+  string type = 1;
+  ConsoleTarget target = 2;
+}
+
+message Graphics {
+  // Type: vnc, spice.
+  string type = 1;
+  int32 port = 2;
+  string listen = 3;
+  optional bool autoport = 4;
+  string password = 5;
+  optional int32 tls_port = 6;
+}
+
+message SerialTcpSource {
+  // Mode: bind, connect.
+  string mode = 1;
+  string host = 2;
+  // Service is a port number or service name.
+  string service = 3;
+}
+
+message SerialUnixSource {
+  string mode = 1;
+  string path = 2;
+}
+
+message SerialTarget {
+  string type = 1;
+  optional uint32 port = 2;
+  string model_name = 3;
+}
+
+message SerialPort {
+  DeviceAlias alias = 1;
+  SerialTarget target = 2;
+  // Type: tcp, pty, file, unix.
+  string type = 3;
+  string log_file = 4;
+  optional bool log_append = 5;
+  // ProtocolType: raw, telnet.
+  string protocol_type = 6;
+  SerialTcpSource tcp_source = 7;
+  SerialUnixSource unix_source = 8;
+  string file_source = 9;
+  string file_source_append = 10;
+  string pty_source = 11;
+}
+
+message ChannelTarget {
+  // Type: virtio.
+  string type = 1;
+  // Name: e.g. "org.qemu.guest_agent.0".
+  string name = 2;
+}
+
+message ChannelUnixSource {
+  string mode = 1;
+  string path = 2;
+}
+
+message Channel {
+  DeviceAlias alias = 1;
+  DeviceAddress address = 2;
+  ChannelTarget target = 3;
+  // Type: unix, spicevmc, spiceport, pty.
+  string type = 4;
+  ChannelUnixSource unix_source = 5;
+}
+
+message HostDevice {
+  // Type: "pci" or "usb".
+  string type = 1;
+  // SourcePci is e.g. "0000:01:00.0".
+  string source_pci = 2;
+  // Driver is e.g. "vfio-pci".
+  string driver = 3;
+  string device_name = 4;
+  bool multifunction = 5;
+  optional bool rom_bar = 6;
+}
+
+message Devices {
+  repeated NetworkInterface network_interfaces = 1;
+  repeated SerialPort serial_ports = 2;
+  repeated Console consoles = 3;
+  repeated InputDevice inputs = 4;
+  repeated Controller controllers = 5;
+  repeated Video videos = 6;
+  repeated Channel channels = 7;
+  repeated Disk disks = 8;
+  repeated Graphics graphics = 9;
+  repeated Sound sound = 10;
+  repeated Audio audio = 11;
+  repeated Memballoon memballoon = 12;
+  repeated Watchdog watchdog = 13;
+  repeated Redirdev redirdev = 14;
+  repeated HostDevice host_devices = 15;
+}

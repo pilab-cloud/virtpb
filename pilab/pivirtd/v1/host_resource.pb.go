@@ -181,8 +181,13 @@ type HostResourceReport struct {
 	Disks           []*HostDisk           `protobuf:"bytes,22,rep,name=disks,proto3" json:"disks,omitempty"`
 	NetworkAdapters []*HostNetworkAdapter `protobuf:"bytes,23,rep,name=network_adapters,json=networkAdapters,proto3" json:"network_adapters,omitempty"`
 	PciDevices      []*HostPCIDeviceInfo  `protobuf:"bytes,24,rep,name=pci_devices,json=pciDevices,proto3" json:"pci_devices,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// capabilities are the optional features this pivirtd build implements,
+	// e.g. "vm.create.hades-definition/v1". A pivirtd that predates the field
+	// reports none, which is how the agent knows to refuse instead of sending
+	// a request field the daemon would silently ignore.
+	Capabilities  []string `protobuf:"bytes,25,rep,name=capabilities,proto3" json:"capabilities,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *HostResourceReport) Reset() {
@@ -379,6 +384,13 @@ func (x *HostResourceReport) GetNetworkAdapters() []*HostNetworkAdapter {
 func (x *HostResourceReport) GetPciDevices() []*HostPCIDeviceInfo {
 	if x != nil {
 		return x.PciDevices
+	}
+	return nil
+}
+
+func (x *HostResourceReport) GetCapabilities() []string {
+	if x != nil {
+		return x.Capabilities
 	}
 	return nil
 }
@@ -1701,7 +1713,7 @@ var File_pilab_pivirtd_v1_host_resource_proto protoreflect.FileDescriptor
 
 const file_pilab_pivirtd_v1_host_resource_proto_rawDesc = "" +
 	"\n" +
-	"$pilab/pivirtd/v1/host_resource.proto\x12\x10pilab.pivirtd.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a0pilab/core/v1/storage_provisioning_service.proto\"\x90\t\n" +
+	"$pilab/pivirtd/v1/host_resource.proto\x12\x10pilab.pivirtd.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a0pilab/core/v1/storage_provisioning_service.proto\"\xb4\t\n" +
 	"\x12HostResourceReport\x12#\n" +
 	"\rphysical_cpus\x18\x01 \x01(\x05R\fphysicalCpus\x12%\n" +
 	"\x0ephysical_cores\x18\x02 \x01(\x05R\rphysicalCores\x12)\n" +
@@ -1730,7 +1742,8 @@ const file_pilab_pivirtd_v1_host_resource_proto_rawDesc = "" +
 	"\x05disks\x18\x16 \x03(\v2\x1a.pilab.pivirtd.v1.HostDiskR\x05disks\x12O\n" +
 	"\x10network_adapters\x18\x17 \x03(\v2$.pilab.pivirtd.v1.HostNetworkAdapterR\x0fnetworkAdapters\x12D\n" +
 	"\vpci_devices\x18\x18 \x03(\v2#.pilab.pivirtd.v1.HostPCIDeviceInfoR\n" +
-	"pciDevices\"\xae\x02\n" +
+	"pciDevices\x12\"\n" +
+	"\fcapabilities\x18\x19 \x03(\tR\fcapabilities\"\xae\x02\n" +
 	"\bHostDisk\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
 	"\x04path\x18\x02 \x01(\tR\x04path\x12\x14\n" +

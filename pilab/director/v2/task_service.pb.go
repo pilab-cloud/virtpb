@@ -94,6 +94,13 @@ const (
 	TaskType_TASK_TYPE_MIGRATION_CONFIRM          TaskType = 40
 	TaskType_TASK_TYPE_MIGRATION_FINALIZE         TaskType = 41
 	TaskType_TASK_TYPE_MIGRATION_ABORT_INCOMING   TaskType = 42
+	// A migration whose disks are node-local also copies them. COPY_DISKS
+	// (source) mirrors each disk into the NBD exports the destination's
+	// PREPARE_INCOMING (disks phase) handed out, and returns once they have
+	// converged; CANCEL_DISK_COPY (source) is its compensation and drops the
+	// mirror jobs that hold those exports.
+	TaskType_TASK_TYPE_MIGRATION_COPY_DISKS       TaskType = 43
+	TaskType_TASK_TYPE_MIGRATION_CANCEL_DISK_COPY TaskType = 44
 )
 
 // Enum value maps for TaskType.
@@ -142,6 +149,8 @@ var (
 		40: "TASK_TYPE_MIGRATION_CONFIRM",
 		41: "TASK_TYPE_MIGRATION_FINALIZE",
 		42: "TASK_TYPE_MIGRATION_ABORT_INCOMING",
+		43: "TASK_TYPE_MIGRATION_COPY_DISKS",
+		44: "TASK_TYPE_MIGRATION_CANCEL_DISK_COPY",
 	}
 	TaskType_value = map[string]int32{
 		"TASK_TYPE_UNSPECIFIED":                0,
@@ -187,6 +196,8 @@ var (
 		"TASK_TYPE_MIGRATION_CONFIRM":          40,
 		"TASK_TYPE_MIGRATION_FINALIZE":         41,
 		"TASK_TYPE_MIGRATION_ABORT_INCOMING":   42,
+		"TASK_TYPE_MIGRATION_COPY_DISKS":       43,
+		"TASK_TYPE_MIGRATION_CANCEL_DISK_COPY": 44,
 	}
 )
 
@@ -1730,8 +1741,7 @@ const file_pilab_director_v2_task_service_proto_rawDesc = "" +
 	" \x01(\tR\n" +
 	"snapshotId\x12'\n" +
 	"\x0ftimeout_seconds\x18\v \x01(\x03R\x0etimeoutSeconds\x12\x14\n" +
-	"\x05force\x18\f \x01(\bR\x05force*\xc5\n" +
-	"\n" +
+	"\x05force\x18\f \x01(\bR\x05force*\x93\v\n" +
 	"\bTaskType\x12\x19\n" +
 	"\x15TASK_TYPE_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13TASK_TYPE_VM_CREATE\x10\x01\x12\x16\n" +
@@ -1776,7 +1786,9 @@ const file_pilab_director_v2_task_service_proto_rawDesc = "" +
 	"\x18TASK_TYPE_MIGRATION_SEND\x10'\x12\x1f\n" +
 	"\x1bTASK_TYPE_MIGRATION_CONFIRM\x10(\x12 \n" +
 	"\x1cTASK_TYPE_MIGRATION_FINALIZE\x10)\x12&\n" +
-	"\"TASK_TYPE_MIGRATION_ABORT_INCOMING\x10**\xc9\x01\n" +
+	"\"TASK_TYPE_MIGRATION_ABORT_INCOMING\x10*\x12\"\n" +
+	"\x1eTASK_TYPE_MIGRATION_COPY_DISKS\x10+\x12(\n" +
+	"$TASK_TYPE_MIGRATION_CANCEL_DISK_COPY\x10,*\xc9\x01\n" +
 	"\n" +
 	"TaskStatus\x12\x1b\n" +
 	"\x17TASK_STATUS_UNSPECIFIED\x10\x00\x12\x17\n" +
