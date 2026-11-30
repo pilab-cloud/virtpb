@@ -10,17 +10,32 @@ import "google/protobuf/timestamp.proto";
 import "google/protobuf/wrappers.proto";
 import "pilab/network/v2/network_common.proto";
 
+import "pilab/common/v1/authz.proto";
 option go_package = "go.pilab.hu/cloud/virtpb/v3/pilab/network/v2;networkv2";
 
 // ClusterBridgeService manages Linux bridges per cluster.
 service ClusterBridgeService {
-  rpc CreateClusterBridge(CreateClusterBridgeRequest) returns (ClusterBridge);
-  rpc GetClusterBridge(GetClusterBridgeRequest) returns (ClusterBridge);
-  rpc ListClusterBridges(ListClusterBridgesRequest) returns (ListClusterBridgesResponse);
-  rpc UpdateClusterBridge(UpdateClusterBridgeRequest) returns (ClusterBridge);
-  rpc DeleteClusterBridge(DeleteClusterBridgeRequest) returns (google.protobuf.Empty);
-  rpc AddUplink(AddUplinkRequest) returns (google.protobuf.Empty);
-  rpc RemoveUplink(RemoveUplinkRequest) returns (google.protobuf.Empty);
+  rpc CreateClusterBridge(CreateClusterBridgeRequest) returns (ClusterBridge) {
+    option (pilab.common.v1.authz) = { kind: "OVSBridge", verb: "create", authn: AUTHN_USER };
+  }
+  rpc GetClusterBridge(GetClusterBridgeRequest) returns (ClusterBridge) {
+    option (pilab.common.v1.authz) = { kind: "OVSBridge", verb: "get", authn: AUTHN_USER };
+  }
+  rpc ListClusterBridges(ListClusterBridgesRequest) returns (ListClusterBridgesResponse) {
+    option (pilab.common.v1.authz) = { kind: "OVSBridge", verb: "list", authn: AUTHN_USER };
+  }
+  rpc UpdateClusterBridge(UpdateClusterBridgeRequest) returns (ClusterBridge) {
+    option (pilab.common.v1.authz) = { kind: "OVSBridge", verb: "update", authn: AUTHN_USER };
+  }
+  rpc DeleteClusterBridge(DeleteClusterBridgeRequest) returns (google.protobuf.Empty) {
+    option (pilab.common.v1.authz) = { kind: "OVSBridge", verb: "delete", authn: AUTHN_USER };
+  }
+  rpc AddUplink(AddUplinkRequest) returns (google.protobuf.Empty) {
+    option (pilab.common.v1.authz) = { kind: "OVSBridge", verb: "attach", authn: AUTHN_USER };
+  }
+  rpc RemoveUplink(RemoveUplinkRequest) returns (google.protobuf.Empty) {
+    option (pilab.common.v1.authz) = { kind: "OVSBridge", verb: "attach", authn: AUTHN_USER };
+  }
 }
 
 // ClusterBridge represents a Linux bridge configuration for a cluster.
