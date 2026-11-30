@@ -10188,6 +10188,94 @@ func (*ConfigureNetworkInterfaceResponse) Descriptor() ([]byte, []int) {
 	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{170}
 }
 
+type SetNetworkInterfaceStateRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	InterfaceName string                 `protobuf:"bytes,1,opt,name=interface_name,json=interfaceName,proto3" json:"interface_name,omitempty"`
+	Enabled       bool                   `protobuf:"varint,2,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetNetworkInterfaceStateRequest) Reset() {
+	*x = SetNetworkInterfaceStateRequest{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[171]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetNetworkInterfaceStateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetNetworkInterfaceStateRequest) ProtoMessage() {}
+
+func (x *SetNetworkInterfaceStateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[171]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetNetworkInterfaceStateRequest.ProtoReflect.Descriptor instead.
+func (*SetNetworkInterfaceStateRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{171}
+}
+
+func (x *SetNetworkInterfaceStateRequest) GetInterfaceName() string {
+	if x != nil {
+		return x.InterfaceName
+	}
+	return ""
+}
+
+func (x *SetNetworkInterfaceStateRequest) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+type SetNetworkInterfaceStateResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetNetworkInterfaceStateResponse) Reset() {
+	*x = SetNetworkInterfaceStateResponse{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[172]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetNetworkInterfaceStateResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetNetworkInterfaceStateResponse) ProtoMessage() {}
+
+func (x *SetNetworkInterfaceStateResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[172]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetNetworkInterfaceStateResponse.ProtoReflect.Descriptor instead.
+func (*SetNetworkInterfaceStateResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{172}
+}
+
 type TestNetworkRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -10196,7 +10284,7 @@ type TestNetworkRequest struct {
 
 func (x *TestNetworkRequest) Reset() {
 	*x = TestNetworkRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[171]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10208,7 +10296,7 @@ func (x *TestNetworkRequest) String() string {
 func (*TestNetworkRequest) ProtoMessage() {}
 
 func (x *TestNetworkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[171]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10221,7 +10309,7 @@ func (x *TestNetworkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestNetworkRequest.ProtoReflect.Descriptor instead.
 func (*TestNetworkRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{171}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{173}
 }
 
 type NetworkTestResult struct {
@@ -10237,7 +10325,7 @@ type NetworkTestResult struct {
 
 func (x *NetworkTestResult) Reset() {
 	*x = NetworkTestResult{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[172]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10249,7 +10337,7 @@ func (x *NetworkTestResult) String() string {
 func (*NetworkTestResult) ProtoMessage() {}
 
 func (x *NetworkTestResult) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[172]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10262,7 +10350,7 @@ func (x *NetworkTestResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NetworkTestResult.ProtoReflect.Descriptor instead.
 func (*NetworkTestResult) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{172}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *NetworkTestResult) GetDnsWorking() bool {
@@ -10308,7 +10396,7 @@ type GetStorageConfigRequest struct {
 
 func (x *GetStorageConfigRequest) Reset() {
 	*x = GetStorageConfigRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[173]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10320,7 +10408,7 @@ func (x *GetStorageConfigRequest) String() string {
 func (*GetStorageConfigRequest) ProtoMessage() {}
 
 func (x *GetStorageConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[173]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10333,7 +10421,7 @@ func (x *GetStorageConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStorageConfigRequest.ProtoReflect.Descriptor instead.
 func (*GetStorageConfigRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{173}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{175}
 }
 
 type StorageConfig struct {
@@ -10349,7 +10437,7 @@ type StorageConfig struct {
 
 func (x *StorageConfig) Reset() {
 	*x = StorageConfig{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[174]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10361,7 +10449,7 @@ func (x *StorageConfig) String() string {
 func (*StorageConfig) ProtoMessage() {}
 
 func (x *StorageConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[174]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10374,7 +10462,7 @@ func (x *StorageConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageConfig.ProtoReflect.Descriptor instead.
 func (*StorageConfig) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{174}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *StorageConfig) GetDatastores() []*DatastoreInfo {
@@ -10431,7 +10519,7 @@ type DatastoreInfo struct {
 
 func (x *DatastoreInfo) Reset() {
 	*x = DatastoreInfo{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[175]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10443,7 +10531,7 @@ func (x *DatastoreInfo) String() string {
 func (*DatastoreInfo) ProtoMessage() {}
 
 func (x *DatastoreInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[175]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10456,7 +10544,7 @@ func (x *DatastoreInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DatastoreInfo.ProtoReflect.Descriptor instead.
 func (*DatastoreInfo) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{175}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *DatastoreInfo) GetId() string {
@@ -10549,7 +10637,7 @@ type MountNFSRequest struct {
 
 func (x *MountNFSRequest) Reset() {
 	*x = MountNFSRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[176]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10561,7 +10649,7 @@ func (x *MountNFSRequest) String() string {
 func (*MountNFSRequest) ProtoMessage() {}
 
 func (x *MountNFSRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[176]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10574,7 +10662,7 @@ func (x *MountNFSRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MountNFSRequest.ProtoReflect.Descriptor instead.
 func (*MountNFSRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{176}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *MountNFSRequest) GetServer() string {
@@ -10620,7 +10708,7 @@ type MountNFSResponse struct {
 
 func (x *MountNFSResponse) Reset() {
 	*x = MountNFSResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[177]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10632,7 +10720,7 @@ func (x *MountNFSResponse) String() string {
 func (*MountNFSResponse) ProtoMessage() {}
 
 func (x *MountNFSResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[177]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10645,7 +10733,7 @@ func (x *MountNFSResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MountNFSResponse.ProtoReflect.Descriptor instead.
 func (*MountNFSResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{177}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{179}
 }
 
 type UnmountNFSRequest struct {
@@ -10658,7 +10746,7 @@ type UnmountNFSRequest struct {
 
 func (x *UnmountNFSRequest) Reset() {
 	*x = UnmountNFSRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[178]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10670,7 +10758,7 @@ func (x *UnmountNFSRequest) String() string {
 func (*UnmountNFSRequest) ProtoMessage() {}
 
 func (x *UnmountNFSRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[178]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10683,7 +10771,7 @@ func (x *UnmountNFSRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnmountNFSRequest.ProtoReflect.Descriptor instead.
 func (*UnmountNFSRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{178}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{180}
 }
 
 func (x *UnmountNFSRequest) GetDatastoreId() string {
@@ -10708,7 +10796,7 @@ type UnmountNFSResponse struct {
 
 func (x *UnmountNFSResponse) Reset() {
 	*x = UnmountNFSResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[179]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10720,7 +10808,7 @@ func (x *UnmountNFSResponse) String() string {
 func (*UnmountNFSResponse) ProtoMessage() {}
 
 func (x *UnmountNFSResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[179]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10733,7 +10821,7 @@ func (x *UnmountNFSResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnmountNFSResponse.ProtoReflect.Descriptor instead.
 func (*UnmountNFSResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{179}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{181}
 }
 
 type GetMaintenanceModeRequest struct {
@@ -10745,7 +10833,7 @@ type GetMaintenanceModeRequest struct {
 
 func (x *GetMaintenanceModeRequest) Reset() {
 	*x = GetMaintenanceModeRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[180]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[182]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10757,7 +10845,7 @@ func (x *GetMaintenanceModeRequest) String() string {
 func (*GetMaintenanceModeRequest) ProtoMessage() {}
 
 func (x *GetMaintenanceModeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[180]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[182]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10770,7 +10858,7 @@ func (x *GetMaintenanceModeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMaintenanceModeRequest.ProtoReflect.Descriptor instead.
 func (*GetMaintenanceModeRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{180}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{182}
 }
 
 func (x *GetMaintenanceModeRequest) GetHostId() string {
@@ -10793,7 +10881,7 @@ type MaintenanceModeStatus struct {
 
 func (x *MaintenanceModeStatus) Reset() {
 	*x = MaintenanceModeStatus{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[181]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[183]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10805,7 +10893,7 @@ func (x *MaintenanceModeStatus) String() string {
 func (*MaintenanceModeStatus) ProtoMessage() {}
 
 func (x *MaintenanceModeStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[181]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[183]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10818,7 +10906,7 @@ func (x *MaintenanceModeStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MaintenanceModeStatus.ProtoReflect.Descriptor instead.
 func (*MaintenanceModeStatus) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{181}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{183}
 }
 
 func (x *MaintenanceModeStatus) GetEnabled() bool {
@@ -10864,7 +10952,7 @@ type GetFirewallRulesRequest struct {
 
 func (x *GetFirewallRulesRequest) Reset() {
 	*x = GetFirewallRulesRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[182]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[184]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10876,7 +10964,7 @@ func (x *GetFirewallRulesRequest) String() string {
 func (*GetFirewallRulesRequest) ProtoMessage() {}
 
 func (x *GetFirewallRulesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[182]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[184]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10889,7 +10977,7 @@ func (x *GetFirewallRulesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFirewallRulesRequest.ProtoReflect.Descriptor instead.
 func (*GetFirewallRulesRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{182}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{184}
 }
 
 type FirewallRuleList struct {
@@ -10901,7 +10989,7 @@ type FirewallRuleList struct {
 
 func (x *FirewallRuleList) Reset() {
 	*x = FirewallRuleList{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[183]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[185]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10913,7 +11001,7 @@ func (x *FirewallRuleList) String() string {
 func (*FirewallRuleList) ProtoMessage() {}
 
 func (x *FirewallRuleList) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[183]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[185]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10926,7 +11014,7 @@ func (x *FirewallRuleList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FirewallRuleList.ProtoReflect.Descriptor instead.
 func (*FirewallRuleList) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{183}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{185}
 }
 
 func (x *FirewallRuleList) GetRules() []*FirewallRule {
@@ -10952,7 +11040,7 @@ type FirewallRule struct {
 
 func (x *FirewallRule) Reset() {
 	*x = FirewallRule{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[184]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[186]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10964,7 +11052,7 @@ func (x *FirewallRule) String() string {
 func (*FirewallRule) ProtoMessage() {}
 
 func (x *FirewallRule) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[184]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[186]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10977,7 +11065,7 @@ func (x *FirewallRule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FirewallRule.ProtoReflect.Descriptor instead.
 func (*FirewallRule) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{184}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{186}
 }
 
 func (x *FirewallRule) GetId() string {
@@ -11050,7 +11138,7 @@ type AddFirewallRuleRequest struct {
 
 func (x *AddFirewallRuleRequest) Reset() {
 	*x = AddFirewallRuleRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[185]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[187]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11062,7 +11150,7 @@ func (x *AddFirewallRuleRequest) String() string {
 func (*AddFirewallRuleRequest) ProtoMessage() {}
 
 func (x *AddFirewallRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[185]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[187]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11075,7 +11163,7 @@ func (x *AddFirewallRuleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddFirewallRuleRequest.ProtoReflect.Descriptor instead.
 func (*AddFirewallRuleRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{185}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{187}
 }
 
 func (x *AddFirewallRuleRequest) GetName() string {
@@ -11128,7 +11216,7 @@ type AddFirewallRuleResponse struct {
 
 func (x *AddFirewallRuleResponse) Reset() {
 	*x = AddFirewallRuleResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[186]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[188]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11140,7 +11228,7 @@ func (x *AddFirewallRuleResponse) String() string {
 func (*AddFirewallRuleResponse) ProtoMessage() {}
 
 func (x *AddFirewallRuleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[186]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[188]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11153,7 +11241,7 @@ func (x *AddFirewallRuleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddFirewallRuleResponse.ProtoReflect.Descriptor instead.
 func (*AddFirewallRuleResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{186}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{188}
 }
 
 type RemoveFirewallRuleRequest struct {
@@ -11165,7 +11253,7 @@ type RemoveFirewallRuleRequest struct {
 
 func (x *RemoveFirewallRuleRequest) Reset() {
 	*x = RemoveFirewallRuleRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[187]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[189]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11177,7 +11265,7 @@ func (x *RemoveFirewallRuleRequest) String() string {
 func (*RemoveFirewallRuleRequest) ProtoMessage() {}
 
 func (x *RemoveFirewallRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[187]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[189]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11190,7 +11278,7 @@ func (x *RemoveFirewallRuleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveFirewallRuleRequest.ProtoReflect.Descriptor instead.
 func (*RemoveFirewallRuleRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{187}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{189}
 }
 
 func (x *RemoveFirewallRuleRequest) GetRuleId() string {
@@ -11208,7 +11296,7 @@ type RemoveFirewallRuleResponse struct {
 
 func (x *RemoveFirewallRuleResponse) Reset() {
 	*x = RemoveFirewallRuleResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[188]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[190]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11220,7 +11308,7 @@ func (x *RemoveFirewallRuleResponse) String() string {
 func (*RemoveFirewallRuleResponse) ProtoMessage() {}
 
 func (x *RemoveFirewallRuleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[188]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[190]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11233,7 +11321,7 @@ func (x *RemoveFirewallRuleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveFirewallRuleResponse.ProtoReflect.Descriptor instead.
 func (*RemoveFirewallRuleResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{188}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{190}
 }
 
 type GetDNSConfigRequest struct {
@@ -11244,7 +11332,7 @@ type GetDNSConfigRequest struct {
 
 func (x *GetDNSConfigRequest) Reset() {
 	*x = GetDNSConfigRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[189]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[191]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11256,7 +11344,7 @@ func (x *GetDNSConfigRequest) String() string {
 func (*GetDNSConfigRequest) ProtoMessage() {}
 
 func (x *GetDNSConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[189]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[191]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11269,7 +11357,7 @@ func (x *GetDNSConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDNSConfigRequest.ProtoReflect.Descriptor instead.
 func (*GetDNSConfigRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{189}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{191}
 }
 
 type DNSConfig struct {
@@ -11282,7 +11370,7 @@ type DNSConfig struct {
 
 func (x *DNSConfig) Reset() {
 	*x = DNSConfig{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[190]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[192]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11294,7 +11382,7 @@ func (x *DNSConfig) String() string {
 func (*DNSConfig) ProtoMessage() {}
 
 func (x *DNSConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[190]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[192]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11307,7 +11395,7 @@ func (x *DNSConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DNSConfig.ProtoReflect.Descriptor instead.
 func (*DNSConfig) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{190}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{192}
 }
 
 func (x *DNSConfig) GetNameservers() []string {
@@ -11334,7 +11422,7 @@ type SetDNSConfigRequest struct {
 
 func (x *SetDNSConfigRequest) Reset() {
 	*x = SetDNSConfigRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[191]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[193]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11346,7 +11434,7 @@ func (x *SetDNSConfigRequest) String() string {
 func (*SetDNSConfigRequest) ProtoMessage() {}
 
 func (x *SetDNSConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[191]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[193]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11359,7 +11447,7 @@ func (x *SetDNSConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetDNSConfigRequest.ProtoReflect.Descriptor instead.
 func (*SetDNSConfigRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{191}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{193}
 }
 
 func (x *SetDNSConfigRequest) GetNameservers() []string {
@@ -11384,7 +11472,7 @@ type SetDNSConfigResponse struct {
 
 func (x *SetDNSConfigResponse) Reset() {
 	*x = SetDNSConfigResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[192]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[194]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11396,7 +11484,7 @@ func (x *SetDNSConfigResponse) String() string {
 func (*SetDNSConfigResponse) ProtoMessage() {}
 
 func (x *SetDNSConfigResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[192]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[194]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11409,7 +11497,7 @@ func (x *SetDNSConfigResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetDNSConfigResponse.ProtoReflect.Descriptor instead.
 func (*SetDNSConfigResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{192}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{194}
 }
 
 type GetNTPConfigRequest struct {
@@ -11420,7 +11508,7 @@ type GetNTPConfigRequest struct {
 
 func (x *GetNTPConfigRequest) Reset() {
 	*x = GetNTPConfigRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[193]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[195]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11432,7 +11520,7 @@ func (x *GetNTPConfigRequest) String() string {
 func (*GetNTPConfigRequest) ProtoMessage() {}
 
 func (x *GetNTPConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[193]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[195]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11445,7 +11533,7 @@ func (x *GetNTPConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNTPConfigRequest.ProtoReflect.Descriptor instead.
 func (*GetNTPConfigRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{193}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{195}
 }
 
 type NTPConfig struct {
@@ -11459,7 +11547,7 @@ type NTPConfig struct {
 
 func (x *NTPConfig) Reset() {
 	*x = NTPConfig{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[194]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[196]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11471,7 +11559,7 @@ func (x *NTPConfig) String() string {
 func (*NTPConfig) ProtoMessage() {}
 
 func (x *NTPConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[194]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[196]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11484,7 +11572,7 @@ func (x *NTPConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NTPConfig.ProtoReflect.Descriptor instead.
 func (*NTPConfig) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{194}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{196}
 }
 
 func (x *NTPConfig) GetServers() []*NtpServer {
@@ -11520,7 +11608,7 @@ type NtpServer struct {
 
 func (x *NtpServer) Reset() {
 	*x = NtpServer{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[195]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[197]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11532,7 +11620,7 @@ func (x *NtpServer) String() string {
 func (*NtpServer) ProtoMessage() {}
 
 func (x *NtpServer) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[195]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[197]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11545,7 +11633,7 @@ func (x *NtpServer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NtpServer.ProtoReflect.Descriptor instead.
 func (*NtpServer) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{195}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{197}
 }
 
 func (x *NtpServer) GetAddress() string {
@@ -11586,7 +11674,7 @@ type SetNTPConfigRequest struct {
 
 func (x *SetNTPConfigRequest) Reset() {
 	*x = SetNTPConfigRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[196]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[198]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11598,7 +11686,7 @@ func (x *SetNTPConfigRequest) String() string {
 func (*SetNTPConfigRequest) ProtoMessage() {}
 
 func (x *SetNTPConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[196]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[198]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11611,7 +11699,7 @@ func (x *SetNTPConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetNTPConfigRequest.ProtoReflect.Descriptor instead.
 func (*SetNTPConfigRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{196}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{198}
 }
 
 func (x *SetNTPConfigRequest) GetServers() []string {
@@ -11636,7 +11724,7 @@ type SetNTPConfigResponse struct {
 
 func (x *SetNTPConfigResponse) Reset() {
 	*x = SetNTPConfigResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[197]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[199]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11648,7 +11736,7 @@ func (x *SetNTPConfigResponse) String() string {
 func (*SetNTPConfigResponse) ProtoMessage() {}
 
 func (x *SetNTPConfigResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[197]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[199]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11661,7 +11749,7 @@ func (x *SetNTPConfigResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetNTPConfigResponse.ProtoReflect.Descriptor instead.
 func (*SetNTPConfigResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{197}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{199}
 }
 
 type GetCloudStatusRequest struct {
@@ -11672,7 +11760,7 @@ type GetCloudStatusRequest struct {
 
 func (x *GetCloudStatusRequest) Reset() {
 	*x = GetCloudStatusRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[198]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[200]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11684,7 +11772,7 @@ func (x *GetCloudStatusRequest) String() string {
 func (*GetCloudStatusRequest) ProtoMessage() {}
 
 func (x *GetCloudStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[198]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[200]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11697,7 +11785,7 @@ func (x *GetCloudStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCloudStatusRequest.ProtoReflect.Descriptor instead.
 func (*GetCloudStatusRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{198}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{200}
 }
 
 type CloudStatus struct {
@@ -11713,7 +11801,7 @@ type CloudStatus struct {
 
 func (x *CloudStatus) Reset() {
 	*x = CloudStatus{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[199]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[201]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11725,7 +11813,7 @@ func (x *CloudStatus) String() string {
 func (*CloudStatus) ProtoMessage() {}
 
 func (x *CloudStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[199]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[201]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11738,7 +11826,7 @@ func (x *CloudStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CloudStatus.ProtoReflect.Descriptor instead.
 func (*CloudStatus) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{199}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{201}
 }
 
 func (x *CloudStatus) GetAdopted() bool {
@@ -11786,7 +11874,7 @@ type AdoptToCloudRequest struct {
 
 func (x *AdoptToCloudRequest) Reset() {
 	*x = AdoptToCloudRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[200]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[202]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11798,7 +11886,7 @@ func (x *AdoptToCloudRequest) String() string {
 func (*AdoptToCloudRequest) ProtoMessage() {}
 
 func (x *AdoptToCloudRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[200]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[202]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11811,7 +11899,7 @@ func (x *AdoptToCloudRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdoptToCloudRequest.ProtoReflect.Descriptor instead.
 func (*AdoptToCloudRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{200}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{202}
 }
 
 func (x *AdoptToCloudRequest) GetDirectorAddress() string {
@@ -11836,7 +11924,7 @@ type AdoptToCloudResponse struct {
 
 func (x *AdoptToCloudResponse) Reset() {
 	*x = AdoptToCloudResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[201]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[203]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11848,7 +11936,7 @@ func (x *AdoptToCloudResponse) String() string {
 func (*AdoptToCloudResponse) ProtoMessage() {}
 
 func (x *AdoptToCloudResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[201]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[203]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11861,7 +11949,7 @@ func (x *AdoptToCloudResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdoptToCloudResponse.ProtoReflect.Descriptor instead.
 func (*AdoptToCloudResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{201}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{203}
 }
 
 type DisconnectFromCloudRequest struct {
@@ -11872,7 +11960,7 @@ type DisconnectFromCloudRequest struct {
 
 func (x *DisconnectFromCloudRequest) Reset() {
 	*x = DisconnectFromCloudRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[202]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[204]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11884,7 +11972,7 @@ func (x *DisconnectFromCloudRequest) String() string {
 func (*DisconnectFromCloudRequest) ProtoMessage() {}
 
 func (x *DisconnectFromCloudRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[202]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[204]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11897,7 +11985,7 @@ func (x *DisconnectFromCloudRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisconnectFromCloudRequest.ProtoReflect.Descriptor instead.
 func (*DisconnectFromCloudRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{202}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{204}
 }
 
 type DisconnectFromCloudResponse struct {
@@ -11908,7 +11996,7 @@ type DisconnectFromCloudResponse struct {
 
 func (x *DisconnectFromCloudResponse) Reset() {
 	*x = DisconnectFromCloudResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[203]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[205]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11920,7 +12008,7 @@ func (x *DisconnectFromCloudResponse) String() string {
 func (*DisconnectFromCloudResponse) ProtoMessage() {}
 
 func (x *DisconnectFromCloudResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[203]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[205]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11933,7 +12021,7 @@ func (x *DisconnectFromCloudResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisconnectFromCloudResponse.ProtoReflect.Descriptor instead.
 func (*DisconnectFromCloudResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{203}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{205}
 }
 
 type UpdateConfigRequest struct {
@@ -11945,7 +12033,7 @@ type UpdateConfigRequest struct {
 
 func (x *UpdateConfigRequest) Reset() {
 	*x = UpdateConfigRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[204]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[206]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11957,7 +12045,7 @@ func (x *UpdateConfigRequest) String() string {
 func (*UpdateConfigRequest) ProtoMessage() {}
 
 func (x *UpdateConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[204]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[206]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11970,7 +12058,7 @@ func (x *UpdateConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateConfigRequest.ProtoReflect.Descriptor instead.
 func (*UpdateConfigRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{204}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{206}
 }
 
 func (x *UpdateConfigRequest) GetConfig() string {
@@ -11990,7 +12078,7 @@ type UpdateConfigResponse struct {
 
 func (x *UpdateConfigResponse) Reset() {
 	*x = UpdateConfigResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[205]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[207]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12002,7 +12090,7 @@ func (x *UpdateConfigResponse) String() string {
 func (*UpdateConfigResponse) ProtoMessage() {}
 
 func (x *UpdateConfigResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[205]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[207]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12015,7 +12103,7 @@ func (x *UpdateConfigResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateConfigResponse.ProtoReflect.Descriptor instead.
 func (*UpdateConfigResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{205}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{207}
 }
 
 func (x *UpdateConfigResponse) GetSuccess() bool {
@@ -12032,6 +12120,965 @@ func (x *UpdateConfigResponse) GetMessage() string {
 	return ""
 }
 
+type GetLockdownModeRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetLockdownModeRequest) Reset() {
+	*x = GetLockdownModeRequest{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[208]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetLockdownModeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetLockdownModeRequest) ProtoMessage() {}
+
+func (x *GetLockdownModeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[208]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetLockdownModeRequest.ProtoReflect.Descriptor instead.
+func (*GetLockdownModeRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{208}
+}
+
+type LockdownModeStatus struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Enabled bool                   `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	// exception_users are local/admin accounts still permitted to connect
+	// remotely while lockdown is enabled.
+	ExceptionUsers []string `protobuf:"bytes,2,rep,name=exception_users,json=exceptionUsers,proto3" json:"exception_users,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *LockdownModeStatus) Reset() {
+	*x = LockdownModeStatus{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[209]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LockdownModeStatus) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LockdownModeStatus) ProtoMessage() {}
+
+func (x *LockdownModeStatus) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[209]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LockdownModeStatus.ProtoReflect.Descriptor instead.
+func (*LockdownModeStatus) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{209}
+}
+
+func (x *LockdownModeStatus) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *LockdownModeStatus) GetExceptionUsers() []string {
+	if x != nil {
+		return x.ExceptionUsers
+	}
+	return nil
+}
+
+type SetLockdownModeRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Enabled        bool                   `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	ExceptionUsers []string               `protobuf:"bytes,2,rep,name=exception_users,json=exceptionUsers,proto3" json:"exception_users,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *SetLockdownModeRequest) Reset() {
+	*x = SetLockdownModeRequest{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[210]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetLockdownModeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetLockdownModeRequest) ProtoMessage() {}
+
+func (x *SetLockdownModeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[210]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetLockdownModeRequest.ProtoReflect.Descriptor instead.
+func (*SetLockdownModeRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{210}
+}
+
+func (x *SetLockdownModeRequest) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *SetLockdownModeRequest) GetExceptionUsers() []string {
+	if x != nil {
+		return x.ExceptionUsers
+	}
+	return nil
+}
+
+type SetLockdownModeResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetLockdownModeResponse) Reset() {
+	*x = SetLockdownModeResponse{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[211]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetLockdownModeResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetLockdownModeResponse) ProtoMessage() {}
+
+func (x *SetLockdownModeResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[211]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetLockdownModeResponse.ProtoReflect.Descriptor instead.
+func (*SetLockdownModeResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{211}
+}
+
+type SetRootPasswordRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	NewPassword   string                 `protobuf:"bytes,1,opt,name=new_password,json=newPassword,proto3" json:"new_password,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetRootPasswordRequest) Reset() {
+	*x = SetRootPasswordRequest{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[212]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetRootPasswordRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetRootPasswordRequest) ProtoMessage() {}
+
+func (x *SetRootPasswordRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[212]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetRootPasswordRequest.ProtoReflect.Descriptor instead.
+func (*SetRootPasswordRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{212}
+}
+
+func (x *SetRootPasswordRequest) GetNewPassword() string {
+	if x != nil {
+		return x.NewPassword
+	}
+	return ""
+}
+
+type SetRootPasswordResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetRootPasswordResponse) Reset() {
+	*x = SetRootPasswordResponse{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[213]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetRootPasswordResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetRootPasswordResponse) ProtoMessage() {}
+
+func (x *SetRootPasswordResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[213]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetRootPasswordResponse.ProtoReflect.Descriptor instead.
+func (*SetRootPasswordResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{213}
+}
+
+type GetKeyboardLayoutRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetKeyboardLayoutRequest) Reset() {
+	*x = GetKeyboardLayoutRequest{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[214]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetKeyboardLayoutRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetKeyboardLayoutRequest) ProtoMessage() {}
+
+func (x *GetKeyboardLayoutRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[214]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetKeyboardLayoutRequest.ProtoReflect.Descriptor instead.
+func (*GetKeyboardLayoutRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{214}
+}
+
+type KeyboardLayoutStatus struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// layout is a console keymap name (e.g. "us", "de", "hu").
+	Layout           string   `protobuf:"bytes,1,opt,name=layout,proto3" json:"layout,omitempty"`
+	AvailableLayouts []string `protobuf:"bytes,2,rep,name=available_layouts,json=availableLayouts,proto3" json:"available_layouts,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *KeyboardLayoutStatus) Reset() {
+	*x = KeyboardLayoutStatus{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[215]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KeyboardLayoutStatus) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KeyboardLayoutStatus) ProtoMessage() {}
+
+func (x *KeyboardLayoutStatus) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[215]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KeyboardLayoutStatus.ProtoReflect.Descriptor instead.
+func (*KeyboardLayoutStatus) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{215}
+}
+
+func (x *KeyboardLayoutStatus) GetLayout() string {
+	if x != nil {
+		return x.Layout
+	}
+	return ""
+}
+
+func (x *KeyboardLayoutStatus) GetAvailableLayouts() []string {
+	if x != nil {
+		return x.AvailableLayouts
+	}
+	return nil
+}
+
+type SetKeyboardLayoutRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Layout        string                 `protobuf:"bytes,1,opt,name=layout,proto3" json:"layout,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetKeyboardLayoutRequest) Reset() {
+	*x = SetKeyboardLayoutRequest{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[216]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetKeyboardLayoutRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetKeyboardLayoutRequest) ProtoMessage() {}
+
+func (x *SetKeyboardLayoutRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[216]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetKeyboardLayoutRequest.ProtoReflect.Descriptor instead.
+func (*SetKeyboardLayoutRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{216}
+}
+
+func (x *SetKeyboardLayoutRequest) GetLayout() string {
+	if x != nil {
+		return x.Layout
+	}
+	return ""
+}
+
+type SetKeyboardLayoutResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetKeyboardLayoutResponse) Reset() {
+	*x = SetKeyboardLayoutResponse{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[217]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetKeyboardLayoutResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetKeyboardLayoutResponse) ProtoMessage() {}
+
+func (x *SetKeyboardLayoutResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[217]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetKeyboardLayoutResponse.ProtoReflect.Descriptor instead.
+func (*SetKeyboardLayoutResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{217}
+}
+
+type GetSystemLogsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// source selects the log (e.g. "agent", "system", "kernel"); empty
+	// defaults to the system journal.
+	Source string `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
+	// lines is the number of most recent lines to return; 0 means the
+	// server's default tail length.
+	Lines         int32 `protobuf:"varint,2,opt,name=lines,proto3" json:"lines,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetSystemLogsRequest) Reset() {
+	*x = GetSystemLogsRequest{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[218]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetSystemLogsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetSystemLogsRequest) ProtoMessage() {}
+
+func (x *GetSystemLogsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[218]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetSystemLogsRequest.ProtoReflect.Descriptor instead.
+func (*GetSystemLogsRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{218}
+}
+
+func (x *GetSystemLogsRequest) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *GetSystemLogsRequest) GetLines() int32 {
+	if x != nil {
+		return x.Lines
+	}
+	return 0
+}
+
+type SystemLogsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Source        string                 `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
+	Lines         []string               `protobuf:"bytes,2,rep,name=lines,proto3" json:"lines,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SystemLogsResponse) Reset() {
+	*x = SystemLogsResponse{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[219]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SystemLogsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SystemLogsResponse) ProtoMessage() {}
+
+func (x *SystemLogsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[219]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SystemLogsResponse.ProtoReflect.Descriptor instead.
+func (*SystemLogsResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{219}
+}
+
+func (x *SystemLogsResponse) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *SystemLogsResponse) GetLines() []string {
+	if x != nil {
+		return x.Lines
+	}
+	return nil
+}
+
+type GetSupportInfoRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetSupportInfoRequest) Reset() {
+	*x = GetSupportInfoRequest{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[220]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetSupportInfoRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetSupportInfoRequest) ProtoMessage() {}
+
+func (x *GetSupportInfoRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[220]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetSupportInfoRequest.ProtoReflect.Descriptor instead.
+func (*GetSupportInfoRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{220}
+}
+
+type SupportInfo struct {
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Hostname     string                 `protobuf:"bytes,1,opt,name=hostname,proto3" json:"hostname,omitempty"`
+	AgentVersion string                 `protobuf:"bytes,2,opt,name=agent_version,json=agentVersion,proto3" json:"agent_version,omitempty"`
+	OsVersion    string                 `protobuf:"bytes,3,opt,name=os_version,json=osVersion,proto3" json:"os_version,omitempty"`
+	SerialNumber string                 `protobuf:"bytes,4,opt,name=serial_number,json=serialNumber,proto3" json:"serial_number,omitempty"`
+	// support_string is the short identifier operators read over the phone to
+	// support, mirroring ESXi's DCUI support information screen.
+	SupportString string `protobuf:"bytes,5,opt,name=support_string,json=supportString,proto3" json:"support_string,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SupportInfo) Reset() {
+	*x = SupportInfo{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[221]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SupportInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SupportInfo) ProtoMessage() {}
+
+func (x *SupportInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[221]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SupportInfo.ProtoReflect.Descriptor instead.
+func (*SupportInfo) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{221}
+}
+
+func (x *SupportInfo) GetHostname() string {
+	if x != nil {
+		return x.Hostname
+	}
+	return ""
+}
+
+func (x *SupportInfo) GetAgentVersion() string {
+	if x != nil {
+		return x.AgentVersion
+	}
+	return ""
+}
+
+func (x *SupportInfo) GetOsVersion() string {
+	if x != nil {
+		return x.OsVersion
+	}
+	return ""
+}
+
+func (x *SupportInfo) GetSerialNumber() string {
+	if x != nil {
+		return x.SerialNumber
+	}
+	return ""
+}
+
+func (x *SupportInfo) GetSupportString() string {
+	if x != nil {
+		return x.SupportString
+	}
+	return ""
+}
+
+type ResetSystemConfigRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResetSystemConfigRequest) Reset() {
+	*x = ResetSystemConfigRequest{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[222]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResetSystemConfigRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResetSystemConfigRequest) ProtoMessage() {}
+
+func (x *ResetSystemConfigRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[222]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResetSystemConfigRequest.ProtoReflect.Descriptor instead.
+func (*ResetSystemConfigRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{222}
+}
+
+type ResetSystemConfigResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// reboot_required is true when the host must restart for the reset
+	// configuration to fully take effect.
+	RebootRequired bool `protobuf:"varint,1,opt,name=reboot_required,json=rebootRequired,proto3" json:"reboot_required,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ResetSystemConfigResponse) Reset() {
+	*x = ResetSystemConfigResponse{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[223]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResetSystemConfigResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResetSystemConfigResponse) ProtoMessage() {}
+
+func (x *ResetSystemConfigResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[223]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResetSystemConfigResponse.ProtoReflect.Descriptor instead.
+func (*ResetSystemConfigResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{223}
+}
+
+func (x *ResetSystemConfigResponse) GetRebootRequired() bool {
+	if x != nil {
+		return x.RebootRequired
+	}
+	return false
+}
+
+type ListExtensionsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListExtensionsRequest) Reset() {
+	*x = ListExtensionsRequest{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[224]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListExtensionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListExtensionsRequest) ProtoMessage() {}
+
+func (x *ListExtensionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[224]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListExtensionsRequest.ProtoReflect.Descriptor instead.
+func (*ListExtensionsRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{224}
+}
+
+type Extension struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Version       string                 `protobuf:"bytes,3,opt,name=version,proto3" json:"version,omitempty"`
+	Description   string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Extension) Reset() {
+	*x = Extension{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[225]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Extension) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Extension) ProtoMessage() {}
+
+func (x *Extension) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[225]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Extension.ProtoReflect.Descriptor instead.
+func (*Extension) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{225}
+}
+
+func (x *Extension) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Extension) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Extension) GetVersion() string {
+	if x != nil {
+		return x.Version
+	}
+	return ""
+}
+
+func (x *Extension) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+type ExtensionList struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Extensions    []*Extension           `protobuf:"bytes,1,rep,name=extensions,proto3" json:"extensions,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExtensionList) Reset() {
+	*x = ExtensionList{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[226]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExtensionList) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExtensionList) ProtoMessage() {}
+
+func (x *ExtensionList) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[226]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExtensionList.ProtoReflect.Descriptor instead.
+func (*ExtensionList) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{226}
+}
+
+func (x *ExtensionList) GetExtensions() []*Extension {
+	if x != nil {
+		return x.Extensions
+	}
+	return nil
+}
+
+type RemoveExtensionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveExtensionRequest) Reset() {
+	*x = RemoveExtensionRequest{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[227]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveExtensionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveExtensionRequest) ProtoMessage() {}
+
+func (x *RemoveExtensionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[227]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveExtensionRequest.ProtoReflect.Descriptor instead.
+func (*RemoveExtensionRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{227}
+}
+
+func (x *RemoveExtensionRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type RemoveExtensionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveExtensionResponse) Reset() {
+	*x = RemoveExtensionResponse{}
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[228]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveExtensionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveExtensionResponse) ProtoMessage() {}
+
+func (x *RemoveExtensionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[228]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveExtensionResponse.ProtoReflect.Descriptor instead.
+func (*RemoveExtensionResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{228}
+}
+
 type ListSnapshotsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	VmId          string                 `protobuf:"bytes,1,opt,name=vm_id,json=vmId,proto3" json:"vm_id,omitempty"`
@@ -12041,7 +13088,7 @@ type ListSnapshotsRequest struct {
 
 func (x *ListSnapshotsRequest) Reset() {
 	*x = ListSnapshotsRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[206]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[229]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12053,7 +13100,7 @@ func (x *ListSnapshotsRequest) String() string {
 func (*ListSnapshotsRequest) ProtoMessage() {}
 
 func (x *ListSnapshotsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[206]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[229]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12066,7 +13113,7 @@ func (x *ListSnapshotsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSnapshotsRequest.ProtoReflect.Descriptor instead.
 func (*ListSnapshotsRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{206}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{229}
 }
 
 func (x *ListSnapshotsRequest) GetVmId() string {
@@ -12090,7 +13137,7 @@ type SnapshotInfo struct {
 
 func (x *SnapshotInfo) Reset() {
 	*x = SnapshotInfo{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[207]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[230]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12102,7 +13149,7 @@ func (x *SnapshotInfo) String() string {
 func (*SnapshotInfo) ProtoMessage() {}
 
 func (x *SnapshotInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[207]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[230]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12115,7 +13162,7 @@ func (x *SnapshotInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SnapshotInfo.ProtoReflect.Descriptor instead.
 func (*SnapshotInfo) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{207}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{230}
 }
 
 func (x *SnapshotInfo) GetId() string {
@@ -12169,7 +13216,7 @@ type ListSnapshotsResponse struct {
 
 func (x *ListSnapshotsResponse) Reset() {
 	*x = ListSnapshotsResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[208]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[231]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12181,7 +13228,7 @@ func (x *ListSnapshotsResponse) String() string {
 func (*ListSnapshotsResponse) ProtoMessage() {}
 
 func (x *ListSnapshotsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[208]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[231]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12194,7 +13241,7 @@ func (x *ListSnapshotsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSnapshotsResponse.ProtoReflect.Descriptor instead.
 func (*ListSnapshotsResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{208}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{231}
 }
 
 func (x *ListSnapshotsResponse) GetSnapshots() []*SnapshotInfo {
@@ -12214,7 +13261,7 @@ type ConsolidateSnapshotRequest struct {
 
 func (x *ConsolidateSnapshotRequest) Reset() {
 	*x = ConsolidateSnapshotRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[209]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[232]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12226,7 +13273,7 @@ func (x *ConsolidateSnapshotRequest) String() string {
 func (*ConsolidateSnapshotRequest) ProtoMessage() {}
 
 func (x *ConsolidateSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[209]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[232]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12239,7 +13286,7 @@ func (x *ConsolidateSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConsolidateSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*ConsolidateSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{209}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{232}
 }
 
 func (x *ConsolidateSnapshotRequest) GetVmId() string {
@@ -12266,7 +13313,7 @@ type ConsolidateSnapshotResponse struct {
 
 func (x *ConsolidateSnapshotResponse) Reset() {
 	*x = ConsolidateSnapshotResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[210]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[233]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12278,7 +13325,7 @@ func (x *ConsolidateSnapshotResponse) String() string {
 func (*ConsolidateSnapshotResponse) ProtoMessage() {}
 
 func (x *ConsolidateSnapshotResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[210]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[233]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12291,7 +13338,7 @@ func (x *ConsolidateSnapshotResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConsolidateSnapshotResponse.ProtoReflect.Descriptor instead.
 func (*ConsolidateSnapshotResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{210}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{233}
 }
 
 func (x *ConsolidateSnapshotResponse) GetSuccess() bool {
@@ -12319,7 +13366,7 @@ type CloneSnapshotRequest struct {
 
 func (x *CloneSnapshotRequest) Reset() {
 	*x = CloneSnapshotRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[211]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[234]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12331,7 +13378,7 @@ func (x *CloneSnapshotRequest) String() string {
 func (*CloneSnapshotRequest) ProtoMessage() {}
 
 func (x *CloneSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[211]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[234]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12344,7 +13391,7 @@ func (x *CloneSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CloneSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*CloneSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{211}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{234}
 }
 
 func (x *CloneSnapshotRequest) GetVmId() string {
@@ -12379,7 +13426,7 @@ type CloneSnapshotResponse struct {
 
 func (x *CloneSnapshotResponse) Reset() {
 	*x = CloneSnapshotResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[212]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[235]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12391,7 +13438,7 @@ func (x *CloneSnapshotResponse) String() string {
 func (*CloneSnapshotResponse) ProtoMessage() {}
 
 func (x *CloneSnapshotResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[212]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[235]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12404,7 +13451,7 @@ func (x *CloneSnapshotResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CloneSnapshotResponse.ProtoReflect.Descriptor instead.
 func (*CloneSnapshotResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{212}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{235}
 }
 
 func (x *CloneSnapshotResponse) GetSuccess() bool {
@@ -12441,7 +13488,7 @@ type VolumeInfo struct {
 
 func (x *VolumeInfo) Reset() {
 	*x = VolumeInfo{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[213]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[236]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12453,7 +13500,7 @@ func (x *VolumeInfo) String() string {
 func (*VolumeInfo) ProtoMessage() {}
 
 func (x *VolumeInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[213]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[236]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12466,7 +13513,7 @@ func (x *VolumeInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VolumeInfo.ProtoReflect.Descriptor instead.
 func (*VolumeInfo) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{213}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{236}
 }
 
 func (x *VolumeInfo) GetName() string {
@@ -12517,7 +13564,7 @@ type CreateVolumeRequest struct {
 
 func (x *CreateVolumeRequest) Reset() {
 	*x = CreateVolumeRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[214]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[237]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12529,7 +13576,7 @@ func (x *CreateVolumeRequest) String() string {
 func (*CreateVolumeRequest) ProtoMessage() {}
 
 func (x *CreateVolumeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[214]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[237]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12542,7 +13589,7 @@ func (x *CreateVolumeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateVolumeRequest.ProtoReflect.Descriptor instead.
 func (*CreateVolumeRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{214}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{237}
 }
 
 func (x *CreateVolumeRequest) GetName() string {
@@ -12590,7 +13637,7 @@ type CreateVolumeResponse struct {
 
 func (x *CreateVolumeResponse) Reset() {
 	*x = CreateVolumeResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[215]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[238]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12602,7 +13649,7 @@ func (x *CreateVolumeResponse) String() string {
 func (*CreateVolumeResponse) ProtoMessage() {}
 
 func (x *CreateVolumeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[215]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[238]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12615,7 +13662,7 @@ func (x *CreateVolumeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateVolumeResponse.ProtoReflect.Descriptor instead.
 func (*CreateVolumeResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{215}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{238}
 }
 
 func (x *CreateVolumeResponse) GetSuccess() bool {
@@ -12643,7 +13690,7 @@ type DeleteVolumeRequest struct {
 
 func (x *DeleteVolumeRequest) Reset() {
 	*x = DeleteVolumeRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[216]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[239]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12655,7 +13702,7 @@ func (x *DeleteVolumeRequest) String() string {
 func (*DeleteVolumeRequest) ProtoMessage() {}
 
 func (x *DeleteVolumeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[216]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[239]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12668,7 +13715,7 @@ func (x *DeleteVolumeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteVolumeRequest.ProtoReflect.Descriptor instead.
 func (*DeleteVolumeRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{216}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{239}
 }
 
 func (x *DeleteVolumeRequest) GetName() string {
@@ -12701,7 +13748,7 @@ type DeleteVolumeResponse struct {
 
 func (x *DeleteVolumeResponse) Reset() {
 	*x = DeleteVolumeResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[217]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[240]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12713,7 +13760,7 @@ func (x *DeleteVolumeResponse) String() string {
 func (*DeleteVolumeResponse) ProtoMessage() {}
 
 func (x *DeleteVolumeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[217]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[240]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12726,7 +13773,7 @@ func (x *DeleteVolumeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteVolumeResponse.ProtoReflect.Descriptor instead.
 func (*DeleteVolumeResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{217}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{240}
 }
 
 func (x *DeleteVolumeResponse) GetSuccess() bool {
@@ -12747,7 +13794,7 @@ type ResizeVolumeRequest struct {
 
 func (x *ResizeVolumeRequest) Reset() {
 	*x = ResizeVolumeRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[218]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[241]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12759,7 +13806,7 @@ func (x *ResizeVolumeRequest) String() string {
 func (*ResizeVolumeRequest) ProtoMessage() {}
 
 func (x *ResizeVolumeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[218]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[241]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12772,7 +13819,7 @@ func (x *ResizeVolumeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResizeVolumeRequest.ProtoReflect.Descriptor instead.
 func (*ResizeVolumeRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{218}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{241}
 }
 
 func (x *ResizeVolumeRequest) GetName() string {
@@ -12805,7 +13852,7 @@ type ResizeVolumeResponse struct {
 
 func (x *ResizeVolumeResponse) Reset() {
 	*x = ResizeVolumeResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[219]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[242]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12817,7 +13864,7 @@ func (x *ResizeVolumeResponse) String() string {
 func (*ResizeVolumeResponse) ProtoMessage() {}
 
 func (x *ResizeVolumeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[219]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[242]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12830,7 +13877,7 @@ func (x *ResizeVolumeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResizeVolumeResponse.ProtoReflect.Descriptor instead.
 func (*ResizeVolumeResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{219}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{242}
 }
 
 func (x *ResizeVolumeResponse) GetSuccess() bool {
@@ -12849,7 +13896,7 @@ type ListVolumesRequest struct {
 
 func (x *ListVolumesRequest) Reset() {
 	*x = ListVolumesRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[220]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[243]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12861,7 +13908,7 @@ func (x *ListVolumesRequest) String() string {
 func (*ListVolumesRequest) ProtoMessage() {}
 
 func (x *ListVolumesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[220]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[243]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12874,7 +13921,7 @@ func (x *ListVolumesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVolumesRequest.ProtoReflect.Descriptor instead.
 func (*ListVolumesRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{220}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{243}
 }
 
 func (x *ListVolumesRequest) GetPoolName() string {
@@ -12893,7 +13940,7 @@ type ListVolumesResponse struct {
 
 func (x *ListVolumesResponse) Reset() {
 	*x = ListVolumesResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[221]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[244]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12905,7 +13952,7 @@ func (x *ListVolumesResponse) String() string {
 func (*ListVolumesResponse) ProtoMessage() {}
 
 func (x *ListVolumesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[221]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[244]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12918,7 +13965,7 @@ func (x *ListVolumesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVolumesResponse.ProtoReflect.Descriptor instead.
 func (*ListVolumesResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{221}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{244}
 }
 
 func (x *ListVolumesResponse) GetVolumes() []*VolumeInfo {
@@ -12938,7 +13985,7 @@ type GetVolumeRequest struct {
 
 func (x *GetVolumeRequest) Reset() {
 	*x = GetVolumeRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[222]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[245]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12950,7 +13997,7 @@ func (x *GetVolumeRequest) String() string {
 func (*GetVolumeRequest) ProtoMessage() {}
 
 func (x *GetVolumeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[222]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[245]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12963,7 +14010,7 @@ func (x *GetVolumeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVolumeRequest.ProtoReflect.Descriptor instead.
 func (*GetVolumeRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{222}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{245}
 }
 
 func (x *GetVolumeRequest) GetName() string {
@@ -12989,7 +14036,7 @@ type GetVolumeResponse struct {
 
 func (x *GetVolumeResponse) Reset() {
 	*x = GetVolumeResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[223]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[246]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13001,7 +14048,7 @@ func (x *GetVolumeResponse) String() string {
 func (*GetVolumeResponse) ProtoMessage() {}
 
 func (x *GetVolumeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[223]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[246]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13014,7 +14061,7 @@ func (x *GetVolumeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVolumeResponse.ProtoReflect.Descriptor instead.
 func (*GetVolumeResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{223}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{246}
 }
 
 func (x *GetVolumeResponse) GetVolume() *VolumeInfo {
@@ -13037,7 +14084,7 @@ type CloneVolumeRequest struct {
 
 func (x *CloneVolumeRequest) Reset() {
 	*x = CloneVolumeRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[224]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[247]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13049,7 +14096,7 @@ func (x *CloneVolumeRequest) String() string {
 func (*CloneVolumeRequest) ProtoMessage() {}
 
 func (x *CloneVolumeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[224]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[247]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13062,7 +14109,7 @@ func (x *CloneVolumeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CloneVolumeRequest.ProtoReflect.Descriptor instead.
 func (*CloneVolumeRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{224}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{247}
 }
 
 func (x *CloneVolumeRequest) GetSourceName() string {
@@ -13110,7 +14157,7 @@ type CloneVolumeResponse struct {
 
 func (x *CloneVolumeResponse) Reset() {
 	*x = CloneVolumeResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[225]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[248]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13122,7 +14169,7 @@ func (x *CloneVolumeResponse) String() string {
 func (*CloneVolumeResponse) ProtoMessage() {}
 
 func (x *CloneVolumeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[225]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[248]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13135,7 +14182,7 @@ func (x *CloneVolumeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CloneVolumeResponse.ProtoReflect.Descriptor instead.
 func (*CloneVolumeResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{225}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{248}
 }
 
 func (x *CloneVolumeResponse) GetSuccess() bool {
@@ -13161,7 +14208,7 @@ type BackupSystemVolumeRequest struct {
 
 func (x *BackupSystemVolumeRequest) Reset() {
 	*x = BackupSystemVolumeRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[226]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[249]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13173,7 +14220,7 @@ func (x *BackupSystemVolumeRequest) String() string {
 func (*BackupSystemVolumeRequest) ProtoMessage() {}
 
 func (x *BackupSystemVolumeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[226]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[249]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13186,7 +14233,7 @@ func (x *BackupSystemVolumeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BackupSystemVolumeRequest.ProtoReflect.Descriptor instead.
 func (*BackupSystemVolumeRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{226}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{249}
 }
 
 func (x *BackupSystemVolumeRequest) GetVmId() string {
@@ -13205,7 +14252,7 @@ type BackupSystemVolumeResponse struct {
 
 func (x *BackupSystemVolumeResponse) Reset() {
 	*x = BackupSystemVolumeResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[227]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[250]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13217,7 +14264,7 @@ func (x *BackupSystemVolumeResponse) String() string {
 func (*BackupSystemVolumeResponse) ProtoMessage() {}
 
 func (x *BackupSystemVolumeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[227]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[250]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13230,7 +14277,7 @@ func (x *BackupSystemVolumeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BackupSystemVolumeResponse.ProtoReflect.Descriptor instead.
 func (*BackupSystemVolumeResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{227}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{250}
 }
 
 func (x *BackupSystemVolumeResponse) GetVolumePath() string {
@@ -13250,7 +14297,7 @@ type RestoreSystemVolumeRequest struct {
 
 func (x *RestoreSystemVolumeRequest) Reset() {
 	*x = RestoreSystemVolumeRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[228]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[251]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13262,7 +14309,7 @@ func (x *RestoreSystemVolumeRequest) String() string {
 func (*RestoreSystemVolumeRequest) ProtoMessage() {}
 
 func (x *RestoreSystemVolumeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[228]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[251]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13275,7 +14322,7 @@ func (x *RestoreSystemVolumeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreSystemVolumeRequest.ProtoReflect.Descriptor instead.
 func (*RestoreSystemVolumeRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{228}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{251}
 }
 
 func (x *RestoreSystemVolumeRequest) GetVmId() string {
@@ -13301,7 +14348,7 @@ type RestoreSystemVolumeResponse struct {
 
 func (x *RestoreSystemVolumeResponse) Reset() {
 	*x = RestoreSystemVolumeResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[229]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[252]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13313,7 +14360,7 @@ func (x *RestoreSystemVolumeResponse) String() string {
 func (*RestoreSystemVolumeResponse) ProtoMessage() {}
 
 func (x *RestoreSystemVolumeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[229]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[252]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13326,7 +14373,7 @@ func (x *RestoreSystemVolumeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreSystemVolumeResponse.ProtoReflect.Descriptor instead.
 func (*RestoreSystemVolumeResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{229}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{252}
 }
 
 func (x *RestoreSystemVolumeResponse) GetSuccess() bool {
@@ -13354,7 +14401,7 @@ type ConfigureManagementNetworkRequest struct {
 
 func (x *ConfigureManagementNetworkRequest) Reset() {
 	*x = ConfigureManagementNetworkRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[230]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[253]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13366,7 +14413,7 @@ func (x *ConfigureManagementNetworkRequest) String() string {
 func (*ConfigureManagementNetworkRequest) ProtoMessage() {}
 
 func (x *ConfigureManagementNetworkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[230]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[253]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13379,7 +14426,7 @@ func (x *ConfigureManagementNetworkRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ConfigureManagementNetworkRequest.ProtoReflect.Descriptor instead.
 func (*ConfigureManagementNetworkRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{230}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{253}
 }
 
 func (x *ConfigureManagementNetworkRequest) GetInterfaceName() string {
@@ -13434,7 +14481,7 @@ type ConfigureManagementNetworkResponse struct {
 
 func (x *ConfigureManagementNetworkResponse) Reset() {
 	*x = ConfigureManagementNetworkResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[231]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[254]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13446,7 +14493,7 @@ func (x *ConfigureManagementNetworkResponse) String() string {
 func (*ConfigureManagementNetworkResponse) ProtoMessage() {}
 
 func (x *ConfigureManagementNetworkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[231]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[254]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13459,7 +14506,7 @@ func (x *ConfigureManagementNetworkResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ConfigureManagementNetworkResponse.ProtoReflect.Descriptor instead.
 func (*ConfigureManagementNetworkResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{231}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{254}
 }
 
 func (x *ConfigureManagementNetworkResponse) GetChangeId() string {
@@ -13485,7 +14532,7 @@ type ConfirmNetworkChangeRequest struct {
 
 func (x *ConfirmNetworkChangeRequest) Reset() {
 	*x = ConfirmNetworkChangeRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[232]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[255]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13497,7 +14544,7 @@ func (x *ConfirmNetworkChangeRequest) String() string {
 func (*ConfirmNetworkChangeRequest) ProtoMessage() {}
 
 func (x *ConfirmNetworkChangeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[232]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[255]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13510,7 +14557,7 @@ func (x *ConfirmNetworkChangeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmNetworkChangeRequest.ProtoReflect.Descriptor instead.
 func (*ConfirmNetworkChangeRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{232}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{255}
 }
 
 func (x *ConfirmNetworkChangeRequest) GetChangeId() string {
@@ -13528,7 +14575,7 @@ type ConfirmNetworkChangeResponse struct {
 
 func (x *ConfirmNetworkChangeResponse) Reset() {
 	*x = ConfirmNetworkChangeResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[233]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[256]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13540,7 +14587,7 @@ func (x *ConfirmNetworkChangeResponse) String() string {
 func (*ConfirmNetworkChangeResponse) ProtoMessage() {}
 
 func (x *ConfirmNetworkChangeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[233]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[256]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13553,7 +14600,7 @@ func (x *ConfirmNetworkChangeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmNetworkChangeResponse.ProtoReflect.Descriptor instead.
 func (*ConfirmNetworkChangeResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{233}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{256}
 }
 
 type CreateMigrationPairingRequest struct {
@@ -13566,7 +14613,7 @@ type CreateMigrationPairingRequest struct {
 
 func (x *CreateMigrationPairingRequest) Reset() {
 	*x = CreateMigrationPairingRequest{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[234]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[257]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13578,7 +14625,7 @@ func (x *CreateMigrationPairingRequest) String() string {
 func (*CreateMigrationPairingRequest) ProtoMessage() {}
 
 func (x *CreateMigrationPairingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[234]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[257]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13591,7 +14638,7 @@ func (x *CreateMigrationPairingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateMigrationPairingRequest.ProtoReflect.Descriptor instead.
 func (*CreateMigrationPairingRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{234}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{257}
 }
 
 func (x *CreateMigrationPairingRequest) GetTtlSeconds() uint32 {
@@ -13611,7 +14658,7 @@ type CreateMigrationPairingResponse struct {
 
 func (x *CreateMigrationPairingResponse) Reset() {
 	*x = CreateMigrationPairingResponse{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[235]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[258]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13623,7 +14670,7 @@ func (x *CreateMigrationPairingResponse) String() string {
 func (*CreateMigrationPairingResponse) ProtoMessage() {}
 
 func (x *CreateMigrationPairingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[235]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[258]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13636,7 +14683,7 @@ func (x *CreateMigrationPairingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateMigrationPairingResponse.ProtoReflect.Descriptor instead.
 func (*CreateMigrationPairingResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{235}
+	return file_pilab_agent_v2_agent_service_proto_rawDescGZIP(), []int{258}
 }
 
 func (x *CreateMigrationPairingResponse) GetToken() string {
@@ -13664,7 +14711,7 @@ type GetContentLibraryItemsRequest_Filter struct {
 
 func (x *GetContentLibraryItemsRequest_Filter) Reset() {
 	*x = GetContentLibraryItemsRequest_Filter{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[240]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[263]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13676,7 +14723,7 @@ func (x *GetContentLibraryItemsRequest_Filter) String() string {
 func (*GetContentLibraryItemsRequest_Filter) ProtoMessage() {}
 
 func (x *GetContentLibraryItemsRequest_Filter) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[240]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[263]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13729,7 +14776,7 @@ type GetContentLibraryItemsResponse_ContentLibraryItem struct {
 
 func (x *GetContentLibraryItemsResponse_ContentLibraryItem) Reset() {
 	*x = GetContentLibraryItemsResponse_ContentLibraryItem{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[242]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[265]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13741,7 +14788,7 @@ func (x *GetContentLibraryItemsResponse_ContentLibraryItem) String() string {
 func (*GetContentLibraryItemsResponse_ContentLibraryItem) ProtoMessage() {}
 
 func (x *GetContentLibraryItemsResponse_ContentLibraryItem) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[242]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[265]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13829,7 +14876,7 @@ type GetDatastoresResponse_Datastore struct {
 
 func (x *GetDatastoresResponse_Datastore) Reset() {
 	*x = GetDatastoresResponse_Datastore{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[245]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[268]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13841,7 +14888,7 @@ func (x *GetDatastoresResponse_Datastore) String() string {
 func (*GetDatastoresResponse_Datastore) ProtoMessage() {}
 
 func (x *GetDatastoresResponse_Datastore) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[245]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[268]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13929,7 +14976,7 @@ type GetDatastoreResponse_Datastore struct {
 
 func (x *GetDatastoreResponse_Datastore) Reset() {
 	*x = GetDatastoreResponse_Datastore{}
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[247]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[270]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13941,7 +14988,7 @@ func (x *GetDatastoreResponse_Datastore) String() string {
 func (*GetDatastoreResponse_Datastore) ProtoMessage() {}
 
 func (x *GetDatastoreResponse_Datastore) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[247]
+	mi := &file_pilab_agent_v2_agent_service_proto_msgTypes[270]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14833,7 +15880,11 @@ const file_pilab_agent_v2_agent_service_proto_rawDesc = "" +
 	"\agateway\x18\x05 \x01(\tR\agateway\x12\x1f\n" +
 	"\vdns_servers\x18\x06 \x03(\tR\n" +
 	"dnsServers\"#\n" +
-	"!ConfigureNetworkInterfaceResponse\"\x14\n" +
+	"!ConfigureNetworkInterfaceResponse\"b\n" +
+	"\x1fSetNetworkInterfaceStateRequest\x12%\n" +
+	"\x0einterface_name\x18\x01 \x01(\tR\rinterfaceName\x12\x18\n" +
+	"\aenabled\x18\x02 \x01(\bR\aenabled\"\"\n" +
+	" SetNetworkInterfaceStateResponse\"\x14\n" +
 	"\x12TestNetworkRequest\"\xe0\x01\n" +
 	"\x11NetworkTestResult\x12\x1f\n" +
 	"\vdns_working\x18\x01 \x01(\bR\n" +
@@ -14957,7 +16008,55 @@ const file_pilab_agent_v2_agent_service_proto_rawDesc = "" +
 	"\x06config\x18\x01 \x01(\tR\x06config\"J\n" +
 	"\x14UpdateConfigResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\"+\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\"\x18\n" +
+	"\x16GetLockdownModeRequest\"W\n" +
+	"\x12LockdownModeStatus\x12\x18\n" +
+	"\aenabled\x18\x01 \x01(\bR\aenabled\x12'\n" +
+	"\x0fexception_users\x18\x02 \x03(\tR\x0eexceptionUsers\"[\n" +
+	"\x16SetLockdownModeRequest\x12\x18\n" +
+	"\aenabled\x18\x01 \x01(\bR\aenabled\x12'\n" +
+	"\x0fexception_users\x18\x02 \x03(\tR\x0eexceptionUsers\"\x19\n" +
+	"\x17SetLockdownModeResponse\";\n" +
+	"\x16SetRootPasswordRequest\x12!\n" +
+	"\fnew_password\x18\x01 \x01(\tR\vnewPassword\"\x19\n" +
+	"\x17SetRootPasswordResponse\"\x1a\n" +
+	"\x18GetKeyboardLayoutRequest\"[\n" +
+	"\x14KeyboardLayoutStatus\x12\x16\n" +
+	"\x06layout\x18\x01 \x01(\tR\x06layout\x12+\n" +
+	"\x11available_layouts\x18\x02 \x03(\tR\x10availableLayouts\"2\n" +
+	"\x18SetKeyboardLayoutRequest\x12\x16\n" +
+	"\x06layout\x18\x01 \x01(\tR\x06layout\"\x1b\n" +
+	"\x19SetKeyboardLayoutResponse\"D\n" +
+	"\x14GetSystemLogsRequest\x12\x16\n" +
+	"\x06source\x18\x01 \x01(\tR\x06source\x12\x14\n" +
+	"\x05lines\x18\x02 \x01(\x05R\x05lines\"B\n" +
+	"\x12SystemLogsResponse\x12\x16\n" +
+	"\x06source\x18\x01 \x01(\tR\x06source\x12\x14\n" +
+	"\x05lines\x18\x02 \x03(\tR\x05lines\"\x17\n" +
+	"\x15GetSupportInfoRequest\"\xb9\x01\n" +
+	"\vSupportInfo\x12\x1a\n" +
+	"\bhostname\x18\x01 \x01(\tR\bhostname\x12#\n" +
+	"\ragent_version\x18\x02 \x01(\tR\fagentVersion\x12\x1d\n" +
+	"\n" +
+	"os_version\x18\x03 \x01(\tR\tosVersion\x12#\n" +
+	"\rserial_number\x18\x04 \x01(\tR\fserialNumber\x12%\n" +
+	"\x0esupport_string\x18\x05 \x01(\tR\rsupportString\"\x1a\n" +
+	"\x18ResetSystemConfigRequest\"D\n" +
+	"\x19ResetSystemConfigResponse\x12'\n" +
+	"\x0freboot_required\x18\x01 \x01(\bR\x0erebootRequired\"\x17\n" +
+	"\x15ListExtensionsRequest\"k\n" +
+	"\tExtension\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
+	"\aversion\x18\x03 \x01(\tR\aversion\x12 \n" +
+	"\vdescription\x18\x04 \x01(\tR\vdescription\"J\n" +
+	"\rExtensionList\x129\n" +
+	"\n" +
+	"extensions\x18\x01 \x03(\v2\x19.pilab.agent.v2.ExtensionR\n" +
+	"extensions\"(\n" +
+	"\x16RemoveExtensionRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"\x19\n" +
+	"\x17RemoveExtensionResponse\"+\n" +
 	"\x14ListSnapshotsRequest\x12\x13\n" +
 	"\x05vm_id\x18\x01 \x01(\tR\x04vmId\"\xc3\x01\n" +
 	"\fSnapshotInfo\x12\x0e\n" +
@@ -15086,7 +16185,7 @@ const file_pilab_agent_v2_agent_service_proto_rawDesc = "" +
 	"\x1bRECURRENCE_TYPE_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15RECURRENCE_TYPE_DAILY\x10\x01\x12\x1a\n" +
 	"\x16RECURRENCE_TYPE_WEEKLY\x10\x02\x12\x1b\n" +
-	"\x17RECURRENCE_TYPE_MONTHLY\x10\x032\xb1]\n" +
+	"\x17RECURRENCE_TYPE_MONTHLY\x10\x032\xf1g\n" +
 	"\fAgentService\x12q\n" +
 	"\fRegisterHost\x12#.pilab.agent.v2.RegisterHostRequest\x1a$.pilab.agent.v2.RegisterHostResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\x04Node\x12\x06update\x18\x01 \x01\x12h\n" +
@@ -15223,7 +16322,9 @@ const file_pilab_agent_v2_agent_service_proto_rawDesc = "" +
 	"\x10GetNetworkConfig\x12'.pilab.agent.v2.GetNetworkConfigRequest\x1a\x1d.pilab.agent.v2.NetworkConfig\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12\x98\x01\n" +
 	"\x19ConfigureNetworkInterface\x120.pilab.agent.v2.ConfigureNetworkInterfaceRequest\x1a1.pilab.agent.v2.ConfigureNetworkInterfaceResponse\"\x16\xa2\xd4\x18\x12\n" +
-	"\x04Node\x12\x06update\x18\x01 \x01\x12i\n" +
+	"\x04Node\x12\x06update\x18\x01 \x01\x12\x94\x01\n" +
+	"\x18SetNetworkInterfaceState\x12/.pilab.agent.v2.SetNetworkInterfaceStateRequest\x1a0.pilab.agent.v2.SetNetworkInterfaceStateResponse\"\x15\xa2\xd4\x18\x11\n" +
+	"\x04Node\x12\x05admin\x18\x01 \x01\x12i\n" +
 	"\vTestNetwork\x12\".pilab.agent.v2.TestNetworkRequest\x1a!.pilab.agent.v2.NetworkTestResult\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12o\n" +
 	"\x10GetStorageConfig\x12'.pilab.agent.v2.GetStorageConfigRequest\x1a\x1d.pilab.agent.v2.StorageConfig\"\x13\xa2\xd4\x18\x0f\n" +
@@ -15256,6 +16357,26 @@ const file_pilab_agent_v2_agent_service_proto_rawDesc = "" +
 	"\x13DisconnectFromCloud\x12*.pilab.agent.v2.DisconnectFromCloudRequest\x1a+.pilab.agent.v2.DisconnectFromCloudResponse\"\x15\xa2\xd4\x18\x11\n" +
 	"\x04Node\x12\x05admin\x18\x01 \x01\x12p\n" +
 	"\fUpdateConfig\x12#.pilab.agent.v2.UpdateConfigRequest\x1a$.pilab.agent.v2.UpdateConfigResponse\"\x15\xa2\xd4\x18\x11\n" +
+	"\x04Node\x12\x05admin\x18\x01 \x01\x12r\n" +
+	"\x0fGetLockdownMode\x12&.pilab.agent.v2.GetLockdownModeRequest\x1a\".pilab.agent.v2.LockdownModeStatus\"\x13\xa2\xd4\x18\x0f\n" +
+	"\x04Node\x12\x03get\x18\x01 \x01\x12y\n" +
+	"\x0fSetLockdownMode\x12&.pilab.agent.v2.SetLockdownModeRequest\x1a'.pilab.agent.v2.SetLockdownModeResponse\"\x15\xa2\xd4\x18\x11\n" +
+	"\x04Node\x12\x05admin\x18\x01 \x01\x12y\n" +
+	"\x0fSetRootPassword\x12&.pilab.agent.v2.SetRootPasswordRequest\x1a'.pilab.agent.v2.SetRootPasswordResponse\"\x15\xa2\xd4\x18\x11\n" +
+	"\x04Node\x12\x05admin\x18\x01 \x01\x12x\n" +
+	"\x11GetKeyboardLayout\x12(.pilab.agent.v2.GetKeyboardLayoutRequest\x1a$.pilab.agent.v2.KeyboardLayoutStatus\"\x13\xa2\xd4\x18\x0f\n" +
+	"\x04Node\x12\x03get\x18\x01 \x01\x12\x7f\n" +
+	"\x11SetKeyboardLayout\x12(.pilab.agent.v2.SetKeyboardLayoutRequest\x1a).pilab.agent.v2.SetKeyboardLayoutResponse\"\x15\xa2\xd4\x18\x11\n" +
+	"\x04Node\x12\x05admin\x18\x01 \x01\x12n\n" +
+	"\rGetSystemLogs\x12$.pilab.agent.v2.GetSystemLogsRequest\x1a\".pilab.agent.v2.SystemLogsResponse\"\x13\xa2\xd4\x18\x0f\n" +
+	"\x04Node\x12\x03get\x18\x01 \x01\x12i\n" +
+	"\x0eGetSupportInfo\x12%.pilab.agent.v2.GetSupportInfoRequest\x1a\x1b.pilab.agent.v2.SupportInfo\"\x13\xa2\xd4\x18\x0f\n" +
+	"\x04Node\x12\x03get\x18\x01 \x01\x12\x7f\n" +
+	"\x11ResetSystemConfig\x12(.pilab.agent.v2.ResetSystemConfigRequest\x1a).pilab.agent.v2.ResetSystemConfigResponse\"\x15\xa2\xd4\x18\x11\n" +
+	"\x04Node\x12\x05admin\x18\x01 \x01\x12k\n" +
+	"\x0eListExtensions\x12%.pilab.agent.v2.ListExtensionsRequest\x1a\x1d.pilab.agent.v2.ExtensionList\"\x13\xa2\xd4\x18\x0f\n" +
+	"\x04Node\x12\x03get\x18\x01 \x01\x12y\n" +
+	"\x0fRemoveExtension\x12&.pilab.agent.v2.RemoveExtensionRequest\x1a'.pilab.agent.v2.RemoveExtensionResponse\"\x15\xa2\xd4\x18\x11\n" +
 	"\x04Node\x12\x05admin\x18\x01 \x01\x12t\n" +
 	"\rListSnapshots\x12$.pilab.agent.v2.ListSnapshotsRequest\x1a%.pilab.agent.v2.ListSnapshotsResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\bSnapshot\x12\x04list\x18\x01\x12\x88\x01\n" +
@@ -15299,7 +16420,7 @@ func file_pilab_agent_v2_agent_service_proto_rawDescGZIP() []byte {
 }
 
 var file_pilab_agent_v2_agent_service_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_pilab_agent_v2_agent_service_proto_msgTypes = make([]protoimpl.MessageInfo, 255)
+var file_pilab_agent_v2_agent_service_proto_msgTypes = make([]protoimpl.MessageInfo, 278)
 var file_pilab_agent_v2_agent_service_proto_goTypes = []any{
 	(ControlCommand)(0),                          // 0: pilab.agent.v2.ControlCommand
 	(PowerAction)(0),                             // 1: pilab.agent.v2.PowerAction
@@ -15475,103 +16596,126 @@ var file_pilab_agent_v2_agent_service_proto_goTypes = []any{
 	(*Route)(nil),                                // 171: pilab.agent.v2.Route
 	(*ConfigureNetworkInterfaceRequest)(nil),     // 172: pilab.agent.v2.ConfigureNetworkInterfaceRequest
 	(*ConfigureNetworkInterfaceResponse)(nil),    // 173: pilab.agent.v2.ConfigureNetworkInterfaceResponse
-	(*TestNetworkRequest)(nil),                   // 174: pilab.agent.v2.TestNetworkRequest
-	(*NetworkTestResult)(nil),                    // 175: pilab.agent.v2.NetworkTestResult
-	(*GetStorageConfigRequest)(nil),              // 176: pilab.agent.v2.GetStorageConfigRequest
-	(*StorageConfig)(nil),                        // 177: pilab.agent.v2.StorageConfig
-	(*DatastoreInfo)(nil),                        // 178: pilab.agent.v2.DatastoreInfo
-	(*MountNFSRequest)(nil),                      // 179: pilab.agent.v2.MountNFSRequest
-	(*MountNFSResponse)(nil),                     // 180: pilab.agent.v2.MountNFSResponse
-	(*UnmountNFSRequest)(nil),                    // 181: pilab.agent.v2.UnmountNFSRequest
-	(*UnmountNFSResponse)(nil),                   // 182: pilab.agent.v2.UnmountNFSResponse
-	(*GetMaintenanceModeRequest)(nil),            // 183: pilab.agent.v2.GetMaintenanceModeRequest
-	(*MaintenanceModeStatus)(nil),                // 184: pilab.agent.v2.MaintenanceModeStatus
-	(*GetFirewallRulesRequest)(nil),              // 185: pilab.agent.v2.GetFirewallRulesRequest
-	(*FirewallRuleList)(nil),                     // 186: pilab.agent.v2.FirewallRuleList
-	(*FirewallRule)(nil),                         // 187: pilab.agent.v2.FirewallRule
-	(*AddFirewallRuleRequest)(nil),               // 188: pilab.agent.v2.AddFirewallRuleRequest
-	(*AddFirewallRuleResponse)(nil),              // 189: pilab.agent.v2.AddFirewallRuleResponse
-	(*RemoveFirewallRuleRequest)(nil),            // 190: pilab.agent.v2.RemoveFirewallRuleRequest
-	(*RemoveFirewallRuleResponse)(nil),           // 191: pilab.agent.v2.RemoveFirewallRuleResponse
-	(*GetDNSConfigRequest)(nil),                  // 192: pilab.agent.v2.GetDNSConfigRequest
-	(*DNSConfig)(nil),                            // 193: pilab.agent.v2.DNSConfig
-	(*SetDNSConfigRequest)(nil),                  // 194: pilab.agent.v2.SetDNSConfigRequest
-	(*SetDNSConfigResponse)(nil),                 // 195: pilab.agent.v2.SetDNSConfigResponse
-	(*GetNTPConfigRequest)(nil),                  // 196: pilab.agent.v2.GetNTPConfigRequest
-	(*NTPConfig)(nil),                            // 197: pilab.agent.v2.NTPConfig
-	(*NtpServer)(nil),                            // 198: pilab.agent.v2.NtpServer
-	(*SetNTPConfigRequest)(nil),                  // 199: pilab.agent.v2.SetNTPConfigRequest
-	(*SetNTPConfigResponse)(nil),                 // 200: pilab.agent.v2.SetNTPConfigResponse
-	(*GetCloudStatusRequest)(nil),                // 201: pilab.agent.v2.GetCloudStatusRequest
-	(*CloudStatus)(nil),                          // 202: pilab.agent.v2.CloudStatus
-	(*AdoptToCloudRequest)(nil),                  // 203: pilab.agent.v2.AdoptToCloudRequest
-	(*AdoptToCloudResponse)(nil),                 // 204: pilab.agent.v2.AdoptToCloudResponse
-	(*DisconnectFromCloudRequest)(nil),           // 205: pilab.agent.v2.DisconnectFromCloudRequest
-	(*DisconnectFromCloudResponse)(nil),          // 206: pilab.agent.v2.DisconnectFromCloudResponse
-	(*UpdateConfigRequest)(nil),                  // 207: pilab.agent.v2.UpdateConfigRequest
-	(*UpdateConfigResponse)(nil),                 // 208: pilab.agent.v2.UpdateConfigResponse
-	(*ListSnapshotsRequest)(nil),                 // 209: pilab.agent.v2.ListSnapshotsRequest
-	(*SnapshotInfo)(nil),                         // 210: pilab.agent.v2.SnapshotInfo
-	(*ListSnapshotsResponse)(nil),                // 211: pilab.agent.v2.ListSnapshotsResponse
-	(*ConsolidateSnapshotRequest)(nil),           // 212: pilab.agent.v2.ConsolidateSnapshotRequest
-	(*ConsolidateSnapshotResponse)(nil),          // 213: pilab.agent.v2.ConsolidateSnapshotResponse
-	(*CloneSnapshotRequest)(nil),                 // 214: pilab.agent.v2.CloneSnapshotRequest
-	(*CloneSnapshotResponse)(nil),                // 215: pilab.agent.v2.CloneSnapshotResponse
-	(*VolumeInfo)(nil),                           // 216: pilab.agent.v2.VolumeInfo
-	(*CreateVolumeRequest)(nil),                  // 217: pilab.agent.v2.CreateVolumeRequest
-	(*CreateVolumeResponse)(nil),                 // 218: pilab.agent.v2.CreateVolumeResponse
-	(*DeleteVolumeRequest)(nil),                  // 219: pilab.agent.v2.DeleteVolumeRequest
-	(*DeleteVolumeResponse)(nil),                 // 220: pilab.agent.v2.DeleteVolumeResponse
-	(*ResizeVolumeRequest)(nil),                  // 221: pilab.agent.v2.ResizeVolumeRequest
-	(*ResizeVolumeResponse)(nil),                 // 222: pilab.agent.v2.ResizeVolumeResponse
-	(*ListVolumesRequest)(nil),                   // 223: pilab.agent.v2.ListVolumesRequest
-	(*ListVolumesResponse)(nil),                  // 224: pilab.agent.v2.ListVolumesResponse
-	(*GetVolumeRequest)(nil),                     // 225: pilab.agent.v2.GetVolumeRequest
-	(*GetVolumeResponse)(nil),                    // 226: pilab.agent.v2.GetVolumeResponse
-	(*CloneVolumeRequest)(nil),                   // 227: pilab.agent.v2.CloneVolumeRequest
-	(*CloneVolumeResponse)(nil),                  // 228: pilab.agent.v2.CloneVolumeResponse
-	(*BackupSystemVolumeRequest)(nil),            // 229: pilab.agent.v2.BackupSystemVolumeRequest
-	(*BackupSystemVolumeResponse)(nil),           // 230: pilab.agent.v2.BackupSystemVolumeResponse
-	(*RestoreSystemVolumeRequest)(nil),           // 231: pilab.agent.v2.RestoreSystemVolumeRequest
-	(*RestoreSystemVolumeResponse)(nil),          // 232: pilab.agent.v2.RestoreSystemVolumeResponse
-	(*ConfigureManagementNetworkRequest)(nil),    // 233: pilab.agent.v2.ConfigureManagementNetworkRequest
-	(*ConfigureManagementNetworkResponse)(nil),   // 234: pilab.agent.v2.ConfigureManagementNetworkResponse
-	(*ConfirmNetworkChangeRequest)(nil),          // 235: pilab.agent.v2.ConfirmNetworkChangeRequest
-	(*ConfirmNetworkChangeResponse)(nil),         // 236: pilab.agent.v2.ConfirmNetworkChangeResponse
-	(*CreateMigrationPairingRequest)(nil),        // 237: pilab.agent.v2.CreateMigrationPairingRequest
-	(*CreateMigrationPairingResponse)(nil),       // 238: pilab.agent.v2.CreateMigrationPairingResponse
-	nil,                                          // 239: pilab.agent.v2.VirtualMachine.MetadataEntry
-	nil,                                          // 240: pilab.agent.v2.HostStatus.MetadataEntry
-	nil,                                          // 241: pilab.agent.v2.RegisterHostRequest.MetadataEntry
-	nil,                                          // 242: pilab.agent.v2.PrepareForMigrationRequest.LabelsEntry
-	(*GetContentLibraryItemsRequest_Filter)(nil), // 243: pilab.agent.v2.GetContentLibraryItemsRequest.Filter
-	nil, // 244: pilab.agent.v2.GetContentLibraryItemsRequest.Filter.TagsEntry
-	(*GetContentLibraryItemsResponse_ContentLibraryItem)(nil), // 245: pilab.agent.v2.GetContentLibraryItemsResponse.ContentLibraryItem
-	nil,                                     // 246: pilab.agent.v2.GetContentLibraryItemsResponse.ContentLibraryItem.TagsEntry
-	nil,                                     // 247: pilab.agent.v2.ContentLibraryItemInfo.TagsEntry
-	(*GetDatastoresResponse_Datastore)(nil), // 248: pilab.agent.v2.GetDatastoresResponse.Datastore
-	nil,                                     // 249: pilab.agent.v2.GetDatastoresResponse.Datastore.ConnectionInfoEntry
-	(*GetDatastoreResponse_Datastore)(nil),  // 250: pilab.agent.v2.GetDatastoreResponse.Datastore
-	nil,                                     // 251: pilab.agent.v2.GetDatastoreResponse.Datastore.ConnectionInfoEntry
-	nil,                                     // 252: pilab.agent.v2.CreateDatastoreRequest.ConnectionInfoEntry
-	nil,                                     // 253: pilab.agent.v2.NetworkDefinition.ConnectionInfoEntry
-	nil,                                     // 254: pilab.agent.v2.CloneVmFromTemplateRequest.VmOverridesEntry
-	nil,                                     // 255: pilab.agent.v2.AttachNetworkInterfaceRequest.OptionsEntry
-	nil,                                     // 256: pilab.agent.v2.ImportOVAInfo.MetadataEntry
-	nil,                                     // 257: pilab.agent.v2.MountNFSRequest.OptionsEntry
-	(*emptypb.Empty)(nil),                   // 258: google.protobuf.Empty
-	(*v1.VMConfig)(nil),                     // 259: pilab.pivirtd.v1.VMConfig
-	(v1.IncomingPhase)(0),                   // 260: pilab.pivirtd.v1.IncomingPhase
-	(*v1.MigrationDiskExport)(nil),          // 261: pilab.pivirtd.v1.MigrationDiskExport
-	(*v11.Error)(nil),                       // 262: pilab.common.v1.Error
-	(*v11.SensorData)(nil),                  // 263: pilab.common.v1.SensorData
-	(*v11.VmGuestOS)(nil),                   // 264: pilab.common.v1.VmGuestOS
-	(*v11.VmGuestNetworkInterface)(nil),     // 265: pilab.common.v1.VmGuestNetworkInterface
-	(*timestamppb.Timestamp)(nil),           // 266: google.protobuf.Timestamp
-	(*v12.QueryMetricsRequest)(nil),         // 267: pilab.cloud.core.v1.QueryMetricsRequest
-	(*v11.StreamRequest)(nil),               // 268: pilab.common.v1.StreamRequest
-	(*v12.QueryMetricsResponse)(nil),        // 269: pilab.cloud.core.v1.QueryMetricsResponse
-	(*v11.StreamResponse)(nil),              // 270: pilab.common.v1.StreamResponse
+	(*SetNetworkInterfaceStateRequest)(nil),      // 174: pilab.agent.v2.SetNetworkInterfaceStateRequest
+	(*SetNetworkInterfaceStateResponse)(nil),     // 175: pilab.agent.v2.SetNetworkInterfaceStateResponse
+	(*TestNetworkRequest)(nil),                   // 176: pilab.agent.v2.TestNetworkRequest
+	(*NetworkTestResult)(nil),                    // 177: pilab.agent.v2.NetworkTestResult
+	(*GetStorageConfigRequest)(nil),              // 178: pilab.agent.v2.GetStorageConfigRequest
+	(*StorageConfig)(nil),                        // 179: pilab.agent.v2.StorageConfig
+	(*DatastoreInfo)(nil),                        // 180: pilab.agent.v2.DatastoreInfo
+	(*MountNFSRequest)(nil),                      // 181: pilab.agent.v2.MountNFSRequest
+	(*MountNFSResponse)(nil),                     // 182: pilab.agent.v2.MountNFSResponse
+	(*UnmountNFSRequest)(nil),                    // 183: pilab.agent.v2.UnmountNFSRequest
+	(*UnmountNFSResponse)(nil),                   // 184: pilab.agent.v2.UnmountNFSResponse
+	(*GetMaintenanceModeRequest)(nil),            // 185: pilab.agent.v2.GetMaintenanceModeRequest
+	(*MaintenanceModeStatus)(nil),                // 186: pilab.agent.v2.MaintenanceModeStatus
+	(*GetFirewallRulesRequest)(nil),              // 187: pilab.agent.v2.GetFirewallRulesRequest
+	(*FirewallRuleList)(nil),                     // 188: pilab.agent.v2.FirewallRuleList
+	(*FirewallRule)(nil),                         // 189: pilab.agent.v2.FirewallRule
+	(*AddFirewallRuleRequest)(nil),               // 190: pilab.agent.v2.AddFirewallRuleRequest
+	(*AddFirewallRuleResponse)(nil),              // 191: pilab.agent.v2.AddFirewallRuleResponse
+	(*RemoveFirewallRuleRequest)(nil),            // 192: pilab.agent.v2.RemoveFirewallRuleRequest
+	(*RemoveFirewallRuleResponse)(nil),           // 193: pilab.agent.v2.RemoveFirewallRuleResponse
+	(*GetDNSConfigRequest)(nil),                  // 194: pilab.agent.v2.GetDNSConfigRequest
+	(*DNSConfig)(nil),                            // 195: pilab.agent.v2.DNSConfig
+	(*SetDNSConfigRequest)(nil),                  // 196: pilab.agent.v2.SetDNSConfigRequest
+	(*SetDNSConfigResponse)(nil),                 // 197: pilab.agent.v2.SetDNSConfigResponse
+	(*GetNTPConfigRequest)(nil),                  // 198: pilab.agent.v2.GetNTPConfigRequest
+	(*NTPConfig)(nil),                            // 199: pilab.agent.v2.NTPConfig
+	(*NtpServer)(nil),                            // 200: pilab.agent.v2.NtpServer
+	(*SetNTPConfigRequest)(nil),                  // 201: pilab.agent.v2.SetNTPConfigRequest
+	(*SetNTPConfigResponse)(nil),                 // 202: pilab.agent.v2.SetNTPConfigResponse
+	(*GetCloudStatusRequest)(nil),                // 203: pilab.agent.v2.GetCloudStatusRequest
+	(*CloudStatus)(nil),                          // 204: pilab.agent.v2.CloudStatus
+	(*AdoptToCloudRequest)(nil),                  // 205: pilab.agent.v2.AdoptToCloudRequest
+	(*AdoptToCloudResponse)(nil),                 // 206: pilab.agent.v2.AdoptToCloudResponse
+	(*DisconnectFromCloudRequest)(nil),           // 207: pilab.agent.v2.DisconnectFromCloudRequest
+	(*DisconnectFromCloudResponse)(nil),          // 208: pilab.agent.v2.DisconnectFromCloudResponse
+	(*UpdateConfigRequest)(nil),                  // 209: pilab.agent.v2.UpdateConfigRequest
+	(*UpdateConfigResponse)(nil),                 // 210: pilab.agent.v2.UpdateConfigResponse
+	(*GetLockdownModeRequest)(nil),               // 211: pilab.agent.v2.GetLockdownModeRequest
+	(*LockdownModeStatus)(nil),                   // 212: pilab.agent.v2.LockdownModeStatus
+	(*SetLockdownModeRequest)(nil),               // 213: pilab.agent.v2.SetLockdownModeRequest
+	(*SetLockdownModeResponse)(nil),              // 214: pilab.agent.v2.SetLockdownModeResponse
+	(*SetRootPasswordRequest)(nil),               // 215: pilab.agent.v2.SetRootPasswordRequest
+	(*SetRootPasswordResponse)(nil),              // 216: pilab.agent.v2.SetRootPasswordResponse
+	(*GetKeyboardLayoutRequest)(nil),             // 217: pilab.agent.v2.GetKeyboardLayoutRequest
+	(*KeyboardLayoutStatus)(nil),                 // 218: pilab.agent.v2.KeyboardLayoutStatus
+	(*SetKeyboardLayoutRequest)(nil),             // 219: pilab.agent.v2.SetKeyboardLayoutRequest
+	(*SetKeyboardLayoutResponse)(nil),            // 220: pilab.agent.v2.SetKeyboardLayoutResponse
+	(*GetSystemLogsRequest)(nil),                 // 221: pilab.agent.v2.GetSystemLogsRequest
+	(*SystemLogsResponse)(nil),                   // 222: pilab.agent.v2.SystemLogsResponse
+	(*GetSupportInfoRequest)(nil),                // 223: pilab.agent.v2.GetSupportInfoRequest
+	(*SupportInfo)(nil),                          // 224: pilab.agent.v2.SupportInfo
+	(*ResetSystemConfigRequest)(nil),             // 225: pilab.agent.v2.ResetSystemConfigRequest
+	(*ResetSystemConfigResponse)(nil),            // 226: pilab.agent.v2.ResetSystemConfigResponse
+	(*ListExtensionsRequest)(nil),                // 227: pilab.agent.v2.ListExtensionsRequest
+	(*Extension)(nil),                            // 228: pilab.agent.v2.Extension
+	(*ExtensionList)(nil),                        // 229: pilab.agent.v2.ExtensionList
+	(*RemoveExtensionRequest)(nil),               // 230: pilab.agent.v2.RemoveExtensionRequest
+	(*RemoveExtensionResponse)(nil),              // 231: pilab.agent.v2.RemoveExtensionResponse
+	(*ListSnapshotsRequest)(nil),                 // 232: pilab.agent.v2.ListSnapshotsRequest
+	(*SnapshotInfo)(nil),                         // 233: pilab.agent.v2.SnapshotInfo
+	(*ListSnapshotsResponse)(nil),                // 234: pilab.agent.v2.ListSnapshotsResponse
+	(*ConsolidateSnapshotRequest)(nil),           // 235: pilab.agent.v2.ConsolidateSnapshotRequest
+	(*ConsolidateSnapshotResponse)(nil),          // 236: pilab.agent.v2.ConsolidateSnapshotResponse
+	(*CloneSnapshotRequest)(nil),                 // 237: pilab.agent.v2.CloneSnapshotRequest
+	(*CloneSnapshotResponse)(nil),                // 238: pilab.agent.v2.CloneSnapshotResponse
+	(*VolumeInfo)(nil),                           // 239: pilab.agent.v2.VolumeInfo
+	(*CreateVolumeRequest)(nil),                  // 240: pilab.agent.v2.CreateVolumeRequest
+	(*CreateVolumeResponse)(nil),                 // 241: pilab.agent.v2.CreateVolumeResponse
+	(*DeleteVolumeRequest)(nil),                  // 242: pilab.agent.v2.DeleteVolumeRequest
+	(*DeleteVolumeResponse)(nil),                 // 243: pilab.agent.v2.DeleteVolumeResponse
+	(*ResizeVolumeRequest)(nil),                  // 244: pilab.agent.v2.ResizeVolumeRequest
+	(*ResizeVolumeResponse)(nil),                 // 245: pilab.agent.v2.ResizeVolumeResponse
+	(*ListVolumesRequest)(nil),                   // 246: pilab.agent.v2.ListVolumesRequest
+	(*ListVolumesResponse)(nil),                  // 247: pilab.agent.v2.ListVolumesResponse
+	(*GetVolumeRequest)(nil),                     // 248: pilab.agent.v2.GetVolumeRequest
+	(*GetVolumeResponse)(nil),                    // 249: pilab.agent.v2.GetVolumeResponse
+	(*CloneVolumeRequest)(nil),                   // 250: pilab.agent.v2.CloneVolumeRequest
+	(*CloneVolumeResponse)(nil),                  // 251: pilab.agent.v2.CloneVolumeResponse
+	(*BackupSystemVolumeRequest)(nil),            // 252: pilab.agent.v2.BackupSystemVolumeRequest
+	(*BackupSystemVolumeResponse)(nil),           // 253: pilab.agent.v2.BackupSystemVolumeResponse
+	(*RestoreSystemVolumeRequest)(nil),           // 254: pilab.agent.v2.RestoreSystemVolumeRequest
+	(*RestoreSystemVolumeResponse)(nil),          // 255: pilab.agent.v2.RestoreSystemVolumeResponse
+	(*ConfigureManagementNetworkRequest)(nil),    // 256: pilab.agent.v2.ConfigureManagementNetworkRequest
+	(*ConfigureManagementNetworkResponse)(nil),   // 257: pilab.agent.v2.ConfigureManagementNetworkResponse
+	(*ConfirmNetworkChangeRequest)(nil),          // 258: pilab.agent.v2.ConfirmNetworkChangeRequest
+	(*ConfirmNetworkChangeResponse)(nil),         // 259: pilab.agent.v2.ConfirmNetworkChangeResponse
+	(*CreateMigrationPairingRequest)(nil),        // 260: pilab.agent.v2.CreateMigrationPairingRequest
+	(*CreateMigrationPairingResponse)(nil),       // 261: pilab.agent.v2.CreateMigrationPairingResponse
+	nil,                                          // 262: pilab.agent.v2.VirtualMachine.MetadataEntry
+	nil,                                          // 263: pilab.agent.v2.HostStatus.MetadataEntry
+	nil,                                          // 264: pilab.agent.v2.RegisterHostRequest.MetadataEntry
+	nil,                                          // 265: pilab.agent.v2.PrepareForMigrationRequest.LabelsEntry
+	(*GetContentLibraryItemsRequest_Filter)(nil), // 266: pilab.agent.v2.GetContentLibraryItemsRequest.Filter
+	nil, // 267: pilab.agent.v2.GetContentLibraryItemsRequest.Filter.TagsEntry
+	(*GetContentLibraryItemsResponse_ContentLibraryItem)(nil), // 268: pilab.agent.v2.GetContentLibraryItemsResponse.ContentLibraryItem
+	nil,                                     // 269: pilab.agent.v2.GetContentLibraryItemsResponse.ContentLibraryItem.TagsEntry
+	nil,                                     // 270: pilab.agent.v2.ContentLibraryItemInfo.TagsEntry
+	(*GetDatastoresResponse_Datastore)(nil), // 271: pilab.agent.v2.GetDatastoresResponse.Datastore
+	nil,                                     // 272: pilab.agent.v2.GetDatastoresResponse.Datastore.ConnectionInfoEntry
+	(*GetDatastoreResponse_Datastore)(nil),  // 273: pilab.agent.v2.GetDatastoreResponse.Datastore
+	nil,                                     // 274: pilab.agent.v2.GetDatastoreResponse.Datastore.ConnectionInfoEntry
+	nil,                                     // 275: pilab.agent.v2.CreateDatastoreRequest.ConnectionInfoEntry
+	nil,                                     // 276: pilab.agent.v2.NetworkDefinition.ConnectionInfoEntry
+	nil,                                     // 277: pilab.agent.v2.CloneVmFromTemplateRequest.VmOverridesEntry
+	nil,                                     // 278: pilab.agent.v2.AttachNetworkInterfaceRequest.OptionsEntry
+	nil,                                     // 279: pilab.agent.v2.ImportOVAInfo.MetadataEntry
+	nil,                                     // 280: pilab.agent.v2.MountNFSRequest.OptionsEntry
+	(*emptypb.Empty)(nil),                   // 281: google.protobuf.Empty
+	(*v1.VMConfig)(nil),                     // 282: pilab.pivirtd.v1.VMConfig
+	(v1.IncomingPhase)(0),                   // 283: pilab.pivirtd.v1.IncomingPhase
+	(*v1.MigrationDiskExport)(nil),          // 284: pilab.pivirtd.v1.MigrationDiskExport
+	(*v11.Error)(nil),                       // 285: pilab.common.v1.Error
+	(*v11.SensorData)(nil),                  // 286: pilab.common.v1.SensorData
+	(*v11.VmGuestOS)(nil),                   // 287: pilab.common.v1.VmGuestOS
+	(*v11.VmGuestNetworkInterface)(nil),     // 288: pilab.common.v1.VmGuestNetworkInterface
+	(*timestamppb.Timestamp)(nil),           // 289: google.protobuf.Timestamp
+	(*v12.QueryMetricsRequest)(nil),         // 290: pilab.cloud.core.v1.QueryMetricsRequest
+	(*v11.StreamRequest)(nil),               // 291: pilab.common.v1.StreamRequest
+	(*v12.QueryMetricsResponse)(nil),        // 292: pilab.cloud.core.v1.QueryMetricsResponse
+	(*v11.StreamResponse)(nil),              // 293: pilab.common.v1.StreamResponse
 }
 var file_pilab_agent_v2_agent_service_proto_depIdxs = []int32{
 	4,   // 0: pilab.agent.v2.CPU.topology:type_name -> pilab.agent.v2.CPUTopology
@@ -15597,317 +16741,340 @@ var file_pilab_agent_v2_agent_service_proto_depIdxs = []int32{
 	18,  // 20: pilab.agent.v2.VirtualMachine.input:type_name -> pilab.agent.v2.Input
 	20,  // 21: pilab.agent.v2.VirtualMachine.video:type_name -> pilab.agent.v2.Video
 	23,  // 22: pilab.agent.v2.VirtualMachine.qos:type_name -> pilab.agent.v2.QoS
-	239, // 23: pilab.agent.v2.VirtualMachine.metadata:type_name -> pilab.agent.v2.VirtualMachine.MetadataEntry
+	262, // 23: pilab.agent.v2.VirtualMachine.metadata:type_name -> pilab.agent.v2.VirtualMachine.MetadataEntry
 	25,  // 24: pilab.agent.v2.VirtualMachine.kernel_boot:type_name -> pilab.agent.v2.KernelBoot
-	240, // 25: pilab.agent.v2.HostStatus.metadata:type_name -> pilab.agent.v2.HostStatus.MetadataEntry
-	241, // 26: pilab.agent.v2.RegisterHostRequest.metadata:type_name -> pilab.agent.v2.RegisterHostRequest.MetadataEntry
+	263, // 25: pilab.agent.v2.HostStatus.metadata:type_name -> pilab.agent.v2.HostStatus.MetadataEntry
+	264, // 26: pilab.agent.v2.RegisterHostRequest.metadata:type_name -> pilab.agent.v2.RegisterHostRequest.MetadataEntry
 	3,   // 27: pilab.agent.v2.HeartbeatResponse.tasks:type_name -> pilab.agent.v2.Task
 	24,  // 28: pilab.agent.v2.CreateVMRequest.vm:type_name -> pilab.agent.v2.VirtualMachine
 	24,  // 29: pilab.agent.v2.GetVMDetailsResponse.vm:type_name -> pilab.agent.v2.VirtualMachine
 	24,  // 30: pilab.agent.v2.UpdateVMRequest.vm_object:type_name -> pilab.agent.v2.VirtualMachine
-	258, // 31: pilab.agent.v2.UpdateVMResponse.message:type_name -> google.protobuf.Empty
-	258, // 32: pilab.agent.v2.DeleteVMResponse.message:type_name -> google.protobuf.Empty
-	258, // 33: pilab.agent.v2.StartVMResponse.message:type_name -> google.protobuf.Empty
-	258, // 34: pilab.agent.v2.StopVMResponse.message:type_name -> google.protobuf.Empty
-	258, // 35: pilab.agent.v2.ForceStopVMResponse.message:type_name -> google.protobuf.Empty
-	258, // 36: pilab.agent.v2.RebootVMResponse.message:type_name -> google.protobuf.Empty
-	258, // 37: pilab.agent.v2.PauseVMResponse.message:type_name -> google.protobuf.Empty
-	258, // 38: pilab.agent.v2.ResumeVMResponse.message:type_name -> google.protobuf.Empty
+	281, // 31: pilab.agent.v2.UpdateVMResponse.message:type_name -> google.protobuf.Empty
+	281, // 32: pilab.agent.v2.DeleteVMResponse.message:type_name -> google.protobuf.Empty
+	281, // 33: pilab.agent.v2.StartVMResponse.message:type_name -> google.protobuf.Empty
+	281, // 34: pilab.agent.v2.StopVMResponse.message:type_name -> google.protobuf.Empty
+	281, // 35: pilab.agent.v2.ForceStopVMResponse.message:type_name -> google.protobuf.Empty
+	281, // 36: pilab.agent.v2.RebootVMResponse.message:type_name -> google.protobuf.Empty
+	281, // 37: pilab.agent.v2.PauseVMResponse.message:type_name -> google.protobuf.Empty
+	281, // 38: pilab.agent.v2.ResumeVMResponse.message:type_name -> google.protobuf.Empty
 	54,  // 39: pilab.agent.v2.InitiateMigrationRequest.options:type_name -> pilab.agent.v2.MigrationOptions
-	259, // 40: pilab.agent.v2.PrepareForMigrationRequest.config:type_name -> pilab.pivirtd.v1.VMConfig
-	242, // 41: pilab.agent.v2.PrepareForMigrationRequest.labels:type_name -> pilab.agent.v2.PrepareForMigrationRequest.LabelsEntry
-	260, // 42: pilab.agent.v2.PrepareForMigrationRequest.phase:type_name -> pilab.pivirtd.v1.IncomingPhase
-	261, // 43: pilab.agent.v2.PrepareForMigrationResponse.disk_exports:type_name -> pilab.pivirtd.v1.MigrationDiskExport
-	258, // 44: pilab.agent.v2.RevertToSnapshotResponse.message:type_name -> google.protobuf.Empty
-	258, // 45: pilab.agent.v2.DeleteSnapshotResponse.message:type_name -> google.protobuf.Empty
-	258, // 46: pilab.agent.v2.CancelTaskResponse.message:type_name -> google.protobuf.Empty
+	282, // 40: pilab.agent.v2.PrepareForMigrationRequest.config:type_name -> pilab.pivirtd.v1.VMConfig
+	265, // 41: pilab.agent.v2.PrepareForMigrationRequest.labels:type_name -> pilab.agent.v2.PrepareForMigrationRequest.LabelsEntry
+	283, // 42: pilab.agent.v2.PrepareForMigrationRequest.phase:type_name -> pilab.pivirtd.v1.IncomingPhase
+	284, // 43: pilab.agent.v2.PrepareForMigrationResponse.disk_exports:type_name -> pilab.pivirtd.v1.MigrationDiskExport
+	281, // 44: pilab.agent.v2.RevertToSnapshotResponse.message:type_name -> google.protobuf.Empty
+	281, // 45: pilab.agent.v2.DeleteSnapshotResponse.message:type_name -> google.protobuf.Empty
+	281, // 46: pilab.agent.v2.CancelTaskResponse.message:type_name -> google.protobuf.Empty
 	14,  // 47: pilab.agent.v2.ConfigureNetworkRequest.network_interface:type_name -> pilab.agent.v2.NetworkInterface
-	258, // 48: pilab.agent.v2.ConfigureNetworkResponse.message:type_name -> google.protobuf.Empty
+	281, // 48: pilab.agent.v2.ConfigureNetworkResponse.message:type_name -> google.protobuf.Empty
 	80,  // 49: pilab.agent.v2.ConfigureStorageRequest.lvm_volume:type_name -> pilab.agent.v2.LVMVolume
 	81,  // 50: pilab.agent.v2.ConfigureStorageRequest.nfs_share:type_name -> pilab.agent.v2.NFSShare
 	82,  // 51: pilab.agent.v2.ConfigureStorageRequest.iscsi_target:type_name -> pilab.agent.v2.ISCSITarget
-	258, // 52: pilab.agent.v2.ConfigureStorageResponse.message:type_name -> google.protobuf.Empty
-	258, // 53: pilab.agent.v2.ConfigureTimeResponse.message:type_name -> google.protobuf.Empty
-	258, // 54: pilab.agent.v2.SetMaintenanceModeResponse.message:type_name -> google.protobuf.Empty
-	258, // 55: pilab.agent.v2.UpdateHostResponse.message:type_name -> google.protobuf.Empty
-	243, // 56: pilab.agent.v2.GetContentLibraryItemsRequest.filter:type_name -> pilab.agent.v2.GetContentLibraryItemsRequest.Filter
-	245, // 57: pilab.agent.v2.GetContentLibraryItemsResponse.items:type_name -> pilab.agent.v2.GetContentLibraryItemsResponse.ContentLibraryItem
+	281, // 52: pilab.agent.v2.ConfigureStorageResponse.message:type_name -> google.protobuf.Empty
+	281, // 53: pilab.agent.v2.ConfigureTimeResponse.message:type_name -> google.protobuf.Empty
+	281, // 54: pilab.agent.v2.SetMaintenanceModeResponse.message:type_name -> google.protobuf.Empty
+	281, // 55: pilab.agent.v2.UpdateHostResponse.message:type_name -> google.protobuf.Empty
+	266, // 56: pilab.agent.v2.GetContentLibraryItemsRequest.filter:type_name -> pilab.agent.v2.GetContentLibraryItemsRequest.Filter
+	268, // 57: pilab.agent.v2.GetContentLibraryItemsResponse.items:type_name -> pilab.agent.v2.GetContentLibraryItemsResponse.ContentLibraryItem
 	86,  // 58: pilab.agent.v2.UploadContentLibraryItemRequest.metadata:type_name -> pilab.agent.v2.ContentLibraryItemInfo
-	247, // 59: pilab.agent.v2.ContentLibraryItemInfo.tags:type_name -> pilab.agent.v2.ContentLibraryItemInfo.TagsEntry
-	262, // 60: pilab.agent.v2.UploadContentLibraryItemResponse.error:type_name -> pilab.common.v1.Error
-	262, // 61: pilab.agent.v2.DeleteContentLibraryItemResponse.error:type_name -> pilab.common.v1.Error
-	248, // 62: pilab.agent.v2.GetDatastoresResponse.datastores:type_name -> pilab.agent.v2.GetDatastoresResponse.Datastore
-	250, // 63: pilab.agent.v2.GetDatastoreResponse.datastore:type_name -> pilab.agent.v2.GetDatastoreResponse.Datastore
-	262, // 64: pilab.agent.v2.GetDatastoreResponse.error:type_name -> pilab.common.v1.Error
-	252, // 65: pilab.agent.v2.CreateDatastoreRequest.connection_info:type_name -> pilab.agent.v2.CreateDatastoreRequest.ConnectionInfoEntry
-	262, // 66: pilab.agent.v2.CreateDatastoreResponse.error:type_name -> pilab.common.v1.Error
-	262, // 67: pilab.agent.v2.DeleteDatastoreResponse.error:type_name -> pilab.common.v1.Error
-	253, // 68: pilab.agent.v2.NetworkDefinition.connection_info:type_name -> pilab.agent.v2.NetworkDefinition.ConnectionInfoEntry
+	270, // 59: pilab.agent.v2.ContentLibraryItemInfo.tags:type_name -> pilab.agent.v2.ContentLibraryItemInfo.TagsEntry
+	285, // 60: pilab.agent.v2.UploadContentLibraryItemResponse.error:type_name -> pilab.common.v1.Error
+	285, // 61: pilab.agent.v2.DeleteContentLibraryItemResponse.error:type_name -> pilab.common.v1.Error
+	271, // 62: pilab.agent.v2.GetDatastoresResponse.datastores:type_name -> pilab.agent.v2.GetDatastoresResponse.Datastore
+	273, // 63: pilab.agent.v2.GetDatastoreResponse.datastore:type_name -> pilab.agent.v2.GetDatastoreResponse.Datastore
+	285, // 64: pilab.agent.v2.GetDatastoreResponse.error:type_name -> pilab.common.v1.Error
+	275, // 65: pilab.agent.v2.CreateDatastoreRequest.connection_info:type_name -> pilab.agent.v2.CreateDatastoreRequest.ConnectionInfoEntry
+	285, // 66: pilab.agent.v2.CreateDatastoreResponse.error:type_name -> pilab.common.v1.Error
+	285, // 67: pilab.agent.v2.DeleteDatastoreResponse.error:type_name -> pilab.common.v1.Error
+	276, // 68: pilab.agent.v2.NetworkDefinition.connection_info:type_name -> pilab.agent.v2.NetworkDefinition.ConnectionInfoEntry
 	99,  // 69: pilab.agent.v2.GetNetworksResponse.networks:type_name -> pilab.agent.v2.NetworkDefinition
 	99,  // 70: pilab.agent.v2.GetNetworkResponse.network:type_name -> pilab.agent.v2.NetworkDefinition
-	262, // 71: pilab.agent.v2.GetNetworkResponse.error:type_name -> pilab.common.v1.Error
-	262, // 72: pilab.agent.v2.CreateNetworkResponse.error:type_name -> pilab.common.v1.Error
-	262, // 73: pilab.agent.v2.DeleteNetworkResponse.error:type_name -> pilab.common.v1.Error
-	262, // 74: pilab.agent.v2.AttachIsoResponse.error:type_name -> pilab.common.v1.Error
-	262, // 75: pilab.agent.v2.DetachIsoResponse.error:type_name -> pilab.common.v1.Error
-	254, // 76: pilab.agent.v2.CloneVmFromTemplateRequest.vm_overrides:type_name -> pilab.agent.v2.CloneVmFromTemplateRequest.VmOverridesEntry
-	262, // 77: pilab.agent.v2.CloneVmFromTemplateResponse.error:type_name -> pilab.common.v1.Error
+	285, // 71: pilab.agent.v2.GetNetworkResponse.error:type_name -> pilab.common.v1.Error
+	285, // 72: pilab.agent.v2.CreateNetworkResponse.error:type_name -> pilab.common.v1.Error
+	285, // 73: pilab.agent.v2.DeleteNetworkResponse.error:type_name -> pilab.common.v1.Error
+	285, // 74: pilab.agent.v2.AttachIsoResponse.error:type_name -> pilab.common.v1.Error
+	285, // 75: pilab.agent.v2.DetachIsoResponse.error:type_name -> pilab.common.v1.Error
+	277, // 76: pilab.agent.v2.CloneVmFromTemplateRequest.vm_overrides:type_name -> pilab.agent.v2.CloneVmFromTemplateRequest.VmOverridesEntry
+	285, // 77: pilab.agent.v2.CloneVmFromTemplateResponse.error:type_name -> pilab.common.v1.Error
 	115, // 78: pilab.agent.v2.GetVMGuestIPsResponse.addresses:type_name -> pilab.agent.v2.InterfaceAddress
-	262, // 79: pilab.agent.v2.ChangeVMUserPasswordResponse.error:type_name -> pilab.common.v1.Error
-	262, // 80: pilab.agent.v2.AttachCloudInitResponse.error:type_name -> pilab.common.v1.Error
-	255, // 81: pilab.agent.v2.AttachNetworkInterfaceRequest.options:type_name -> pilab.agent.v2.AttachNetworkInterfaceRequest.OptionsEntry
-	262, // 82: pilab.agent.v2.AttachNetworkInterfaceResponse.error:type_name -> pilab.common.v1.Error
-	262, // 83: pilab.agent.v2.DetachNetworkInterfaceResponse.error:type_name -> pilab.common.v1.Error
-	263, // 84: pilab.agent.v2.GetHardwareHealthResponse.sensors:type_name -> pilab.common.v1.SensorData
-	262, // 85: pilab.agent.v2.GetHardwareHealthResponse.error:type_name -> pilab.common.v1.Error
-	263, // 86: pilab.agent.v2.GetSensorDataResponse.sensors:type_name -> pilab.common.v1.SensorData
-	262, // 87: pilab.agent.v2.GetSensorDataResponse.error:type_name -> pilab.common.v1.Error
-	262, // 88: pilab.agent.v2.DefineVMResponse.error:type_name -> pilab.common.v1.Error
+	285, // 79: pilab.agent.v2.ChangeVMUserPasswordResponse.error:type_name -> pilab.common.v1.Error
+	285, // 80: pilab.agent.v2.AttachCloudInitResponse.error:type_name -> pilab.common.v1.Error
+	278, // 81: pilab.agent.v2.AttachNetworkInterfaceRequest.options:type_name -> pilab.agent.v2.AttachNetworkInterfaceRequest.OptionsEntry
+	285, // 82: pilab.agent.v2.AttachNetworkInterfaceResponse.error:type_name -> pilab.common.v1.Error
+	285, // 83: pilab.agent.v2.DetachNetworkInterfaceResponse.error:type_name -> pilab.common.v1.Error
+	286, // 84: pilab.agent.v2.GetHardwareHealthResponse.sensors:type_name -> pilab.common.v1.SensorData
+	285, // 85: pilab.agent.v2.GetHardwareHealthResponse.error:type_name -> pilab.common.v1.Error
+	286, // 86: pilab.agent.v2.GetSensorDataResponse.sensors:type_name -> pilab.common.v1.SensorData
+	285, // 87: pilab.agent.v2.GetSensorDataResponse.error:type_name -> pilab.common.v1.Error
+	285, // 88: pilab.agent.v2.DefineVMResponse.error:type_name -> pilab.common.v1.Error
 	0,   // 89: pilab.agent.v2.ControlVMRequest.command:type_name -> pilab.agent.v2.ControlCommand
-	262, // 90: pilab.agent.v2.ControlVMResponse.error:type_name -> pilab.common.v1.Error
-	264, // 91: pilab.agent.v2.GetVMGuestInfoResponse.os_info:type_name -> pilab.common.v1.VmGuestOS
-	265, // 92: pilab.agent.v2.GetVMGuestInfoResponse.network_interfaces:type_name -> pilab.common.v1.VmGuestNetworkInterface
+	285, // 90: pilab.agent.v2.ControlVMResponse.error:type_name -> pilab.common.v1.Error
+	287, // 91: pilab.agent.v2.GetVMGuestInfoResponse.os_info:type_name -> pilab.common.v1.VmGuestOS
+	288, // 92: pilab.agent.v2.GetVMGuestInfoResponse.network_interfaces:type_name -> pilab.common.v1.VmGuestNetworkInterface
 	1,   // 93: pilab.agent.v2.PowerSchedule.action:type_name -> pilab.agent.v2.PowerAction
 	2,   // 94: pilab.agent.v2.PowerSchedule.recurrence:type_name -> pilab.agent.v2.RecurrenceType
 	1,   // 95: pilab.agent.v2.CreatePowerScheduleRequest.action:type_name -> pilab.agent.v2.PowerAction
 	2,   // 96: pilab.agent.v2.CreatePowerScheduleRequest.recurrence:type_name -> pilab.agent.v2.RecurrenceType
-	262, // 97: pilab.agent.v2.CreatePowerScheduleResponse.error:type_name -> pilab.common.v1.Error
+	285, // 97: pilab.agent.v2.CreatePowerScheduleResponse.error:type_name -> pilab.common.v1.Error
 	138, // 98: pilab.agent.v2.ListPowerSchedulesResponse.schedules:type_name -> pilab.agent.v2.PowerSchedule
-	262, // 99: pilab.agent.v2.ListPowerSchedulesResponse.error:type_name -> pilab.common.v1.Error
+	285, // 99: pilab.agent.v2.ListPowerSchedulesResponse.error:type_name -> pilab.common.v1.Error
 	1,   // 100: pilab.agent.v2.UpdatePowerScheduleRequest.action:type_name -> pilab.agent.v2.PowerAction
 	2,   // 101: pilab.agent.v2.UpdatePowerScheduleRequest.recurrence:type_name -> pilab.agent.v2.RecurrenceType
-	262, // 102: pilab.agent.v2.UpdatePowerScheduleResponse.error:type_name -> pilab.common.v1.Error
-	262, // 103: pilab.agent.v2.DeletePowerScheduleResponse.error:type_name -> pilab.common.v1.Error
-	262, // 104: pilab.agent.v2.WakeOnLANResponse.error:type_name -> pilab.common.v1.Error
+	285, // 102: pilab.agent.v2.UpdatePowerScheduleResponse.error:type_name -> pilab.common.v1.Error
+	285, // 103: pilab.agent.v2.DeletePowerScheduleResponse.error:type_name -> pilab.common.v1.Error
+	285, // 104: pilab.agent.v2.WakeOnLANResponse.error:type_name -> pilab.common.v1.Error
 	152, // 105: pilab.agent.v2.ImportOVARequest.metadata:type_name -> pilab.agent.v2.ImportOVAInfo
-	256, // 106: pilab.agent.v2.ImportOVAInfo.metadata:type_name -> pilab.agent.v2.ImportOVAInfo.MetadataEntry
-	262, // 107: pilab.agent.v2.ImportOVAResponse.error:type_name -> pilab.common.v1.Error
+	279, // 106: pilab.agent.v2.ImportOVAInfo.metadata:type_name -> pilab.agent.v2.ImportOVAInfo.MetadataEntry
+	285, // 107: pilab.agent.v2.ImportOVAResponse.error:type_name -> pilab.common.v1.Error
 	158, // 108: pilab.agent.v2.SystemResources.cpu:type_name -> pilab.agent.v2.CPUResources
 	159, // 109: pilab.agent.v2.SystemResources.memory:type_name -> pilab.agent.v2.MemoryResources
 	160, // 110: pilab.agent.v2.SystemResources.disks:type_name -> pilab.agent.v2.DiskResources
 	161, // 111: pilab.agent.v2.SystemResources.networks:type_name -> pilab.agent.v2.NetworkResources
 	164, // 112: pilab.agent.v2.ServiceStatusList.services:type_name -> pilab.agent.v2.ServiceStatus
-	266, // 113: pilab.agent.v2.ServiceStatus.last_started:type_name -> google.protobuf.Timestamp
+	289, // 113: pilab.agent.v2.ServiceStatus.last_started:type_name -> google.protobuf.Timestamp
 	169, // 114: pilab.agent.v2.NetworkConfig.interfaces:type_name -> pilab.agent.v2.HostNetworkInterface
 	171, // 115: pilab.agent.v2.NetworkConfig.routes:type_name -> pilab.agent.v2.Route
 	170, // 116: pilab.agent.v2.HostNetworkInterface.vlans:type_name -> pilab.agent.v2.VlanInterface
-	178, // 117: pilab.agent.v2.StorageConfig.datastores:type_name -> pilab.agent.v2.DatastoreInfo
-	257, // 118: pilab.agent.v2.MountNFSRequest.options:type_name -> pilab.agent.v2.MountNFSRequest.OptionsEntry
-	187, // 119: pilab.agent.v2.FirewallRuleList.rules:type_name -> pilab.agent.v2.FirewallRule
-	198, // 120: pilab.agent.v2.NTPConfig.servers:type_name -> pilab.agent.v2.NtpServer
-	266, // 121: pilab.agent.v2.CloudStatus.last_heartbeat:type_name -> google.protobuf.Timestamp
-	210, // 122: pilab.agent.v2.ListSnapshotsResponse.snapshots:type_name -> pilab.agent.v2.SnapshotInfo
-	216, // 123: pilab.agent.v2.CreateVolumeResponse.volume:type_name -> pilab.agent.v2.VolumeInfo
-	216, // 124: pilab.agent.v2.ListVolumesResponse.volumes:type_name -> pilab.agent.v2.VolumeInfo
-	216, // 125: pilab.agent.v2.GetVolumeResponse.volume:type_name -> pilab.agent.v2.VolumeInfo
-	216, // 126: pilab.agent.v2.CloneVolumeResponse.volume:type_name -> pilab.agent.v2.VolumeInfo
-	266, // 127: pilab.agent.v2.ConfigureManagementNetworkResponse.revert_at:type_name -> google.protobuf.Timestamp
-	266, // 128: pilab.agent.v2.CreateMigrationPairingResponse.expires_at:type_name -> google.protobuf.Timestamp
-	244, // 129: pilab.agent.v2.GetContentLibraryItemsRequest.Filter.tags:type_name -> pilab.agent.v2.GetContentLibraryItemsRequest.Filter.TagsEntry
-	246, // 130: pilab.agent.v2.GetContentLibraryItemsResponse.ContentLibraryItem.tags:type_name -> pilab.agent.v2.GetContentLibraryItemsResponse.ContentLibraryItem.TagsEntry
-	249, // 131: pilab.agent.v2.GetDatastoresResponse.Datastore.connection_info:type_name -> pilab.agent.v2.GetDatastoresResponse.Datastore.ConnectionInfoEntry
-	251, // 132: pilab.agent.v2.GetDatastoreResponse.Datastore.connection_info:type_name -> pilab.agent.v2.GetDatastoreResponse.Datastore.ConnectionInfoEntry
-	29,  // 133: pilab.agent.v2.AgentService.RegisterHost:input_type -> pilab.agent.v2.RegisterHostRequest
-	31,  // 134: pilab.agent.v2.AgentService.Heartbeat:input_type -> pilab.agent.v2.HeartbeatRequest
-	33,  // 135: pilab.agent.v2.AgentService.GetHostStatus:input_type -> pilab.agent.v2.GetHostStatusRequest
-	267, // 136: pilab.agent.v2.AgentService.QueryMetrics:input_type -> pilab.cloud.core.v1.QueryMetricsRequest
-	34,  // 137: pilab.agent.v2.AgentService.CreateVM:input_type -> pilab.agent.v2.CreateVMRequest
-	36,  // 138: pilab.agent.v2.AgentService.GetVMDetails:input_type -> pilab.agent.v2.GetVMDetailsRequest
-	38,  // 139: pilab.agent.v2.AgentService.UpdateVM:input_type -> pilab.agent.v2.UpdateVMRequest
-	40,  // 140: pilab.agent.v2.AgentService.DeleteVM:input_type -> pilab.agent.v2.DeleteVMRequest
-	42,  // 141: pilab.agent.v2.AgentService.StartVM:input_type -> pilab.agent.v2.StartVMRequest
-	44,  // 142: pilab.agent.v2.AgentService.StopVM:input_type -> pilab.agent.v2.StopVMRequest
-	46,  // 143: pilab.agent.v2.AgentService.ForceStopVM:input_type -> pilab.agent.v2.ForceStopVMRequest
-	48,  // 144: pilab.agent.v2.AgentService.RebootVM:input_type -> pilab.agent.v2.RebootVMRequest
-	50,  // 145: pilab.agent.v2.AgentService.PauseVM:input_type -> pilab.agent.v2.PauseVMRequest
-	52,  // 146: pilab.agent.v2.AgentService.ResumeVM:input_type -> pilab.agent.v2.ResumeVMRequest
-	55,  // 147: pilab.agent.v2.AgentService.InitiateMigration:input_type -> pilab.agent.v2.InitiateMigrationRequest
-	57,  // 148: pilab.agent.v2.AgentService.PrepareForMigration:input_type -> pilab.agent.v2.PrepareForMigrationRequest
-	59,  // 149: pilab.agent.v2.AgentService.ConfirmMigration:input_type -> pilab.agent.v2.ConfirmMigrationRequest
-	60,  // 150: pilab.agent.v2.AgentService.AbortMigration:input_type -> pilab.agent.v2.AbortMigrationRequest
-	61,  // 151: pilab.agent.v2.AgentService.CreateSnapshot:input_type -> pilab.agent.v2.CreateSnapshotRequest
-	63,  // 152: pilab.agent.v2.AgentService.RevertToSnapshot:input_type -> pilab.agent.v2.RevertToSnapshotRequest
-	65,  // 153: pilab.agent.v2.AgentService.DeleteSnapshot:input_type -> pilab.agent.v2.DeleteSnapshotRequest
-	67,  // 154: pilab.agent.v2.AgentService.GetTaskStatus:input_type -> pilab.agent.v2.GetTaskStatusRequest
-	68,  // 155: pilab.agent.v2.AgentService.CancelTask:input_type -> pilab.agent.v2.CancelTaskRequest
-	70,  // 156: pilab.agent.v2.AgentService.ConfigureNetwork:input_type -> pilab.agent.v2.ConfigureNetworkRequest
-	72,  // 157: pilab.agent.v2.AgentService.ConfigureStorage:input_type -> pilab.agent.v2.ConfigureStorageRequest
-	74,  // 158: pilab.agent.v2.AgentService.ConfigureTime:input_type -> pilab.agent.v2.ConfigureTimeRequest
-	76,  // 159: pilab.agent.v2.AgentService.SetMaintenanceMode:input_type -> pilab.agent.v2.SetMaintenanceModeRequest
-	78,  // 160: pilab.agent.v2.AgentService.UpdateHost:input_type -> pilab.agent.v2.UpdateHostRequest
-	83,  // 161: pilab.agent.v2.AgentService.GetContentLibraryItems:input_type -> pilab.agent.v2.GetContentLibraryItemsRequest
-	85,  // 162: pilab.agent.v2.AgentService.UploadContentLibraryItem:input_type -> pilab.agent.v2.UploadContentLibraryItemRequest
-	149, // 163: pilab.agent.v2.AgentService.ExportOVA:input_type -> pilab.agent.v2.ExportOVARequest
-	151, // 164: pilab.agent.v2.AgentService.ImportOVA:input_type -> pilab.agent.v2.ImportOVARequest
-	88,  // 165: pilab.agent.v2.AgentService.DeleteContentLibraryItem:input_type -> pilab.agent.v2.DeleteContentLibraryItemRequest
-	90,  // 166: pilab.agent.v2.AgentService.GetDatastores:input_type -> pilab.agent.v2.GetDatastoresRequest
-	92,  // 167: pilab.agent.v2.AgentService.GetDatastore:input_type -> pilab.agent.v2.GetDatastoreRequest
-	94,  // 168: pilab.agent.v2.AgentService.CreateDatastore:input_type -> pilab.agent.v2.CreateDatastoreRequest
-	96,  // 169: pilab.agent.v2.AgentService.DeleteDatastore:input_type -> pilab.agent.v2.DeleteDatastoreRequest
-	98,  // 170: pilab.agent.v2.AgentService.GetNetworks:input_type -> pilab.agent.v2.GetNetworksRequest
-	101, // 171: pilab.agent.v2.AgentService.GetNetwork:input_type -> pilab.agent.v2.GetNetworkRequest
-	103, // 172: pilab.agent.v2.AgentService.CreateNetwork:input_type -> pilab.agent.v2.CreateNetworkRequest
-	105, // 173: pilab.agent.v2.AgentService.DeleteNetwork:input_type -> pilab.agent.v2.DeleteNetworkRequest
-	107, // 174: pilab.agent.v2.AgentService.AttachIso:input_type -> pilab.agent.v2.AttachIsoRequest
-	109, // 175: pilab.agent.v2.AgentService.DetachIso:input_type -> pilab.agent.v2.DetachIsoRequest
-	111, // 176: pilab.agent.v2.AgentService.CloneVmFromTemplate:input_type -> pilab.agent.v2.CloneVmFromTemplateRequest
-	113, // 177: pilab.agent.v2.AgentService.GetVMGuestIPs:input_type -> pilab.agent.v2.GetVMGuestIPsRequest
-	116, // 178: pilab.agent.v2.AgentService.ChangeVMUserPassword:input_type -> pilab.agent.v2.ChangeVMUserPasswordRequest
-	118, // 179: pilab.agent.v2.AgentService.AttachCloudInit:input_type -> pilab.agent.v2.AttachCloudInitRequest
-	120, // 180: pilab.agent.v2.AgentService.AttachNetworkInterface:input_type -> pilab.agent.v2.AttachNetworkInterfaceRequest
-	122, // 181: pilab.agent.v2.AgentService.DetachNetworkInterface:input_type -> pilab.agent.v2.DetachNetworkInterfaceRequest
-	268, // 182: pilab.agent.v2.AgentService.Stream:input_type -> pilab.common.v1.StreamRequest
-	124, // 183: pilab.agent.v2.AgentService.GetHardwareHealth:input_type -> pilab.agent.v2.GetHardwareHealthRequest
-	126, // 184: pilab.agent.v2.AgentService.GetSensorData:input_type -> pilab.agent.v2.GetSensorDataRequest
-	128, // 185: pilab.agent.v2.AgentService.DefineVM:input_type -> pilab.agent.v2.DefineVMRequest
-	130, // 186: pilab.agent.v2.AgentService.GetVMDefinition:input_type -> pilab.agent.v2.GetVMDefinitionRequest
-	132, // 187: pilab.agent.v2.AgentService.ControlVM:input_type -> pilab.agent.v2.ControlVMRequest
-	134, // 188: pilab.agent.v2.AgentService.GetVMStatus:input_type -> pilab.agent.v2.GetVMStatusRequest
-	136, // 189: pilab.agent.v2.AgentService.GetVMGuestInfo:input_type -> pilab.agent.v2.GetVMGuestInfoRequest
-	139, // 190: pilab.agent.v2.AgentService.CreatePowerSchedule:input_type -> pilab.agent.v2.CreatePowerScheduleRequest
-	141, // 191: pilab.agent.v2.AgentService.ListPowerSchedules:input_type -> pilab.agent.v2.ListPowerSchedulesRequest
-	143, // 192: pilab.agent.v2.AgentService.UpdatePowerSchedule:input_type -> pilab.agent.v2.UpdatePowerScheduleRequest
-	145, // 193: pilab.agent.v2.AgentService.DeletePowerSchedule:input_type -> pilab.agent.v2.DeletePowerScheduleRequest
-	147, // 194: pilab.agent.v2.AgentService.WakeOnLAN:input_type -> pilab.agent.v2.WakeOnLANRequest
-	154, // 195: pilab.agent.v2.AgentService.GetHostInfo:input_type -> pilab.agent.v2.GetHostInfoRequest
-	156, // 196: pilab.agent.v2.AgentService.GetSystemResources:input_type -> pilab.agent.v2.GetSystemResourcesRequest
-	162, // 197: pilab.agent.v2.AgentService.GetServiceStatus:input_type -> pilab.agent.v2.GetServiceStatusRequest
-	165, // 198: pilab.agent.v2.AgentService.RestartService:input_type -> pilab.agent.v2.RestartServiceRequest
-	167, // 199: pilab.agent.v2.AgentService.GetNetworkConfig:input_type -> pilab.agent.v2.GetNetworkConfigRequest
-	172, // 200: pilab.agent.v2.AgentService.ConfigureNetworkInterface:input_type -> pilab.agent.v2.ConfigureNetworkInterfaceRequest
-	174, // 201: pilab.agent.v2.AgentService.TestNetwork:input_type -> pilab.agent.v2.TestNetworkRequest
-	176, // 202: pilab.agent.v2.AgentService.GetStorageConfig:input_type -> pilab.agent.v2.GetStorageConfigRequest
-	179, // 203: pilab.agent.v2.AgentService.MountNFS:input_type -> pilab.agent.v2.MountNFSRequest
-	181, // 204: pilab.agent.v2.AgentService.UnmountNFS:input_type -> pilab.agent.v2.UnmountNFSRequest
-	183, // 205: pilab.agent.v2.AgentService.GetMaintenanceMode:input_type -> pilab.agent.v2.GetMaintenanceModeRequest
-	185, // 206: pilab.agent.v2.AgentService.GetFirewallRules:input_type -> pilab.agent.v2.GetFirewallRulesRequest
-	188, // 207: pilab.agent.v2.AgentService.AddFirewallRule:input_type -> pilab.agent.v2.AddFirewallRuleRequest
-	190, // 208: pilab.agent.v2.AgentService.RemoveFirewallRule:input_type -> pilab.agent.v2.RemoveFirewallRuleRequest
-	192, // 209: pilab.agent.v2.AgentService.GetDNSConfig:input_type -> pilab.agent.v2.GetDNSConfigRequest
-	194, // 210: pilab.agent.v2.AgentService.SetDNSConfig:input_type -> pilab.agent.v2.SetDNSConfigRequest
-	196, // 211: pilab.agent.v2.AgentService.GetNTPConfig:input_type -> pilab.agent.v2.GetNTPConfigRequest
-	199, // 212: pilab.agent.v2.AgentService.SetNTPConfig:input_type -> pilab.agent.v2.SetNTPConfigRequest
-	201, // 213: pilab.agent.v2.AgentService.GetCloudStatus:input_type -> pilab.agent.v2.GetCloudStatusRequest
-	203, // 214: pilab.agent.v2.AgentService.AdoptToCloud:input_type -> pilab.agent.v2.AdoptToCloudRequest
-	205, // 215: pilab.agent.v2.AgentService.DisconnectFromCloud:input_type -> pilab.agent.v2.DisconnectFromCloudRequest
-	207, // 216: pilab.agent.v2.AgentService.UpdateConfig:input_type -> pilab.agent.v2.UpdateConfigRequest
-	209, // 217: pilab.agent.v2.AgentService.ListSnapshots:input_type -> pilab.agent.v2.ListSnapshotsRequest
-	212, // 218: pilab.agent.v2.AgentService.ConsolidateSnapshot:input_type -> pilab.agent.v2.ConsolidateSnapshotRequest
-	214, // 219: pilab.agent.v2.AgentService.CloneSnapshot:input_type -> pilab.agent.v2.CloneSnapshotRequest
-	217, // 220: pilab.agent.v2.AgentService.CreateVolume:input_type -> pilab.agent.v2.CreateVolumeRequest
-	219, // 221: pilab.agent.v2.AgentService.DeleteVolume:input_type -> pilab.agent.v2.DeleteVolumeRequest
-	221, // 222: pilab.agent.v2.AgentService.ResizeVolume:input_type -> pilab.agent.v2.ResizeVolumeRequest
-	223, // 223: pilab.agent.v2.AgentService.ListVolumes:input_type -> pilab.agent.v2.ListVolumesRequest
-	225, // 224: pilab.agent.v2.AgentService.GetVolume:input_type -> pilab.agent.v2.GetVolumeRequest
-	227, // 225: pilab.agent.v2.AgentService.CloneVolume:input_type -> pilab.agent.v2.CloneVolumeRequest
-	229, // 226: pilab.agent.v2.AgentService.BackupSystemVolume:input_type -> pilab.agent.v2.BackupSystemVolumeRequest
-	231, // 227: pilab.agent.v2.AgentService.RestoreSystemVolume:input_type -> pilab.agent.v2.RestoreSystemVolumeRequest
-	233, // 228: pilab.agent.v2.AgentService.ConfigureManagementNetwork:input_type -> pilab.agent.v2.ConfigureManagementNetworkRequest
-	237, // 229: pilab.agent.v2.AgentService.CreateMigrationPairing:input_type -> pilab.agent.v2.CreateMigrationPairingRequest
-	235, // 230: pilab.agent.v2.AgentService.ConfirmNetworkChange:input_type -> pilab.agent.v2.ConfirmNetworkChangeRequest
-	30,  // 231: pilab.agent.v2.AgentService.RegisterHost:output_type -> pilab.agent.v2.RegisterHostResponse
-	32,  // 232: pilab.agent.v2.AgentService.Heartbeat:output_type -> pilab.agent.v2.HeartbeatResponse
-	26,  // 233: pilab.agent.v2.AgentService.GetHostStatus:output_type -> pilab.agent.v2.HostStatus
-	269, // 234: pilab.agent.v2.AgentService.QueryMetrics:output_type -> pilab.cloud.core.v1.QueryMetricsResponse
-	35,  // 235: pilab.agent.v2.AgentService.CreateVM:output_type -> pilab.agent.v2.CreateVMResponse
-	37,  // 236: pilab.agent.v2.AgentService.GetVMDetails:output_type -> pilab.agent.v2.GetVMDetailsResponse
-	39,  // 237: pilab.agent.v2.AgentService.UpdateVM:output_type -> pilab.agent.v2.UpdateVMResponse
-	41,  // 238: pilab.agent.v2.AgentService.DeleteVM:output_type -> pilab.agent.v2.DeleteVMResponse
-	43,  // 239: pilab.agent.v2.AgentService.StartVM:output_type -> pilab.agent.v2.StartVMResponse
-	45,  // 240: pilab.agent.v2.AgentService.StopVM:output_type -> pilab.agent.v2.StopVMResponse
-	47,  // 241: pilab.agent.v2.AgentService.ForceStopVM:output_type -> pilab.agent.v2.ForceStopVMResponse
-	49,  // 242: pilab.agent.v2.AgentService.RebootVM:output_type -> pilab.agent.v2.RebootVMResponse
-	51,  // 243: pilab.agent.v2.AgentService.PauseVM:output_type -> pilab.agent.v2.PauseVMResponse
-	53,  // 244: pilab.agent.v2.AgentService.ResumeVM:output_type -> pilab.agent.v2.ResumeVMResponse
-	56,  // 245: pilab.agent.v2.AgentService.InitiateMigration:output_type -> pilab.agent.v2.InitiateMigrationResponse
-	58,  // 246: pilab.agent.v2.AgentService.PrepareForMigration:output_type -> pilab.agent.v2.PrepareForMigrationResponse
-	258, // 247: pilab.agent.v2.AgentService.ConfirmMigration:output_type -> google.protobuf.Empty
-	258, // 248: pilab.agent.v2.AgentService.AbortMigration:output_type -> google.protobuf.Empty
-	62,  // 249: pilab.agent.v2.AgentService.CreateSnapshot:output_type -> pilab.agent.v2.CreateSnapshotResponse
-	64,  // 250: pilab.agent.v2.AgentService.RevertToSnapshot:output_type -> pilab.agent.v2.RevertToSnapshotResponse
-	66,  // 251: pilab.agent.v2.AgentService.DeleteSnapshot:output_type -> pilab.agent.v2.DeleteSnapshotResponse
-	3,   // 252: pilab.agent.v2.AgentService.GetTaskStatus:output_type -> pilab.agent.v2.Task
-	69,  // 253: pilab.agent.v2.AgentService.CancelTask:output_type -> pilab.agent.v2.CancelTaskResponse
-	71,  // 254: pilab.agent.v2.AgentService.ConfigureNetwork:output_type -> pilab.agent.v2.ConfigureNetworkResponse
-	73,  // 255: pilab.agent.v2.AgentService.ConfigureStorage:output_type -> pilab.agent.v2.ConfigureStorageResponse
-	75,  // 256: pilab.agent.v2.AgentService.ConfigureTime:output_type -> pilab.agent.v2.ConfigureTimeResponse
-	77,  // 257: pilab.agent.v2.AgentService.SetMaintenanceMode:output_type -> pilab.agent.v2.SetMaintenanceModeResponse
-	79,  // 258: pilab.agent.v2.AgentService.UpdateHost:output_type -> pilab.agent.v2.UpdateHostResponse
-	84,  // 259: pilab.agent.v2.AgentService.GetContentLibraryItems:output_type -> pilab.agent.v2.GetContentLibraryItemsResponse
-	87,  // 260: pilab.agent.v2.AgentService.UploadContentLibraryItem:output_type -> pilab.agent.v2.UploadContentLibraryItemResponse
-	150, // 261: pilab.agent.v2.AgentService.ExportOVA:output_type -> pilab.agent.v2.ExportOVAResponse
-	153, // 262: pilab.agent.v2.AgentService.ImportOVA:output_type -> pilab.agent.v2.ImportOVAResponse
-	89,  // 263: pilab.agent.v2.AgentService.DeleteContentLibraryItem:output_type -> pilab.agent.v2.DeleteContentLibraryItemResponse
-	91,  // 264: pilab.agent.v2.AgentService.GetDatastores:output_type -> pilab.agent.v2.GetDatastoresResponse
-	93,  // 265: pilab.agent.v2.AgentService.GetDatastore:output_type -> pilab.agent.v2.GetDatastoreResponse
-	95,  // 266: pilab.agent.v2.AgentService.CreateDatastore:output_type -> pilab.agent.v2.CreateDatastoreResponse
-	97,  // 267: pilab.agent.v2.AgentService.DeleteDatastore:output_type -> pilab.agent.v2.DeleteDatastoreResponse
-	100, // 268: pilab.agent.v2.AgentService.GetNetworks:output_type -> pilab.agent.v2.GetNetworksResponse
-	102, // 269: pilab.agent.v2.AgentService.GetNetwork:output_type -> pilab.agent.v2.GetNetworkResponse
-	104, // 270: pilab.agent.v2.AgentService.CreateNetwork:output_type -> pilab.agent.v2.CreateNetworkResponse
-	106, // 271: pilab.agent.v2.AgentService.DeleteNetwork:output_type -> pilab.agent.v2.DeleteNetworkResponse
-	108, // 272: pilab.agent.v2.AgentService.AttachIso:output_type -> pilab.agent.v2.AttachIsoResponse
-	110, // 273: pilab.agent.v2.AgentService.DetachIso:output_type -> pilab.agent.v2.DetachIsoResponse
-	112, // 274: pilab.agent.v2.AgentService.CloneVmFromTemplate:output_type -> pilab.agent.v2.CloneVmFromTemplateResponse
-	114, // 275: pilab.agent.v2.AgentService.GetVMGuestIPs:output_type -> pilab.agent.v2.GetVMGuestIPsResponse
-	117, // 276: pilab.agent.v2.AgentService.ChangeVMUserPassword:output_type -> pilab.agent.v2.ChangeVMUserPasswordResponse
-	119, // 277: pilab.agent.v2.AgentService.AttachCloudInit:output_type -> pilab.agent.v2.AttachCloudInitResponse
-	121, // 278: pilab.agent.v2.AgentService.AttachNetworkInterface:output_type -> pilab.agent.v2.AttachNetworkInterfaceResponse
-	123, // 279: pilab.agent.v2.AgentService.DetachNetworkInterface:output_type -> pilab.agent.v2.DetachNetworkInterfaceResponse
-	270, // 280: pilab.agent.v2.AgentService.Stream:output_type -> pilab.common.v1.StreamResponse
-	125, // 281: pilab.agent.v2.AgentService.GetHardwareHealth:output_type -> pilab.agent.v2.GetHardwareHealthResponse
-	127, // 282: pilab.agent.v2.AgentService.GetSensorData:output_type -> pilab.agent.v2.GetSensorDataResponse
-	129, // 283: pilab.agent.v2.AgentService.DefineVM:output_type -> pilab.agent.v2.DefineVMResponse
-	131, // 284: pilab.agent.v2.AgentService.GetVMDefinition:output_type -> pilab.agent.v2.GetVMDefinitionResponse
-	133, // 285: pilab.agent.v2.AgentService.ControlVM:output_type -> pilab.agent.v2.ControlVMResponse
-	135, // 286: pilab.agent.v2.AgentService.GetVMStatus:output_type -> pilab.agent.v2.GetVMStatusResponse
-	137, // 287: pilab.agent.v2.AgentService.GetVMGuestInfo:output_type -> pilab.agent.v2.GetVMGuestInfoResponse
-	140, // 288: pilab.agent.v2.AgentService.CreatePowerSchedule:output_type -> pilab.agent.v2.CreatePowerScheduleResponse
-	142, // 289: pilab.agent.v2.AgentService.ListPowerSchedules:output_type -> pilab.agent.v2.ListPowerSchedulesResponse
-	144, // 290: pilab.agent.v2.AgentService.UpdatePowerSchedule:output_type -> pilab.agent.v2.UpdatePowerScheduleResponse
-	146, // 291: pilab.agent.v2.AgentService.DeletePowerSchedule:output_type -> pilab.agent.v2.DeletePowerScheduleResponse
-	148, // 292: pilab.agent.v2.AgentService.WakeOnLAN:output_type -> pilab.agent.v2.WakeOnLANResponse
-	155, // 293: pilab.agent.v2.AgentService.GetHostInfo:output_type -> pilab.agent.v2.HostInfo
-	157, // 294: pilab.agent.v2.AgentService.GetSystemResources:output_type -> pilab.agent.v2.SystemResources
-	163, // 295: pilab.agent.v2.AgentService.GetServiceStatus:output_type -> pilab.agent.v2.ServiceStatusList
-	166, // 296: pilab.agent.v2.AgentService.RestartService:output_type -> pilab.agent.v2.RestartServiceResponse
-	168, // 297: pilab.agent.v2.AgentService.GetNetworkConfig:output_type -> pilab.agent.v2.NetworkConfig
-	173, // 298: pilab.agent.v2.AgentService.ConfigureNetworkInterface:output_type -> pilab.agent.v2.ConfigureNetworkInterfaceResponse
-	175, // 299: pilab.agent.v2.AgentService.TestNetwork:output_type -> pilab.agent.v2.NetworkTestResult
-	177, // 300: pilab.agent.v2.AgentService.GetStorageConfig:output_type -> pilab.agent.v2.StorageConfig
-	180, // 301: pilab.agent.v2.AgentService.MountNFS:output_type -> pilab.agent.v2.MountNFSResponse
-	182, // 302: pilab.agent.v2.AgentService.UnmountNFS:output_type -> pilab.agent.v2.UnmountNFSResponse
-	184, // 303: pilab.agent.v2.AgentService.GetMaintenanceMode:output_type -> pilab.agent.v2.MaintenanceModeStatus
-	186, // 304: pilab.agent.v2.AgentService.GetFirewallRules:output_type -> pilab.agent.v2.FirewallRuleList
-	189, // 305: pilab.agent.v2.AgentService.AddFirewallRule:output_type -> pilab.agent.v2.AddFirewallRuleResponse
-	191, // 306: pilab.agent.v2.AgentService.RemoveFirewallRule:output_type -> pilab.agent.v2.RemoveFirewallRuleResponse
-	193, // 307: pilab.agent.v2.AgentService.GetDNSConfig:output_type -> pilab.agent.v2.DNSConfig
-	195, // 308: pilab.agent.v2.AgentService.SetDNSConfig:output_type -> pilab.agent.v2.SetDNSConfigResponse
-	197, // 309: pilab.agent.v2.AgentService.GetNTPConfig:output_type -> pilab.agent.v2.NTPConfig
-	200, // 310: pilab.agent.v2.AgentService.SetNTPConfig:output_type -> pilab.agent.v2.SetNTPConfigResponse
-	202, // 311: pilab.agent.v2.AgentService.GetCloudStatus:output_type -> pilab.agent.v2.CloudStatus
-	204, // 312: pilab.agent.v2.AgentService.AdoptToCloud:output_type -> pilab.agent.v2.AdoptToCloudResponse
-	206, // 313: pilab.agent.v2.AgentService.DisconnectFromCloud:output_type -> pilab.agent.v2.DisconnectFromCloudResponse
-	208, // 314: pilab.agent.v2.AgentService.UpdateConfig:output_type -> pilab.agent.v2.UpdateConfigResponse
-	211, // 315: pilab.agent.v2.AgentService.ListSnapshots:output_type -> pilab.agent.v2.ListSnapshotsResponse
-	213, // 316: pilab.agent.v2.AgentService.ConsolidateSnapshot:output_type -> pilab.agent.v2.ConsolidateSnapshotResponse
-	215, // 317: pilab.agent.v2.AgentService.CloneSnapshot:output_type -> pilab.agent.v2.CloneSnapshotResponse
-	218, // 318: pilab.agent.v2.AgentService.CreateVolume:output_type -> pilab.agent.v2.CreateVolumeResponse
-	220, // 319: pilab.agent.v2.AgentService.DeleteVolume:output_type -> pilab.agent.v2.DeleteVolumeResponse
-	222, // 320: pilab.agent.v2.AgentService.ResizeVolume:output_type -> pilab.agent.v2.ResizeVolumeResponse
-	224, // 321: pilab.agent.v2.AgentService.ListVolumes:output_type -> pilab.agent.v2.ListVolumesResponse
-	226, // 322: pilab.agent.v2.AgentService.GetVolume:output_type -> pilab.agent.v2.GetVolumeResponse
-	228, // 323: pilab.agent.v2.AgentService.CloneVolume:output_type -> pilab.agent.v2.CloneVolumeResponse
-	230, // 324: pilab.agent.v2.AgentService.BackupSystemVolume:output_type -> pilab.agent.v2.BackupSystemVolumeResponse
-	232, // 325: pilab.agent.v2.AgentService.RestoreSystemVolume:output_type -> pilab.agent.v2.RestoreSystemVolumeResponse
-	234, // 326: pilab.agent.v2.AgentService.ConfigureManagementNetwork:output_type -> pilab.agent.v2.ConfigureManagementNetworkResponse
-	238, // 327: pilab.agent.v2.AgentService.CreateMigrationPairing:output_type -> pilab.agent.v2.CreateMigrationPairingResponse
-	236, // 328: pilab.agent.v2.AgentService.ConfirmNetworkChange:output_type -> pilab.agent.v2.ConfirmNetworkChangeResponse
-	231, // [231:329] is the sub-list for method output_type
-	133, // [133:231] is the sub-list for method input_type
-	133, // [133:133] is the sub-list for extension type_name
-	133, // [133:133] is the sub-list for extension extendee
-	0,   // [0:133] is the sub-list for field type_name
+	180, // 117: pilab.agent.v2.StorageConfig.datastores:type_name -> pilab.agent.v2.DatastoreInfo
+	280, // 118: pilab.agent.v2.MountNFSRequest.options:type_name -> pilab.agent.v2.MountNFSRequest.OptionsEntry
+	189, // 119: pilab.agent.v2.FirewallRuleList.rules:type_name -> pilab.agent.v2.FirewallRule
+	200, // 120: pilab.agent.v2.NTPConfig.servers:type_name -> pilab.agent.v2.NtpServer
+	289, // 121: pilab.agent.v2.CloudStatus.last_heartbeat:type_name -> google.protobuf.Timestamp
+	228, // 122: pilab.agent.v2.ExtensionList.extensions:type_name -> pilab.agent.v2.Extension
+	233, // 123: pilab.agent.v2.ListSnapshotsResponse.snapshots:type_name -> pilab.agent.v2.SnapshotInfo
+	239, // 124: pilab.agent.v2.CreateVolumeResponse.volume:type_name -> pilab.agent.v2.VolumeInfo
+	239, // 125: pilab.agent.v2.ListVolumesResponse.volumes:type_name -> pilab.agent.v2.VolumeInfo
+	239, // 126: pilab.agent.v2.GetVolumeResponse.volume:type_name -> pilab.agent.v2.VolumeInfo
+	239, // 127: pilab.agent.v2.CloneVolumeResponse.volume:type_name -> pilab.agent.v2.VolumeInfo
+	289, // 128: pilab.agent.v2.ConfigureManagementNetworkResponse.revert_at:type_name -> google.protobuf.Timestamp
+	289, // 129: pilab.agent.v2.CreateMigrationPairingResponse.expires_at:type_name -> google.protobuf.Timestamp
+	267, // 130: pilab.agent.v2.GetContentLibraryItemsRequest.Filter.tags:type_name -> pilab.agent.v2.GetContentLibraryItemsRequest.Filter.TagsEntry
+	269, // 131: pilab.agent.v2.GetContentLibraryItemsResponse.ContentLibraryItem.tags:type_name -> pilab.agent.v2.GetContentLibraryItemsResponse.ContentLibraryItem.TagsEntry
+	272, // 132: pilab.agent.v2.GetDatastoresResponse.Datastore.connection_info:type_name -> pilab.agent.v2.GetDatastoresResponse.Datastore.ConnectionInfoEntry
+	274, // 133: pilab.agent.v2.GetDatastoreResponse.Datastore.connection_info:type_name -> pilab.agent.v2.GetDatastoreResponse.Datastore.ConnectionInfoEntry
+	29,  // 134: pilab.agent.v2.AgentService.RegisterHost:input_type -> pilab.agent.v2.RegisterHostRequest
+	31,  // 135: pilab.agent.v2.AgentService.Heartbeat:input_type -> pilab.agent.v2.HeartbeatRequest
+	33,  // 136: pilab.agent.v2.AgentService.GetHostStatus:input_type -> pilab.agent.v2.GetHostStatusRequest
+	290, // 137: pilab.agent.v2.AgentService.QueryMetrics:input_type -> pilab.cloud.core.v1.QueryMetricsRequest
+	34,  // 138: pilab.agent.v2.AgentService.CreateVM:input_type -> pilab.agent.v2.CreateVMRequest
+	36,  // 139: pilab.agent.v2.AgentService.GetVMDetails:input_type -> pilab.agent.v2.GetVMDetailsRequest
+	38,  // 140: pilab.agent.v2.AgentService.UpdateVM:input_type -> pilab.agent.v2.UpdateVMRequest
+	40,  // 141: pilab.agent.v2.AgentService.DeleteVM:input_type -> pilab.agent.v2.DeleteVMRequest
+	42,  // 142: pilab.agent.v2.AgentService.StartVM:input_type -> pilab.agent.v2.StartVMRequest
+	44,  // 143: pilab.agent.v2.AgentService.StopVM:input_type -> pilab.agent.v2.StopVMRequest
+	46,  // 144: pilab.agent.v2.AgentService.ForceStopVM:input_type -> pilab.agent.v2.ForceStopVMRequest
+	48,  // 145: pilab.agent.v2.AgentService.RebootVM:input_type -> pilab.agent.v2.RebootVMRequest
+	50,  // 146: pilab.agent.v2.AgentService.PauseVM:input_type -> pilab.agent.v2.PauseVMRequest
+	52,  // 147: pilab.agent.v2.AgentService.ResumeVM:input_type -> pilab.agent.v2.ResumeVMRequest
+	55,  // 148: pilab.agent.v2.AgentService.InitiateMigration:input_type -> pilab.agent.v2.InitiateMigrationRequest
+	57,  // 149: pilab.agent.v2.AgentService.PrepareForMigration:input_type -> pilab.agent.v2.PrepareForMigrationRequest
+	59,  // 150: pilab.agent.v2.AgentService.ConfirmMigration:input_type -> pilab.agent.v2.ConfirmMigrationRequest
+	60,  // 151: pilab.agent.v2.AgentService.AbortMigration:input_type -> pilab.agent.v2.AbortMigrationRequest
+	61,  // 152: pilab.agent.v2.AgentService.CreateSnapshot:input_type -> pilab.agent.v2.CreateSnapshotRequest
+	63,  // 153: pilab.agent.v2.AgentService.RevertToSnapshot:input_type -> pilab.agent.v2.RevertToSnapshotRequest
+	65,  // 154: pilab.agent.v2.AgentService.DeleteSnapshot:input_type -> pilab.agent.v2.DeleteSnapshotRequest
+	67,  // 155: pilab.agent.v2.AgentService.GetTaskStatus:input_type -> pilab.agent.v2.GetTaskStatusRequest
+	68,  // 156: pilab.agent.v2.AgentService.CancelTask:input_type -> pilab.agent.v2.CancelTaskRequest
+	70,  // 157: pilab.agent.v2.AgentService.ConfigureNetwork:input_type -> pilab.agent.v2.ConfigureNetworkRequest
+	72,  // 158: pilab.agent.v2.AgentService.ConfigureStorage:input_type -> pilab.agent.v2.ConfigureStorageRequest
+	74,  // 159: pilab.agent.v2.AgentService.ConfigureTime:input_type -> pilab.agent.v2.ConfigureTimeRequest
+	76,  // 160: pilab.agent.v2.AgentService.SetMaintenanceMode:input_type -> pilab.agent.v2.SetMaintenanceModeRequest
+	78,  // 161: pilab.agent.v2.AgentService.UpdateHost:input_type -> pilab.agent.v2.UpdateHostRequest
+	83,  // 162: pilab.agent.v2.AgentService.GetContentLibraryItems:input_type -> pilab.agent.v2.GetContentLibraryItemsRequest
+	85,  // 163: pilab.agent.v2.AgentService.UploadContentLibraryItem:input_type -> pilab.agent.v2.UploadContentLibraryItemRequest
+	149, // 164: pilab.agent.v2.AgentService.ExportOVA:input_type -> pilab.agent.v2.ExportOVARequest
+	151, // 165: pilab.agent.v2.AgentService.ImportOVA:input_type -> pilab.agent.v2.ImportOVARequest
+	88,  // 166: pilab.agent.v2.AgentService.DeleteContentLibraryItem:input_type -> pilab.agent.v2.DeleteContentLibraryItemRequest
+	90,  // 167: pilab.agent.v2.AgentService.GetDatastores:input_type -> pilab.agent.v2.GetDatastoresRequest
+	92,  // 168: pilab.agent.v2.AgentService.GetDatastore:input_type -> pilab.agent.v2.GetDatastoreRequest
+	94,  // 169: pilab.agent.v2.AgentService.CreateDatastore:input_type -> pilab.agent.v2.CreateDatastoreRequest
+	96,  // 170: pilab.agent.v2.AgentService.DeleteDatastore:input_type -> pilab.agent.v2.DeleteDatastoreRequest
+	98,  // 171: pilab.agent.v2.AgentService.GetNetworks:input_type -> pilab.agent.v2.GetNetworksRequest
+	101, // 172: pilab.agent.v2.AgentService.GetNetwork:input_type -> pilab.agent.v2.GetNetworkRequest
+	103, // 173: pilab.agent.v2.AgentService.CreateNetwork:input_type -> pilab.agent.v2.CreateNetworkRequest
+	105, // 174: pilab.agent.v2.AgentService.DeleteNetwork:input_type -> pilab.agent.v2.DeleteNetworkRequest
+	107, // 175: pilab.agent.v2.AgentService.AttachIso:input_type -> pilab.agent.v2.AttachIsoRequest
+	109, // 176: pilab.agent.v2.AgentService.DetachIso:input_type -> pilab.agent.v2.DetachIsoRequest
+	111, // 177: pilab.agent.v2.AgentService.CloneVmFromTemplate:input_type -> pilab.agent.v2.CloneVmFromTemplateRequest
+	113, // 178: pilab.agent.v2.AgentService.GetVMGuestIPs:input_type -> pilab.agent.v2.GetVMGuestIPsRequest
+	116, // 179: pilab.agent.v2.AgentService.ChangeVMUserPassword:input_type -> pilab.agent.v2.ChangeVMUserPasswordRequest
+	118, // 180: pilab.agent.v2.AgentService.AttachCloudInit:input_type -> pilab.agent.v2.AttachCloudInitRequest
+	120, // 181: pilab.agent.v2.AgentService.AttachNetworkInterface:input_type -> pilab.agent.v2.AttachNetworkInterfaceRequest
+	122, // 182: pilab.agent.v2.AgentService.DetachNetworkInterface:input_type -> pilab.agent.v2.DetachNetworkInterfaceRequest
+	291, // 183: pilab.agent.v2.AgentService.Stream:input_type -> pilab.common.v1.StreamRequest
+	124, // 184: pilab.agent.v2.AgentService.GetHardwareHealth:input_type -> pilab.agent.v2.GetHardwareHealthRequest
+	126, // 185: pilab.agent.v2.AgentService.GetSensorData:input_type -> pilab.agent.v2.GetSensorDataRequest
+	128, // 186: pilab.agent.v2.AgentService.DefineVM:input_type -> pilab.agent.v2.DefineVMRequest
+	130, // 187: pilab.agent.v2.AgentService.GetVMDefinition:input_type -> pilab.agent.v2.GetVMDefinitionRequest
+	132, // 188: pilab.agent.v2.AgentService.ControlVM:input_type -> pilab.agent.v2.ControlVMRequest
+	134, // 189: pilab.agent.v2.AgentService.GetVMStatus:input_type -> pilab.agent.v2.GetVMStatusRequest
+	136, // 190: pilab.agent.v2.AgentService.GetVMGuestInfo:input_type -> pilab.agent.v2.GetVMGuestInfoRequest
+	139, // 191: pilab.agent.v2.AgentService.CreatePowerSchedule:input_type -> pilab.agent.v2.CreatePowerScheduleRequest
+	141, // 192: pilab.agent.v2.AgentService.ListPowerSchedules:input_type -> pilab.agent.v2.ListPowerSchedulesRequest
+	143, // 193: pilab.agent.v2.AgentService.UpdatePowerSchedule:input_type -> pilab.agent.v2.UpdatePowerScheduleRequest
+	145, // 194: pilab.agent.v2.AgentService.DeletePowerSchedule:input_type -> pilab.agent.v2.DeletePowerScheduleRequest
+	147, // 195: pilab.agent.v2.AgentService.WakeOnLAN:input_type -> pilab.agent.v2.WakeOnLANRequest
+	154, // 196: pilab.agent.v2.AgentService.GetHostInfo:input_type -> pilab.agent.v2.GetHostInfoRequest
+	156, // 197: pilab.agent.v2.AgentService.GetSystemResources:input_type -> pilab.agent.v2.GetSystemResourcesRequest
+	162, // 198: pilab.agent.v2.AgentService.GetServiceStatus:input_type -> pilab.agent.v2.GetServiceStatusRequest
+	165, // 199: pilab.agent.v2.AgentService.RestartService:input_type -> pilab.agent.v2.RestartServiceRequest
+	167, // 200: pilab.agent.v2.AgentService.GetNetworkConfig:input_type -> pilab.agent.v2.GetNetworkConfigRequest
+	172, // 201: pilab.agent.v2.AgentService.ConfigureNetworkInterface:input_type -> pilab.agent.v2.ConfigureNetworkInterfaceRequest
+	174, // 202: pilab.agent.v2.AgentService.SetNetworkInterfaceState:input_type -> pilab.agent.v2.SetNetworkInterfaceStateRequest
+	176, // 203: pilab.agent.v2.AgentService.TestNetwork:input_type -> pilab.agent.v2.TestNetworkRequest
+	178, // 204: pilab.agent.v2.AgentService.GetStorageConfig:input_type -> pilab.agent.v2.GetStorageConfigRequest
+	181, // 205: pilab.agent.v2.AgentService.MountNFS:input_type -> pilab.agent.v2.MountNFSRequest
+	183, // 206: pilab.agent.v2.AgentService.UnmountNFS:input_type -> pilab.agent.v2.UnmountNFSRequest
+	185, // 207: pilab.agent.v2.AgentService.GetMaintenanceMode:input_type -> pilab.agent.v2.GetMaintenanceModeRequest
+	187, // 208: pilab.agent.v2.AgentService.GetFirewallRules:input_type -> pilab.agent.v2.GetFirewallRulesRequest
+	190, // 209: pilab.agent.v2.AgentService.AddFirewallRule:input_type -> pilab.agent.v2.AddFirewallRuleRequest
+	192, // 210: pilab.agent.v2.AgentService.RemoveFirewallRule:input_type -> pilab.agent.v2.RemoveFirewallRuleRequest
+	194, // 211: pilab.agent.v2.AgentService.GetDNSConfig:input_type -> pilab.agent.v2.GetDNSConfigRequest
+	196, // 212: pilab.agent.v2.AgentService.SetDNSConfig:input_type -> pilab.agent.v2.SetDNSConfigRequest
+	198, // 213: pilab.agent.v2.AgentService.GetNTPConfig:input_type -> pilab.agent.v2.GetNTPConfigRequest
+	201, // 214: pilab.agent.v2.AgentService.SetNTPConfig:input_type -> pilab.agent.v2.SetNTPConfigRequest
+	203, // 215: pilab.agent.v2.AgentService.GetCloudStatus:input_type -> pilab.agent.v2.GetCloudStatusRequest
+	205, // 216: pilab.agent.v2.AgentService.AdoptToCloud:input_type -> pilab.agent.v2.AdoptToCloudRequest
+	207, // 217: pilab.agent.v2.AgentService.DisconnectFromCloud:input_type -> pilab.agent.v2.DisconnectFromCloudRequest
+	209, // 218: pilab.agent.v2.AgentService.UpdateConfig:input_type -> pilab.agent.v2.UpdateConfigRequest
+	211, // 219: pilab.agent.v2.AgentService.GetLockdownMode:input_type -> pilab.agent.v2.GetLockdownModeRequest
+	213, // 220: pilab.agent.v2.AgentService.SetLockdownMode:input_type -> pilab.agent.v2.SetLockdownModeRequest
+	215, // 221: pilab.agent.v2.AgentService.SetRootPassword:input_type -> pilab.agent.v2.SetRootPasswordRequest
+	217, // 222: pilab.agent.v2.AgentService.GetKeyboardLayout:input_type -> pilab.agent.v2.GetKeyboardLayoutRequest
+	219, // 223: pilab.agent.v2.AgentService.SetKeyboardLayout:input_type -> pilab.agent.v2.SetKeyboardLayoutRequest
+	221, // 224: pilab.agent.v2.AgentService.GetSystemLogs:input_type -> pilab.agent.v2.GetSystemLogsRequest
+	223, // 225: pilab.agent.v2.AgentService.GetSupportInfo:input_type -> pilab.agent.v2.GetSupportInfoRequest
+	225, // 226: pilab.agent.v2.AgentService.ResetSystemConfig:input_type -> pilab.agent.v2.ResetSystemConfigRequest
+	227, // 227: pilab.agent.v2.AgentService.ListExtensions:input_type -> pilab.agent.v2.ListExtensionsRequest
+	230, // 228: pilab.agent.v2.AgentService.RemoveExtension:input_type -> pilab.agent.v2.RemoveExtensionRequest
+	232, // 229: pilab.agent.v2.AgentService.ListSnapshots:input_type -> pilab.agent.v2.ListSnapshotsRequest
+	235, // 230: pilab.agent.v2.AgentService.ConsolidateSnapshot:input_type -> pilab.agent.v2.ConsolidateSnapshotRequest
+	237, // 231: pilab.agent.v2.AgentService.CloneSnapshot:input_type -> pilab.agent.v2.CloneSnapshotRequest
+	240, // 232: pilab.agent.v2.AgentService.CreateVolume:input_type -> pilab.agent.v2.CreateVolumeRequest
+	242, // 233: pilab.agent.v2.AgentService.DeleteVolume:input_type -> pilab.agent.v2.DeleteVolumeRequest
+	244, // 234: pilab.agent.v2.AgentService.ResizeVolume:input_type -> pilab.agent.v2.ResizeVolumeRequest
+	246, // 235: pilab.agent.v2.AgentService.ListVolumes:input_type -> pilab.agent.v2.ListVolumesRequest
+	248, // 236: pilab.agent.v2.AgentService.GetVolume:input_type -> pilab.agent.v2.GetVolumeRequest
+	250, // 237: pilab.agent.v2.AgentService.CloneVolume:input_type -> pilab.agent.v2.CloneVolumeRequest
+	252, // 238: pilab.agent.v2.AgentService.BackupSystemVolume:input_type -> pilab.agent.v2.BackupSystemVolumeRequest
+	254, // 239: pilab.agent.v2.AgentService.RestoreSystemVolume:input_type -> pilab.agent.v2.RestoreSystemVolumeRequest
+	256, // 240: pilab.agent.v2.AgentService.ConfigureManagementNetwork:input_type -> pilab.agent.v2.ConfigureManagementNetworkRequest
+	260, // 241: pilab.agent.v2.AgentService.CreateMigrationPairing:input_type -> pilab.agent.v2.CreateMigrationPairingRequest
+	258, // 242: pilab.agent.v2.AgentService.ConfirmNetworkChange:input_type -> pilab.agent.v2.ConfirmNetworkChangeRequest
+	30,  // 243: pilab.agent.v2.AgentService.RegisterHost:output_type -> pilab.agent.v2.RegisterHostResponse
+	32,  // 244: pilab.agent.v2.AgentService.Heartbeat:output_type -> pilab.agent.v2.HeartbeatResponse
+	26,  // 245: pilab.agent.v2.AgentService.GetHostStatus:output_type -> pilab.agent.v2.HostStatus
+	292, // 246: pilab.agent.v2.AgentService.QueryMetrics:output_type -> pilab.cloud.core.v1.QueryMetricsResponse
+	35,  // 247: pilab.agent.v2.AgentService.CreateVM:output_type -> pilab.agent.v2.CreateVMResponse
+	37,  // 248: pilab.agent.v2.AgentService.GetVMDetails:output_type -> pilab.agent.v2.GetVMDetailsResponse
+	39,  // 249: pilab.agent.v2.AgentService.UpdateVM:output_type -> pilab.agent.v2.UpdateVMResponse
+	41,  // 250: pilab.agent.v2.AgentService.DeleteVM:output_type -> pilab.agent.v2.DeleteVMResponse
+	43,  // 251: pilab.agent.v2.AgentService.StartVM:output_type -> pilab.agent.v2.StartVMResponse
+	45,  // 252: pilab.agent.v2.AgentService.StopVM:output_type -> pilab.agent.v2.StopVMResponse
+	47,  // 253: pilab.agent.v2.AgentService.ForceStopVM:output_type -> pilab.agent.v2.ForceStopVMResponse
+	49,  // 254: pilab.agent.v2.AgentService.RebootVM:output_type -> pilab.agent.v2.RebootVMResponse
+	51,  // 255: pilab.agent.v2.AgentService.PauseVM:output_type -> pilab.agent.v2.PauseVMResponse
+	53,  // 256: pilab.agent.v2.AgentService.ResumeVM:output_type -> pilab.agent.v2.ResumeVMResponse
+	56,  // 257: pilab.agent.v2.AgentService.InitiateMigration:output_type -> pilab.agent.v2.InitiateMigrationResponse
+	58,  // 258: pilab.agent.v2.AgentService.PrepareForMigration:output_type -> pilab.agent.v2.PrepareForMigrationResponse
+	281, // 259: pilab.agent.v2.AgentService.ConfirmMigration:output_type -> google.protobuf.Empty
+	281, // 260: pilab.agent.v2.AgentService.AbortMigration:output_type -> google.protobuf.Empty
+	62,  // 261: pilab.agent.v2.AgentService.CreateSnapshot:output_type -> pilab.agent.v2.CreateSnapshotResponse
+	64,  // 262: pilab.agent.v2.AgentService.RevertToSnapshot:output_type -> pilab.agent.v2.RevertToSnapshotResponse
+	66,  // 263: pilab.agent.v2.AgentService.DeleteSnapshot:output_type -> pilab.agent.v2.DeleteSnapshotResponse
+	3,   // 264: pilab.agent.v2.AgentService.GetTaskStatus:output_type -> pilab.agent.v2.Task
+	69,  // 265: pilab.agent.v2.AgentService.CancelTask:output_type -> pilab.agent.v2.CancelTaskResponse
+	71,  // 266: pilab.agent.v2.AgentService.ConfigureNetwork:output_type -> pilab.agent.v2.ConfigureNetworkResponse
+	73,  // 267: pilab.agent.v2.AgentService.ConfigureStorage:output_type -> pilab.agent.v2.ConfigureStorageResponse
+	75,  // 268: pilab.agent.v2.AgentService.ConfigureTime:output_type -> pilab.agent.v2.ConfigureTimeResponse
+	77,  // 269: pilab.agent.v2.AgentService.SetMaintenanceMode:output_type -> pilab.agent.v2.SetMaintenanceModeResponse
+	79,  // 270: pilab.agent.v2.AgentService.UpdateHost:output_type -> pilab.agent.v2.UpdateHostResponse
+	84,  // 271: pilab.agent.v2.AgentService.GetContentLibraryItems:output_type -> pilab.agent.v2.GetContentLibraryItemsResponse
+	87,  // 272: pilab.agent.v2.AgentService.UploadContentLibraryItem:output_type -> pilab.agent.v2.UploadContentLibraryItemResponse
+	150, // 273: pilab.agent.v2.AgentService.ExportOVA:output_type -> pilab.agent.v2.ExportOVAResponse
+	153, // 274: pilab.agent.v2.AgentService.ImportOVA:output_type -> pilab.agent.v2.ImportOVAResponse
+	89,  // 275: pilab.agent.v2.AgentService.DeleteContentLibraryItem:output_type -> pilab.agent.v2.DeleteContentLibraryItemResponse
+	91,  // 276: pilab.agent.v2.AgentService.GetDatastores:output_type -> pilab.agent.v2.GetDatastoresResponse
+	93,  // 277: pilab.agent.v2.AgentService.GetDatastore:output_type -> pilab.agent.v2.GetDatastoreResponse
+	95,  // 278: pilab.agent.v2.AgentService.CreateDatastore:output_type -> pilab.agent.v2.CreateDatastoreResponse
+	97,  // 279: pilab.agent.v2.AgentService.DeleteDatastore:output_type -> pilab.agent.v2.DeleteDatastoreResponse
+	100, // 280: pilab.agent.v2.AgentService.GetNetworks:output_type -> pilab.agent.v2.GetNetworksResponse
+	102, // 281: pilab.agent.v2.AgentService.GetNetwork:output_type -> pilab.agent.v2.GetNetworkResponse
+	104, // 282: pilab.agent.v2.AgentService.CreateNetwork:output_type -> pilab.agent.v2.CreateNetworkResponse
+	106, // 283: pilab.agent.v2.AgentService.DeleteNetwork:output_type -> pilab.agent.v2.DeleteNetworkResponse
+	108, // 284: pilab.agent.v2.AgentService.AttachIso:output_type -> pilab.agent.v2.AttachIsoResponse
+	110, // 285: pilab.agent.v2.AgentService.DetachIso:output_type -> pilab.agent.v2.DetachIsoResponse
+	112, // 286: pilab.agent.v2.AgentService.CloneVmFromTemplate:output_type -> pilab.agent.v2.CloneVmFromTemplateResponse
+	114, // 287: pilab.agent.v2.AgentService.GetVMGuestIPs:output_type -> pilab.agent.v2.GetVMGuestIPsResponse
+	117, // 288: pilab.agent.v2.AgentService.ChangeVMUserPassword:output_type -> pilab.agent.v2.ChangeVMUserPasswordResponse
+	119, // 289: pilab.agent.v2.AgentService.AttachCloudInit:output_type -> pilab.agent.v2.AttachCloudInitResponse
+	121, // 290: pilab.agent.v2.AgentService.AttachNetworkInterface:output_type -> pilab.agent.v2.AttachNetworkInterfaceResponse
+	123, // 291: pilab.agent.v2.AgentService.DetachNetworkInterface:output_type -> pilab.agent.v2.DetachNetworkInterfaceResponse
+	293, // 292: pilab.agent.v2.AgentService.Stream:output_type -> pilab.common.v1.StreamResponse
+	125, // 293: pilab.agent.v2.AgentService.GetHardwareHealth:output_type -> pilab.agent.v2.GetHardwareHealthResponse
+	127, // 294: pilab.agent.v2.AgentService.GetSensorData:output_type -> pilab.agent.v2.GetSensorDataResponse
+	129, // 295: pilab.agent.v2.AgentService.DefineVM:output_type -> pilab.agent.v2.DefineVMResponse
+	131, // 296: pilab.agent.v2.AgentService.GetVMDefinition:output_type -> pilab.agent.v2.GetVMDefinitionResponse
+	133, // 297: pilab.agent.v2.AgentService.ControlVM:output_type -> pilab.agent.v2.ControlVMResponse
+	135, // 298: pilab.agent.v2.AgentService.GetVMStatus:output_type -> pilab.agent.v2.GetVMStatusResponse
+	137, // 299: pilab.agent.v2.AgentService.GetVMGuestInfo:output_type -> pilab.agent.v2.GetVMGuestInfoResponse
+	140, // 300: pilab.agent.v2.AgentService.CreatePowerSchedule:output_type -> pilab.agent.v2.CreatePowerScheduleResponse
+	142, // 301: pilab.agent.v2.AgentService.ListPowerSchedules:output_type -> pilab.agent.v2.ListPowerSchedulesResponse
+	144, // 302: pilab.agent.v2.AgentService.UpdatePowerSchedule:output_type -> pilab.agent.v2.UpdatePowerScheduleResponse
+	146, // 303: pilab.agent.v2.AgentService.DeletePowerSchedule:output_type -> pilab.agent.v2.DeletePowerScheduleResponse
+	148, // 304: pilab.agent.v2.AgentService.WakeOnLAN:output_type -> pilab.agent.v2.WakeOnLANResponse
+	155, // 305: pilab.agent.v2.AgentService.GetHostInfo:output_type -> pilab.agent.v2.HostInfo
+	157, // 306: pilab.agent.v2.AgentService.GetSystemResources:output_type -> pilab.agent.v2.SystemResources
+	163, // 307: pilab.agent.v2.AgentService.GetServiceStatus:output_type -> pilab.agent.v2.ServiceStatusList
+	166, // 308: pilab.agent.v2.AgentService.RestartService:output_type -> pilab.agent.v2.RestartServiceResponse
+	168, // 309: pilab.agent.v2.AgentService.GetNetworkConfig:output_type -> pilab.agent.v2.NetworkConfig
+	173, // 310: pilab.agent.v2.AgentService.ConfigureNetworkInterface:output_type -> pilab.agent.v2.ConfigureNetworkInterfaceResponse
+	175, // 311: pilab.agent.v2.AgentService.SetNetworkInterfaceState:output_type -> pilab.agent.v2.SetNetworkInterfaceStateResponse
+	177, // 312: pilab.agent.v2.AgentService.TestNetwork:output_type -> pilab.agent.v2.NetworkTestResult
+	179, // 313: pilab.agent.v2.AgentService.GetStorageConfig:output_type -> pilab.agent.v2.StorageConfig
+	182, // 314: pilab.agent.v2.AgentService.MountNFS:output_type -> pilab.agent.v2.MountNFSResponse
+	184, // 315: pilab.agent.v2.AgentService.UnmountNFS:output_type -> pilab.agent.v2.UnmountNFSResponse
+	186, // 316: pilab.agent.v2.AgentService.GetMaintenanceMode:output_type -> pilab.agent.v2.MaintenanceModeStatus
+	188, // 317: pilab.agent.v2.AgentService.GetFirewallRules:output_type -> pilab.agent.v2.FirewallRuleList
+	191, // 318: pilab.agent.v2.AgentService.AddFirewallRule:output_type -> pilab.agent.v2.AddFirewallRuleResponse
+	193, // 319: pilab.agent.v2.AgentService.RemoveFirewallRule:output_type -> pilab.agent.v2.RemoveFirewallRuleResponse
+	195, // 320: pilab.agent.v2.AgentService.GetDNSConfig:output_type -> pilab.agent.v2.DNSConfig
+	197, // 321: pilab.agent.v2.AgentService.SetDNSConfig:output_type -> pilab.agent.v2.SetDNSConfigResponse
+	199, // 322: pilab.agent.v2.AgentService.GetNTPConfig:output_type -> pilab.agent.v2.NTPConfig
+	202, // 323: pilab.agent.v2.AgentService.SetNTPConfig:output_type -> pilab.agent.v2.SetNTPConfigResponse
+	204, // 324: pilab.agent.v2.AgentService.GetCloudStatus:output_type -> pilab.agent.v2.CloudStatus
+	206, // 325: pilab.agent.v2.AgentService.AdoptToCloud:output_type -> pilab.agent.v2.AdoptToCloudResponse
+	208, // 326: pilab.agent.v2.AgentService.DisconnectFromCloud:output_type -> pilab.agent.v2.DisconnectFromCloudResponse
+	210, // 327: pilab.agent.v2.AgentService.UpdateConfig:output_type -> pilab.agent.v2.UpdateConfigResponse
+	212, // 328: pilab.agent.v2.AgentService.GetLockdownMode:output_type -> pilab.agent.v2.LockdownModeStatus
+	214, // 329: pilab.agent.v2.AgentService.SetLockdownMode:output_type -> pilab.agent.v2.SetLockdownModeResponse
+	216, // 330: pilab.agent.v2.AgentService.SetRootPassword:output_type -> pilab.agent.v2.SetRootPasswordResponse
+	218, // 331: pilab.agent.v2.AgentService.GetKeyboardLayout:output_type -> pilab.agent.v2.KeyboardLayoutStatus
+	220, // 332: pilab.agent.v2.AgentService.SetKeyboardLayout:output_type -> pilab.agent.v2.SetKeyboardLayoutResponse
+	222, // 333: pilab.agent.v2.AgentService.GetSystemLogs:output_type -> pilab.agent.v2.SystemLogsResponse
+	224, // 334: pilab.agent.v2.AgentService.GetSupportInfo:output_type -> pilab.agent.v2.SupportInfo
+	226, // 335: pilab.agent.v2.AgentService.ResetSystemConfig:output_type -> pilab.agent.v2.ResetSystemConfigResponse
+	229, // 336: pilab.agent.v2.AgentService.ListExtensions:output_type -> pilab.agent.v2.ExtensionList
+	231, // 337: pilab.agent.v2.AgentService.RemoveExtension:output_type -> pilab.agent.v2.RemoveExtensionResponse
+	234, // 338: pilab.agent.v2.AgentService.ListSnapshots:output_type -> pilab.agent.v2.ListSnapshotsResponse
+	236, // 339: pilab.agent.v2.AgentService.ConsolidateSnapshot:output_type -> pilab.agent.v2.ConsolidateSnapshotResponse
+	238, // 340: pilab.agent.v2.AgentService.CloneSnapshot:output_type -> pilab.agent.v2.CloneSnapshotResponse
+	241, // 341: pilab.agent.v2.AgentService.CreateVolume:output_type -> pilab.agent.v2.CreateVolumeResponse
+	243, // 342: pilab.agent.v2.AgentService.DeleteVolume:output_type -> pilab.agent.v2.DeleteVolumeResponse
+	245, // 343: pilab.agent.v2.AgentService.ResizeVolume:output_type -> pilab.agent.v2.ResizeVolumeResponse
+	247, // 344: pilab.agent.v2.AgentService.ListVolumes:output_type -> pilab.agent.v2.ListVolumesResponse
+	249, // 345: pilab.agent.v2.AgentService.GetVolume:output_type -> pilab.agent.v2.GetVolumeResponse
+	251, // 346: pilab.agent.v2.AgentService.CloneVolume:output_type -> pilab.agent.v2.CloneVolumeResponse
+	253, // 347: pilab.agent.v2.AgentService.BackupSystemVolume:output_type -> pilab.agent.v2.BackupSystemVolumeResponse
+	255, // 348: pilab.agent.v2.AgentService.RestoreSystemVolume:output_type -> pilab.agent.v2.RestoreSystemVolumeResponse
+	257, // 349: pilab.agent.v2.AgentService.ConfigureManagementNetwork:output_type -> pilab.agent.v2.ConfigureManagementNetworkResponse
+	261, // 350: pilab.agent.v2.AgentService.CreateMigrationPairing:output_type -> pilab.agent.v2.CreateMigrationPairingResponse
+	259, // 351: pilab.agent.v2.AgentService.ConfirmNetworkChange:output_type -> pilab.agent.v2.ConfirmNetworkChangeResponse
+	243, // [243:352] is the sub-list for method output_type
+	134, // [134:243] is the sub-list for method input_type
+	134, // [134:134] is the sub-list for extension type_name
+	134, // [134:134] is the sub-list for extension extendee
+	0,   // [0:134] is the sub-list for field type_name
 }
 
 func init() { file_pilab_agent_v2_agent_service_proto_init() }
@@ -15940,15 +17107,15 @@ func file_pilab_agent_v2_agent_service_proto_init() {
 		(*ImportOVARequest_Metadata)(nil),
 		(*ImportOVARequest_ChunkData)(nil),
 	}
-	file_pilab_agent_v2_agent_service_proto_msgTypes[214].OneofWrappers = []any{}
-	file_pilab_agent_v2_agent_service_proto_msgTypes[220].OneofWrappers = []any{}
+	file_pilab_agent_v2_agent_service_proto_msgTypes[237].OneofWrappers = []any{}
+	file_pilab_agent_v2_agent_service_proto_msgTypes[243].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pilab_agent_v2_agent_service_proto_rawDesc), len(file_pilab_agent_v2_agent_service_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   255,
+			NumMessages:   278,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

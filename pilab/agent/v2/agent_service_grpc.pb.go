@@ -93,6 +93,7 @@ const (
 	AgentService_RestartService_FullMethodName             = "/pilab.agent.v2.AgentService/RestartService"
 	AgentService_GetNetworkConfig_FullMethodName           = "/pilab.agent.v2.AgentService/GetNetworkConfig"
 	AgentService_ConfigureNetworkInterface_FullMethodName  = "/pilab.agent.v2.AgentService/ConfigureNetworkInterface"
+	AgentService_SetNetworkInterfaceState_FullMethodName   = "/pilab.agent.v2.AgentService/SetNetworkInterfaceState"
 	AgentService_TestNetwork_FullMethodName                = "/pilab.agent.v2.AgentService/TestNetwork"
 	AgentService_GetStorageConfig_FullMethodName           = "/pilab.agent.v2.AgentService/GetStorageConfig"
 	AgentService_MountNFS_FullMethodName                   = "/pilab.agent.v2.AgentService/MountNFS"
@@ -109,6 +110,16 @@ const (
 	AgentService_AdoptToCloud_FullMethodName               = "/pilab.agent.v2.AgentService/AdoptToCloud"
 	AgentService_DisconnectFromCloud_FullMethodName        = "/pilab.agent.v2.AgentService/DisconnectFromCloud"
 	AgentService_UpdateConfig_FullMethodName               = "/pilab.agent.v2.AgentService/UpdateConfig"
+	AgentService_GetLockdownMode_FullMethodName            = "/pilab.agent.v2.AgentService/GetLockdownMode"
+	AgentService_SetLockdownMode_FullMethodName            = "/pilab.agent.v2.AgentService/SetLockdownMode"
+	AgentService_SetRootPassword_FullMethodName            = "/pilab.agent.v2.AgentService/SetRootPassword"
+	AgentService_GetKeyboardLayout_FullMethodName          = "/pilab.agent.v2.AgentService/GetKeyboardLayout"
+	AgentService_SetKeyboardLayout_FullMethodName          = "/pilab.agent.v2.AgentService/SetKeyboardLayout"
+	AgentService_GetSystemLogs_FullMethodName              = "/pilab.agent.v2.AgentService/GetSystemLogs"
+	AgentService_GetSupportInfo_FullMethodName             = "/pilab.agent.v2.AgentService/GetSupportInfo"
+	AgentService_ResetSystemConfig_FullMethodName          = "/pilab.agent.v2.AgentService/ResetSystemConfig"
+	AgentService_ListExtensions_FullMethodName             = "/pilab.agent.v2.AgentService/ListExtensions"
+	AgentService_RemoveExtension_FullMethodName            = "/pilab.agent.v2.AgentService/RemoveExtension"
 	AgentService_ListSnapshots_FullMethodName              = "/pilab.agent.v2.AgentService/ListSnapshots"
 	AgentService_ConsolidateSnapshot_FullMethodName        = "/pilab.agent.v2.AgentService/ConsolidateSnapshot"
 	AgentService_CloneSnapshot_FullMethodName              = "/pilab.agent.v2.AgentService/CloneSnapshot"
@@ -198,6 +209,10 @@ type AgentServiceClient interface {
 	RestartService(ctx context.Context, in *RestartServiceRequest, opts ...grpc.CallOption) (*RestartServiceResponse, error)
 	GetNetworkConfig(ctx context.Context, in *GetNetworkConfigRequest, opts ...grpc.CallOption) (*NetworkConfig, error)
 	ConfigureNetworkInterface(ctx context.Context, in *ConfigureNetworkInterfaceRequest, opts ...grpc.CallOption) (*ConfigureNetworkInterfaceResponse, error)
+	// SetNetworkInterfaceState brings a NIC administratively up or down
+	// (DCUI "Disable Management Network" takes it down, cutting all remote
+	// management access to this host over that NIC).
+	SetNetworkInterfaceState(ctx context.Context, in *SetNetworkInterfaceStateRequest, opts ...grpc.CallOption) (*SetNetworkInterfaceStateResponse, error)
 	TestNetwork(ctx context.Context, in *TestNetworkRequest, opts ...grpc.CallOption) (*NetworkTestResult, error)
 	GetStorageConfig(ctx context.Context, in *GetStorageConfigRequest, opts ...grpc.CallOption) (*StorageConfig, error)
 	MountNFS(ctx context.Context, in *MountNFSRequest, opts ...grpc.CallOption) (*MountNFSResponse, error)
@@ -214,6 +229,33 @@ type AgentServiceClient interface {
 	AdoptToCloud(ctx context.Context, in *AdoptToCloudRequest, opts ...grpc.CallOption) (*AdoptToCloudResponse, error)
 	DisconnectFromCloud(ctx context.Context, in *DisconnectFromCloudRequest, opts ...grpc.CallOption) (*DisconnectFromCloudResponse, error)
 	UpdateConfig(ctx context.Context, in *UpdateConfigRequest, opts ...grpc.CallOption) (*UpdateConfigResponse, error)
+	// GetLockdownMode / SetLockdownMode mirror ESXi lockdown mode: when
+	// enabled, only the local DCUI-equivalent frontend (and the director) may
+	// administer the host; direct SSH/API access from other callers is
+	// refused by the agent until lockdown is disabled again from the console.
+	GetLockdownMode(ctx context.Context, in *GetLockdownModeRequest, opts ...grpc.CallOption) (*LockdownModeStatus, error)
+	SetLockdownMode(ctx context.Context, in *SetLockdownModeRequest, opts ...grpc.CallOption) (*SetLockdownModeResponse, error)
+	// SetRootPassword changes the local root/administrative account password
+	// (DCUI "Configure Password").
+	SetRootPassword(ctx context.Context, in *SetRootPasswordRequest, opts ...grpc.CallOption) (*SetRootPasswordResponse, error)
+	// GetKeyboardLayout / SetKeyboardLayout cover the DCUI "Configure Keyboard
+	// Layout" console setting.
+	GetKeyboardLayout(ctx context.Context, in *GetKeyboardLayoutRequest, opts ...grpc.CallOption) (*KeyboardLayoutStatus, error)
+	SetKeyboardLayout(ctx context.Context, in *SetKeyboardLayoutRequest, opts ...grpc.CallOption) (*SetKeyboardLayoutResponse, error)
+	// GetSystemLogs returns a bounded tail of a host log source, for DCUI
+	// "View System Logs".
+	GetSystemLogs(ctx context.Context, in *GetSystemLogsRequest, opts ...grpc.CallOption) (*SystemLogsResponse, error)
+	// GetSupportInfo returns the short host identification/support string
+	// shown by DCUI "View Support Information".
+	GetSupportInfo(ctx context.Context, in *GetSupportInfoRequest, opts ...grpc.CallOption) (*SupportInfo, error)
+	// ResetSystemConfig restores host-level configuration (network, firewall,
+	// lockdown, keyboard, DNS/NTP) to defaults, as DCUI "Reset System
+	// Configuration" does on ESXi. It never touches VM inventory or storage.
+	ResetSystemConfig(ctx context.Context, in *ResetSystemConfigRequest, opts ...grpc.CallOption) (*ResetSystemConfigResponse, error)
+	// ListExtensions / RemoveExtension manage optional agent-side add-ons
+	// (DCUI "Remove Custom Extensions").
+	ListExtensions(ctx context.Context, in *ListExtensionsRequest, opts ...grpc.CallOption) (*ExtensionList, error)
+	RemoveExtension(ctx context.Context, in *RemoveExtensionRequest, opts ...grpc.CallOption) (*RemoveExtensionResponse, error)
 	// Snapshot Management
 	ListSnapshots(ctx context.Context, in *ListSnapshotsRequest, opts ...grpc.CallOption) (*ListSnapshotsResponse, error)
 	ConsolidateSnapshot(ctx context.Context, in *ConsolidateSnapshotRequest, opts ...grpc.CallOption) (*ConsolidateSnapshotResponse, error)
@@ -947,6 +989,16 @@ func (c *agentServiceClient) ConfigureNetworkInterface(ctx context.Context, in *
 	return out, nil
 }
 
+func (c *agentServiceClient) SetNetworkInterfaceState(ctx context.Context, in *SetNetworkInterfaceStateRequest, opts ...grpc.CallOption) (*SetNetworkInterfaceStateResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetNetworkInterfaceStateResponse)
+	err := c.cc.Invoke(ctx, AgentService_SetNetworkInterfaceState_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *agentServiceClient) TestNetwork(ctx context.Context, in *TestNetworkRequest, opts ...grpc.CallOption) (*NetworkTestResult, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(NetworkTestResult)
@@ -1101,6 +1153,106 @@ func (c *agentServiceClient) UpdateConfig(ctx context.Context, in *UpdateConfigR
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UpdateConfigResponse)
 	err := c.cc.Invoke(ctx, AgentService_UpdateConfig_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *agentServiceClient) GetLockdownMode(ctx context.Context, in *GetLockdownModeRequest, opts ...grpc.CallOption) (*LockdownModeStatus, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LockdownModeStatus)
+	err := c.cc.Invoke(ctx, AgentService_GetLockdownMode_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *agentServiceClient) SetLockdownMode(ctx context.Context, in *SetLockdownModeRequest, opts ...grpc.CallOption) (*SetLockdownModeResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetLockdownModeResponse)
+	err := c.cc.Invoke(ctx, AgentService_SetLockdownMode_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *agentServiceClient) SetRootPassword(ctx context.Context, in *SetRootPasswordRequest, opts ...grpc.CallOption) (*SetRootPasswordResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetRootPasswordResponse)
+	err := c.cc.Invoke(ctx, AgentService_SetRootPassword_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *agentServiceClient) GetKeyboardLayout(ctx context.Context, in *GetKeyboardLayoutRequest, opts ...grpc.CallOption) (*KeyboardLayoutStatus, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(KeyboardLayoutStatus)
+	err := c.cc.Invoke(ctx, AgentService_GetKeyboardLayout_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *agentServiceClient) SetKeyboardLayout(ctx context.Context, in *SetKeyboardLayoutRequest, opts ...grpc.CallOption) (*SetKeyboardLayoutResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetKeyboardLayoutResponse)
+	err := c.cc.Invoke(ctx, AgentService_SetKeyboardLayout_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *agentServiceClient) GetSystemLogs(ctx context.Context, in *GetSystemLogsRequest, opts ...grpc.CallOption) (*SystemLogsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SystemLogsResponse)
+	err := c.cc.Invoke(ctx, AgentService_GetSystemLogs_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *agentServiceClient) GetSupportInfo(ctx context.Context, in *GetSupportInfoRequest, opts ...grpc.CallOption) (*SupportInfo, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SupportInfo)
+	err := c.cc.Invoke(ctx, AgentService_GetSupportInfo_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *agentServiceClient) ResetSystemConfig(ctx context.Context, in *ResetSystemConfigRequest, opts ...grpc.CallOption) (*ResetSystemConfigResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResetSystemConfigResponse)
+	err := c.cc.Invoke(ctx, AgentService_ResetSystemConfig_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *agentServiceClient) ListExtensions(ctx context.Context, in *ListExtensionsRequest, opts ...grpc.CallOption) (*ExtensionList, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ExtensionList)
+	err := c.cc.Invoke(ctx, AgentService_ListExtensions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *agentServiceClient) RemoveExtension(ctx context.Context, in *RemoveExtensionRequest, opts ...grpc.CallOption) (*RemoveExtensionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RemoveExtensionResponse)
+	err := c.cc.Invoke(ctx, AgentService_RemoveExtension_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1320,6 +1472,10 @@ type AgentServiceServer interface {
 	RestartService(context.Context, *RestartServiceRequest) (*RestartServiceResponse, error)
 	GetNetworkConfig(context.Context, *GetNetworkConfigRequest) (*NetworkConfig, error)
 	ConfigureNetworkInterface(context.Context, *ConfigureNetworkInterfaceRequest) (*ConfigureNetworkInterfaceResponse, error)
+	// SetNetworkInterfaceState brings a NIC administratively up or down
+	// (DCUI "Disable Management Network" takes it down, cutting all remote
+	// management access to this host over that NIC).
+	SetNetworkInterfaceState(context.Context, *SetNetworkInterfaceStateRequest) (*SetNetworkInterfaceStateResponse, error)
 	TestNetwork(context.Context, *TestNetworkRequest) (*NetworkTestResult, error)
 	GetStorageConfig(context.Context, *GetStorageConfigRequest) (*StorageConfig, error)
 	MountNFS(context.Context, *MountNFSRequest) (*MountNFSResponse, error)
@@ -1336,6 +1492,33 @@ type AgentServiceServer interface {
 	AdoptToCloud(context.Context, *AdoptToCloudRequest) (*AdoptToCloudResponse, error)
 	DisconnectFromCloud(context.Context, *DisconnectFromCloudRequest) (*DisconnectFromCloudResponse, error)
 	UpdateConfig(context.Context, *UpdateConfigRequest) (*UpdateConfigResponse, error)
+	// GetLockdownMode / SetLockdownMode mirror ESXi lockdown mode: when
+	// enabled, only the local DCUI-equivalent frontend (and the director) may
+	// administer the host; direct SSH/API access from other callers is
+	// refused by the agent until lockdown is disabled again from the console.
+	GetLockdownMode(context.Context, *GetLockdownModeRequest) (*LockdownModeStatus, error)
+	SetLockdownMode(context.Context, *SetLockdownModeRequest) (*SetLockdownModeResponse, error)
+	// SetRootPassword changes the local root/administrative account password
+	// (DCUI "Configure Password").
+	SetRootPassword(context.Context, *SetRootPasswordRequest) (*SetRootPasswordResponse, error)
+	// GetKeyboardLayout / SetKeyboardLayout cover the DCUI "Configure Keyboard
+	// Layout" console setting.
+	GetKeyboardLayout(context.Context, *GetKeyboardLayoutRequest) (*KeyboardLayoutStatus, error)
+	SetKeyboardLayout(context.Context, *SetKeyboardLayoutRequest) (*SetKeyboardLayoutResponse, error)
+	// GetSystemLogs returns a bounded tail of a host log source, for DCUI
+	// "View System Logs".
+	GetSystemLogs(context.Context, *GetSystemLogsRequest) (*SystemLogsResponse, error)
+	// GetSupportInfo returns the short host identification/support string
+	// shown by DCUI "View Support Information".
+	GetSupportInfo(context.Context, *GetSupportInfoRequest) (*SupportInfo, error)
+	// ResetSystemConfig restores host-level configuration (network, firewall,
+	// lockdown, keyboard, DNS/NTP) to defaults, as DCUI "Reset System
+	// Configuration" does on ESXi. It never touches VM inventory or storage.
+	ResetSystemConfig(context.Context, *ResetSystemConfigRequest) (*ResetSystemConfigResponse, error)
+	// ListExtensions / RemoveExtension manage optional agent-side add-ons
+	// (DCUI "Remove Custom Extensions").
+	ListExtensions(context.Context, *ListExtensionsRequest) (*ExtensionList, error)
+	RemoveExtension(context.Context, *RemoveExtensionRequest) (*RemoveExtensionResponse, error)
 	// Snapshot Management
 	ListSnapshots(context.Context, *ListSnapshotsRequest) (*ListSnapshotsResponse, error)
 	ConsolidateSnapshot(context.Context, *ConsolidateSnapshotRequest) (*ConsolidateSnapshotResponse, error)
@@ -1575,6 +1758,9 @@ func (UnimplementedAgentServiceServer) GetNetworkConfig(context.Context, *GetNet
 func (UnimplementedAgentServiceServer) ConfigureNetworkInterface(context.Context, *ConfigureNetworkInterfaceRequest) (*ConfigureNetworkInterfaceResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ConfigureNetworkInterface not implemented")
 }
+func (UnimplementedAgentServiceServer) SetNetworkInterfaceState(context.Context, *SetNetworkInterfaceStateRequest) (*SetNetworkInterfaceStateResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetNetworkInterfaceState not implemented")
+}
 func (UnimplementedAgentServiceServer) TestNetwork(context.Context, *TestNetworkRequest) (*NetworkTestResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method TestNetwork not implemented")
 }
@@ -1622,6 +1808,36 @@ func (UnimplementedAgentServiceServer) DisconnectFromCloud(context.Context, *Dis
 }
 func (UnimplementedAgentServiceServer) UpdateConfig(context.Context, *UpdateConfigRequest) (*UpdateConfigResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateConfig not implemented")
+}
+func (UnimplementedAgentServiceServer) GetLockdownMode(context.Context, *GetLockdownModeRequest) (*LockdownModeStatus, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetLockdownMode not implemented")
+}
+func (UnimplementedAgentServiceServer) SetLockdownMode(context.Context, *SetLockdownModeRequest) (*SetLockdownModeResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetLockdownMode not implemented")
+}
+func (UnimplementedAgentServiceServer) SetRootPassword(context.Context, *SetRootPasswordRequest) (*SetRootPasswordResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetRootPassword not implemented")
+}
+func (UnimplementedAgentServiceServer) GetKeyboardLayout(context.Context, *GetKeyboardLayoutRequest) (*KeyboardLayoutStatus, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetKeyboardLayout not implemented")
+}
+func (UnimplementedAgentServiceServer) SetKeyboardLayout(context.Context, *SetKeyboardLayoutRequest) (*SetKeyboardLayoutResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetKeyboardLayout not implemented")
+}
+func (UnimplementedAgentServiceServer) GetSystemLogs(context.Context, *GetSystemLogsRequest) (*SystemLogsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetSystemLogs not implemented")
+}
+func (UnimplementedAgentServiceServer) GetSupportInfo(context.Context, *GetSupportInfoRequest) (*SupportInfo, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetSupportInfo not implemented")
+}
+func (UnimplementedAgentServiceServer) ResetSystemConfig(context.Context, *ResetSystemConfigRequest) (*ResetSystemConfigResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResetSystemConfig not implemented")
+}
+func (UnimplementedAgentServiceServer) ListExtensions(context.Context, *ListExtensionsRequest) (*ExtensionList, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListExtensions not implemented")
+}
+func (UnimplementedAgentServiceServer) RemoveExtension(context.Context, *RemoveExtensionRequest) (*RemoveExtensionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RemoveExtension not implemented")
 }
 func (UnimplementedAgentServiceServer) ListSnapshots(context.Context, *ListSnapshotsRequest) (*ListSnapshotsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListSnapshots not implemented")
@@ -2870,6 +3086,24 @@ func _AgentService_ConfigureNetworkInterface_Handler(srv interface{}, ctx contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AgentService_SetNetworkInterfaceState_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetNetworkInterfaceStateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentServiceServer).SetNetworkInterfaceState(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentService_SetNetworkInterfaceState_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentServiceServer).SetNetworkInterfaceState(ctx, req.(*SetNetworkInterfaceStateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AgentService_TestNetwork_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(TestNetworkRequest)
 	if err := dec(in); err != nil {
@@ -3154,6 +3388,186 @@ func _AgentService_UpdateConfig_Handler(srv interface{}, ctx context.Context, de
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AgentServiceServer).UpdateConfig(ctx, req.(*UpdateConfigRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AgentService_GetLockdownMode_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetLockdownModeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentServiceServer).GetLockdownMode(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentService_GetLockdownMode_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentServiceServer).GetLockdownMode(ctx, req.(*GetLockdownModeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AgentService_SetLockdownMode_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetLockdownModeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentServiceServer).SetLockdownMode(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentService_SetLockdownMode_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentServiceServer).SetLockdownMode(ctx, req.(*SetLockdownModeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AgentService_SetRootPassword_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetRootPasswordRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentServiceServer).SetRootPassword(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentService_SetRootPassword_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentServiceServer).SetRootPassword(ctx, req.(*SetRootPasswordRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AgentService_GetKeyboardLayout_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetKeyboardLayoutRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentServiceServer).GetKeyboardLayout(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentService_GetKeyboardLayout_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentServiceServer).GetKeyboardLayout(ctx, req.(*GetKeyboardLayoutRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AgentService_SetKeyboardLayout_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetKeyboardLayoutRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentServiceServer).SetKeyboardLayout(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentService_SetKeyboardLayout_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentServiceServer).SetKeyboardLayout(ctx, req.(*SetKeyboardLayoutRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AgentService_GetSystemLogs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetSystemLogsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentServiceServer).GetSystemLogs(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentService_GetSystemLogs_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentServiceServer).GetSystemLogs(ctx, req.(*GetSystemLogsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AgentService_GetSupportInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetSupportInfoRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentServiceServer).GetSupportInfo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentService_GetSupportInfo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentServiceServer).GetSupportInfo(ctx, req.(*GetSupportInfoRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AgentService_ResetSystemConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResetSystemConfigRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentServiceServer).ResetSystemConfig(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentService_ResetSystemConfig_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentServiceServer).ResetSystemConfig(ctx, req.(*ResetSystemConfigRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AgentService_ListExtensions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListExtensionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentServiceServer).ListExtensions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentService_ListExtensions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentServiceServer).ListExtensions(ctx, req.(*ListExtensionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AgentService_RemoveExtension_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RemoveExtensionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentServiceServer).RemoveExtension(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentService_RemoveExtension_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentServiceServer).RemoveExtension(ctx, req.(*RemoveExtensionRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3674,6 +4088,10 @@ var AgentService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _AgentService_ConfigureNetworkInterface_Handler,
 		},
 		{
+			MethodName: "SetNetworkInterfaceState",
+			Handler:    _AgentService_SetNetworkInterfaceState_Handler,
+		},
+		{
 			MethodName: "TestNetwork",
 			Handler:    _AgentService_TestNetwork_Handler,
 		},
@@ -3736,6 +4154,46 @@ var AgentService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateConfig",
 			Handler:    _AgentService_UpdateConfig_Handler,
+		},
+		{
+			MethodName: "GetLockdownMode",
+			Handler:    _AgentService_GetLockdownMode_Handler,
+		},
+		{
+			MethodName: "SetLockdownMode",
+			Handler:    _AgentService_SetLockdownMode_Handler,
+		},
+		{
+			MethodName: "SetRootPassword",
+			Handler:    _AgentService_SetRootPassword_Handler,
+		},
+		{
+			MethodName: "GetKeyboardLayout",
+			Handler:    _AgentService_GetKeyboardLayout_Handler,
+		},
+		{
+			MethodName: "SetKeyboardLayout",
+			Handler:    _AgentService_SetKeyboardLayout_Handler,
+		},
+		{
+			MethodName: "GetSystemLogs",
+			Handler:    _AgentService_GetSystemLogs_Handler,
+		},
+		{
+			MethodName: "GetSupportInfo",
+			Handler:    _AgentService_GetSupportInfo_Handler,
+		},
+		{
+			MethodName: "ResetSystemConfig",
+			Handler:    _AgentService_ResetSystemConfig_Handler,
+		},
+		{
+			MethodName: "ListExtensions",
+			Handler:    _AgentService_ListExtensions_Handler,
+		},
+		{
+			MethodName: "RemoveExtension",
+			Handler:    _AgentService_RemoveExtension_Handler,
 		},
 		{
 			MethodName: "ListSnapshots",

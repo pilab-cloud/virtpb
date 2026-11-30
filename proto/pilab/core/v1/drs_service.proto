@@ -97,8 +97,9 @@ message DrsRule {
   RuleType type = 4;
   bool enabled = 5;
   repeated string vm_ids = 6;
-  // resource_group_id scopes the rule to one resource group of the cluster.
-  // Empty means the rule applies to the whole cluster.
+  // Optional ResourceGroup this rule is scoped to. Empty means the rule
+  // applies cluster-wide; set it to confine the rule's VM placement
+  // candidates to hosts/VMs reachable within that resource group.
   string resource_group_id = 7;
 }
 
@@ -112,7 +113,7 @@ message RebalanceRecommendation {
   string reason = 7;               // "Source host CPU 88% exceeds 75% threshold"
   uint32 rating = 8;               // Priority 1 to 5 stars
   google.protobuf.Timestamp created_at = 9;
-  // resource_group_id is the ResourceGroup the moved VM belongs to, if any.
+  // ResourceGroup the moved VM belongs to, if any.
   string resource_group_id = 10;
 }
 
@@ -120,30 +121,13 @@ message GetDrsConfigRequest { string cluster_id = 1; }
 message GetDrsConfigResponse { DrsConfig config = 1; }
 message UpdateDrsConfigRequest { DrsConfig config = 1; }
 message UpdateDrsConfigResponse { DrsConfig config = 1; }
-message ListRulesRequest {
-  string cluster_id = 1;
-  // resource_group_id filters to one resource group; empty lists the cluster.
-  string resource_group_id = 2;
-}
+message ListRulesRequest { string cluster_id = 1; string resource_group_id = 2; }
 message ListRulesResponse { repeated DrsRule rules = 1; }
-message CreateRuleRequest {
-  string cluster_id = 1;
-  string name = 2;
-  DrsRule.RuleType type = 3;
-  repeated string vm_ids = 4;
-  // resource_group_id scopes the new rule to one resource group; empty means
-  // the whole cluster.
-  string resource_group_id = 5;
-}
+message CreateRuleRequest { string cluster_id = 1; string name = 2; DrsRule.RuleType type = 3; repeated string vm_ids = 4; string resource_group_id = 5; }
 message CreateRuleResponse { DrsRule rule = 1; }
 message DeleteRuleRequest { string rule_id = 1; }
 message DeleteRuleResponse {}
-message GetRebalanceRecommendationsRequest {
-  string cluster_id = 1;
-  // resource_group_id restricts recommendations to one resource group; empty
-  // covers the whole cluster.
-  string resource_group_id = 2;
-}
+message GetRebalanceRecommendationsRequest { string cluster_id = 1; string resource_group_id = 2; }
 message GetRebalanceRecommendationsResponse { repeated RebalanceRecommendation recommendations = 1; }
 message ApplyRecommendationRequest { string recommendation_id = 1; }
 message ApplyRecommendationResponse { string task_id = 1; }

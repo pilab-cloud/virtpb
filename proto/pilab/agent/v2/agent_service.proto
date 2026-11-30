@@ -225,6 +225,12 @@ service AgentService {
   rpc ConfigureNetworkInterface(ConfigureNetworkInterfaceRequest) returns (ConfigureNetworkInterfaceResponse) {
     option (pilab.common.v1.authz) = { kind: "Node", verb: "update", authn: AUTHN_USER, node_scoped: true };
   }
+  // SetNetworkInterfaceState brings a NIC administratively up or down
+  // (DCUI "Disable Management Network" takes it down, cutting all remote
+  // management access to this host over that NIC).
+  rpc SetNetworkInterfaceState(SetNetworkInterfaceStateRequest) returns (SetNetworkInterfaceStateResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "admin", authn: AUTHN_USER, node_scoped: true };
+  }
   rpc TestNetwork(TestNetworkRequest) returns (NetworkTestResult) {
     option (pilab.common.v1.authz) = { kind: "Node", verb: "get", authn: AUTHN_USER, node_scoped: true };
   }
@@ -271,6 +277,53 @@ service AgentService {
     option (pilab.common.v1.authz) = { kind: "Node", verb: "admin", authn: AUTHN_USER, node_scoped: true };
   }
   rpc UpdateConfig(UpdateConfigRequest) returns (UpdateConfigResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "admin", authn: AUTHN_USER, node_scoped: true };
+  }
+  // GetLockdownMode / SetLockdownMode mirror ESXi lockdown mode: when
+  // enabled, only the local DCUI-equivalent frontend (and the director) may
+  // administer the host; direct SSH/API access from other callers is
+  // refused by the agent until lockdown is disabled again from the console.
+  rpc GetLockdownMode(GetLockdownModeRequest) returns (LockdownModeStatus) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "get", authn: AUTHN_USER, node_scoped: true };
+  }
+  rpc SetLockdownMode(SetLockdownModeRequest) returns (SetLockdownModeResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "admin", authn: AUTHN_USER, node_scoped: true };
+  }
+  // SetRootPassword changes the local root/administrative account password
+  // (DCUI "Configure Password").
+  rpc SetRootPassword(SetRootPasswordRequest) returns (SetRootPasswordResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "admin", authn: AUTHN_USER, node_scoped: true };
+  }
+  // GetKeyboardLayout / SetKeyboardLayout cover the DCUI "Configure Keyboard
+  // Layout" console setting.
+  rpc GetKeyboardLayout(GetKeyboardLayoutRequest) returns (KeyboardLayoutStatus) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "get", authn: AUTHN_USER, node_scoped: true };
+  }
+  rpc SetKeyboardLayout(SetKeyboardLayoutRequest) returns (SetKeyboardLayoutResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "admin", authn: AUTHN_USER, node_scoped: true };
+  }
+  // GetSystemLogs returns a bounded tail of a host log source, for DCUI
+  // "View System Logs".
+  rpc GetSystemLogs(GetSystemLogsRequest) returns (SystemLogsResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "get", authn: AUTHN_USER, node_scoped: true };
+  }
+  // GetSupportInfo returns the short host identification/support string
+  // shown by DCUI "View Support Information".
+  rpc GetSupportInfo(GetSupportInfoRequest) returns (SupportInfo) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "get", authn: AUTHN_USER, node_scoped: true };
+  }
+  // ResetSystemConfig restores host-level configuration (network, firewall,
+  // lockdown, keyboard, DNS/NTP) to defaults, as DCUI "Reset System
+  // Configuration" does on ESXi. It never touches VM inventory or storage.
+  rpc ResetSystemConfig(ResetSystemConfigRequest) returns (ResetSystemConfigResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "admin", authn: AUTHN_USER, node_scoped: true };
+  }
+  // ListExtensions / RemoveExtension manage optional agent-side add-ons
+  // (DCUI "Remove Custom Extensions").
+  rpc ListExtensions(ListExtensionsRequest) returns (ExtensionList) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "get", authn: AUTHN_USER, node_scoped: true };
+  }
+  rpc RemoveExtension(RemoveExtensionRequest) returns (RemoveExtensionResponse) {
     option (pilab.common.v1.authz) = { kind: "Node", verb: "admin", authn: AUTHN_USER, node_scoped: true };
   }
   // Snapshot Management
@@ -1387,6 +1440,13 @@ message ConfigureNetworkInterfaceRequest {
 
 message ConfigureNetworkInterfaceResponse {}
 
+message SetNetworkInterfaceStateRequest {
+  string interface_name = 1;
+  bool enabled = 2;
+}
+
+message SetNetworkInterfaceStateResponse {}
+
 message TestNetworkRequest {}
 
 message NetworkTestResult {
@@ -1549,6 +1609,95 @@ message UpdateConfigResponse {
   bool success = 1;
   string message = 2;
 }
+
+message GetLockdownModeRequest {}
+
+message LockdownModeStatus {
+  bool enabled = 1;
+  // exception_users are local/admin accounts still permitted to connect
+  // remotely while lockdown is enabled.
+  repeated string exception_users = 2;
+}
+
+message SetLockdownModeRequest {
+  bool enabled = 1;
+  repeated string exception_users = 2;
+}
+
+message SetLockdownModeResponse {}
+
+message SetRootPasswordRequest {
+  string new_password = 1;
+}
+
+message SetRootPasswordResponse {}
+
+message GetKeyboardLayoutRequest {}
+
+message KeyboardLayoutStatus {
+  // layout is a console keymap name (e.g. "us", "de", "hu").
+  string layout = 1;
+  repeated string available_layouts = 2;
+}
+
+message SetKeyboardLayoutRequest {
+  string layout = 1;
+}
+
+message SetKeyboardLayoutResponse {}
+
+message GetSystemLogsRequest {
+  // source selects the log (e.g. "agent", "system", "kernel"); empty
+  // defaults to the system journal.
+  string source = 1;
+  // lines is the number of most recent lines to return; 0 means the
+  // server's default tail length.
+  int32 lines = 2;
+}
+
+message SystemLogsResponse {
+  string source = 1;
+  repeated string lines = 2;
+}
+
+message GetSupportInfoRequest {}
+
+message SupportInfo {
+  string hostname = 1;
+  string agent_version = 2;
+  string os_version = 3;
+  string serial_number = 4;
+  // support_string is the short identifier operators read over the phone to
+  // support, mirroring ESXi's DCUI support information screen.
+  string support_string = 5;
+}
+
+message ResetSystemConfigRequest {}
+
+message ResetSystemConfigResponse {
+  // reboot_required is true when the host must restart for the reset
+  // configuration to fully take effect.
+  bool reboot_required = 1;
+}
+
+message ListExtensionsRequest {}
+
+message Extension {
+  string id = 1;
+  string name = 2;
+  string version = 3;
+  string description = 4;
+}
+
+message ExtensionList {
+  repeated Extension extensions = 1;
+}
+
+message RemoveExtensionRequest {
+  string id = 1;
+}
+
+message RemoveExtensionResponse {}
 
 // Snapshot Management messages
 

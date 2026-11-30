@@ -596,8 +596,9 @@ type DrsRule struct {
 	Type      DrsRule_RuleType       `protobuf:"varint,4,opt,name=type,proto3,enum=pilab.cloud.core.v1.DrsRule_RuleType" json:"type,omitempty"`
 	Enabled   bool                   `protobuf:"varint,5,opt,name=enabled,proto3" json:"enabled,omitempty"`
 	VmIds     []string               `protobuf:"bytes,6,rep,name=vm_ids,json=vmIds,proto3" json:"vm_ids,omitempty"`
-	// resource_group_id scopes the rule to one resource group of the cluster.
-	// Empty means the rule applies to the whole cluster.
+	// Optional ResourceGroup this rule is scoped to. Empty means the rule
+	// applies cluster-wide; set it to confine the rule's VM placement
+	// candidates to hosts/VMs reachable within that resource group.
 	ResourceGroupId string `protobuf:"bytes,7,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
@@ -693,7 +694,7 @@ type RebalanceRecommendation struct {
 	Reason       string                 `protobuf:"bytes,7,opt,name=reason,proto3" json:"reason,omitempty"`  // "Source host CPU 88% exceeds 75% threshold"
 	Rating       uint32                 `protobuf:"varint,8,opt,name=rating,proto3" json:"rating,omitempty"` // Priority 1 to 5 stars
 	CreatedAt    *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	// resource_group_id is the ResourceGroup the moved VM belongs to, if any.
+	// ResourceGroup the moved VM belongs to, if any.
 	ResourceGroupId string `protobuf:"bytes,10,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
@@ -976,10 +977,9 @@ func (x *UpdateDrsConfigResponse) GetConfig() *DrsConfig {
 }
 
 type ListRulesRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	ClusterId string                 `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
-	// resource_group_id filters to one resource group; empty lists the cluster.
-	ResourceGroupId string `protobuf:"bytes,2,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	ClusterId       string                 `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	ResourceGroupId string                 `protobuf:"bytes,2,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -1073,14 +1073,12 @@ func (x *ListRulesResponse) GetRules() []*DrsRule {
 }
 
 type CreateRuleRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	ClusterId string                 `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
-	Name      string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Type      DrsRule_RuleType       `protobuf:"varint,3,opt,name=type,proto3,enum=pilab.cloud.core.v1.DrsRule_RuleType" json:"type,omitempty"`
-	VmIds     []string               `protobuf:"bytes,4,rep,name=vm_ids,json=vmIds,proto3" json:"vm_ids,omitempty"`
-	// resource_group_id scopes the new rule to one resource group; empty means
-	// the whole cluster.
-	ResourceGroupId string `protobuf:"bytes,5,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	ClusterId       string                 `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	Name            string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Type            DrsRule_RuleType       `protobuf:"varint,3,opt,name=type,proto3,enum=pilab.cloud.core.v1.DrsRule_RuleType" json:"type,omitempty"`
+	VmIds           []string               `protobuf:"bytes,4,rep,name=vm_ids,json=vmIds,proto3" json:"vm_ids,omitempty"`
+	ResourceGroupId string                 `protobuf:"bytes,5,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -1275,11 +1273,9 @@ func (*DeleteRuleResponse) Descriptor() ([]byte, []int) {
 }
 
 type GetRebalanceRecommendationsRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	ClusterId string                 `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
-	// resource_group_id restricts recommendations to one resource group; empty
-	// covers the whole cluster.
-	ResourceGroupId string `protobuf:"bytes,2,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	ClusterId       string                 `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	ResourceGroupId string                 `protobuf:"bytes,2,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }

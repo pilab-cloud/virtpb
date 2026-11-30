@@ -223,6 +223,9 @@ const (
 	// AgentServiceConfigureNetworkInterfaceProcedure is the fully-qualified name of the AgentService's
 	// ConfigureNetworkInterface RPC.
 	AgentServiceConfigureNetworkInterfaceProcedure = "/pilab.agent.v2.AgentService/ConfigureNetworkInterface"
+	// AgentServiceSetNetworkInterfaceStateProcedure is the fully-qualified name of the AgentService's
+	// SetNetworkInterfaceState RPC.
+	AgentServiceSetNetworkInterfaceStateProcedure = "/pilab.agent.v2.AgentService/SetNetworkInterfaceState"
 	// AgentServiceTestNetworkProcedure is the fully-qualified name of the AgentService's TestNetwork
 	// RPC.
 	AgentServiceTestNetworkProcedure = "/pilab.agent.v2.AgentService/TestNetwork"
@@ -269,6 +272,36 @@ const (
 	// AgentServiceUpdateConfigProcedure is the fully-qualified name of the AgentService's UpdateConfig
 	// RPC.
 	AgentServiceUpdateConfigProcedure = "/pilab.agent.v2.AgentService/UpdateConfig"
+	// AgentServiceGetLockdownModeProcedure is the fully-qualified name of the AgentService's
+	// GetLockdownMode RPC.
+	AgentServiceGetLockdownModeProcedure = "/pilab.agent.v2.AgentService/GetLockdownMode"
+	// AgentServiceSetLockdownModeProcedure is the fully-qualified name of the AgentService's
+	// SetLockdownMode RPC.
+	AgentServiceSetLockdownModeProcedure = "/pilab.agent.v2.AgentService/SetLockdownMode"
+	// AgentServiceSetRootPasswordProcedure is the fully-qualified name of the AgentService's
+	// SetRootPassword RPC.
+	AgentServiceSetRootPasswordProcedure = "/pilab.agent.v2.AgentService/SetRootPassword"
+	// AgentServiceGetKeyboardLayoutProcedure is the fully-qualified name of the AgentService's
+	// GetKeyboardLayout RPC.
+	AgentServiceGetKeyboardLayoutProcedure = "/pilab.agent.v2.AgentService/GetKeyboardLayout"
+	// AgentServiceSetKeyboardLayoutProcedure is the fully-qualified name of the AgentService's
+	// SetKeyboardLayout RPC.
+	AgentServiceSetKeyboardLayoutProcedure = "/pilab.agent.v2.AgentService/SetKeyboardLayout"
+	// AgentServiceGetSystemLogsProcedure is the fully-qualified name of the AgentService's
+	// GetSystemLogs RPC.
+	AgentServiceGetSystemLogsProcedure = "/pilab.agent.v2.AgentService/GetSystemLogs"
+	// AgentServiceGetSupportInfoProcedure is the fully-qualified name of the AgentService's
+	// GetSupportInfo RPC.
+	AgentServiceGetSupportInfoProcedure = "/pilab.agent.v2.AgentService/GetSupportInfo"
+	// AgentServiceResetSystemConfigProcedure is the fully-qualified name of the AgentService's
+	// ResetSystemConfig RPC.
+	AgentServiceResetSystemConfigProcedure = "/pilab.agent.v2.AgentService/ResetSystemConfig"
+	// AgentServiceListExtensionsProcedure is the fully-qualified name of the AgentService's
+	// ListExtensions RPC.
+	AgentServiceListExtensionsProcedure = "/pilab.agent.v2.AgentService/ListExtensions"
+	// AgentServiceRemoveExtensionProcedure is the fully-qualified name of the AgentService's
+	// RemoveExtension RPC.
+	AgentServiceRemoveExtensionProcedure = "/pilab.agent.v2.AgentService/RemoveExtension"
 	// AgentServiceListSnapshotsProcedure is the fully-qualified name of the AgentService's
 	// ListSnapshots RPC.
 	AgentServiceListSnapshotsProcedure = "/pilab.agent.v2.AgentService/ListSnapshots"
@@ -383,6 +416,10 @@ type AgentServiceClient interface {
 	RestartService(context.Context, *connect.Request[v2.RestartServiceRequest]) (*connect.Response[v2.RestartServiceResponse], error)
 	GetNetworkConfig(context.Context, *connect.Request[v2.GetNetworkConfigRequest]) (*connect.Response[v2.NetworkConfig], error)
 	ConfigureNetworkInterface(context.Context, *connect.Request[v2.ConfigureNetworkInterfaceRequest]) (*connect.Response[v2.ConfigureNetworkInterfaceResponse], error)
+	// SetNetworkInterfaceState brings a NIC administratively up or down
+	// (DCUI "Disable Management Network" takes it down, cutting all remote
+	// management access to this host over that NIC).
+	SetNetworkInterfaceState(context.Context, *connect.Request[v2.SetNetworkInterfaceStateRequest]) (*connect.Response[v2.SetNetworkInterfaceStateResponse], error)
 	TestNetwork(context.Context, *connect.Request[v2.TestNetworkRequest]) (*connect.Response[v2.NetworkTestResult], error)
 	GetStorageConfig(context.Context, *connect.Request[v2.GetStorageConfigRequest]) (*connect.Response[v2.StorageConfig], error)
 	MountNFS(context.Context, *connect.Request[v2.MountNFSRequest]) (*connect.Response[v2.MountNFSResponse], error)
@@ -399,6 +436,33 @@ type AgentServiceClient interface {
 	AdoptToCloud(context.Context, *connect.Request[v2.AdoptToCloudRequest]) (*connect.Response[v2.AdoptToCloudResponse], error)
 	DisconnectFromCloud(context.Context, *connect.Request[v2.DisconnectFromCloudRequest]) (*connect.Response[v2.DisconnectFromCloudResponse], error)
 	UpdateConfig(context.Context, *connect.Request[v2.UpdateConfigRequest]) (*connect.Response[v2.UpdateConfigResponse], error)
+	// GetLockdownMode / SetLockdownMode mirror ESXi lockdown mode: when
+	// enabled, only the local DCUI-equivalent frontend (and the director) may
+	// administer the host; direct SSH/API access from other callers is
+	// refused by the agent until lockdown is disabled again from the console.
+	GetLockdownMode(context.Context, *connect.Request[v2.GetLockdownModeRequest]) (*connect.Response[v2.LockdownModeStatus], error)
+	SetLockdownMode(context.Context, *connect.Request[v2.SetLockdownModeRequest]) (*connect.Response[v2.SetLockdownModeResponse], error)
+	// SetRootPassword changes the local root/administrative account password
+	// (DCUI "Configure Password").
+	SetRootPassword(context.Context, *connect.Request[v2.SetRootPasswordRequest]) (*connect.Response[v2.SetRootPasswordResponse], error)
+	// GetKeyboardLayout / SetKeyboardLayout cover the DCUI "Configure Keyboard
+	// Layout" console setting.
+	GetKeyboardLayout(context.Context, *connect.Request[v2.GetKeyboardLayoutRequest]) (*connect.Response[v2.KeyboardLayoutStatus], error)
+	SetKeyboardLayout(context.Context, *connect.Request[v2.SetKeyboardLayoutRequest]) (*connect.Response[v2.SetKeyboardLayoutResponse], error)
+	// GetSystemLogs returns a bounded tail of a host log source, for DCUI
+	// "View System Logs".
+	GetSystemLogs(context.Context, *connect.Request[v2.GetSystemLogsRequest]) (*connect.Response[v2.SystemLogsResponse], error)
+	// GetSupportInfo returns the short host identification/support string
+	// shown by DCUI "View Support Information".
+	GetSupportInfo(context.Context, *connect.Request[v2.GetSupportInfoRequest]) (*connect.Response[v2.SupportInfo], error)
+	// ResetSystemConfig restores host-level configuration (network, firewall,
+	// lockdown, keyboard, DNS/NTP) to defaults, as DCUI "Reset System
+	// Configuration" does on ESXi. It never touches VM inventory or storage.
+	ResetSystemConfig(context.Context, *connect.Request[v2.ResetSystemConfigRequest]) (*connect.Response[v2.ResetSystemConfigResponse], error)
+	// ListExtensions / RemoveExtension manage optional agent-side add-ons
+	// (DCUI "Remove Custom Extensions").
+	ListExtensions(context.Context, *connect.Request[v2.ListExtensionsRequest]) (*connect.Response[v2.ExtensionList], error)
+	RemoveExtension(context.Context, *connect.Request[v2.RemoveExtensionRequest]) (*connect.Response[v2.RemoveExtensionResponse], error)
 	// Snapshot Management
 	ListSnapshots(context.Context, *connect.Request[v2.ListSnapshotsRequest]) (*connect.Response[v2.ListSnapshotsResponse], error)
 	ConsolidateSnapshot(context.Context, *connect.Request[v2.ConsolidateSnapshotRequest]) (*connect.Response[v2.ConsolidateSnapshotResponse], error)
@@ -845,6 +909,12 @@ func NewAgentServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			connect.WithSchema(agentServiceMethods.ByName("ConfigureNetworkInterface")),
 			connect.WithClientOptions(opts...),
 		),
+		setNetworkInterfaceState: connect.NewClient[v2.SetNetworkInterfaceStateRequest, v2.SetNetworkInterfaceStateResponse](
+			httpClient,
+			baseURL+AgentServiceSetNetworkInterfaceStateProcedure,
+			connect.WithSchema(agentServiceMethods.ByName("SetNetworkInterfaceState")),
+			connect.WithClientOptions(opts...),
+		),
 		testNetwork: connect.NewClient[v2.TestNetworkRequest, v2.NetworkTestResult](
 			httpClient,
 			baseURL+AgentServiceTestNetworkProcedure,
@@ -939,6 +1009,66 @@ func NewAgentServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			httpClient,
 			baseURL+AgentServiceUpdateConfigProcedure,
 			connect.WithSchema(agentServiceMethods.ByName("UpdateConfig")),
+			connect.WithClientOptions(opts...),
+		),
+		getLockdownMode: connect.NewClient[v2.GetLockdownModeRequest, v2.LockdownModeStatus](
+			httpClient,
+			baseURL+AgentServiceGetLockdownModeProcedure,
+			connect.WithSchema(agentServiceMethods.ByName("GetLockdownMode")),
+			connect.WithClientOptions(opts...),
+		),
+		setLockdownMode: connect.NewClient[v2.SetLockdownModeRequest, v2.SetLockdownModeResponse](
+			httpClient,
+			baseURL+AgentServiceSetLockdownModeProcedure,
+			connect.WithSchema(agentServiceMethods.ByName("SetLockdownMode")),
+			connect.WithClientOptions(opts...),
+		),
+		setRootPassword: connect.NewClient[v2.SetRootPasswordRequest, v2.SetRootPasswordResponse](
+			httpClient,
+			baseURL+AgentServiceSetRootPasswordProcedure,
+			connect.WithSchema(agentServiceMethods.ByName("SetRootPassword")),
+			connect.WithClientOptions(opts...),
+		),
+		getKeyboardLayout: connect.NewClient[v2.GetKeyboardLayoutRequest, v2.KeyboardLayoutStatus](
+			httpClient,
+			baseURL+AgentServiceGetKeyboardLayoutProcedure,
+			connect.WithSchema(agentServiceMethods.ByName("GetKeyboardLayout")),
+			connect.WithClientOptions(opts...),
+		),
+		setKeyboardLayout: connect.NewClient[v2.SetKeyboardLayoutRequest, v2.SetKeyboardLayoutResponse](
+			httpClient,
+			baseURL+AgentServiceSetKeyboardLayoutProcedure,
+			connect.WithSchema(agentServiceMethods.ByName("SetKeyboardLayout")),
+			connect.WithClientOptions(opts...),
+		),
+		getSystemLogs: connect.NewClient[v2.GetSystemLogsRequest, v2.SystemLogsResponse](
+			httpClient,
+			baseURL+AgentServiceGetSystemLogsProcedure,
+			connect.WithSchema(agentServiceMethods.ByName("GetSystemLogs")),
+			connect.WithClientOptions(opts...),
+		),
+		getSupportInfo: connect.NewClient[v2.GetSupportInfoRequest, v2.SupportInfo](
+			httpClient,
+			baseURL+AgentServiceGetSupportInfoProcedure,
+			connect.WithSchema(agentServiceMethods.ByName("GetSupportInfo")),
+			connect.WithClientOptions(opts...),
+		),
+		resetSystemConfig: connect.NewClient[v2.ResetSystemConfigRequest, v2.ResetSystemConfigResponse](
+			httpClient,
+			baseURL+AgentServiceResetSystemConfigProcedure,
+			connect.WithSchema(agentServiceMethods.ByName("ResetSystemConfig")),
+			connect.WithClientOptions(opts...),
+		),
+		listExtensions: connect.NewClient[v2.ListExtensionsRequest, v2.ExtensionList](
+			httpClient,
+			baseURL+AgentServiceListExtensionsProcedure,
+			connect.WithSchema(agentServiceMethods.ByName("ListExtensions")),
+			connect.WithClientOptions(opts...),
+		),
+		removeExtension: connect.NewClient[v2.RemoveExtensionRequest, v2.RemoveExtensionResponse](
+			httpClient,
+			baseURL+AgentServiceRemoveExtensionProcedure,
+			connect.WithSchema(agentServiceMethods.ByName("RemoveExtension")),
 			connect.WithClientOptions(opts...),
 		),
 		listSnapshots: connect.NewClient[v2.ListSnapshotsRequest, v2.ListSnapshotsResponse](
@@ -1098,6 +1228,7 @@ type agentServiceClient struct {
 	restartService             *connect.Client[v2.RestartServiceRequest, v2.RestartServiceResponse]
 	getNetworkConfig           *connect.Client[v2.GetNetworkConfigRequest, v2.NetworkConfig]
 	configureNetworkInterface  *connect.Client[v2.ConfigureNetworkInterfaceRequest, v2.ConfigureNetworkInterfaceResponse]
+	setNetworkInterfaceState   *connect.Client[v2.SetNetworkInterfaceStateRequest, v2.SetNetworkInterfaceStateResponse]
 	testNetwork                *connect.Client[v2.TestNetworkRequest, v2.NetworkTestResult]
 	getStorageConfig           *connect.Client[v2.GetStorageConfigRequest, v2.StorageConfig]
 	mountNFS                   *connect.Client[v2.MountNFSRequest, v2.MountNFSResponse]
@@ -1114,6 +1245,16 @@ type agentServiceClient struct {
 	adoptToCloud               *connect.Client[v2.AdoptToCloudRequest, v2.AdoptToCloudResponse]
 	disconnectFromCloud        *connect.Client[v2.DisconnectFromCloudRequest, v2.DisconnectFromCloudResponse]
 	updateConfig               *connect.Client[v2.UpdateConfigRequest, v2.UpdateConfigResponse]
+	getLockdownMode            *connect.Client[v2.GetLockdownModeRequest, v2.LockdownModeStatus]
+	setLockdownMode            *connect.Client[v2.SetLockdownModeRequest, v2.SetLockdownModeResponse]
+	setRootPassword            *connect.Client[v2.SetRootPasswordRequest, v2.SetRootPasswordResponse]
+	getKeyboardLayout          *connect.Client[v2.GetKeyboardLayoutRequest, v2.KeyboardLayoutStatus]
+	setKeyboardLayout          *connect.Client[v2.SetKeyboardLayoutRequest, v2.SetKeyboardLayoutResponse]
+	getSystemLogs              *connect.Client[v2.GetSystemLogsRequest, v2.SystemLogsResponse]
+	getSupportInfo             *connect.Client[v2.GetSupportInfoRequest, v2.SupportInfo]
+	resetSystemConfig          *connect.Client[v2.ResetSystemConfigRequest, v2.ResetSystemConfigResponse]
+	listExtensions             *connect.Client[v2.ListExtensionsRequest, v2.ExtensionList]
+	removeExtension            *connect.Client[v2.RemoveExtensionRequest, v2.RemoveExtensionResponse]
 	listSnapshots              *connect.Client[v2.ListSnapshotsRequest, v2.ListSnapshotsResponse]
 	consolidateSnapshot        *connect.Client[v2.ConsolidateSnapshotRequest, v2.ConsolidateSnapshotResponse]
 	cloneSnapshot              *connect.Client[v2.CloneSnapshotRequest, v2.CloneSnapshotResponse]
@@ -1470,6 +1611,11 @@ func (c *agentServiceClient) ConfigureNetworkInterface(ctx context.Context, req 
 	return c.configureNetworkInterface.CallUnary(ctx, req)
 }
 
+// SetNetworkInterfaceState calls pilab.agent.v2.AgentService.SetNetworkInterfaceState.
+func (c *agentServiceClient) SetNetworkInterfaceState(ctx context.Context, req *connect.Request[v2.SetNetworkInterfaceStateRequest]) (*connect.Response[v2.SetNetworkInterfaceStateResponse], error) {
+	return c.setNetworkInterfaceState.CallUnary(ctx, req)
+}
+
 // TestNetwork calls pilab.agent.v2.AgentService.TestNetwork.
 func (c *agentServiceClient) TestNetwork(ctx context.Context, req *connect.Request[v2.TestNetworkRequest]) (*connect.Response[v2.NetworkTestResult], error) {
 	return c.testNetwork.CallUnary(ctx, req)
@@ -1548,6 +1694,56 @@ func (c *agentServiceClient) DisconnectFromCloud(ctx context.Context, req *conne
 // UpdateConfig calls pilab.agent.v2.AgentService.UpdateConfig.
 func (c *agentServiceClient) UpdateConfig(ctx context.Context, req *connect.Request[v2.UpdateConfigRequest]) (*connect.Response[v2.UpdateConfigResponse], error) {
 	return c.updateConfig.CallUnary(ctx, req)
+}
+
+// GetLockdownMode calls pilab.agent.v2.AgentService.GetLockdownMode.
+func (c *agentServiceClient) GetLockdownMode(ctx context.Context, req *connect.Request[v2.GetLockdownModeRequest]) (*connect.Response[v2.LockdownModeStatus], error) {
+	return c.getLockdownMode.CallUnary(ctx, req)
+}
+
+// SetLockdownMode calls pilab.agent.v2.AgentService.SetLockdownMode.
+func (c *agentServiceClient) SetLockdownMode(ctx context.Context, req *connect.Request[v2.SetLockdownModeRequest]) (*connect.Response[v2.SetLockdownModeResponse], error) {
+	return c.setLockdownMode.CallUnary(ctx, req)
+}
+
+// SetRootPassword calls pilab.agent.v2.AgentService.SetRootPassword.
+func (c *agentServiceClient) SetRootPassword(ctx context.Context, req *connect.Request[v2.SetRootPasswordRequest]) (*connect.Response[v2.SetRootPasswordResponse], error) {
+	return c.setRootPassword.CallUnary(ctx, req)
+}
+
+// GetKeyboardLayout calls pilab.agent.v2.AgentService.GetKeyboardLayout.
+func (c *agentServiceClient) GetKeyboardLayout(ctx context.Context, req *connect.Request[v2.GetKeyboardLayoutRequest]) (*connect.Response[v2.KeyboardLayoutStatus], error) {
+	return c.getKeyboardLayout.CallUnary(ctx, req)
+}
+
+// SetKeyboardLayout calls pilab.agent.v2.AgentService.SetKeyboardLayout.
+func (c *agentServiceClient) SetKeyboardLayout(ctx context.Context, req *connect.Request[v2.SetKeyboardLayoutRequest]) (*connect.Response[v2.SetKeyboardLayoutResponse], error) {
+	return c.setKeyboardLayout.CallUnary(ctx, req)
+}
+
+// GetSystemLogs calls pilab.agent.v2.AgentService.GetSystemLogs.
+func (c *agentServiceClient) GetSystemLogs(ctx context.Context, req *connect.Request[v2.GetSystemLogsRequest]) (*connect.Response[v2.SystemLogsResponse], error) {
+	return c.getSystemLogs.CallUnary(ctx, req)
+}
+
+// GetSupportInfo calls pilab.agent.v2.AgentService.GetSupportInfo.
+func (c *agentServiceClient) GetSupportInfo(ctx context.Context, req *connect.Request[v2.GetSupportInfoRequest]) (*connect.Response[v2.SupportInfo], error) {
+	return c.getSupportInfo.CallUnary(ctx, req)
+}
+
+// ResetSystemConfig calls pilab.agent.v2.AgentService.ResetSystemConfig.
+func (c *agentServiceClient) ResetSystemConfig(ctx context.Context, req *connect.Request[v2.ResetSystemConfigRequest]) (*connect.Response[v2.ResetSystemConfigResponse], error) {
+	return c.resetSystemConfig.CallUnary(ctx, req)
+}
+
+// ListExtensions calls pilab.agent.v2.AgentService.ListExtensions.
+func (c *agentServiceClient) ListExtensions(ctx context.Context, req *connect.Request[v2.ListExtensionsRequest]) (*connect.Response[v2.ExtensionList], error) {
+	return c.listExtensions.CallUnary(ctx, req)
+}
+
+// RemoveExtension calls pilab.agent.v2.AgentService.RemoveExtension.
+func (c *agentServiceClient) RemoveExtension(ctx context.Context, req *connect.Request[v2.RemoveExtensionRequest]) (*connect.Response[v2.RemoveExtensionResponse], error) {
+	return c.removeExtension.CallUnary(ctx, req)
 }
 
 // ListSnapshots calls pilab.agent.v2.AgentService.ListSnapshots.
@@ -1691,6 +1887,10 @@ type AgentServiceHandler interface {
 	RestartService(context.Context, *connect.Request[v2.RestartServiceRequest]) (*connect.Response[v2.RestartServiceResponse], error)
 	GetNetworkConfig(context.Context, *connect.Request[v2.GetNetworkConfigRequest]) (*connect.Response[v2.NetworkConfig], error)
 	ConfigureNetworkInterface(context.Context, *connect.Request[v2.ConfigureNetworkInterfaceRequest]) (*connect.Response[v2.ConfigureNetworkInterfaceResponse], error)
+	// SetNetworkInterfaceState brings a NIC administratively up or down
+	// (DCUI "Disable Management Network" takes it down, cutting all remote
+	// management access to this host over that NIC).
+	SetNetworkInterfaceState(context.Context, *connect.Request[v2.SetNetworkInterfaceStateRequest]) (*connect.Response[v2.SetNetworkInterfaceStateResponse], error)
 	TestNetwork(context.Context, *connect.Request[v2.TestNetworkRequest]) (*connect.Response[v2.NetworkTestResult], error)
 	GetStorageConfig(context.Context, *connect.Request[v2.GetStorageConfigRequest]) (*connect.Response[v2.StorageConfig], error)
 	MountNFS(context.Context, *connect.Request[v2.MountNFSRequest]) (*connect.Response[v2.MountNFSResponse], error)
@@ -1707,6 +1907,33 @@ type AgentServiceHandler interface {
 	AdoptToCloud(context.Context, *connect.Request[v2.AdoptToCloudRequest]) (*connect.Response[v2.AdoptToCloudResponse], error)
 	DisconnectFromCloud(context.Context, *connect.Request[v2.DisconnectFromCloudRequest]) (*connect.Response[v2.DisconnectFromCloudResponse], error)
 	UpdateConfig(context.Context, *connect.Request[v2.UpdateConfigRequest]) (*connect.Response[v2.UpdateConfigResponse], error)
+	// GetLockdownMode / SetLockdownMode mirror ESXi lockdown mode: when
+	// enabled, only the local DCUI-equivalent frontend (and the director) may
+	// administer the host; direct SSH/API access from other callers is
+	// refused by the agent until lockdown is disabled again from the console.
+	GetLockdownMode(context.Context, *connect.Request[v2.GetLockdownModeRequest]) (*connect.Response[v2.LockdownModeStatus], error)
+	SetLockdownMode(context.Context, *connect.Request[v2.SetLockdownModeRequest]) (*connect.Response[v2.SetLockdownModeResponse], error)
+	// SetRootPassword changes the local root/administrative account password
+	// (DCUI "Configure Password").
+	SetRootPassword(context.Context, *connect.Request[v2.SetRootPasswordRequest]) (*connect.Response[v2.SetRootPasswordResponse], error)
+	// GetKeyboardLayout / SetKeyboardLayout cover the DCUI "Configure Keyboard
+	// Layout" console setting.
+	GetKeyboardLayout(context.Context, *connect.Request[v2.GetKeyboardLayoutRequest]) (*connect.Response[v2.KeyboardLayoutStatus], error)
+	SetKeyboardLayout(context.Context, *connect.Request[v2.SetKeyboardLayoutRequest]) (*connect.Response[v2.SetKeyboardLayoutResponse], error)
+	// GetSystemLogs returns a bounded tail of a host log source, for DCUI
+	// "View System Logs".
+	GetSystemLogs(context.Context, *connect.Request[v2.GetSystemLogsRequest]) (*connect.Response[v2.SystemLogsResponse], error)
+	// GetSupportInfo returns the short host identification/support string
+	// shown by DCUI "View Support Information".
+	GetSupportInfo(context.Context, *connect.Request[v2.GetSupportInfoRequest]) (*connect.Response[v2.SupportInfo], error)
+	// ResetSystemConfig restores host-level configuration (network, firewall,
+	// lockdown, keyboard, DNS/NTP) to defaults, as DCUI "Reset System
+	// Configuration" does on ESXi. It never touches VM inventory or storage.
+	ResetSystemConfig(context.Context, *connect.Request[v2.ResetSystemConfigRequest]) (*connect.Response[v2.ResetSystemConfigResponse], error)
+	// ListExtensions / RemoveExtension manage optional agent-side add-ons
+	// (DCUI "Remove Custom Extensions").
+	ListExtensions(context.Context, *connect.Request[v2.ListExtensionsRequest]) (*connect.Response[v2.ExtensionList], error)
+	RemoveExtension(context.Context, *connect.Request[v2.RemoveExtensionRequest]) (*connect.Response[v2.RemoveExtensionResponse], error)
 	// Snapshot Management
 	ListSnapshots(context.Context, *connect.Request[v2.ListSnapshotsRequest]) (*connect.Response[v2.ListSnapshotsResponse], error)
 	ConsolidateSnapshot(context.Context, *connect.Request[v2.ConsolidateSnapshotRequest]) (*connect.Response[v2.ConsolidateSnapshotResponse], error)
@@ -2149,6 +2376,12 @@ func NewAgentServiceHandler(svc AgentServiceHandler, opts ...connect.HandlerOpti
 		connect.WithSchema(agentServiceMethods.ByName("ConfigureNetworkInterface")),
 		connect.WithHandlerOptions(opts...),
 	)
+	agentServiceSetNetworkInterfaceStateHandler := connect.NewUnaryHandler(
+		AgentServiceSetNetworkInterfaceStateProcedure,
+		svc.SetNetworkInterfaceState,
+		connect.WithSchema(agentServiceMethods.ByName("SetNetworkInterfaceState")),
+		connect.WithHandlerOptions(opts...),
+	)
 	agentServiceTestNetworkHandler := connect.NewUnaryHandler(
 		AgentServiceTestNetworkProcedure,
 		svc.TestNetwork,
@@ -2243,6 +2476,66 @@ func NewAgentServiceHandler(svc AgentServiceHandler, opts ...connect.HandlerOpti
 		AgentServiceUpdateConfigProcedure,
 		svc.UpdateConfig,
 		connect.WithSchema(agentServiceMethods.ByName("UpdateConfig")),
+		connect.WithHandlerOptions(opts...),
+	)
+	agentServiceGetLockdownModeHandler := connect.NewUnaryHandler(
+		AgentServiceGetLockdownModeProcedure,
+		svc.GetLockdownMode,
+		connect.WithSchema(agentServiceMethods.ByName("GetLockdownMode")),
+		connect.WithHandlerOptions(opts...),
+	)
+	agentServiceSetLockdownModeHandler := connect.NewUnaryHandler(
+		AgentServiceSetLockdownModeProcedure,
+		svc.SetLockdownMode,
+		connect.WithSchema(agentServiceMethods.ByName("SetLockdownMode")),
+		connect.WithHandlerOptions(opts...),
+	)
+	agentServiceSetRootPasswordHandler := connect.NewUnaryHandler(
+		AgentServiceSetRootPasswordProcedure,
+		svc.SetRootPassword,
+		connect.WithSchema(agentServiceMethods.ByName("SetRootPassword")),
+		connect.WithHandlerOptions(opts...),
+	)
+	agentServiceGetKeyboardLayoutHandler := connect.NewUnaryHandler(
+		AgentServiceGetKeyboardLayoutProcedure,
+		svc.GetKeyboardLayout,
+		connect.WithSchema(agentServiceMethods.ByName("GetKeyboardLayout")),
+		connect.WithHandlerOptions(opts...),
+	)
+	agentServiceSetKeyboardLayoutHandler := connect.NewUnaryHandler(
+		AgentServiceSetKeyboardLayoutProcedure,
+		svc.SetKeyboardLayout,
+		connect.WithSchema(agentServiceMethods.ByName("SetKeyboardLayout")),
+		connect.WithHandlerOptions(opts...),
+	)
+	agentServiceGetSystemLogsHandler := connect.NewUnaryHandler(
+		AgentServiceGetSystemLogsProcedure,
+		svc.GetSystemLogs,
+		connect.WithSchema(agentServiceMethods.ByName("GetSystemLogs")),
+		connect.WithHandlerOptions(opts...),
+	)
+	agentServiceGetSupportInfoHandler := connect.NewUnaryHandler(
+		AgentServiceGetSupportInfoProcedure,
+		svc.GetSupportInfo,
+		connect.WithSchema(agentServiceMethods.ByName("GetSupportInfo")),
+		connect.WithHandlerOptions(opts...),
+	)
+	agentServiceResetSystemConfigHandler := connect.NewUnaryHandler(
+		AgentServiceResetSystemConfigProcedure,
+		svc.ResetSystemConfig,
+		connect.WithSchema(agentServiceMethods.ByName("ResetSystemConfig")),
+		connect.WithHandlerOptions(opts...),
+	)
+	agentServiceListExtensionsHandler := connect.NewUnaryHandler(
+		AgentServiceListExtensionsProcedure,
+		svc.ListExtensions,
+		connect.WithSchema(agentServiceMethods.ByName("ListExtensions")),
+		connect.WithHandlerOptions(opts...),
+	)
+	agentServiceRemoveExtensionHandler := connect.NewUnaryHandler(
+		AgentServiceRemoveExtensionProcedure,
+		svc.RemoveExtension,
+		connect.WithSchema(agentServiceMethods.ByName("RemoveExtension")),
 		connect.WithHandlerOptions(opts...),
 	)
 	agentServiceListSnapshotsHandler := connect.NewUnaryHandler(
@@ -2467,6 +2760,8 @@ func NewAgentServiceHandler(svc AgentServiceHandler, opts ...connect.HandlerOpti
 			agentServiceGetNetworkConfigHandler.ServeHTTP(w, r)
 		case AgentServiceConfigureNetworkInterfaceProcedure:
 			agentServiceConfigureNetworkInterfaceHandler.ServeHTTP(w, r)
+		case AgentServiceSetNetworkInterfaceStateProcedure:
+			agentServiceSetNetworkInterfaceStateHandler.ServeHTTP(w, r)
 		case AgentServiceTestNetworkProcedure:
 			agentServiceTestNetworkHandler.ServeHTTP(w, r)
 		case AgentServiceGetStorageConfigProcedure:
@@ -2499,6 +2794,26 @@ func NewAgentServiceHandler(svc AgentServiceHandler, opts ...connect.HandlerOpti
 			agentServiceDisconnectFromCloudHandler.ServeHTTP(w, r)
 		case AgentServiceUpdateConfigProcedure:
 			agentServiceUpdateConfigHandler.ServeHTTP(w, r)
+		case AgentServiceGetLockdownModeProcedure:
+			agentServiceGetLockdownModeHandler.ServeHTTP(w, r)
+		case AgentServiceSetLockdownModeProcedure:
+			agentServiceSetLockdownModeHandler.ServeHTTP(w, r)
+		case AgentServiceSetRootPasswordProcedure:
+			agentServiceSetRootPasswordHandler.ServeHTTP(w, r)
+		case AgentServiceGetKeyboardLayoutProcedure:
+			agentServiceGetKeyboardLayoutHandler.ServeHTTP(w, r)
+		case AgentServiceSetKeyboardLayoutProcedure:
+			agentServiceSetKeyboardLayoutHandler.ServeHTTP(w, r)
+		case AgentServiceGetSystemLogsProcedure:
+			agentServiceGetSystemLogsHandler.ServeHTTP(w, r)
+		case AgentServiceGetSupportInfoProcedure:
+			agentServiceGetSupportInfoHandler.ServeHTTP(w, r)
+		case AgentServiceResetSystemConfigProcedure:
+			agentServiceResetSystemConfigHandler.ServeHTTP(w, r)
+		case AgentServiceListExtensionsProcedure:
+			agentServiceListExtensionsHandler.ServeHTTP(w, r)
+		case AgentServiceRemoveExtensionProcedure:
+			agentServiceRemoveExtensionHandler.ServeHTTP(w, r)
 		case AgentServiceListSnapshotsProcedure:
 			agentServiceListSnapshotsHandler.ServeHTTP(w, r)
 		case AgentServiceConsolidateSnapshotProcedure:
@@ -2808,6 +3123,10 @@ func (UnimplementedAgentServiceHandler) ConfigureNetworkInterface(context.Contex
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.agent.v2.AgentService.ConfigureNetworkInterface is not implemented"))
 }
 
+func (UnimplementedAgentServiceHandler) SetNetworkInterfaceState(context.Context, *connect.Request[v2.SetNetworkInterfaceStateRequest]) (*connect.Response[v2.SetNetworkInterfaceStateResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.agent.v2.AgentService.SetNetworkInterfaceState is not implemented"))
+}
+
 func (UnimplementedAgentServiceHandler) TestNetwork(context.Context, *connect.Request[v2.TestNetworkRequest]) (*connect.Response[v2.NetworkTestResult], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.agent.v2.AgentService.TestNetwork is not implemented"))
 }
@@ -2870,6 +3189,46 @@ func (UnimplementedAgentServiceHandler) DisconnectFromCloud(context.Context, *co
 
 func (UnimplementedAgentServiceHandler) UpdateConfig(context.Context, *connect.Request[v2.UpdateConfigRequest]) (*connect.Response[v2.UpdateConfigResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.agent.v2.AgentService.UpdateConfig is not implemented"))
+}
+
+func (UnimplementedAgentServiceHandler) GetLockdownMode(context.Context, *connect.Request[v2.GetLockdownModeRequest]) (*connect.Response[v2.LockdownModeStatus], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.agent.v2.AgentService.GetLockdownMode is not implemented"))
+}
+
+func (UnimplementedAgentServiceHandler) SetLockdownMode(context.Context, *connect.Request[v2.SetLockdownModeRequest]) (*connect.Response[v2.SetLockdownModeResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.agent.v2.AgentService.SetLockdownMode is not implemented"))
+}
+
+func (UnimplementedAgentServiceHandler) SetRootPassword(context.Context, *connect.Request[v2.SetRootPasswordRequest]) (*connect.Response[v2.SetRootPasswordResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.agent.v2.AgentService.SetRootPassword is not implemented"))
+}
+
+func (UnimplementedAgentServiceHandler) GetKeyboardLayout(context.Context, *connect.Request[v2.GetKeyboardLayoutRequest]) (*connect.Response[v2.KeyboardLayoutStatus], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.agent.v2.AgentService.GetKeyboardLayout is not implemented"))
+}
+
+func (UnimplementedAgentServiceHandler) SetKeyboardLayout(context.Context, *connect.Request[v2.SetKeyboardLayoutRequest]) (*connect.Response[v2.SetKeyboardLayoutResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.agent.v2.AgentService.SetKeyboardLayout is not implemented"))
+}
+
+func (UnimplementedAgentServiceHandler) GetSystemLogs(context.Context, *connect.Request[v2.GetSystemLogsRequest]) (*connect.Response[v2.SystemLogsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.agent.v2.AgentService.GetSystemLogs is not implemented"))
+}
+
+func (UnimplementedAgentServiceHandler) GetSupportInfo(context.Context, *connect.Request[v2.GetSupportInfoRequest]) (*connect.Response[v2.SupportInfo], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.agent.v2.AgentService.GetSupportInfo is not implemented"))
+}
+
+func (UnimplementedAgentServiceHandler) ResetSystemConfig(context.Context, *connect.Request[v2.ResetSystemConfigRequest]) (*connect.Response[v2.ResetSystemConfigResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.agent.v2.AgentService.ResetSystemConfig is not implemented"))
+}
+
+func (UnimplementedAgentServiceHandler) ListExtensions(context.Context, *connect.Request[v2.ListExtensionsRequest]) (*connect.Response[v2.ExtensionList], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.agent.v2.AgentService.ListExtensions is not implemented"))
+}
+
+func (UnimplementedAgentServiceHandler) RemoveExtension(context.Context, *connect.Request[v2.RemoveExtensionRequest]) (*connect.Response[v2.RemoveExtensionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.agent.v2.AgentService.RemoveExtension is not implemented"))
 }
 
 func (UnimplementedAgentServiceHandler) ListSnapshots(context.Context, *connect.Request[v2.ListSnapshotsRequest]) (*connect.Response[v2.ListSnapshotsResponse], error) {
