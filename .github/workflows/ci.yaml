@@ -25,7 +25,7 @@ jobs:
           # go.mod pins the toolchain; the runner sets GOTOOLCHAIN=local, so a
           # hand-written version drifts from it and the build fails.
           go-version-file: go.mod
-          cache: true
+          cache: false # self-hosted runner: the local module and build caches persist
 
       - name: Set up buf
         uses: bufbuild/buf-setup-action@v1
