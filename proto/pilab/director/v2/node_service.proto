@@ -69,6 +69,10 @@ message RegisterNodeRequest {
   string platform_family = 8;
   string kernel_version = 9;
   string kernel_arch = 10;
+  // Optional features this agent build supports, e.g.
+  // "vm.create.hades-definition/v1". The director only relies on a feature
+  // the node advertised; an agent that predates the field advertises none.
+  repeated string capabilities = 11;
 }
 
 message RegisterNodeResponse {

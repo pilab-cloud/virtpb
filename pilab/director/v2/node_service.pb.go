@@ -50,8 +50,12 @@ type RegisterNodeRequest struct {
 	PlatformFamily string `protobuf:"bytes,8,opt,name=platform_family,json=platformFamily,proto3" json:"platform_family,omitempty"`
 	KernelVersion  string `protobuf:"bytes,9,opt,name=kernel_version,json=kernelVersion,proto3" json:"kernel_version,omitempty"`
 	KernelArch     string `protobuf:"bytes,10,opt,name=kernel_arch,json=kernelArch,proto3" json:"kernel_arch,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// Optional features this agent build supports, e.g.
+	// "vm.create.hades-definition/v1". The director only relies on a feature
+	// the node advertised; an agent that predates the field advertises none.
+	Capabilities  []string `protobuf:"bytes,11,rep,name=capabilities,proto3" json:"capabilities,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *RegisterNodeRequest) Reset() {
@@ -152,6 +156,13 @@ func (x *RegisterNodeRequest) GetKernelArch() string {
 		return x.KernelArch
 	}
 	return ""
+}
+
+func (x *RegisterNodeRequest) GetCapabilities() []string {
+	if x != nil {
+		return x.Capabilities
+	}
+	return nil
 }
 
 type RegisterNodeResponse struct {
@@ -2088,7 +2099,7 @@ var File_pilab_director_v2_node_service_proto protoreflect.FileDescriptor
 
 const file_pilab_director_v2_node_service_proto_rawDesc = "" +
 	"\n" +
-	"$pilab/director/v2/node_service.proto\x12\x11pilab.director.v2\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a$pilab/director/v2/task_service.proto\x1a$pilab/pivirtd/v1/host_resource.proto\x1a\x1epilab/pivirtd/v1/pivirtd.proto\x1a\x1bpilab/common/v1/phase.proto\x1a\x18pilab/common/v1/vm.proto\x1a pilab/resource/v1/resource.proto\x1a\x1bpilab/common/v1/authz.proto\"\xe5\x02\n" +
+	"$pilab/director/v2/node_service.proto\x12\x11pilab.director.v2\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a$pilab/director/v2/task_service.proto\x1a$pilab/pivirtd/v1/host_resource.proto\x1a\x1epilab/pivirtd/v1/pivirtd.proto\x1a\x1bpilab/common/v1/phase.proto\x1a\x18pilab/common/v1/vm.proto\x1a pilab/resource/v1/resource.proto\x1a\x1bpilab/common/v1/authz.proto\"\x89\x03\n" +
 	"\x13RegisterNodeRequest\x12\x1b\n" +
 	"\tnode_uuid\x18\x01 \x01(\tR\bnodeUuid\x12'\n" +
 	"\x0fbootstrap_token\x18\x02 \x01(\tR\x0ebootstrapToken\x12\x1a\n" +
@@ -2102,7 +2113,8 @@ const file_pilab_director_v2_node_service_proto_rawDesc = "" +
 	"\x0ekernel_version\x18\t \x01(\tR\rkernelVersion\x12\x1f\n" +
 	"\vkernel_arch\x18\n" +
 	" \x01(\tR\n" +
-	"kernelArch\"T\n" +
+	"kernelArch\x12\"\n" +
+	"\fcapabilities\x18\v \x03(\tR\fcapabilities\"T\n" +
 	"\x14RegisterNodeResponse\x12\x1b\n" +
 	"\tnode_uuid\x18\x01 \x01(\tR\bnodeUuid\x12\x1f\n" +
 	"\vlease_epoch\x18\x02 \x01(\x03R\n" +

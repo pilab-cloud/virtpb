@@ -8,6 +8,7 @@ import "google/protobuf/duration.proto";
 import "google/protobuf/timestamp.proto";
 import "pilab/common/v1/vm.proto";
 import "pilab/core/v1/storage_provisioning_service.proto";
+import "pilab/hades/v1/virtual_machine.proto";
 import "pilab/pivirtd/v1/host_resource.proto";
 
 // Main Pivirtd Service - Replacement for libvirtd
@@ -148,6 +149,12 @@ message CreateVMRequest {
   string qemu_version = 21; // QEMU build to run this VM on (e.g. "8.2", "10.2"); empty = node default
   bool tpm = 22;            // provision a vTPM (swtpm) for this VM
   string boot_order = 23;   // comma-separated boot devices: hd,cdrom,network,floppy
+  // definition is the VM's hades hardware definition. When set it is the base
+  // of the VM: the flat fields above (plan/image-derived disks, cpu, memory,
+  // NICs, cloud-init seed) are merged UNDER it, so an explicit definition
+  // value always wins. Unset keeps the flat-field behaviour. A node that
+  // predates this field ignores it, so callers gate on the node capability.
+  pilab.hades.v1.VirtualMachine definition = 24;
 }
 
 message ApplyVMRequest {
