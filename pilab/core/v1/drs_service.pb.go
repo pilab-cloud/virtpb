@@ -683,18 +683,20 @@ func (x *DrsRule) GetResourceGroupId() string {
 }
 
 type RebalanceRecommendation struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ClusterId     string                 `protobuf:"bytes,2,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
-	VmId          string                 `protobuf:"bytes,3,opt,name=vm_id,json=vmId,proto3" json:"vm_id,omitempty"`
-	VmName        string                 `protobuf:"bytes,4,opt,name=vm_name,json=vmName,proto3" json:"vm_name,omitempty"`
-	SourceHostId  string                 `protobuf:"bytes,5,opt,name=source_host_id,json=sourceHostId,proto3" json:"source_host_id,omitempty"`
-	TargetHostId  string                 `protobuf:"bytes,6,opt,name=target_host_id,json=targetHostId,proto3" json:"target_host_id,omitempty"`
-	Reason        string                 `protobuf:"bytes,7,opt,name=reason,proto3" json:"reason,omitempty"`  // "Source host CPU 88% exceeds 75% threshold"
-	Rating        uint32                 `protobuf:"varint,8,opt,name=rating,proto3" json:"rating,omitempty"` // Priority 1 to 5 stars
-	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Id           string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ClusterId    string                 `protobuf:"bytes,2,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	VmId         string                 `protobuf:"bytes,3,opt,name=vm_id,json=vmId,proto3" json:"vm_id,omitempty"`
+	VmName       string                 `protobuf:"bytes,4,opt,name=vm_name,json=vmName,proto3" json:"vm_name,omitempty"`
+	SourceHostId string                 `protobuf:"bytes,5,opt,name=source_host_id,json=sourceHostId,proto3" json:"source_host_id,omitempty"`
+	TargetHostId string                 `protobuf:"bytes,6,opt,name=target_host_id,json=targetHostId,proto3" json:"target_host_id,omitempty"`
+	Reason       string                 `protobuf:"bytes,7,opt,name=reason,proto3" json:"reason,omitempty"`  // "Source host CPU 88% exceeds 75% threshold"
+	Rating       uint32                 `protobuf:"varint,8,opt,name=rating,proto3" json:"rating,omitempty"` // Priority 1 to 5 stars
+	CreatedAt    *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	// resource_group_id is the ResourceGroup the moved VM belongs to, if any.
+	ResourceGroupId string `protobuf:"bytes,10,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *RebalanceRecommendation) Reset() {
@@ -788,6 +790,13 @@ func (x *RebalanceRecommendation) GetCreatedAt() *timestamppb.Timestamp {
 		return x.CreatedAt
 	}
 	return nil
+}
+
+func (x *RebalanceRecommendation) GetResourceGroupId() string {
+	if x != nil {
+		return x.ResourceGroupId
+	}
+	return ""
 }
 
 type GetDrsConfigRequest struct {
@@ -1508,7 +1517,7 @@ const file_pilab_core_v1_drs_service_proto_rawDesc = "" +
 	"\x11resource_group_id\x18\a \x01(\tR\x0fresourceGroupId\"+\n" +
 	"\bRuleType\x12\f\n" +
 	"\bAFFINITY\x10\x00\x12\x11\n" +
-	"\rANTI_AFFINITY\x10\x01\"\xad\x02\n" +
+	"\rANTI_AFFINITY\x10\x01\"\xd9\x02\n" +
 	"\x17RebalanceRecommendation\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
 	"\n" +
@@ -1520,7 +1529,9 @@ const file_pilab_core_v1_drs_service_proto_rawDesc = "" +
 	"\x06reason\x18\a \x01(\tR\x06reason\x12\x16\n" +
 	"\x06rating\x18\b \x01(\rR\x06rating\x129\n" +
 	"\n" +
-	"created_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"4\n" +
+	"created_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12*\n" +
+	"\x11resource_group_id\x18\n" +
+	" \x01(\tR\x0fresourceGroupId\"4\n" +
 	"\x13GetDrsConfigRequest\x12\x1d\n" +
 	"\n" +
 	"cluster_id\x18\x01 \x01(\tR\tclusterId\"N\n" +

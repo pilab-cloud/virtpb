@@ -112,6 +112,8 @@ message RebalanceRecommendation {
   string reason = 7;               // "Source host CPU 88% exceeds 75% threshold"
   uint32 rating = 8;               // Priority 1 to 5 stars
   google.protobuf.Timestamp created_at = 9;
+  // resource_group_id is the ResourceGroup the moved VM belongs to, if any.
+  string resource_group_id = 10;
 }
 
 message GetDrsConfigRequest { string cluster_id = 1; }
