@@ -177,16 +177,16 @@ var file_pilab_common_v1_authz_proto_extTypes = []protoimpl.ExtensionInfo{
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
 		ExtensionType: (*AuthzRule)(nil),
-		Field:         50100,
+		Field:         50500,
 		Name:          "pilab.common.v1.authz",
-		Tag:           "bytes,50100,opt,name=authz",
+		Tag:           "bytes,50500,opt,name=authz",
 		Filename:      "pilab/common/v1/authz.proto",
 	},
 }
 
 // Extension fields to descriptorpb.MethodOptions.
 var (
-	// optional pilab.common.v1.AuthzRule authz = 50100;
+	// optional pilab.common.v1.AuthzRule authz = 50500;
 	E_Authz = &file_pilab_common_v1_authz_proto_extTypes[0]
 )
 
@@ -209,7 +209,7 @@ const file_pilab_common_v1_authz_proto_rawDesc = "" +
 	"\x0fAUTHN_NODE_MTLS\x10\x03\x12\x19\n" +
 	"\x15AUTHN_BOOTSTRAP_TOKEN\x10\x04\x12\x17\n" +
 	"\x13AUTHN_PAIRING_TOKEN\x10\x05:R\n" +
-	"\x05authz\x12\x1e.google.protobuf.MethodOptions\x18\xb4\x87\x03 \x01(\v2\x1a.pilab.common.v1.AuthzRuleR\x05authzB6Z4go.pilab.hu/cloud/virtpb/v3/pilab/common/v1;commonv1b\x06proto3"
+	"\x05authz\x12\x1e.google.protobuf.MethodOptions\x18Ċ\x03 \x01(\v2\x1a.pilab.common.v1.AuthzRuleR\x05authzB6Z4go.pilab.hu/cloud/virtpb/v3/pilab/common/v1;commonv1b\x06proto3"
 
 var (
 	file_pilab_common_v1_authz_proto_rawDescOnce sync.Once

@@ -47,6 +47,11 @@ message AuthzRule {
   bool node_scoped = 4;
 }
 
+// The extension number must not collide with another extension registered on
+// google.protobuf.MethodOptions in the same process: shadow-sso
+// (github.com/pilab-dev/shadow-sso, pirectory options) already uses 50100, and
+// two registrations of the same number make every binary that links both
+// panic at startup.
 extend google.protobuf.MethodOptions {
-  AuthzRule authz = 50100;
+  AuthzRule authz = 50500;
 }
