@@ -106,6 +106,13 @@ enum TaskType {
   TASK_TYPE_MIGRATION_CONFIRM = 40;
   TASK_TYPE_MIGRATION_FINALIZE = 41;
   TASK_TYPE_MIGRATION_ABORT_INCOMING = 42;
+  // A migration whose disks are node-local also copies them. COPY_DISKS
+  // (source) mirrors each disk into the NBD exports the destination's
+  // PREPARE_INCOMING (disks phase) handed out, and returns once they have
+  // converged; CANCEL_DISK_COPY (source) is its compensation and drops the
+  // mirror jobs that hold those exports.
+  TASK_TYPE_MIGRATION_COPY_DISKS = 43;
+  TASK_TYPE_MIGRATION_CANCEL_DISK_COPY = 44;
 }
 
 enum TaskStatus {
