@@ -8,7 +8,8 @@
 //   - Free-form enumerations are plain strings; the allowed values are
 //     documented on each field.
 //   - Go pointers (*bool, *string, *uint, ...) that distinguish "unset" from
-//     zero map to proto3 `optional`.
+//     zero map to proto3 `optional`. Pointers to maps become plain maps, so a
+//     pointer to an empty map reads back as unset.
 //   - The polymorphic hades DiskInterface is the Disk.kind oneof. In protojson
 //     a disk is {"local": {...}}, not the legacy flat {"type": "local", ...};
 //     the legacy shape is still parsed by the pibase hades Go types.
@@ -22,12 +23,6 @@ package pilab.hades.v1;
 import "google/protobuf/struct.proto";
 
 option go_package = "go.pilab.hu/cloud/virtpb/v3/pilab/hades/v1;hadesv1";
-
-// StringMap wraps a string map so that "unset" differs from "empty" (hades
-// uses *map[string]string).
-message StringMap {
-  map<string, string> values = 1;
-}
 
 // VirtualMachine is the complete VM definition plus its identity metadata.
 message VirtualMachine {
@@ -87,8 +82,8 @@ message SysInfo {
   // Type of system information, e.g. "smbios".
   string type = 1;
   SysInfoSystem system = 2;
-  StringMap oem_strings = 3;
-  StringMap fw_cfg = 4;
+  map<string, string> oem_strings = 3;
+  map<string, string> fw_cfg = 4;
 }
 
 message CpuPinning {
@@ -128,8 +123,8 @@ message CpuSpec {
   optional int32 threads = 11;
   int32 max_vcpus = 12;
   // Features maps feature name to policy: force, require, optional, disable,
-  // forbid. Unset differs from empty.
-  StringMap features = 13;
+  // forbid.
+  map<string, string> features = 13;
   repeated CpuPinning pinning = 14;
   repeated NumaCell numa = 15;
   HugePages hugepages = 16;
@@ -182,17 +177,11 @@ message NvramConfig {
 }
 
 message EfiConfig {
-  // Features maps a firmware feature name to a bool. A null value (Value
-  // null_value) is a feature without explicit setting.
-  // Unset differs from empty.
-  FirmwareFeatures features = 1;
+  // Features maps a firmware feature name to a bool. A null value is a
+  // feature without explicit setting (hades map[string]*bool with a nil value).
+  map<string, google.protobuf.Value> features = 1;
   LoaderConfig loader = 2;
   NvramConfig nvram = 3;
-}
-
-// FirmwareFeatures holds map[string]*bool: each value is a bool or null.
-message FirmwareFeatures {
-  map<string, google.protobuf.Value> values = 1;
 }
 
 message Boot {

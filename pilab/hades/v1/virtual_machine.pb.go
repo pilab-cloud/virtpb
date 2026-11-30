@@ -8,7 +8,8 @@
 //   - Free-form enumerations are plain strings; the allowed values are
 //     documented on each field.
 //   - Go pointers (*bool, *string, *uint, ...) that distinguish "unset" from
-//     zero map to proto3 `optional`.
+//     zero map to proto3 `optional`. Pointers to maps become plain maps, so a
+//     pointer to an empty map reads back as unset.
 //   - The polymorphic hades DiskInterface is the Disk.kind oneof. In protojson
 //     a disk is {"local": {...}}, not the legacy flat {"type": "local", ...};
 //     the legacy shape is still parsed by the pibase hades Go types.
@@ -38,52 +39,6 @@ const (
 	// Verify that runtime/protoimpl is sufficiently up-to-date.
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
-
-// StringMap wraps a string map so that "unset" differs from "empty" (hades
-// uses *map[string]string).
-type StringMap struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Values        map[string]string      `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *StringMap) Reset() {
-	*x = StringMap{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *StringMap) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*StringMap) ProtoMessage() {}
-
-func (x *StringMap) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use StringMap.ProtoReflect.Descriptor instead.
-func (*StringMap) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *StringMap) GetValues() map[string]string {
-	if x != nil {
-		return x.Values
-	}
-	return nil
-}
 
 // VirtualMachine is the complete VM definition plus its identity metadata.
 type VirtualMachine struct {
@@ -134,7 +89,7 @@ type VirtualMachine struct {
 
 func (x *VirtualMachine) Reset() {
 	*x = VirtualMachine{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[1]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -146,7 +101,7 @@ func (x *VirtualMachine) String() string {
 func (*VirtualMachine) ProtoMessage() {}
 
 func (x *VirtualMachine) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[1]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -159,7 +114,7 @@ func (x *VirtualMachine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VirtualMachine.ProtoReflect.Descriptor instead.
 func (*VirtualMachine) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{1}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *VirtualMachine) GetName() string {
@@ -359,7 +314,7 @@ type SysInfoSystem struct {
 
 func (x *SysInfoSystem) Reset() {
 	*x = SysInfoSystem{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[2]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -371,7 +326,7 @@ func (x *SysInfoSystem) String() string {
 func (*SysInfoSystem) ProtoMessage() {}
 
 func (x *SysInfoSystem) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[2]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -384,7 +339,7 @@ func (x *SysInfoSystem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SysInfoSystem.ProtoReflect.Descriptor instead.
 func (*SysInfoSystem) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{2}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *SysInfoSystem) GetManufacturer() string {
@@ -439,17 +394,17 @@ func (x *SysInfoSystem) GetFamily() string {
 type SysInfo struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Type of system information, e.g. "smbios".
-	Type          string         `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
-	System        *SysInfoSystem `protobuf:"bytes,2,opt,name=system,proto3" json:"system,omitempty"`
-	OemStrings    *StringMap     `protobuf:"bytes,3,opt,name=oem_strings,json=oemStrings,proto3" json:"oem_strings,omitempty"`
-	FwCfg         *StringMap     `protobuf:"bytes,4,opt,name=fw_cfg,json=fwCfg,proto3" json:"fw_cfg,omitempty"`
+	Type          string            `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
+	System        *SysInfoSystem    `protobuf:"bytes,2,opt,name=system,proto3" json:"system,omitempty"`
+	OemStrings    map[string]string `protobuf:"bytes,3,rep,name=oem_strings,json=oemStrings,proto3" json:"oem_strings,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	FwCfg         map[string]string `protobuf:"bytes,4,rep,name=fw_cfg,json=fwCfg,proto3" json:"fw_cfg,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SysInfo) Reset() {
 	*x = SysInfo{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[3]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -461,7 +416,7 @@ func (x *SysInfo) String() string {
 func (*SysInfo) ProtoMessage() {}
 
 func (x *SysInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[3]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -474,7 +429,7 @@ func (x *SysInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SysInfo.ProtoReflect.Descriptor instead.
 func (*SysInfo) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{3}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *SysInfo) GetType() string {
@@ -491,14 +446,14 @@ func (x *SysInfo) GetSystem() *SysInfoSystem {
 	return nil
 }
 
-func (x *SysInfo) GetOemStrings() *StringMap {
+func (x *SysInfo) GetOemStrings() map[string]string {
 	if x != nil {
 		return x.OemStrings
 	}
 	return nil
 }
 
-func (x *SysInfo) GetFwCfg() *StringMap {
+func (x *SysInfo) GetFwCfg() map[string]string {
 	if x != nil {
 		return x.FwCfg
 	}
@@ -516,7 +471,7 @@ type CpuPinning struct {
 
 func (x *CpuPinning) Reset() {
 	*x = CpuPinning{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[4]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -528,7 +483,7 @@ func (x *CpuPinning) String() string {
 func (*CpuPinning) ProtoMessage() {}
 
 func (x *CpuPinning) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[4]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -541,7 +496,7 @@ func (x *CpuPinning) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CpuPinning.ProtoReflect.Descriptor instead.
 func (*CpuPinning) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{4}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *CpuPinning) GetVcpu() int32 {
@@ -570,7 +525,7 @@ type NumaCell struct {
 
 func (x *NumaCell) Reset() {
 	*x = NumaCell{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[5]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -582,7 +537,7 @@ func (x *NumaCell) String() string {
 func (*NumaCell) ProtoMessage() {}
 
 func (x *NumaCell) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[5]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -595,7 +550,7 @@ func (x *NumaCell) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NumaCell.ProtoReflect.Descriptor instead.
 func (*NumaCell) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{5}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *NumaCell) GetId() int32 {
@@ -630,7 +585,7 @@ type HugePages struct {
 
 func (x *HugePages) Reset() {
 	*x = HugePages{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[6]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -642,7 +597,7 @@ func (x *HugePages) String() string {
 func (*HugePages) ProtoMessage() {}
 
 func (x *HugePages) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[6]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -655,7 +610,7 @@ func (x *HugePages) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HugePages.ProtoReflect.Descriptor instead.
 func (*HugePages) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{6}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *HugePages) GetEnabled() bool {
@@ -691,18 +646,18 @@ type CpuSpec struct {
 	Threads       *int32 `protobuf:"varint,11,opt,name=threads,proto3,oneof" json:"threads,omitempty"`
 	MaxVcpus      int32  `protobuf:"varint,12,opt,name=max_vcpus,json=maxVcpus,proto3" json:"max_vcpus,omitempty"`
 	// Features maps feature name to policy: force, require, optional, disable,
-	// forbid. Unset differs from empty.
-	Features      *StringMap    `protobuf:"bytes,13,opt,name=features,proto3" json:"features,omitempty"`
-	Pinning       []*CpuPinning `protobuf:"bytes,14,rep,name=pinning,proto3" json:"pinning,omitempty"`
-	Numa          []*NumaCell   `protobuf:"bytes,15,rep,name=numa,proto3" json:"numa,omitempty"`
-	Hugepages     *HugePages    `protobuf:"bytes,16,opt,name=hugepages,proto3" json:"hugepages,omitempty"`
+	// forbid.
+	Features      map[string]string `protobuf:"bytes,13,rep,name=features,proto3" json:"features,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Pinning       []*CpuPinning     `protobuf:"bytes,14,rep,name=pinning,proto3" json:"pinning,omitempty"`
+	Numa          []*NumaCell       `protobuf:"bytes,15,rep,name=numa,proto3" json:"numa,omitempty"`
+	Hugepages     *HugePages        `protobuf:"bytes,16,opt,name=hugepages,proto3" json:"hugepages,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CpuSpec) Reset() {
 	*x = CpuSpec{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[7]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -714,7 +669,7 @@ func (x *CpuSpec) String() string {
 func (*CpuSpec) ProtoMessage() {}
 
 func (x *CpuSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[7]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -727,7 +682,7 @@ func (x *CpuSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CpuSpec.ProtoReflect.Descriptor instead.
 func (*CpuSpec) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{7}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *CpuSpec) GetMode() string {
@@ -814,7 +769,7 @@ func (x *CpuSpec) GetMaxVcpus() int32 {
 	return 0
 }
 
-func (x *CpuSpec) GetFeatures() *StringMap {
+func (x *CpuSpec) GetFeatures() map[string]string {
 	if x != nil {
 		return x.Features
 	}
@@ -854,7 +809,7 @@ type TimerConfig struct {
 
 func (x *TimerConfig) Reset() {
 	*x = TimerConfig{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[8]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -866,7 +821,7 @@ func (x *TimerConfig) String() string {
 func (*TimerConfig) ProtoMessage() {}
 
 func (x *TimerConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[8]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -879,7 +834,7 @@ func (x *TimerConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TimerConfig.ProtoReflect.Descriptor instead.
 func (*TimerConfig) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{8}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *TimerConfig) GetTickPolicy() string {
@@ -921,7 +876,7 @@ type Clock struct {
 
 func (x *Clock) Reset() {
 	*x = Clock{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[9]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -933,7 +888,7 @@ func (x *Clock) String() string {
 func (*Clock) ProtoMessage() {}
 
 func (x *Clock) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[9]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -946,7 +901,7 @@ func (x *Clock) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Clock.ProtoReflect.Descriptor instead.
 func (*Clock) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{9}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *Clock) GetOffset() string {
@@ -975,7 +930,7 @@ type StateActions struct {
 
 func (x *StateActions) Reset() {
 	*x = StateActions{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[10]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -987,7 +942,7 @@ func (x *StateActions) String() string {
 func (*StateActions) ProtoMessage() {}
 
 func (x *StateActions) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[10]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1000,7 +955,7 @@ func (x *StateActions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StateActions.ProtoReflect.Descriptor instead.
 func (*StateActions) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{10}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *StateActions) GetPowerOff() string {
@@ -1034,7 +989,7 @@ type PowerManagement struct {
 
 func (x *PowerManagement) Reset() {
 	*x = PowerManagement{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[11]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1046,7 +1001,7 @@ func (x *PowerManagement) String() string {
 func (*PowerManagement) ProtoMessage() {}
 
 func (x *PowerManagement) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[11]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1059,7 +1014,7 @@ func (x *PowerManagement) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PowerManagement.ProtoReflect.Descriptor instead.
 func (*PowerManagement) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{11}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *PowerManagement) GetSuspendToMem() bool {
@@ -1087,7 +1042,7 @@ type BiosConfig struct {
 
 func (x *BiosConfig) Reset() {
 	*x = BiosConfig{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[12]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1099,7 +1054,7 @@ func (x *BiosConfig) String() string {
 func (*BiosConfig) ProtoMessage() {}
 
 func (x *BiosConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[12]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1112,7 +1067,7 @@ func (x *BiosConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BiosConfig.ProtoReflect.Descriptor instead.
 func (*BiosConfig) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{12}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *BiosConfig) GetUseSerial() bool {
@@ -1143,7 +1098,7 @@ type LoaderConfig struct {
 
 func (x *LoaderConfig) Reset() {
 	*x = LoaderConfig{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[13]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1155,7 +1110,7 @@ func (x *LoaderConfig) String() string {
 func (*LoaderConfig) ProtoMessage() {}
 
 func (x *LoaderConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[13]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1168,7 +1123,7 @@ func (x *LoaderConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoaderConfig.ProtoReflect.Descriptor instead.
 func (*LoaderConfig) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{13}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *LoaderConfig) GetReadonly() bool {
@@ -1224,7 +1179,7 @@ type NvramConfig struct {
 
 func (x *NvramConfig) Reset() {
 	*x = NvramConfig{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[14]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1236,7 +1191,7 @@ func (x *NvramConfig) String() string {
 func (*NvramConfig) ProtoMessage() {}
 
 func (x *NvramConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[14]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1249,7 +1204,7 @@ func (x *NvramConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NvramConfig.ProtoReflect.Descriptor instead.
 func (*NvramConfig) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{14}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *NvramConfig) GetTemplate() string {
@@ -1275,19 +1230,18 @@ func (x *NvramConfig) GetFormat() string {
 
 type EfiConfig struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Features maps a firmware feature name to a bool. A null value (Value
-	// null_value) is a feature without explicit setting.
-	// Unset differs from empty.
-	Features      *FirmwareFeatures `protobuf:"bytes,1,opt,name=features,proto3" json:"features,omitempty"`
-	Loader        *LoaderConfig     `protobuf:"bytes,2,opt,name=loader,proto3" json:"loader,omitempty"`
-	Nvram         *NvramConfig      `protobuf:"bytes,3,opt,name=nvram,proto3" json:"nvram,omitempty"`
+	// Features maps a firmware feature name to a bool. A null value is a
+	// feature without explicit setting (hades map[string]*bool with a nil value).
+	Features      map[string]*structpb.Value `protobuf:"bytes,1,rep,name=features,proto3" json:"features,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Loader        *LoaderConfig              `protobuf:"bytes,2,opt,name=loader,proto3" json:"loader,omitempty"`
+	Nvram         *NvramConfig               `protobuf:"bytes,3,opt,name=nvram,proto3" json:"nvram,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *EfiConfig) Reset() {
 	*x = EfiConfig{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[15]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1299,7 +1253,7 @@ func (x *EfiConfig) String() string {
 func (*EfiConfig) ProtoMessage() {}
 
 func (x *EfiConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[15]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1312,10 +1266,10 @@ func (x *EfiConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EfiConfig.ProtoReflect.Descriptor instead.
 func (*EfiConfig) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{15}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{14}
 }
 
-func (x *EfiConfig) GetFeatures() *FirmwareFeatures {
+func (x *EfiConfig) GetFeatures() map[string]*structpb.Value {
 	if x != nil {
 		return x.Features
 	}
@@ -1336,51 +1290,6 @@ func (x *EfiConfig) GetNvram() *NvramConfig {
 	return nil
 }
 
-// FirmwareFeatures holds map[string]*bool: each value is a bool or null.
-type FirmwareFeatures struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	Values        map[string]*structpb.Value `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *FirmwareFeatures) Reset() {
-	*x = FirmwareFeatures{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[16]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *FirmwareFeatures) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*FirmwareFeatures) ProtoMessage() {}
-
-func (x *FirmwareFeatures) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[16]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use FirmwareFeatures.ProtoReflect.Descriptor instead.
-func (*FirmwareFeatures) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{16}
-}
-
-func (x *FirmwareFeatures) GetValues() map[string]*structpb.Value {
-	if x != nil {
-		return x.Values
-	}
-	return nil
-}
-
 type Boot struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Dev           string                 `protobuf:"bytes,1,opt,name=dev,proto3" json:"dev,omitempty"`
@@ -1391,7 +1300,7 @@ type Boot struct {
 
 func (x *Boot) Reset() {
 	*x = Boot{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[17]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1403,7 +1312,7 @@ func (x *Boot) String() string {
 func (*Boot) ProtoMessage() {}
 
 func (x *Boot) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[17]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1416,7 +1325,7 @@ func (x *Boot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Boot.ProtoReflect.Descriptor instead.
 func (*Boot) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{17}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *Boot) GetDev() string {
@@ -1444,7 +1353,7 @@ type KernelConfig struct {
 
 func (x *KernelConfig) Reset() {
 	*x = KernelConfig{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[18]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1456,7 +1365,7 @@ func (x *KernelConfig) String() string {
 func (*KernelConfig) ProtoMessage() {}
 
 func (x *KernelConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[18]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1469,7 +1378,7 @@ func (x *KernelConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KernelConfig.ProtoReflect.Descriptor instead.
 func (*KernelConfig) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{18}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *KernelConfig) GetKernel() string {
@@ -1511,7 +1420,7 @@ type OperatingSystem struct {
 
 func (x *OperatingSystem) Reset() {
 	*x = OperatingSystem{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[19]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1523,7 +1432,7 @@ func (x *OperatingSystem) String() string {
 func (*OperatingSystem) ProtoMessage() {}
 
 func (x *OperatingSystem) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[19]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1536,7 +1445,7 @@ func (x *OperatingSystem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OperatingSystem.ProtoReflect.Descriptor instead.
 func (*OperatingSystem) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{19}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *OperatingSystem) GetType() string {
@@ -1619,7 +1528,7 @@ type Features struct {
 
 func (x *Features) Reset() {
 	*x = Features{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[20]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1631,7 +1540,7 @@ func (x *Features) String() string {
 func (*Features) ProtoMessage() {}
 
 func (x *Features) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[20]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1644,7 +1553,7 @@ func (x *Features) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Features.ProtoReflect.Descriptor instead.
 func (*Features) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{20}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *Features) GetAcpi() bool {
@@ -1720,7 +1629,7 @@ type Tpm struct {
 
 func (x *Tpm) Reset() {
 	*x = Tpm{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[21]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1732,7 +1641,7 @@ func (x *Tpm) String() string {
 func (*Tpm) ProtoMessage() {}
 
 func (x *Tpm) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[21]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1745,7 +1654,7 @@ func (x *Tpm) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Tpm.ProtoReflect.Descriptor instead.
 func (*Tpm) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{21}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *Tpm) GetSocket() string {
@@ -1764,7 +1673,7 @@ type DeviceAlias struct {
 
 func (x *DeviceAlias) Reset() {
 	*x = DeviceAlias{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[22]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1776,7 +1685,7 @@ func (x *DeviceAlias) String() string {
 func (*DeviceAlias) ProtoMessage() {}
 
 func (x *DeviceAlias) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[22]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1789,7 +1698,7 @@ func (x *DeviceAlias) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeviceAlias.ProtoReflect.Descriptor instead.
 func (*DeviceAlias) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{22}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *DeviceAlias) GetName() string {
@@ -1818,7 +1727,7 @@ type DeviceAddress struct {
 
 func (x *DeviceAddress) Reset() {
 	*x = DeviceAddress{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[23]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1830,7 +1739,7 @@ func (x *DeviceAddress) String() string {
 func (*DeviceAddress) ProtoMessage() {}
 
 func (x *DeviceAddress) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[23]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1843,7 +1752,7 @@ func (x *DeviceAddress) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeviceAddress.ProtoReflect.Descriptor instead.
 func (*DeviceAddress) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{23}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *DeviceAddress) GetType() string {
@@ -1936,7 +1845,7 @@ type DiskTarget struct {
 
 func (x *DiskTarget) Reset() {
 	*x = DiskTarget{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[24]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1948,7 +1857,7 @@ func (x *DiskTarget) String() string {
 func (*DiskTarget) ProtoMessage() {}
 
 func (x *DiskTarget) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[24]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1961,7 +1870,7 @@ func (x *DiskTarget) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiskTarget.ProtoReflect.Descriptor instead.
 func (*DiskTarget) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{24}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *DiskTarget) GetDev() string {
@@ -1999,7 +1908,7 @@ type DiskDriver struct {
 
 func (x *DiskDriver) Reset() {
 	*x = DiskDriver{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[25]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2011,7 +1920,7 @@ func (x *DiskDriver) String() string {
 func (*DiskDriver) ProtoMessage() {}
 
 func (x *DiskDriver) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[25]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2024,7 +1933,7 @@ func (x *DiskDriver) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiskDriver.ProtoReflect.Descriptor instead.
 func (*DiskDriver) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{25}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *DiskDriver) GetName() string {
@@ -2088,7 +1997,7 @@ type LocalDisk struct {
 
 func (x *LocalDisk) Reset() {
 	*x = LocalDisk{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[26]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2100,7 +2009,7 @@ func (x *LocalDisk) String() string {
 func (*LocalDisk) ProtoMessage() {}
 
 func (x *LocalDisk) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[26]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2113,7 +2022,7 @@ func (x *LocalDisk) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LocalDisk.ProtoReflect.Descriptor instead.
 func (*LocalDisk) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{26}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *LocalDisk) GetAddress() *DeviceAddress {
@@ -2182,7 +2091,7 @@ type CephHostPort struct {
 
 func (x *CephHostPort) Reset() {
 	*x = CephHostPort{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[27]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2194,7 +2103,7 @@ func (x *CephHostPort) String() string {
 func (*CephHostPort) ProtoMessage() {}
 
 func (x *CephHostPort) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[27]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2207,7 +2116,7 @@ func (x *CephHostPort) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CephHostPort.ProtoReflect.Descriptor instead.
 func (*CephHostPort) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{27}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *CephHostPort) GetHost() string {
@@ -2234,7 +2143,7 @@ type CephAuth struct {
 
 func (x *CephAuth) Reset() {
 	*x = CephAuth{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[28]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2246,7 +2155,7 @@ func (x *CephAuth) String() string {
 func (*CephAuth) ProtoMessage() {}
 
 func (x *CephAuth) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[28]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2259,7 +2168,7 @@ func (x *CephAuth) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CephAuth.ProtoReflect.Descriptor instead.
 func (*CephAuth) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{28}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *CephAuth) GetUsername() string {
@@ -2293,7 +2202,7 @@ type CephDisk struct {
 
 func (x *CephDisk) Reset() {
 	*x = CephDisk{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[29]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2305,7 +2214,7 @@ func (x *CephDisk) String() string {
 func (*CephDisk) ProtoMessage() {}
 
 func (x *CephDisk) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[29]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2318,7 +2227,7 @@ func (x *CephDisk) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CephDisk.ProtoReflect.Descriptor instead.
 func (*CephDisk) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{29}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *CephDisk) GetAddress() *DeviceAddress {
@@ -2399,7 +2308,7 @@ type NfsDisk struct {
 
 func (x *NfsDisk) Reset() {
 	*x = NfsDisk{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[30]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2411,7 +2320,7 @@ func (x *NfsDisk) String() string {
 func (*NfsDisk) ProtoMessage() {}
 
 func (x *NfsDisk) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[30]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2424,7 +2333,7 @@ func (x *NfsDisk) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NfsDisk.ProtoReflect.Descriptor instead.
 func (*NfsDisk) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{30}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *NfsDisk) GetAddress() *DeviceAddress {
@@ -2491,7 +2400,7 @@ type ZfsVolume struct {
 
 func (x *ZfsVolume) Reset() {
 	*x = ZfsVolume{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[31]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2503,7 +2412,7 @@ func (x *ZfsVolume) String() string {
 func (*ZfsVolume) ProtoMessage() {}
 
 func (x *ZfsVolume) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[31]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2516,7 +2425,7 @@ func (x *ZfsVolume) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ZfsVolume.ProtoReflect.Descriptor instead.
 func (*ZfsVolume) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{31}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ZfsVolume) GetAddress() *DeviceAddress {
@@ -2586,7 +2495,7 @@ type IscsiDisk struct {
 
 func (x *IscsiDisk) Reset() {
 	*x = IscsiDisk{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[32]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2598,7 +2507,7 @@ func (x *IscsiDisk) String() string {
 func (*IscsiDisk) ProtoMessage() {}
 
 func (x *IscsiDisk) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[32]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2611,7 +2520,7 @@ func (x *IscsiDisk) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IscsiDisk.ProtoReflect.Descriptor instead.
 func (*IscsiDisk) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{32}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *IscsiDisk) GetAddress() *DeviceAddress {
@@ -2702,7 +2611,7 @@ type Disk struct {
 
 func (x *Disk) Reset() {
 	*x = Disk{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[33]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2714,7 +2623,7 @@ func (x *Disk) String() string {
 func (*Disk) ProtoMessage() {}
 
 func (x *Disk) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[33]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2727,7 +2636,7 @@ func (x *Disk) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Disk.ProtoReflect.Descriptor instead.
 func (*Disk) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{33}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *Disk) GetKind() isDisk_Kind {
@@ -2841,7 +2750,7 @@ type NetworkInterface struct {
 
 func (x *NetworkInterface) Reset() {
 	*x = NetworkInterface{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[34]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2853,7 +2762,7 @@ func (x *NetworkInterface) String() string {
 func (*NetworkInterface) ProtoMessage() {}
 
 func (x *NetworkInterface) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[34]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2866,7 +2775,7 @@ func (x *NetworkInterface) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NetworkInterface.ProtoReflect.Descriptor instead.
 func (*NetworkInterface) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{34}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *NetworkInterface) GetAlias() *DeviceAlias {
@@ -2974,7 +2883,7 @@ type InputDevice struct {
 
 func (x *InputDevice) Reset() {
 	*x = InputDevice{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[35]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2986,7 +2895,7 @@ func (x *InputDevice) String() string {
 func (*InputDevice) ProtoMessage() {}
 
 func (x *InputDevice) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[35]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2999,7 +2908,7 @@ func (x *InputDevice) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InputDevice.ProtoReflect.Descriptor instead.
 func (*InputDevice) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{35}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *InputDevice) GetAddress() *DeviceAddress {
@@ -3041,7 +2950,7 @@ type ControllerTarget struct {
 
 func (x *ControllerTarget) Reset() {
 	*x = ControllerTarget{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[36]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3053,7 +2962,7 @@ func (x *ControllerTarget) String() string {
 func (*ControllerTarget) ProtoMessage() {}
 
 func (x *ControllerTarget) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[36]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3066,7 +2975,7 @@ func (x *ControllerTarget) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ControllerTarget.ProtoReflect.Descriptor instead.
 func (*ControllerTarget) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{36}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ControllerTarget) GetTargetType() string {
@@ -3105,7 +3014,7 @@ type Controller struct {
 
 func (x *Controller) Reset() {
 	*x = Controller{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[37]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3117,7 +3026,7 @@ func (x *Controller) String() string {
 func (*Controller) ProtoMessage() {}
 
 func (x *Controller) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[37]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3130,7 +3039,7 @@ func (x *Controller) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Controller.ProtoReflect.Descriptor instead.
 func (*Controller) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{37}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *Controller) GetAddress() *DeviceAddress {
@@ -3193,7 +3102,7 @@ type Video struct {
 
 func (x *Video) Reset() {
 	*x = Video{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[38]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3205,7 +3114,7 @@ func (x *Video) String() string {
 func (*Video) ProtoMessage() {}
 
 func (x *Video) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[38]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3218,7 +3127,7 @@ func (x *Video) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Video.ProtoReflect.Descriptor instead.
 func (*Video) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{38}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *Video) GetAddress() *DeviceAddress {
@@ -3303,7 +3212,7 @@ type Sound struct {
 
 func (x *Sound) Reset() {
 	*x = Sound{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[39]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3315,7 +3224,7 @@ func (x *Sound) String() string {
 func (*Sound) ProtoMessage() {}
 
 func (x *Sound) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[39]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3328,7 +3237,7 @@ func (x *Sound) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Sound.ProtoReflect.Descriptor instead.
 func (*Sound) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{39}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *Sound) GetAddress() *DeviceAddress {
@@ -3364,7 +3273,7 @@ type Memballoon struct {
 
 func (x *Memballoon) Reset() {
 	*x = Memballoon{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[40]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3376,7 +3285,7 @@ func (x *Memballoon) String() string {
 func (*Memballoon) ProtoMessage() {}
 
 func (x *Memballoon) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[40]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3389,7 +3298,7 @@ func (x *Memballoon) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Memballoon.ProtoReflect.Descriptor instead.
 func (*Memballoon) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{40}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *Memballoon) GetAddress() *DeviceAddress {
@@ -3427,7 +3336,7 @@ type Watchdog struct {
 
 func (x *Watchdog) Reset() {
 	*x = Watchdog{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[41]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3439,7 +3348,7 @@ func (x *Watchdog) String() string {
 func (*Watchdog) ProtoMessage() {}
 
 func (x *Watchdog) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[41]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3452,7 +3361,7 @@ func (x *Watchdog) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Watchdog.ProtoReflect.Descriptor instead.
 func (*Watchdog) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{41}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *Watchdog) GetAddress() *DeviceAddress {
@@ -3496,7 +3405,7 @@ type Redirdev struct {
 
 func (x *Redirdev) Reset() {
 	*x = Redirdev{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[42]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3508,7 +3417,7 @@ func (x *Redirdev) String() string {
 func (*Redirdev) ProtoMessage() {}
 
 func (x *Redirdev) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[42]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3521,7 +3430,7 @@ func (x *Redirdev) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Redirdev.ProtoReflect.Descriptor instead.
 func (*Redirdev) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{42}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *Redirdev) GetAddress() *DeviceAddress {
@@ -3563,7 +3472,7 @@ type Audio struct {
 
 func (x *Audio) Reset() {
 	*x = Audio{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[43]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3575,7 +3484,7 @@ func (x *Audio) String() string {
 func (*Audio) ProtoMessage() {}
 
 func (x *Audio) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[43]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3588,7 +3497,7 @@ func (x *Audio) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Audio.ProtoReflect.Descriptor instead.
 func (*Audio) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{43}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *Audio) GetType() string {
@@ -3615,7 +3524,7 @@ type ConsoleTarget struct {
 
 func (x *ConsoleTarget) Reset() {
 	*x = ConsoleTarget{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[44]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3627,7 +3536,7 @@ func (x *ConsoleTarget) String() string {
 func (*ConsoleTarget) ProtoMessage() {}
 
 func (x *ConsoleTarget) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[44]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3640,7 +3549,7 @@ func (x *ConsoleTarget) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConsoleTarget.ProtoReflect.Descriptor instead.
 func (*ConsoleTarget) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{44}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ConsoleTarget) GetType() string {
@@ -3668,7 +3577,7 @@ type Console struct {
 
 func (x *Console) Reset() {
 	*x = Console{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[45]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3680,7 +3589,7 @@ func (x *Console) String() string {
 func (*Console) ProtoMessage() {}
 
 func (x *Console) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[45]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3693,7 +3602,7 @@ func (x *Console) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Console.ProtoReflect.Descriptor instead.
 func (*Console) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{45}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *Console) GetType() string {
@@ -3725,7 +3634,7 @@ type Graphics struct {
 
 func (x *Graphics) Reset() {
 	*x = Graphics{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[46]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3737,7 +3646,7 @@ func (x *Graphics) String() string {
 func (*Graphics) ProtoMessage() {}
 
 func (x *Graphics) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[46]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3750,7 +3659,7 @@ func (x *Graphics) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Graphics.ProtoReflect.Descriptor instead.
 func (*Graphics) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{46}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *Graphics) GetType() string {
@@ -3808,7 +3717,7 @@ type SerialTcpSource struct {
 
 func (x *SerialTcpSource) Reset() {
 	*x = SerialTcpSource{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[47]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3820,7 +3729,7 @@ func (x *SerialTcpSource) String() string {
 func (*SerialTcpSource) ProtoMessage() {}
 
 func (x *SerialTcpSource) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[47]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3833,7 +3742,7 @@ func (x *SerialTcpSource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SerialTcpSource.ProtoReflect.Descriptor instead.
 func (*SerialTcpSource) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{47}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *SerialTcpSource) GetMode() string {
@@ -3867,7 +3776,7 @@ type SerialUnixSource struct {
 
 func (x *SerialUnixSource) Reset() {
 	*x = SerialUnixSource{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[48]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3879,7 +3788,7 @@ func (x *SerialUnixSource) String() string {
 func (*SerialUnixSource) ProtoMessage() {}
 
 func (x *SerialUnixSource) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[48]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3892,7 +3801,7 @@ func (x *SerialUnixSource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SerialUnixSource.ProtoReflect.Descriptor instead.
 func (*SerialUnixSource) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{48}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *SerialUnixSource) GetMode() string {
@@ -3920,7 +3829,7 @@ type SerialTarget struct {
 
 func (x *SerialTarget) Reset() {
 	*x = SerialTarget{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[49]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3932,7 +3841,7 @@ func (x *SerialTarget) String() string {
 func (*SerialTarget) ProtoMessage() {}
 
 func (x *SerialTarget) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[49]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3945,7 +3854,7 @@ func (x *SerialTarget) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SerialTarget.ProtoReflect.Descriptor instead.
 func (*SerialTarget) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{49}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *SerialTarget) GetType() string {
@@ -3990,7 +3899,7 @@ type SerialPort struct {
 
 func (x *SerialPort) Reset() {
 	*x = SerialPort{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[50]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4002,7 +3911,7 @@ func (x *SerialPort) String() string {
 func (*SerialPort) ProtoMessage() {}
 
 func (x *SerialPort) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[50]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4015,7 +3924,7 @@ func (x *SerialPort) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SerialPort.ProtoReflect.Descriptor instead.
 func (*SerialPort) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{50}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *SerialPort) GetAlias() *DeviceAlias {
@@ -4107,7 +4016,7 @@ type ChannelTarget struct {
 
 func (x *ChannelTarget) Reset() {
 	*x = ChannelTarget{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[51]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4119,7 +4028,7 @@ func (x *ChannelTarget) String() string {
 func (*ChannelTarget) ProtoMessage() {}
 
 func (x *ChannelTarget) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[51]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4132,7 +4041,7 @@ func (x *ChannelTarget) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelTarget.ProtoReflect.Descriptor instead.
 func (*ChannelTarget) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{51}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ChannelTarget) GetType() string {
@@ -4159,7 +4068,7 @@ type ChannelUnixSource struct {
 
 func (x *ChannelUnixSource) Reset() {
 	*x = ChannelUnixSource{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[52]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4171,7 +4080,7 @@ func (x *ChannelUnixSource) String() string {
 func (*ChannelUnixSource) ProtoMessage() {}
 
 func (x *ChannelUnixSource) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[52]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4184,7 +4093,7 @@ func (x *ChannelUnixSource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelUnixSource.ProtoReflect.Descriptor instead.
 func (*ChannelUnixSource) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{52}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *ChannelUnixSource) GetMode() string {
@@ -4215,7 +4124,7 @@ type Channel struct {
 
 func (x *Channel) Reset() {
 	*x = Channel{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[53]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4227,7 +4136,7 @@ func (x *Channel) String() string {
 func (*Channel) ProtoMessage() {}
 
 func (x *Channel) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[53]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4240,7 +4149,7 @@ func (x *Channel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Channel.ProtoReflect.Descriptor instead.
 func (*Channel) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{53}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *Channel) GetAlias() *DeviceAlias {
@@ -4295,7 +4204,7 @@ type HostDevice struct {
 
 func (x *HostDevice) Reset() {
 	*x = HostDevice{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[54]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4307,7 +4216,7 @@ func (x *HostDevice) String() string {
 func (*HostDevice) ProtoMessage() {}
 
 func (x *HostDevice) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[54]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4320,7 +4229,7 @@ func (x *HostDevice) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HostDevice.ProtoReflect.Descriptor instead.
 func (*HostDevice) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{54}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *HostDevice) GetType() string {
@@ -4388,7 +4297,7 @@ type Devices struct {
 
 func (x *Devices) Reset() {
 	*x = Devices{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[55]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4400,7 +4309,7 @@ func (x *Devices) String() string {
 func (*Devices) ProtoMessage() {}
 
 func (x *Devices) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[55]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4413,7 +4322,7 @@ func (x *Devices) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Devices.ProtoReflect.Descriptor instead.
 func (*Devices) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{55}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *Devices) GetNetworkInterfaces() []*NetworkInterface {
@@ -4525,12 +4434,7 @@ var File_pilab_hades_v1_virtual_machine_proto protoreflect.FileDescriptor
 
 const file_pilab_hades_v1_virtual_machine_proto_rawDesc = "" +
 	"\n" +
-	"$pilab/hades/v1/virtual_machine.proto\x12\x0epilab.hades.v1\x1a\x1cgoogle/protobuf/struct.proto\"\x85\x01\n" +
-	"\tStringMap\x12=\n" +
-	"\x06values\x18\x01 \x03(\v2%.pilab.hades.v1.StringMap.ValuesEntryR\x06values\x1a9\n" +
-	"\vValuesEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xb1\t\n" +
+	"$pilab/hades/v1/virtual_machine.proto\x12\x0epilab.hades.v1\x1a\x1cgoogle/protobuf/struct.proto\"\xb1\t\n" +
 	"\x0eVirtualMachine\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12 \n" +
@@ -4584,13 +4488,20 @@ const file_pilab_hades_v1_virtual_machine_proto_rawDesc = "" +
 	"\a_serialB\a\n" +
 	"\x05_uuidB\x06\n" +
 	"\x04_skuB\t\n" +
-	"\a_family\"\xc2\x01\n" +
+	"\a_family\"\xd2\x02\n" +
 	"\aSysInfo\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x125\n" +
-	"\x06system\x18\x02 \x01(\v2\x1d.pilab.hades.v1.SysInfoSystemR\x06system\x12:\n" +
-	"\voem_strings\x18\x03 \x01(\v2\x19.pilab.hades.v1.StringMapR\n" +
-	"oemStrings\x120\n" +
-	"\x06fw_cfg\x18\x04 \x01(\v2\x19.pilab.hades.v1.StringMapR\x05fwCfg\"8\n" +
+	"\x06system\x18\x02 \x01(\v2\x1d.pilab.hades.v1.SysInfoSystemR\x06system\x12H\n" +
+	"\voem_strings\x18\x03 \x03(\v2'.pilab.hades.v1.SysInfo.OemStringsEntryR\n" +
+	"oemStrings\x129\n" +
+	"\x06fw_cfg\x18\x04 \x03(\v2\".pilab.hades.v1.SysInfo.FwCfgEntryR\x05fwCfg\x1a=\n" +
+	"\x0fOemStringsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a8\n" +
+	"\n" +
+	"FwCfgEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"8\n" +
 	"\n" +
 	"CpuPinning\x12\x12\n" +
 	"\x04vcpu\x18\x01 \x01(\x05R\x04vcpu\x12\x16\n" +
@@ -4602,7 +4513,7 @@ const file_pilab_hades_v1_virtual_machine_proto_rawDesc = "" +
 	"\tHugePages\x12\x18\n" +
 	"\aenabled\x18\x01 \x01(\bR\aenabled\x12 \n" +
 	"\fpage_size_mb\x18\x02 \x01(\x05R\n" +
-	"pageSizeMb\"\xfe\x04\n" +
+	"pageSizeMb\"\xc7\x05\n" +
 	"\aCpuSpec\x12\x12\n" +
 	"\x04mode\x18\x01 \x01(\tR\x04mode\x12\x14\n" +
 	"\x05match\x18\x02 \x01(\tR\x05match\x12\x14\n" +
@@ -4618,11 +4529,14 @@ const file_pilab_hades_v1_virtual_machine_proto_rawDesc = "" +
 	"\x05cores\x18\n" +
 	" \x01(\x05H\x03R\x05cores\x88\x01\x01\x12\x1d\n" +
 	"\athreads\x18\v \x01(\x05H\x04R\athreads\x88\x01\x01\x12\x1b\n" +
-	"\tmax_vcpus\x18\f \x01(\x05R\bmaxVcpus\x125\n" +
-	"\bfeatures\x18\r \x01(\v2\x19.pilab.hades.v1.StringMapR\bfeatures\x124\n" +
+	"\tmax_vcpus\x18\f \x01(\x05R\bmaxVcpus\x12A\n" +
+	"\bfeatures\x18\r \x03(\v2%.pilab.hades.v1.CpuSpec.FeaturesEntryR\bfeatures\x124\n" +
 	"\apinning\x18\x0e \x03(\v2\x1a.pilab.hades.v1.CpuPinningR\apinning\x12,\n" +
 	"\x04numa\x18\x0f \x03(\v2\x18.pilab.hades.v1.NumaCellR\x04numa\x127\n" +
-	"\thugepages\x18\x10 \x01(\v2\x19.pilab.hades.v1.HugePagesR\thugepagesB\r\n" +
+	"\thugepages\x18\x10 \x01(\v2\x19.pilab.hades.v1.HugePagesR\thugepages\x1a;\n" +
+	"\rFeaturesEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\r\n" +
 	"\v_migratableB\x11\n" +
 	"\x0f_model_fallbackB\n" +
 	"\n" +
@@ -4673,14 +4587,12 @@ const file_pilab_hades_v1_virtual_machine_proto_rawDesc = "" +
 	"\vNvramConfig\x12\x1a\n" +
 	"\btemplate\x18\x01 \x01(\tR\btemplate\x12\x12\n" +
 	"\x04path\x18\x02 \x01(\tR\x04path\x12\x16\n" +
-	"\x06format\x18\x03 \x01(\tR\x06format\"\xb2\x01\n" +
-	"\tEfiConfig\x12<\n" +
-	"\bfeatures\x18\x01 \x01(\v2 .pilab.hades.v1.FirmwareFeaturesR\bfeatures\x124\n" +
+	"\x06format\x18\x03 \x01(\tR\x06format\"\x8e\x02\n" +
+	"\tEfiConfig\x12C\n" +
+	"\bfeatures\x18\x01 \x03(\v2'.pilab.hades.v1.EfiConfig.FeaturesEntryR\bfeatures\x124\n" +
 	"\x06loader\x18\x02 \x01(\v2\x1c.pilab.hades.v1.LoaderConfigR\x06loader\x121\n" +
-	"\x05nvram\x18\x03 \x01(\v2\x1b.pilab.hades.v1.NvramConfigR\x05nvram\"\xab\x01\n" +
-	"\x10FirmwareFeatures\x12D\n" +
-	"\x06values\x18\x01 \x03(\v2,.pilab.hades.v1.FirmwareFeatures.ValuesEntryR\x06values\x1aQ\n" +
-	"\vValuesEntry\x12\x10\n" +
+	"\x05nvram\x18\x03 \x01(\v2\x1b.pilab.hades.v1.NvramConfigR\x05nvram\x1aS\n" +
+	"\rFeaturesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
 	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01\"4\n" +
 	"\x04Boot\x12\x10\n" +
@@ -5014,173 +4926,171 @@ func file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP() []byte {
 
 var file_pilab_hades_v1_virtual_machine_proto_msgTypes = make([]protoimpl.MessageInfo, 61)
 var file_pilab_hades_v1_virtual_machine_proto_goTypes = []any{
-	(*StringMap)(nil),         // 0: pilab.hades.v1.StringMap
-	(*VirtualMachine)(nil),    // 1: pilab.hades.v1.VirtualMachine
-	(*SysInfoSystem)(nil),     // 2: pilab.hades.v1.SysInfoSystem
-	(*SysInfo)(nil),           // 3: pilab.hades.v1.SysInfo
-	(*CpuPinning)(nil),        // 4: pilab.hades.v1.CpuPinning
-	(*NumaCell)(nil),          // 5: pilab.hades.v1.NumaCell
-	(*HugePages)(nil),         // 6: pilab.hades.v1.HugePages
-	(*CpuSpec)(nil),           // 7: pilab.hades.v1.CpuSpec
-	(*TimerConfig)(nil),       // 8: pilab.hades.v1.TimerConfig
-	(*Clock)(nil),             // 9: pilab.hades.v1.Clock
-	(*StateActions)(nil),      // 10: pilab.hades.v1.StateActions
-	(*PowerManagement)(nil),   // 11: pilab.hades.v1.PowerManagement
-	(*BiosConfig)(nil),        // 12: pilab.hades.v1.BiosConfig
-	(*LoaderConfig)(nil),      // 13: pilab.hades.v1.LoaderConfig
-	(*NvramConfig)(nil),       // 14: pilab.hades.v1.NvramConfig
-	(*EfiConfig)(nil),         // 15: pilab.hades.v1.EfiConfig
-	(*FirmwareFeatures)(nil),  // 16: pilab.hades.v1.FirmwareFeatures
-	(*Boot)(nil),              // 17: pilab.hades.v1.Boot
-	(*KernelConfig)(nil),      // 18: pilab.hades.v1.KernelConfig
-	(*OperatingSystem)(nil),   // 19: pilab.hades.v1.OperatingSystem
-	(*Features)(nil),          // 20: pilab.hades.v1.Features
-	(*Tpm)(nil),               // 21: pilab.hades.v1.Tpm
-	(*DeviceAlias)(nil),       // 22: pilab.hades.v1.DeviceAlias
-	(*DeviceAddress)(nil),     // 23: pilab.hades.v1.DeviceAddress
-	(*DiskTarget)(nil),        // 24: pilab.hades.v1.DiskTarget
-	(*DiskDriver)(nil),        // 25: pilab.hades.v1.DiskDriver
-	(*LocalDisk)(nil),         // 26: pilab.hades.v1.LocalDisk
-	(*CephHostPort)(nil),      // 27: pilab.hades.v1.CephHostPort
-	(*CephAuth)(nil),          // 28: pilab.hades.v1.CephAuth
-	(*CephDisk)(nil),          // 29: pilab.hades.v1.CephDisk
-	(*NfsDisk)(nil),           // 30: pilab.hades.v1.NfsDisk
-	(*ZfsVolume)(nil),         // 31: pilab.hades.v1.ZfsVolume
-	(*IscsiDisk)(nil),         // 32: pilab.hades.v1.IscsiDisk
-	(*Disk)(nil),              // 33: pilab.hades.v1.Disk
-	(*NetworkInterface)(nil),  // 34: pilab.hades.v1.NetworkInterface
-	(*InputDevice)(nil),       // 35: pilab.hades.v1.InputDevice
-	(*ControllerTarget)(nil),  // 36: pilab.hades.v1.ControllerTarget
-	(*Controller)(nil),        // 37: pilab.hades.v1.Controller
-	(*Video)(nil),             // 38: pilab.hades.v1.Video
-	(*Sound)(nil),             // 39: pilab.hades.v1.Sound
-	(*Memballoon)(nil),        // 40: pilab.hades.v1.Memballoon
-	(*Watchdog)(nil),          // 41: pilab.hades.v1.Watchdog
-	(*Redirdev)(nil),          // 42: pilab.hades.v1.Redirdev
-	(*Audio)(nil),             // 43: pilab.hades.v1.Audio
-	(*ConsoleTarget)(nil),     // 44: pilab.hades.v1.ConsoleTarget
-	(*Console)(nil),           // 45: pilab.hades.v1.Console
-	(*Graphics)(nil),          // 46: pilab.hades.v1.Graphics
-	(*SerialTcpSource)(nil),   // 47: pilab.hades.v1.SerialTcpSource
-	(*SerialUnixSource)(nil),  // 48: pilab.hades.v1.SerialUnixSource
-	(*SerialTarget)(nil),      // 49: pilab.hades.v1.SerialTarget
-	(*SerialPort)(nil),        // 50: pilab.hades.v1.SerialPort
-	(*ChannelTarget)(nil),     // 51: pilab.hades.v1.ChannelTarget
-	(*ChannelUnixSource)(nil), // 52: pilab.hades.v1.ChannelUnixSource
-	(*Channel)(nil),           // 53: pilab.hades.v1.Channel
-	(*HostDevice)(nil),        // 54: pilab.hades.v1.HostDevice
-	(*Devices)(nil),           // 55: pilab.hades.v1.Devices
-	nil,                       // 56: pilab.hades.v1.StringMap.ValuesEntry
-	nil,                       // 57: pilab.hades.v1.VirtualMachine.LabelsEntry
-	nil,                       // 58: pilab.hades.v1.VirtualMachine.AnnotationsEntry
+	(*VirtualMachine)(nil),    // 0: pilab.hades.v1.VirtualMachine
+	(*SysInfoSystem)(nil),     // 1: pilab.hades.v1.SysInfoSystem
+	(*SysInfo)(nil),           // 2: pilab.hades.v1.SysInfo
+	(*CpuPinning)(nil),        // 3: pilab.hades.v1.CpuPinning
+	(*NumaCell)(nil),          // 4: pilab.hades.v1.NumaCell
+	(*HugePages)(nil),         // 5: pilab.hades.v1.HugePages
+	(*CpuSpec)(nil),           // 6: pilab.hades.v1.CpuSpec
+	(*TimerConfig)(nil),       // 7: pilab.hades.v1.TimerConfig
+	(*Clock)(nil),             // 8: pilab.hades.v1.Clock
+	(*StateActions)(nil),      // 9: pilab.hades.v1.StateActions
+	(*PowerManagement)(nil),   // 10: pilab.hades.v1.PowerManagement
+	(*BiosConfig)(nil),        // 11: pilab.hades.v1.BiosConfig
+	(*LoaderConfig)(nil),      // 12: pilab.hades.v1.LoaderConfig
+	(*NvramConfig)(nil),       // 13: pilab.hades.v1.NvramConfig
+	(*EfiConfig)(nil),         // 14: pilab.hades.v1.EfiConfig
+	(*Boot)(nil),              // 15: pilab.hades.v1.Boot
+	(*KernelConfig)(nil),      // 16: pilab.hades.v1.KernelConfig
+	(*OperatingSystem)(nil),   // 17: pilab.hades.v1.OperatingSystem
+	(*Features)(nil),          // 18: pilab.hades.v1.Features
+	(*Tpm)(nil),               // 19: pilab.hades.v1.Tpm
+	(*DeviceAlias)(nil),       // 20: pilab.hades.v1.DeviceAlias
+	(*DeviceAddress)(nil),     // 21: pilab.hades.v1.DeviceAddress
+	(*DiskTarget)(nil),        // 22: pilab.hades.v1.DiskTarget
+	(*DiskDriver)(nil),        // 23: pilab.hades.v1.DiskDriver
+	(*LocalDisk)(nil),         // 24: pilab.hades.v1.LocalDisk
+	(*CephHostPort)(nil),      // 25: pilab.hades.v1.CephHostPort
+	(*CephAuth)(nil),          // 26: pilab.hades.v1.CephAuth
+	(*CephDisk)(nil),          // 27: pilab.hades.v1.CephDisk
+	(*NfsDisk)(nil),           // 28: pilab.hades.v1.NfsDisk
+	(*ZfsVolume)(nil),         // 29: pilab.hades.v1.ZfsVolume
+	(*IscsiDisk)(nil),         // 30: pilab.hades.v1.IscsiDisk
+	(*Disk)(nil),              // 31: pilab.hades.v1.Disk
+	(*NetworkInterface)(nil),  // 32: pilab.hades.v1.NetworkInterface
+	(*InputDevice)(nil),       // 33: pilab.hades.v1.InputDevice
+	(*ControllerTarget)(nil),  // 34: pilab.hades.v1.ControllerTarget
+	(*Controller)(nil),        // 35: pilab.hades.v1.Controller
+	(*Video)(nil),             // 36: pilab.hades.v1.Video
+	(*Sound)(nil),             // 37: pilab.hades.v1.Sound
+	(*Memballoon)(nil),        // 38: pilab.hades.v1.Memballoon
+	(*Watchdog)(nil),          // 39: pilab.hades.v1.Watchdog
+	(*Redirdev)(nil),          // 40: pilab.hades.v1.Redirdev
+	(*Audio)(nil),             // 41: pilab.hades.v1.Audio
+	(*ConsoleTarget)(nil),     // 42: pilab.hades.v1.ConsoleTarget
+	(*Console)(nil),           // 43: pilab.hades.v1.Console
+	(*Graphics)(nil),          // 44: pilab.hades.v1.Graphics
+	(*SerialTcpSource)(nil),   // 45: pilab.hades.v1.SerialTcpSource
+	(*SerialUnixSource)(nil),  // 46: pilab.hades.v1.SerialUnixSource
+	(*SerialTarget)(nil),      // 47: pilab.hades.v1.SerialTarget
+	(*SerialPort)(nil),        // 48: pilab.hades.v1.SerialPort
+	(*ChannelTarget)(nil),     // 49: pilab.hades.v1.ChannelTarget
+	(*ChannelUnixSource)(nil), // 50: pilab.hades.v1.ChannelUnixSource
+	(*Channel)(nil),           // 51: pilab.hades.v1.Channel
+	(*HostDevice)(nil),        // 52: pilab.hades.v1.HostDevice
+	(*Devices)(nil),           // 53: pilab.hades.v1.Devices
+	nil,                       // 54: pilab.hades.v1.VirtualMachine.LabelsEntry
+	nil,                       // 55: pilab.hades.v1.VirtualMachine.AnnotationsEntry
+	nil,                       // 56: pilab.hades.v1.SysInfo.OemStringsEntry
+	nil,                       // 57: pilab.hades.v1.SysInfo.FwCfgEntry
+	nil,                       // 58: pilab.hades.v1.CpuSpec.FeaturesEntry
 	nil,                       // 59: pilab.hades.v1.Clock.TimerEntry
-	nil,                       // 60: pilab.hades.v1.FirmwareFeatures.ValuesEntry
+	nil,                       // 60: pilab.hades.v1.EfiConfig.FeaturesEntry
 	(*structpb.Value)(nil),    // 61: google.protobuf.Value
 }
 var file_pilab_hades_v1_virtual_machine_proto_depIdxs = []int32{
-	56, // 0: pilab.hades.v1.StringMap.values:type_name -> pilab.hades.v1.StringMap.ValuesEntry
-	7,  // 1: pilab.hades.v1.VirtualMachine.cpu_spec:type_name -> pilab.hades.v1.CpuSpec
-	3,  // 2: pilab.hades.v1.VirtualMachine.sys_info:type_name -> pilab.hades.v1.SysInfo
-	19, // 3: pilab.hades.v1.VirtualMachine.os:type_name -> pilab.hades.v1.OperatingSystem
-	9,  // 4: pilab.hades.v1.VirtualMachine.clock:type_name -> pilab.hades.v1.Clock
-	10, // 5: pilab.hades.v1.VirtualMachine.state_actions:type_name -> pilab.hades.v1.StateActions
-	11, // 6: pilab.hades.v1.VirtualMachine.power_management:type_name -> pilab.hades.v1.PowerManagement
-	20, // 7: pilab.hades.v1.VirtualMachine.features:type_name -> pilab.hades.v1.Features
-	55, // 8: pilab.hades.v1.VirtualMachine.devices:type_name -> pilab.hades.v1.Devices
-	21, // 9: pilab.hades.v1.VirtualMachine.tpm:type_name -> pilab.hades.v1.Tpm
-	57, // 10: pilab.hades.v1.VirtualMachine.labels:type_name -> pilab.hades.v1.VirtualMachine.LabelsEntry
-	58, // 11: pilab.hades.v1.VirtualMachine.annotations:type_name -> pilab.hades.v1.VirtualMachine.AnnotationsEntry
-	2,  // 12: pilab.hades.v1.SysInfo.system:type_name -> pilab.hades.v1.SysInfoSystem
-	0,  // 13: pilab.hades.v1.SysInfo.oem_strings:type_name -> pilab.hades.v1.StringMap
-	0,  // 14: pilab.hades.v1.SysInfo.fw_cfg:type_name -> pilab.hades.v1.StringMap
-	0,  // 15: pilab.hades.v1.CpuSpec.features:type_name -> pilab.hades.v1.StringMap
-	4,  // 16: pilab.hades.v1.CpuSpec.pinning:type_name -> pilab.hades.v1.CpuPinning
-	5,  // 17: pilab.hades.v1.CpuSpec.numa:type_name -> pilab.hades.v1.NumaCell
-	6,  // 18: pilab.hades.v1.CpuSpec.hugepages:type_name -> pilab.hades.v1.HugePages
-	59, // 19: pilab.hades.v1.Clock.timer:type_name -> pilab.hades.v1.Clock.TimerEntry
-	16, // 20: pilab.hades.v1.EfiConfig.features:type_name -> pilab.hades.v1.FirmwareFeatures
-	13, // 21: pilab.hades.v1.EfiConfig.loader:type_name -> pilab.hades.v1.LoaderConfig
-	14, // 22: pilab.hades.v1.EfiConfig.nvram:type_name -> pilab.hades.v1.NvramConfig
-	60, // 23: pilab.hades.v1.FirmwareFeatures.values:type_name -> pilab.hades.v1.FirmwareFeatures.ValuesEntry
-	12, // 24: pilab.hades.v1.OperatingSystem.bios:type_name -> pilab.hades.v1.BiosConfig
-	15, // 25: pilab.hades.v1.OperatingSystem.efi:type_name -> pilab.hades.v1.EfiConfig
-	17, // 26: pilab.hades.v1.OperatingSystem.boot:type_name -> pilab.hades.v1.Boot
-	18, // 27: pilab.hades.v1.OperatingSystem.kernel:type_name -> pilab.hades.v1.KernelConfig
-	23, // 28: pilab.hades.v1.LocalDisk.address:type_name -> pilab.hades.v1.DeviceAddress
-	22, // 29: pilab.hades.v1.LocalDisk.alias:type_name -> pilab.hades.v1.DeviceAlias
-	24, // 30: pilab.hades.v1.LocalDisk.target:type_name -> pilab.hades.v1.DiskTarget
-	25, // 31: pilab.hades.v1.LocalDisk.driver:type_name -> pilab.hades.v1.DiskDriver
-	23, // 32: pilab.hades.v1.CephDisk.address:type_name -> pilab.hades.v1.DeviceAddress
-	22, // 33: pilab.hades.v1.CephDisk.alias:type_name -> pilab.hades.v1.DeviceAlias
-	24, // 34: pilab.hades.v1.CephDisk.target:type_name -> pilab.hades.v1.DiskTarget
-	25, // 35: pilab.hades.v1.CephDisk.driver:type_name -> pilab.hades.v1.DiskDriver
-	28, // 36: pilab.hades.v1.CephDisk.auth:type_name -> pilab.hades.v1.CephAuth
-	27, // 37: pilab.hades.v1.CephDisk.hosts:type_name -> pilab.hades.v1.CephHostPort
-	23, // 38: pilab.hades.v1.NfsDisk.address:type_name -> pilab.hades.v1.DeviceAddress
-	22, // 39: pilab.hades.v1.NfsDisk.alias:type_name -> pilab.hades.v1.DeviceAlias
-	24, // 40: pilab.hades.v1.NfsDisk.target:type_name -> pilab.hades.v1.DiskTarget
-	25, // 41: pilab.hades.v1.NfsDisk.driver:type_name -> pilab.hades.v1.DiskDriver
-	23, // 42: pilab.hades.v1.ZfsVolume.address:type_name -> pilab.hades.v1.DeviceAddress
-	22, // 43: pilab.hades.v1.ZfsVolume.alias:type_name -> pilab.hades.v1.DeviceAlias
-	24, // 44: pilab.hades.v1.ZfsVolume.target:type_name -> pilab.hades.v1.DiskTarget
-	25, // 45: pilab.hades.v1.ZfsVolume.driver:type_name -> pilab.hades.v1.DiskDriver
-	23, // 46: pilab.hades.v1.IscsiDisk.address:type_name -> pilab.hades.v1.DeviceAddress
-	22, // 47: pilab.hades.v1.IscsiDisk.alias:type_name -> pilab.hades.v1.DeviceAlias
-	24, // 48: pilab.hades.v1.IscsiDisk.target:type_name -> pilab.hades.v1.DiskTarget
-	25, // 49: pilab.hades.v1.IscsiDisk.driver:type_name -> pilab.hades.v1.DiskDriver
-	26, // 50: pilab.hades.v1.Disk.local:type_name -> pilab.hades.v1.LocalDisk
-	29, // 51: pilab.hades.v1.Disk.ceph:type_name -> pilab.hades.v1.CephDisk
-	30, // 52: pilab.hades.v1.Disk.nfs:type_name -> pilab.hades.v1.NfsDisk
-	31, // 53: pilab.hades.v1.Disk.zfs:type_name -> pilab.hades.v1.ZfsVolume
-	32, // 54: pilab.hades.v1.Disk.iscsi:type_name -> pilab.hades.v1.IscsiDisk
-	22, // 55: pilab.hades.v1.NetworkInterface.alias:type_name -> pilab.hades.v1.DeviceAlias
-	23, // 56: pilab.hades.v1.NetworkInterface.address:type_name -> pilab.hades.v1.DeviceAddress
-	23, // 57: pilab.hades.v1.InputDevice.address:type_name -> pilab.hades.v1.DeviceAddress
-	22, // 58: pilab.hades.v1.InputDevice.alias:type_name -> pilab.hades.v1.DeviceAlias
-	23, // 59: pilab.hades.v1.Controller.address:type_name -> pilab.hades.v1.DeviceAddress
-	22, // 60: pilab.hades.v1.Controller.alias:type_name -> pilab.hades.v1.DeviceAlias
-	36, // 61: pilab.hades.v1.Controller.target:type_name -> pilab.hades.v1.ControllerTarget
-	23, // 62: pilab.hades.v1.Video.address:type_name -> pilab.hades.v1.DeviceAddress
-	22, // 63: pilab.hades.v1.Video.alias:type_name -> pilab.hades.v1.DeviceAlias
-	23, // 64: pilab.hades.v1.Sound.address:type_name -> pilab.hades.v1.DeviceAddress
-	22, // 65: pilab.hades.v1.Sound.alias:type_name -> pilab.hades.v1.DeviceAlias
-	23, // 66: pilab.hades.v1.Memballoon.address:type_name -> pilab.hades.v1.DeviceAddress
-	22, // 67: pilab.hades.v1.Memballoon.alias:type_name -> pilab.hades.v1.DeviceAlias
-	23, // 68: pilab.hades.v1.Watchdog.address:type_name -> pilab.hades.v1.DeviceAddress
-	22, // 69: pilab.hades.v1.Watchdog.alias:type_name -> pilab.hades.v1.DeviceAlias
-	23, // 70: pilab.hades.v1.Redirdev.address:type_name -> pilab.hades.v1.DeviceAddress
-	22, // 71: pilab.hades.v1.Redirdev.alias:type_name -> pilab.hades.v1.DeviceAlias
-	44, // 72: pilab.hades.v1.Console.target:type_name -> pilab.hades.v1.ConsoleTarget
-	22, // 73: pilab.hades.v1.SerialPort.alias:type_name -> pilab.hades.v1.DeviceAlias
-	49, // 74: pilab.hades.v1.SerialPort.target:type_name -> pilab.hades.v1.SerialTarget
-	47, // 75: pilab.hades.v1.SerialPort.tcp_source:type_name -> pilab.hades.v1.SerialTcpSource
-	48, // 76: pilab.hades.v1.SerialPort.unix_source:type_name -> pilab.hades.v1.SerialUnixSource
-	22, // 77: pilab.hades.v1.Channel.alias:type_name -> pilab.hades.v1.DeviceAlias
-	23, // 78: pilab.hades.v1.Channel.address:type_name -> pilab.hades.v1.DeviceAddress
-	51, // 79: pilab.hades.v1.Channel.target:type_name -> pilab.hades.v1.ChannelTarget
-	52, // 80: pilab.hades.v1.Channel.unix_source:type_name -> pilab.hades.v1.ChannelUnixSource
-	34, // 81: pilab.hades.v1.Devices.network_interfaces:type_name -> pilab.hades.v1.NetworkInterface
-	50, // 82: pilab.hades.v1.Devices.serial_ports:type_name -> pilab.hades.v1.SerialPort
-	45, // 83: pilab.hades.v1.Devices.consoles:type_name -> pilab.hades.v1.Console
-	35, // 84: pilab.hades.v1.Devices.inputs:type_name -> pilab.hades.v1.InputDevice
-	37, // 85: pilab.hades.v1.Devices.controllers:type_name -> pilab.hades.v1.Controller
-	38, // 86: pilab.hades.v1.Devices.videos:type_name -> pilab.hades.v1.Video
-	53, // 87: pilab.hades.v1.Devices.channels:type_name -> pilab.hades.v1.Channel
-	33, // 88: pilab.hades.v1.Devices.disks:type_name -> pilab.hades.v1.Disk
-	46, // 89: pilab.hades.v1.Devices.graphics:type_name -> pilab.hades.v1.Graphics
-	39, // 90: pilab.hades.v1.Devices.sound:type_name -> pilab.hades.v1.Sound
-	43, // 91: pilab.hades.v1.Devices.audio:type_name -> pilab.hades.v1.Audio
-	40, // 92: pilab.hades.v1.Devices.memballoon:type_name -> pilab.hades.v1.Memballoon
-	41, // 93: pilab.hades.v1.Devices.watchdog:type_name -> pilab.hades.v1.Watchdog
-	42, // 94: pilab.hades.v1.Devices.redirdev:type_name -> pilab.hades.v1.Redirdev
-	54, // 95: pilab.hades.v1.Devices.host_devices:type_name -> pilab.hades.v1.HostDevice
-	8,  // 96: pilab.hades.v1.Clock.TimerEntry.value:type_name -> pilab.hades.v1.TimerConfig
-	61, // 97: pilab.hades.v1.FirmwareFeatures.ValuesEntry.value:type_name -> google.protobuf.Value
-	98, // [98:98] is the sub-list for method output_type
-	98, // [98:98] is the sub-list for method input_type
-	98, // [98:98] is the sub-list for extension type_name
-	98, // [98:98] is the sub-list for extension extendee
-	0,  // [0:98] is the sub-list for field type_name
+	6,  // 0: pilab.hades.v1.VirtualMachine.cpu_spec:type_name -> pilab.hades.v1.CpuSpec
+	2,  // 1: pilab.hades.v1.VirtualMachine.sys_info:type_name -> pilab.hades.v1.SysInfo
+	17, // 2: pilab.hades.v1.VirtualMachine.os:type_name -> pilab.hades.v1.OperatingSystem
+	8,  // 3: pilab.hades.v1.VirtualMachine.clock:type_name -> pilab.hades.v1.Clock
+	9,  // 4: pilab.hades.v1.VirtualMachine.state_actions:type_name -> pilab.hades.v1.StateActions
+	10, // 5: pilab.hades.v1.VirtualMachine.power_management:type_name -> pilab.hades.v1.PowerManagement
+	18, // 6: pilab.hades.v1.VirtualMachine.features:type_name -> pilab.hades.v1.Features
+	53, // 7: pilab.hades.v1.VirtualMachine.devices:type_name -> pilab.hades.v1.Devices
+	19, // 8: pilab.hades.v1.VirtualMachine.tpm:type_name -> pilab.hades.v1.Tpm
+	54, // 9: pilab.hades.v1.VirtualMachine.labels:type_name -> pilab.hades.v1.VirtualMachine.LabelsEntry
+	55, // 10: pilab.hades.v1.VirtualMachine.annotations:type_name -> pilab.hades.v1.VirtualMachine.AnnotationsEntry
+	1,  // 11: pilab.hades.v1.SysInfo.system:type_name -> pilab.hades.v1.SysInfoSystem
+	56, // 12: pilab.hades.v1.SysInfo.oem_strings:type_name -> pilab.hades.v1.SysInfo.OemStringsEntry
+	57, // 13: pilab.hades.v1.SysInfo.fw_cfg:type_name -> pilab.hades.v1.SysInfo.FwCfgEntry
+	58, // 14: pilab.hades.v1.CpuSpec.features:type_name -> pilab.hades.v1.CpuSpec.FeaturesEntry
+	3,  // 15: pilab.hades.v1.CpuSpec.pinning:type_name -> pilab.hades.v1.CpuPinning
+	4,  // 16: pilab.hades.v1.CpuSpec.numa:type_name -> pilab.hades.v1.NumaCell
+	5,  // 17: pilab.hades.v1.CpuSpec.hugepages:type_name -> pilab.hades.v1.HugePages
+	59, // 18: pilab.hades.v1.Clock.timer:type_name -> pilab.hades.v1.Clock.TimerEntry
+	60, // 19: pilab.hades.v1.EfiConfig.features:type_name -> pilab.hades.v1.EfiConfig.FeaturesEntry
+	12, // 20: pilab.hades.v1.EfiConfig.loader:type_name -> pilab.hades.v1.LoaderConfig
+	13, // 21: pilab.hades.v1.EfiConfig.nvram:type_name -> pilab.hades.v1.NvramConfig
+	11, // 22: pilab.hades.v1.OperatingSystem.bios:type_name -> pilab.hades.v1.BiosConfig
+	14, // 23: pilab.hades.v1.OperatingSystem.efi:type_name -> pilab.hades.v1.EfiConfig
+	15, // 24: pilab.hades.v1.OperatingSystem.boot:type_name -> pilab.hades.v1.Boot
+	16, // 25: pilab.hades.v1.OperatingSystem.kernel:type_name -> pilab.hades.v1.KernelConfig
+	21, // 26: pilab.hades.v1.LocalDisk.address:type_name -> pilab.hades.v1.DeviceAddress
+	20, // 27: pilab.hades.v1.LocalDisk.alias:type_name -> pilab.hades.v1.DeviceAlias
+	22, // 28: pilab.hades.v1.LocalDisk.target:type_name -> pilab.hades.v1.DiskTarget
+	23, // 29: pilab.hades.v1.LocalDisk.driver:type_name -> pilab.hades.v1.DiskDriver
+	21, // 30: pilab.hades.v1.CephDisk.address:type_name -> pilab.hades.v1.DeviceAddress
+	20, // 31: pilab.hades.v1.CephDisk.alias:type_name -> pilab.hades.v1.DeviceAlias
+	22, // 32: pilab.hades.v1.CephDisk.target:type_name -> pilab.hades.v1.DiskTarget
+	23, // 33: pilab.hades.v1.CephDisk.driver:type_name -> pilab.hades.v1.DiskDriver
+	26, // 34: pilab.hades.v1.CephDisk.auth:type_name -> pilab.hades.v1.CephAuth
+	25, // 35: pilab.hades.v1.CephDisk.hosts:type_name -> pilab.hades.v1.CephHostPort
+	21, // 36: pilab.hades.v1.NfsDisk.address:type_name -> pilab.hades.v1.DeviceAddress
+	20, // 37: pilab.hades.v1.NfsDisk.alias:type_name -> pilab.hades.v1.DeviceAlias
+	22, // 38: pilab.hades.v1.NfsDisk.target:type_name -> pilab.hades.v1.DiskTarget
+	23, // 39: pilab.hades.v1.NfsDisk.driver:type_name -> pilab.hades.v1.DiskDriver
+	21, // 40: pilab.hades.v1.ZfsVolume.address:type_name -> pilab.hades.v1.DeviceAddress
+	20, // 41: pilab.hades.v1.ZfsVolume.alias:type_name -> pilab.hades.v1.DeviceAlias
+	22, // 42: pilab.hades.v1.ZfsVolume.target:type_name -> pilab.hades.v1.DiskTarget
+	23, // 43: pilab.hades.v1.ZfsVolume.driver:type_name -> pilab.hades.v1.DiskDriver
+	21, // 44: pilab.hades.v1.IscsiDisk.address:type_name -> pilab.hades.v1.DeviceAddress
+	20, // 45: pilab.hades.v1.IscsiDisk.alias:type_name -> pilab.hades.v1.DeviceAlias
+	22, // 46: pilab.hades.v1.IscsiDisk.target:type_name -> pilab.hades.v1.DiskTarget
+	23, // 47: pilab.hades.v1.IscsiDisk.driver:type_name -> pilab.hades.v1.DiskDriver
+	24, // 48: pilab.hades.v1.Disk.local:type_name -> pilab.hades.v1.LocalDisk
+	27, // 49: pilab.hades.v1.Disk.ceph:type_name -> pilab.hades.v1.CephDisk
+	28, // 50: pilab.hades.v1.Disk.nfs:type_name -> pilab.hades.v1.NfsDisk
+	29, // 51: pilab.hades.v1.Disk.zfs:type_name -> pilab.hades.v1.ZfsVolume
+	30, // 52: pilab.hades.v1.Disk.iscsi:type_name -> pilab.hades.v1.IscsiDisk
+	20, // 53: pilab.hades.v1.NetworkInterface.alias:type_name -> pilab.hades.v1.DeviceAlias
+	21, // 54: pilab.hades.v1.NetworkInterface.address:type_name -> pilab.hades.v1.DeviceAddress
+	21, // 55: pilab.hades.v1.InputDevice.address:type_name -> pilab.hades.v1.DeviceAddress
+	20, // 56: pilab.hades.v1.InputDevice.alias:type_name -> pilab.hades.v1.DeviceAlias
+	21, // 57: pilab.hades.v1.Controller.address:type_name -> pilab.hades.v1.DeviceAddress
+	20, // 58: pilab.hades.v1.Controller.alias:type_name -> pilab.hades.v1.DeviceAlias
+	34, // 59: pilab.hades.v1.Controller.target:type_name -> pilab.hades.v1.ControllerTarget
+	21, // 60: pilab.hades.v1.Video.address:type_name -> pilab.hades.v1.DeviceAddress
+	20, // 61: pilab.hades.v1.Video.alias:type_name -> pilab.hades.v1.DeviceAlias
+	21, // 62: pilab.hades.v1.Sound.address:type_name -> pilab.hades.v1.DeviceAddress
+	20, // 63: pilab.hades.v1.Sound.alias:type_name -> pilab.hades.v1.DeviceAlias
+	21, // 64: pilab.hades.v1.Memballoon.address:type_name -> pilab.hades.v1.DeviceAddress
+	20, // 65: pilab.hades.v1.Memballoon.alias:type_name -> pilab.hades.v1.DeviceAlias
+	21, // 66: pilab.hades.v1.Watchdog.address:type_name -> pilab.hades.v1.DeviceAddress
+	20, // 67: pilab.hades.v1.Watchdog.alias:type_name -> pilab.hades.v1.DeviceAlias
+	21, // 68: pilab.hades.v1.Redirdev.address:type_name -> pilab.hades.v1.DeviceAddress
+	20, // 69: pilab.hades.v1.Redirdev.alias:type_name -> pilab.hades.v1.DeviceAlias
+	42, // 70: pilab.hades.v1.Console.target:type_name -> pilab.hades.v1.ConsoleTarget
+	20, // 71: pilab.hades.v1.SerialPort.alias:type_name -> pilab.hades.v1.DeviceAlias
+	47, // 72: pilab.hades.v1.SerialPort.target:type_name -> pilab.hades.v1.SerialTarget
+	45, // 73: pilab.hades.v1.SerialPort.tcp_source:type_name -> pilab.hades.v1.SerialTcpSource
+	46, // 74: pilab.hades.v1.SerialPort.unix_source:type_name -> pilab.hades.v1.SerialUnixSource
+	20, // 75: pilab.hades.v1.Channel.alias:type_name -> pilab.hades.v1.DeviceAlias
+	21, // 76: pilab.hades.v1.Channel.address:type_name -> pilab.hades.v1.DeviceAddress
+	49, // 77: pilab.hades.v1.Channel.target:type_name -> pilab.hades.v1.ChannelTarget
+	50, // 78: pilab.hades.v1.Channel.unix_source:type_name -> pilab.hades.v1.ChannelUnixSource
+	32, // 79: pilab.hades.v1.Devices.network_interfaces:type_name -> pilab.hades.v1.NetworkInterface
+	48, // 80: pilab.hades.v1.Devices.serial_ports:type_name -> pilab.hades.v1.SerialPort
+	43, // 81: pilab.hades.v1.Devices.consoles:type_name -> pilab.hades.v1.Console
+	33, // 82: pilab.hades.v1.Devices.inputs:type_name -> pilab.hades.v1.InputDevice
+	35, // 83: pilab.hades.v1.Devices.controllers:type_name -> pilab.hades.v1.Controller
+	36, // 84: pilab.hades.v1.Devices.videos:type_name -> pilab.hades.v1.Video
+	51, // 85: pilab.hades.v1.Devices.channels:type_name -> pilab.hades.v1.Channel
+	31, // 86: pilab.hades.v1.Devices.disks:type_name -> pilab.hades.v1.Disk
+	44, // 87: pilab.hades.v1.Devices.graphics:type_name -> pilab.hades.v1.Graphics
+	37, // 88: pilab.hades.v1.Devices.sound:type_name -> pilab.hades.v1.Sound
+	41, // 89: pilab.hades.v1.Devices.audio:type_name -> pilab.hades.v1.Audio
+	38, // 90: pilab.hades.v1.Devices.memballoon:type_name -> pilab.hades.v1.Memballoon
+	39, // 91: pilab.hades.v1.Devices.watchdog:type_name -> pilab.hades.v1.Watchdog
+	40, // 92: pilab.hades.v1.Devices.redirdev:type_name -> pilab.hades.v1.Redirdev
+	52, // 93: pilab.hades.v1.Devices.host_devices:type_name -> pilab.hades.v1.HostDevice
+	7,  // 94: pilab.hades.v1.Clock.TimerEntry.value:type_name -> pilab.hades.v1.TimerConfig
+	61, // 95: pilab.hades.v1.EfiConfig.FeaturesEntry.value:type_name -> google.protobuf.Value
+	96, // [96:96] is the sub-list for method output_type
+	96, // [96:96] is the sub-list for method input_type
+	96, // [96:96] is the sub-list for extension type_name
+	96, // [96:96] is the sub-list for extension extendee
+	0,  // [0:96] is the sub-list for field type_name
 }
 
 func init() { file_pilab_hades_v1_virtual_machine_proto_init() }
@@ -5188,32 +5098,32 @@ func file_pilab_hades_v1_virtual_machine_proto_init() {
 	if File_pilab_hades_v1_virtual_machine_proto != nil {
 		return
 	}
-	file_pilab_hades_v1_virtual_machine_proto_msgTypes[2].OneofWrappers = []any{}
-	file_pilab_hades_v1_virtual_machine_proto_msgTypes[7].OneofWrappers = []any{}
+	file_pilab_hades_v1_virtual_machine_proto_msgTypes[1].OneofWrappers = []any{}
+	file_pilab_hades_v1_virtual_machine_proto_msgTypes[6].OneofWrappers = []any{}
+	file_pilab_hades_v1_virtual_machine_proto_msgTypes[10].OneofWrappers = []any{}
 	file_pilab_hades_v1_virtual_machine_proto_msgTypes[11].OneofWrappers = []any{}
 	file_pilab_hades_v1_virtual_machine_proto_msgTypes[12].OneofWrappers = []any{}
-	file_pilab_hades_v1_virtual_machine_proto_msgTypes[13].OneofWrappers = []any{}
-	file_pilab_hades_v1_virtual_machine_proto_msgTypes[19].OneofWrappers = []any{}
-	file_pilab_hades_v1_virtual_machine_proto_msgTypes[20].OneofWrappers = []any{}
+	file_pilab_hades_v1_virtual_machine_proto_msgTypes[17].OneofWrappers = []any{}
+	file_pilab_hades_v1_virtual_machine_proto_msgTypes[18].OneofWrappers = []any{}
+	file_pilab_hades_v1_virtual_machine_proto_msgTypes[21].OneofWrappers = []any{}
+	file_pilab_hades_v1_virtual_machine_proto_msgTypes[22].OneofWrappers = []any{}
 	file_pilab_hades_v1_virtual_machine_proto_msgTypes[23].OneofWrappers = []any{}
 	file_pilab_hades_v1_virtual_machine_proto_msgTypes[24].OneofWrappers = []any{}
-	file_pilab_hades_v1_virtual_machine_proto_msgTypes[25].OneofWrappers = []any{}
-	file_pilab_hades_v1_virtual_machine_proto_msgTypes[26].OneofWrappers = []any{}
-	file_pilab_hades_v1_virtual_machine_proto_msgTypes[33].OneofWrappers = []any{
+	file_pilab_hades_v1_virtual_machine_proto_msgTypes[31].OneofWrappers = []any{
 		(*Disk_Local)(nil),
 		(*Disk_Ceph)(nil),
 		(*Disk_Nfs)(nil),
 		(*Disk_Zfs)(nil),
 		(*Disk_Iscsi)(nil),
 	}
+	file_pilab_hades_v1_virtual_machine_proto_msgTypes[34].OneofWrappers = []any{}
+	file_pilab_hades_v1_virtual_machine_proto_msgTypes[35].OneofWrappers = []any{}
 	file_pilab_hades_v1_virtual_machine_proto_msgTypes[36].OneofWrappers = []any{}
-	file_pilab_hades_v1_virtual_machine_proto_msgTypes[37].OneofWrappers = []any{}
-	file_pilab_hades_v1_virtual_machine_proto_msgTypes[38].OneofWrappers = []any{}
+	file_pilab_hades_v1_virtual_machine_proto_msgTypes[42].OneofWrappers = []any{}
 	file_pilab_hades_v1_virtual_machine_proto_msgTypes[44].OneofWrappers = []any{}
-	file_pilab_hades_v1_virtual_machine_proto_msgTypes[46].OneofWrappers = []any{}
-	file_pilab_hades_v1_virtual_machine_proto_msgTypes[49].OneofWrappers = []any{}
-	file_pilab_hades_v1_virtual_machine_proto_msgTypes[50].OneofWrappers = []any{}
-	file_pilab_hades_v1_virtual_machine_proto_msgTypes[54].OneofWrappers = []any{}
+	file_pilab_hades_v1_virtual_machine_proto_msgTypes[47].OneofWrappers = []any{}
+	file_pilab_hades_v1_virtual_machine_proto_msgTypes[48].OneofWrappers = []any{}
+	file_pilab_hades_v1_virtual_machine_proto_msgTypes[52].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
