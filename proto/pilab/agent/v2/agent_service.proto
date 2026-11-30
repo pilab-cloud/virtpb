@@ -1841,6 +1841,9 @@ message ConfigureManagementNetworkRequest {
   // revert_after_seconds is how long to wait for ConfirmNetworkChange.
   // 0 means 120; values are clamped to 30..600.
   uint32 revert_after_seconds = 6;
+  // vlan_id (1..4094) puts the address on an 802.1Q sub-interface
+  // "<interface_name>.<vlan_id>" of the NIC; 0 means untagged.
+  uint32 vlan_id = 7;
 }
 
 message ConfigureManagementNetworkResponse {

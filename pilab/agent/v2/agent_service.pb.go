@@ -14395,8 +14395,11 @@ type ConfigureManagementNetworkRequest struct {
 	// revert_after_seconds is how long to wait for ConfirmNetworkChange.
 	// 0 means 120; values are clamped to 30..600.
 	RevertAfterSeconds uint32 `protobuf:"varint,6,opt,name=revert_after_seconds,json=revertAfterSeconds,proto3" json:"revert_after_seconds,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// vlan_id (1..4094) puts the address on an 802.1Q sub-interface
+	// "<interface_name>.<vlan_id>" of the NIC; 0 means untagged.
+	VlanId        uint32 `protobuf:"varint,7,opt,name=vlan_id,json=vlanId,proto3" json:"vlan_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ConfigureManagementNetworkRequest) Reset() {
@@ -14467,6 +14470,13 @@ func (x *ConfigureManagementNetworkRequest) GetDnsServers() []string {
 func (x *ConfigureManagementNetworkRequest) GetRevertAfterSeconds() uint32 {
 	if x != nil {
 		return x.RevertAfterSeconds
+	}
+	return 0
+}
+
+func (x *ConfigureManagementNetworkRequest) GetVlanId() uint32 {
+	if x != nil {
+		return x.VlanId
 	}
 	return 0
 }
@@ -16144,7 +16154,7 @@ const file_pilab_agent_v2_agent_service_proto_rawDesc = "" +
 	"\vbackup_path\x18\x02 \x01(\tR\n" +
 	"backupPath\"7\n" +
 	"\x1bRestoreSystemVolumeResponse\x12\x18\n" +
-	"\asuccess\x18\x01 \x01(\bR\asuccess\"\xea\x01\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\"\x83\x02\n" +
 	"!ConfigureManagementNetworkRequest\x12%\n" +
 	"\x0einterface_name\x18\x01 \x01(\tR\rinterfaceName\x12\x12\n" +
 	"\x04dhcp\x18\x02 \x01(\bR\x04dhcp\x12\x1d\n" +
@@ -16153,7 +16163,8 @@ const file_pilab_agent_v2_agent_service_proto_rawDesc = "" +
 	"\agateway\x18\x04 \x01(\tR\agateway\x12\x1f\n" +
 	"\vdns_servers\x18\x05 \x03(\tR\n" +
 	"dnsServers\x120\n" +
-	"\x14revert_after_seconds\x18\x06 \x01(\rR\x12revertAfterSeconds\"z\n" +
+	"\x14revert_after_seconds\x18\x06 \x01(\rR\x12revertAfterSeconds\x12\x17\n" +
+	"\avlan_id\x18\a \x01(\rR\x06vlanId\"z\n" +
 	"\"ConfigureManagementNetworkResponse\x12\x1b\n" +
 	"\tchange_id\x18\x01 \x01(\tR\bchangeId\x127\n" +
 	"\trevert_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\brevertAt\":\n" +
