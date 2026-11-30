@@ -2248,9 +2248,9 @@ const file_pilab_director_v2_node_service_proto_rawDesc = "" +
 	"\x0eDrainDirective\x12\x16\n" +
 	"\x06reason\x18\x01 \x01(\tR\x06reason2\xc4\x02\n" +
 	"\vNodeService\x12c\n" +
-	"\bRegister\x12&.pilab.director.v2.RegisterNodeRequest\x1a'.pilab.director.v2.RegisterNodeResponse\"\x06\xa2\xbb\x18\x02\x18\x04\x12y\n" +
-	"\x12RequestCertificate\x12,.pilab.director.v2.RequestCertificateRequest\x1a-.pilab.director.v2.RequestCertificateResponse\"\x06\xa2\xbb\x18\x02\x18\x04\x12U\n" +
-	"\aSession\x12\x1c.pilab.director.v2.NodeEvent\x1a .pilab.director.v2.NodeDirective\"\x06\xa2\xbb\x18\x02\x18\x03(\x010\x01B:Z8go.pilab.hu/cloud/virtpb/v3/pilab/director/v2;directorv2b\x06proto3"
+	"\bRegister\x12&.pilab.director.v2.RegisterNodeRequest\x1a'.pilab.director.v2.RegisterNodeResponse\"\x06\xa2\xd4\x18\x02\x18\x04\x12y\n" +
+	"\x12RequestCertificate\x12,.pilab.director.v2.RequestCertificateRequest\x1a-.pilab.director.v2.RequestCertificateResponse\"\x06\xa2\xd4\x18\x02\x18\x04\x12U\n" +
+	"\aSession\x12\x1c.pilab.director.v2.NodeEvent\x1a .pilab.director.v2.NodeDirective\"\x06\xa2\xd4\x18\x02\x18\x03(\x010\x01B:Z8go.pilab.hu/cloud/virtpb/v3/pilab/director/v2;directorv2b\x06proto3"
 
 var (
 	file_pilab_director_v2_node_service_proto_rawDescOnce sync.Once

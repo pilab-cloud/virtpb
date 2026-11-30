@@ -15088,202 +15088,202 @@ const file_pilab_agent_v2_agent_service_proto_rawDesc = "" +
 	"\x16RECURRENCE_TYPE_WEEKLY\x10\x02\x12\x1b\n" +
 	"\x17RECURRENCE_TYPE_MONTHLY\x10\x032\xb1]\n" +
 	"\fAgentService\x12q\n" +
-	"\fRegisterHost\x12#.pilab.agent.v2.RegisterHostRequest\x1a$.pilab.agent.v2.RegisterHostResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"\fRegisterHost\x12#.pilab.agent.v2.RegisterHostRequest\x1a$.pilab.agent.v2.RegisterHostResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\x04Node\x12\x06update\x18\x01 \x01\x12h\n" +
-	"\tHeartbeat\x12 .pilab.agent.v2.HeartbeatRequest\x1a!.pilab.agent.v2.HeartbeatResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"\tHeartbeat\x12 .pilab.agent.v2.HeartbeatRequest\x1a!.pilab.agent.v2.HeartbeatResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\x04Node\x12\x06update\x18\x01 \x01\x12f\n" +
-	"\rGetHostStatus\x12$.pilab.agent.v2.GetHostStatusRequest\x1a\x1a.pilab.agent.v2.HostStatus\"\x13\xa2\xbb\x18\x0f\n" +
+	"\rGetHostStatus\x12$.pilab.agent.v2.GetHostStatusRequest\x1a\x1a.pilab.agent.v2.HostStatus\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12x\n" +
-	"\fQueryMetrics\x12(.pilab.cloud.core.v1.QueryMetricsRequest\x1a).pilab.cloud.core.v1.QueryMetricsResponse\"\x13\xa2\xbb\x18\x0f\n" +
+	"\fQueryMetrics\x12(.pilab.cloud.core.v1.QueryMetricsRequest\x1a).pilab.cloud.core.v1.QueryMetricsResponse\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12m\n" +
-	"\bCreateVM\x12\x1f.pilab.agent.v2.CreateVMRequest\x1a .pilab.agent.v2.CreateVMResponse\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\bCreateVM\x12\x1f.pilab.agent.v2.CreateVMRequest\x1a .pilab.agent.v2.CreateVMResponse\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06create\x18\x01\x12v\n" +
-	"\fGetVMDetails\x12#.pilab.agent.v2.GetVMDetailsRequest\x1a$.pilab.agent.v2.GetVMDetailsResponse\"\x1b\xa2\xbb\x18\x17\n" +
+	"\fGetVMDetails\x12#.pilab.agent.v2.GetVMDetailsRequest\x1a$.pilab.agent.v2.GetVMDetailsResponse\"\x1b\xa2\xd4\x18\x17\n" +
 	"\x0eVirtualMachine\x12\x03get\x18\x01\x12m\n" +
-	"\bUpdateVM\x12\x1f.pilab.agent.v2.UpdateVMRequest\x1a .pilab.agent.v2.UpdateVMResponse\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\bUpdateVM\x12\x1f.pilab.agent.v2.UpdateVMRequest\x1a .pilab.agent.v2.UpdateVMResponse\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06update\x18\x01\x12m\n" +
-	"\bDeleteVM\x12\x1f.pilab.agent.v2.DeleteVMRequest\x1a .pilab.agent.v2.DeleteVMResponse\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\bDeleteVM\x12\x1f.pilab.agent.v2.DeleteVMRequest\x1a .pilab.agent.v2.DeleteVMResponse\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06delete\x18\x01\x12i\n" +
-	"\aStartVM\x12\x1e.pilab.agent.v2.StartVMRequest\x1a\x1f.pilab.agent.v2.StartVMResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"\aStartVM\x12\x1e.pilab.agent.v2.StartVMRequest\x1a\x1f.pilab.agent.v2.StartVMResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\x0eVirtualMachine\x12\x05power\x18\x01\x12f\n" +
-	"\x06StopVM\x12\x1d.pilab.agent.v2.StopVMRequest\x1a\x1e.pilab.agent.v2.StopVMResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"\x06StopVM\x12\x1d.pilab.agent.v2.StopVMRequest\x1a\x1e.pilab.agent.v2.StopVMResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\x0eVirtualMachine\x12\x05power\x18\x01\x12u\n" +
-	"\vForceStopVM\x12\".pilab.agent.v2.ForceStopVMRequest\x1a#.pilab.agent.v2.ForceStopVMResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"\vForceStopVM\x12\".pilab.agent.v2.ForceStopVMRequest\x1a#.pilab.agent.v2.ForceStopVMResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\x0eVirtualMachine\x12\x05power\x18\x01\x12l\n" +
-	"\bRebootVM\x12\x1f.pilab.agent.v2.RebootVMRequest\x1a .pilab.agent.v2.RebootVMResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"\bRebootVM\x12\x1f.pilab.agent.v2.RebootVMRequest\x1a .pilab.agent.v2.RebootVMResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\x0eVirtualMachine\x12\x05power\x18\x01\x12i\n" +
-	"\aPauseVM\x12\x1e.pilab.agent.v2.PauseVMRequest\x1a\x1f.pilab.agent.v2.PauseVMResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"\aPauseVM\x12\x1e.pilab.agent.v2.PauseVMRequest\x1a\x1f.pilab.agent.v2.PauseVMResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\x0eVirtualMachine\x12\x05power\x18\x01\x12l\n" +
-	"\bResumeVM\x12\x1f.pilab.agent.v2.ResumeVMRequest\x1a .pilab.agent.v2.ResumeVMResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"\bResumeVM\x12\x1f.pilab.agent.v2.ResumeVMRequest\x1a .pilab.agent.v2.ResumeVMResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\x0eVirtualMachine\x12\x05power\x18\x01\x12\x89\x01\n" +
-	"\x11InitiateMigration\x12(.pilab.agent.v2.InitiateMigrationRequest\x1a).pilab.agent.v2.InitiateMigrationResponse\"\x1f\xa2\xbb\x18\x1b\n" +
+	"\x11InitiateMigration\x12(.pilab.agent.v2.InitiateMigrationRequest\x1a).pilab.agent.v2.InitiateMigrationResponse\"\x1f\xa2\xd4\x18\x1b\n" +
 	"\x0eVirtualMachine\x12\amigrate\x18\x01\x12v\n" +
-	"\x13PrepareForMigration\x12*.pilab.agent.v2.PrepareForMigrationRequest\x1a+.pilab.agent.v2.PrepareForMigrationResponse\"\x06\xa2\xbb\x18\x02\x18\x05\x12[\n" +
-	"\x10ConfirmMigration\x12'.pilab.agent.v2.ConfirmMigrationRequest\x1a\x16.google.protobuf.Empty\"\x06\xa2\xbb\x18\x02\x18\x05\x12W\n" +
-	"\x0eAbortMigration\x12%.pilab.agent.v2.AbortMigrationRequest\x1a\x16.google.protobuf.Empty\"\x06\xa2\xbb\x18\x02\x18\x05\x12{\n" +
-	"\x0eCreateSnapshot\x12%.pilab.agent.v2.CreateSnapshotRequest\x1a&.pilab.agent.v2.CreateSnapshotResponse\"\x1a\xa2\xbb\x18\x16\n" +
+	"\x13PrepareForMigration\x12*.pilab.agent.v2.PrepareForMigrationRequest\x1a+.pilab.agent.v2.PrepareForMigrationResponse\"\x06\xa2\xd4\x18\x02\x18\x05\x12[\n" +
+	"\x10ConfirmMigration\x12'.pilab.agent.v2.ConfirmMigrationRequest\x1a\x16.google.protobuf.Empty\"\x06\xa2\xd4\x18\x02\x18\x05\x12W\n" +
+	"\x0eAbortMigration\x12%.pilab.agent.v2.AbortMigrationRequest\x1a\x16.google.protobuf.Empty\"\x06\xa2\xd4\x18\x02\x18\x05\x12{\n" +
+	"\x0eCreateSnapshot\x12%.pilab.agent.v2.CreateSnapshotRequest\x1a&.pilab.agent.v2.CreateSnapshotResponse\"\x1a\xa2\xd4\x18\x16\n" +
 	"\bSnapshot\x12\bsnapshot\x18\x01\x12\x7f\n" +
-	"\x10RevertToSnapshot\x12'.pilab.agent.v2.RevertToSnapshotRequest\x1a(.pilab.agent.v2.RevertToSnapshotResponse\"\x18\xa2\xbb\x18\x14\n" +
+	"\x10RevertToSnapshot\x12'.pilab.agent.v2.RevertToSnapshotRequest\x1a(.pilab.agent.v2.RevertToSnapshotResponse\"\x18\xa2\xd4\x18\x14\n" +
 	"\bSnapshot\x12\x06revert\x18\x01\x12y\n" +
-	"\x0eDeleteSnapshot\x12%.pilab.agent.v2.DeleteSnapshotRequest\x1a&.pilab.agent.v2.DeleteSnapshotResponse\"\x18\xa2\xbb\x18\x14\n" +
+	"\x0eDeleteSnapshot\x12%.pilab.agent.v2.DeleteSnapshotRequest\x1a&.pilab.agent.v2.DeleteSnapshotResponse\"\x18\xa2\xd4\x18\x14\n" +
 	"\bSnapshot\x12\x06delete\x18\x01\x12^\n" +
-	"\rGetTaskStatus\x12$.pilab.agent.v2.GetTaskStatusRequest\x1a\x14.pilab.agent.v2.Task\"\x11\xa2\xbb\x18\r\n" +
+	"\rGetTaskStatus\x12$.pilab.agent.v2.GetTaskStatusRequest\x1a\x14.pilab.agent.v2.Task\"\x11\xa2\xd4\x18\r\n" +
 	"\x04Task\x12\x03get\x18\x01\x12i\n" +
 	"\n" +
-	"CancelTask\x12!.pilab.agent.v2.CancelTaskRequest\x1a\".pilab.agent.v2.CancelTaskResponse\"\x14\xa2\xbb\x18\x10\n" +
+	"CancelTask\x12!.pilab.agent.v2.CancelTaskRequest\x1a\".pilab.agent.v2.CancelTaskResponse\"\x14\xa2\xd4\x18\x10\n" +
 	"\x04Task\x12\x06update\x18\x01\x12}\n" +
-	"\x10ConfigureNetwork\x12'.pilab.agent.v2.ConfigureNetworkRequest\x1a(.pilab.agent.v2.ConfigureNetworkResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"\x10ConfigureNetwork\x12'.pilab.agent.v2.ConfigureNetworkRequest\x1a(.pilab.agent.v2.ConfigureNetworkResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\x04Node\x12\x06update\x18\x01 \x01\x12}\n" +
-	"\x10ConfigureStorage\x12'.pilab.agent.v2.ConfigureStorageRequest\x1a(.pilab.agent.v2.ConfigureStorageResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"\x10ConfigureStorage\x12'.pilab.agent.v2.ConfigureStorageRequest\x1a(.pilab.agent.v2.ConfigureStorageResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\x04Node\x12\x06update\x18\x01 \x01\x12t\n" +
-	"\rConfigureTime\x12$.pilab.agent.v2.ConfigureTimeRequest\x1a%.pilab.agent.v2.ConfigureTimeResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"\rConfigureTime\x12$.pilab.agent.v2.ConfigureTimeRequest\x1a%.pilab.agent.v2.ConfigureTimeResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\x04Node\x12\x06update\x18\x01 \x01\x12\x82\x01\n" +
-	"\x12SetMaintenanceMode\x12).pilab.agent.v2.SetMaintenanceModeRequest\x1a*.pilab.agent.v2.SetMaintenanceModeResponse\"\x15\xa2\xbb\x18\x11\n" +
+	"\x12SetMaintenanceMode\x12).pilab.agent.v2.SetMaintenanceModeRequest\x1a*.pilab.agent.v2.SetMaintenanceModeResponse\"\x15\xa2\xd4\x18\x11\n" +
 	"\x04Node\x12\x05admin\x18\x01 \x01\x12k\n" +
 	"\n" +
-	"UpdateHost\x12!.pilab.agent.v2.UpdateHostRequest\x1a\".pilab.agent.v2.UpdateHostResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"UpdateHost\x12!.pilab.agent.v2.UpdateHostRequest\x1a\".pilab.agent.v2.UpdateHostResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\x04Node\x12\x06update\x18\x01 \x01\x12\x8f\x01\n" +
-	"\x16GetContentLibraryItems\x12-.pilab.agent.v2.GetContentLibraryItemsRequest\x1a..pilab.agent.v2.GetContentLibraryItemsResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"\x16GetContentLibraryItems\x12-.pilab.agent.v2.GetContentLibraryItemsRequest\x1a..pilab.agent.v2.GetContentLibraryItemsResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\bTemplate\x12\x04list\x18\x01\x12\x99\x01\n" +
-	"\x18UploadContentLibraryItem\x12/.pilab.agent.v2.UploadContentLibraryItemRequest\x1a0.pilab.agent.v2.UploadContentLibraryItemResponse\"\x18\xa2\xbb\x18\x14\n" +
+	"\x18UploadContentLibraryItem\x12/.pilab.agent.v2.UploadContentLibraryItemRequest\x1a0.pilab.agent.v2.UploadContentLibraryItemResponse\"\x18\xa2\xd4\x18\x14\n" +
 	"\bTemplate\x12\x06create\x18\x01(\x01\x12i\n" +
-	"\tExportOVA\x12 .pilab.agent.v2.ExportOVARequest\x1a!.pilab.agent.v2.ExportOVAResponse\"\x15\xa2\xbb\x18\x11\n" +
+	"\tExportOVA\x12 .pilab.agent.v2.ExportOVARequest\x1a!.pilab.agent.v2.ExportOVAResponse\"\x15\xa2\xd4\x18\x11\n" +
 	"\bTemplate\x12\x03get\x18\x010\x01\x12l\n" +
-	"\tImportOVA\x12 .pilab.agent.v2.ImportOVARequest\x1a!.pilab.agent.v2.ImportOVAResponse\"\x18\xa2\xbb\x18\x14\n" +
+	"\tImportOVA\x12 .pilab.agent.v2.ImportOVARequest\x1a!.pilab.agent.v2.ImportOVAResponse\"\x18\xa2\xd4\x18\x14\n" +
 	"\bTemplate\x12\x06create\x18\x01(\x01\x12\x97\x01\n" +
-	"\x18DeleteContentLibraryItem\x12/.pilab.agent.v2.DeleteContentLibraryItemRequest\x1a0.pilab.agent.v2.DeleteContentLibraryItemResponse\"\x18\xa2\xbb\x18\x14\n" +
+	"\x18DeleteContentLibraryItem\x12/.pilab.agent.v2.DeleteContentLibraryItemRequest\x1a0.pilab.agent.v2.DeleteContentLibraryItemResponse\"\x18\xa2\xd4\x18\x14\n" +
 	"\bTemplate\x12\x06delete\x18\x01\x12w\n" +
-	"\rGetDatastores\x12$.pilab.agent.v2.GetDatastoresRequest\x1a%.pilab.agent.v2.GetDatastoresResponse\"\x19\xa2\xbb\x18\x15\n" +
+	"\rGetDatastores\x12$.pilab.agent.v2.GetDatastoresRequest\x1a%.pilab.agent.v2.GetDatastoresResponse\"\x19\xa2\xd4\x18\x15\n" +
 	"\tDatastore\x12\x04list\x18\x01 \x01\x12s\n" +
-	"\fGetDatastore\x12#.pilab.agent.v2.GetDatastoreRequest\x1a$.pilab.agent.v2.GetDatastoreResponse\"\x18\xa2\xbb\x18\x14\n" +
+	"\fGetDatastore\x12#.pilab.agent.v2.GetDatastoreRequest\x1a$.pilab.agent.v2.GetDatastoreResponse\"\x18\xa2\xd4\x18\x14\n" +
 	"\tDatastore\x12\x03get\x18\x01 \x01\x12\x7f\n" +
-	"\x0fCreateDatastore\x12&.pilab.agent.v2.CreateDatastoreRequest\x1a'.pilab.agent.v2.CreateDatastoreResponse\"\x1b\xa2\xbb\x18\x17\n" +
+	"\x0fCreateDatastore\x12&.pilab.agent.v2.CreateDatastoreRequest\x1a'.pilab.agent.v2.CreateDatastoreResponse\"\x1b\xa2\xd4\x18\x17\n" +
 	"\tDatastore\x12\x06create\x18\x01 \x01\x12\x7f\n" +
-	"\x0fDeleteDatastore\x12&.pilab.agent.v2.DeleteDatastoreRequest\x1a'.pilab.agent.v2.DeleteDatastoreResponse\"\x1b\xa2\xbb\x18\x17\n" +
+	"\x0fDeleteDatastore\x12&.pilab.agent.v2.DeleteDatastoreRequest\x1a'.pilab.agent.v2.DeleteDatastoreResponse\"\x1b\xa2\xd4\x18\x17\n" +
 	"\tDatastore\x12\x06delete\x18\x01 \x01\x12v\n" +
-	"\vGetNetworks\x12\".pilab.agent.v2.GetNetworksRequest\x1a#.pilab.agent.v2.GetNetworksResponse\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\vGetNetworks\x12\".pilab.agent.v2.GetNetworksRequest\x1a#.pilab.agent.v2.GetNetworksResponse\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eNetworkSegment\x12\x04list\x18\x01 \x01\x12r\n" +
 	"\n" +
-	"GetNetwork\x12!.pilab.agent.v2.GetNetworkRequest\x1a\".pilab.agent.v2.GetNetworkResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"GetNetwork\x12!.pilab.agent.v2.GetNetworkRequest\x1a\".pilab.agent.v2.GetNetworkResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\x0eNetworkSegment\x12\x03get\x18\x01 \x01\x12~\n" +
-	"\rCreateNetwork\x12$.pilab.agent.v2.CreateNetworkRequest\x1a%.pilab.agent.v2.CreateNetworkResponse\" \xa2\xbb\x18\x1c\n" +
+	"\rCreateNetwork\x12$.pilab.agent.v2.CreateNetworkRequest\x1a%.pilab.agent.v2.CreateNetworkResponse\" \xa2\xd4\x18\x1c\n" +
 	"\x0eNetworkSegment\x12\x06create\x18\x01 \x01\x12~\n" +
-	"\rDeleteNetwork\x12$.pilab.agent.v2.DeleteNetworkRequest\x1a%.pilab.agent.v2.DeleteNetworkResponse\" \xa2\xbb\x18\x1c\n" +
+	"\rDeleteNetwork\x12$.pilab.agent.v2.DeleteNetworkRequest\x1a%.pilab.agent.v2.DeleteNetworkResponse\" \xa2\xd4\x18\x1c\n" +
 	"\x0eNetworkSegment\x12\x06delete\x18\x01 \x01\x12p\n" +
-	"\tAttachIso\x12 .pilab.agent.v2.AttachIsoRequest\x1a!.pilab.agent.v2.AttachIsoResponse\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\tAttachIso\x12 .pilab.agent.v2.AttachIsoRequest\x1a!.pilab.agent.v2.AttachIsoResponse\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06attach\x18\x01\x12p\n" +
-	"\tDetachIso\x12 .pilab.agent.v2.DetachIsoRequest\x1a!.pilab.agent.v2.DetachIsoResponse\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\tDetachIso\x12 .pilab.agent.v2.DetachIsoRequest\x1a!.pilab.agent.v2.DetachIsoResponse\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06attach\x18\x01\x12\x8e\x01\n" +
-	"\x13CloneVmFromTemplate\x12*.pilab.agent.v2.CloneVmFromTemplateRequest\x1a+.pilab.agent.v2.CloneVmFromTemplateResponse\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\x13CloneVmFromTemplate\x12*.pilab.agent.v2.CloneVmFromTemplateRequest\x1a+.pilab.agent.v2.CloneVmFromTemplateResponse\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06create\x18\x01\x12y\n" +
-	"\rGetVMGuestIPs\x12$.pilab.agent.v2.GetVMGuestIPsRequest\x1a%.pilab.agent.v2.GetVMGuestIPsResponse\"\x1b\xa2\xbb\x18\x17\n" +
+	"\rGetVMGuestIPs\x12$.pilab.agent.v2.GetVMGuestIPsRequest\x1a%.pilab.agent.v2.GetVMGuestIPsResponse\"\x1b\xa2\xd4\x18\x17\n" +
 	"\x0eVirtualMachine\x12\x03get\x18\x01\x12\x90\x01\n" +
-	"\x14ChangeVMUserPassword\x12+.pilab.agent.v2.ChangeVMUserPasswordRequest\x1a,.pilab.agent.v2.ChangeVMUserPasswordResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"\x14ChangeVMUserPassword\x12+.pilab.agent.v2.ChangeVMUserPasswordRequest\x1a,.pilab.agent.v2.ChangeVMUserPasswordResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\x0eVirtualMachine\x12\x05admin\x18\x01\x12\x82\x01\n" +
-	"\x0fAttachCloudInit\x12&.pilab.agent.v2.AttachCloudInitRequest\x1a'.pilab.agent.v2.AttachCloudInitResponse\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\x0fAttachCloudInit\x12&.pilab.agent.v2.AttachCloudInitRequest\x1a'.pilab.agent.v2.AttachCloudInitResponse\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06attach\x18\x01\x12\x97\x01\n" +
-	"\x16AttachNetworkInterface\x12-.pilab.agent.v2.AttachNetworkInterfaceRequest\x1a..pilab.agent.v2.AttachNetworkInterfaceResponse\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\x16AttachNetworkInterface\x12-.pilab.agent.v2.AttachNetworkInterfaceRequest\x1a..pilab.agent.v2.AttachNetworkInterfaceResponse\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06attach\x18\x01\x12\x97\x01\n" +
-	"\x16DetachNetworkInterface\x12-.pilab.agent.v2.DetachNetworkInterfaceRequest\x1a..pilab.agent.v2.DetachNetworkInterfaceResponse\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\x16DetachNetworkInterface\x12-.pilab.agent.v2.DetachNetworkInterfaceRequest\x1a..pilab.agent.v2.DetachNetworkInterfaceResponse\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06attach\x18\x01\x12j\n" +
-	"\x06Stream\x12\x1e.pilab.common.v1.StreamRequest\x1a\x1f.pilab.common.v1.StreamResponse\"\x1b\xa2\xbb\x18\x17\n" +
+	"\x06Stream\x12\x1e.pilab.common.v1.StreamRequest\x1a\x1f.pilab.common.v1.StreamResponse\"\x1b\xa2\xd4\x18\x17\n" +
 	"\x0eVirtualMachine\x12\x03get\x18\x01(\x010\x01\x12}\n" +
-	"\x11GetHardwareHealth\x12(.pilab.agent.v2.GetHardwareHealthRequest\x1a).pilab.agent.v2.GetHardwareHealthResponse\"\x13\xa2\xbb\x18\x0f\n" +
+	"\x11GetHardwareHealth\x12(.pilab.agent.v2.GetHardwareHealthRequest\x1a).pilab.agent.v2.GetHardwareHealthResponse\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12q\n" +
-	"\rGetSensorData\x12$.pilab.agent.v2.GetSensorDataRequest\x1a%.pilab.agent.v2.GetSensorDataResponse\"\x13\xa2\xbb\x18\x0f\n" +
+	"\rGetSensorData\x12$.pilab.agent.v2.GetSensorDataRequest\x1a%.pilab.agent.v2.GetSensorDataResponse\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12m\n" +
-	"\bDefineVM\x12\x1f.pilab.agent.v2.DefineVMRequest\x1a .pilab.agent.v2.DefineVMResponse\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\bDefineVM\x12\x1f.pilab.agent.v2.DefineVMRequest\x1a .pilab.agent.v2.DefineVMResponse\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06create\x18\x01\x12\x7f\n" +
-	"\x0fGetVMDefinition\x12&.pilab.agent.v2.GetVMDefinitionRequest\x1a'.pilab.agent.v2.GetVMDefinitionResponse\"\x1b\xa2\xbb\x18\x17\n" +
+	"\x0fGetVMDefinition\x12&.pilab.agent.v2.GetVMDefinitionRequest\x1a'.pilab.agent.v2.GetVMDefinitionResponse\"\x1b\xa2\xd4\x18\x17\n" +
 	"\x0eVirtualMachine\x12\x03get\x18\x01\x12o\n" +
-	"\tControlVM\x12 .pilab.agent.v2.ControlVMRequest\x1a!.pilab.agent.v2.ControlVMResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"\tControlVM\x12 .pilab.agent.v2.ControlVMRequest\x1a!.pilab.agent.v2.ControlVMResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\x0eVirtualMachine\x12\x05power\x18\x01\x12s\n" +
-	"\vGetVMStatus\x12\".pilab.agent.v2.GetVMStatusRequest\x1a#.pilab.agent.v2.GetVMStatusResponse\"\x1b\xa2\xbb\x18\x17\n" +
+	"\vGetVMStatus\x12\".pilab.agent.v2.GetVMStatusRequest\x1a#.pilab.agent.v2.GetVMStatusResponse\"\x1b\xa2\xd4\x18\x17\n" +
 	"\x0eVirtualMachine\x12\x03get\x18\x01\x12|\n" +
-	"\x0eGetVMGuestInfo\x12%.pilab.agent.v2.GetVMGuestInfoRequest\x1a&.pilab.agent.v2.GetVMGuestInfoResponse\"\x1b\xa2\xbb\x18\x17\n" +
+	"\x0eGetVMGuestInfo\x12%.pilab.agent.v2.GetVMGuestInfoRequest\x1a&.pilab.agent.v2.GetVMGuestInfoResponse\"\x1b\xa2\xd4\x18\x17\n" +
 	"\x0eVirtualMachine\x12\x03get\x18\x01\x12\x8e\x01\n" +
-	"\x13CreatePowerSchedule\x12*.pilab.agent.v2.CreatePowerScheduleRequest\x1a+.pilab.agent.v2.CreatePowerScheduleResponse\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\x13CreatePowerSchedule\x12*.pilab.agent.v2.CreatePowerScheduleRequest\x1a+.pilab.agent.v2.CreatePowerScheduleResponse\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06create\x18\x01\x12\x89\x01\n" +
-	"\x12ListPowerSchedules\x12).pilab.agent.v2.ListPowerSchedulesRequest\x1a*.pilab.agent.v2.ListPowerSchedulesResponse\"\x1c\xa2\xbb\x18\x18\n" +
+	"\x12ListPowerSchedules\x12).pilab.agent.v2.ListPowerSchedulesRequest\x1a*.pilab.agent.v2.ListPowerSchedulesResponse\"\x1c\xa2\xd4\x18\x18\n" +
 	"\x0eVirtualMachine\x12\x04list\x18\x01\x12\x8e\x01\n" +
-	"\x13UpdatePowerSchedule\x12*.pilab.agent.v2.UpdatePowerScheduleRequest\x1a+.pilab.agent.v2.UpdatePowerScheduleResponse\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\x13UpdatePowerSchedule\x12*.pilab.agent.v2.UpdatePowerScheduleRequest\x1a+.pilab.agent.v2.UpdatePowerScheduleResponse\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06update\x18\x01\x12\x8e\x01\n" +
-	"\x13DeletePowerSchedule\x12*.pilab.agent.v2.DeletePowerScheduleRequest\x1a+.pilab.agent.v2.DeletePowerScheduleResponse\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\x13DeletePowerSchedule\x12*.pilab.agent.v2.DeletePowerScheduleRequest\x1a+.pilab.agent.v2.DeletePowerScheduleResponse\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06delete\x18\x01\x12o\n" +
-	"\tWakeOnLAN\x12 .pilab.agent.v2.WakeOnLANRequest\x1a!.pilab.agent.v2.WakeOnLANResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"\tWakeOnLAN\x12 .pilab.agent.v2.WakeOnLANRequest\x1a!.pilab.agent.v2.WakeOnLANResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\x0eVirtualMachine\x12\x05power\x18\x01\x12`\n" +
-	"\vGetHostInfo\x12\".pilab.agent.v2.GetHostInfoRequest\x1a\x18.pilab.agent.v2.HostInfo\"\x13\xa2\xbb\x18\x0f\n" +
+	"\vGetHostInfo\x12\".pilab.agent.v2.GetHostInfoRequest\x1a\x18.pilab.agent.v2.HostInfo\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12u\n" +
-	"\x12GetSystemResources\x12).pilab.agent.v2.GetSystemResourcesRequest\x1a\x1f.pilab.agent.v2.SystemResources\"\x13\xa2\xbb\x18\x0f\n" +
+	"\x12GetSystemResources\x12).pilab.agent.v2.GetSystemResourcesRequest\x1a\x1f.pilab.agent.v2.SystemResources\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12s\n" +
-	"\x10GetServiceStatus\x12'.pilab.agent.v2.GetServiceStatusRequest\x1a!.pilab.agent.v2.ServiceStatusList\"\x13\xa2\xbb\x18\x0f\n" +
+	"\x10GetServiceStatus\x12'.pilab.agent.v2.GetServiceStatusRequest\x1a!.pilab.agent.v2.ServiceStatusList\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12v\n" +
-	"\x0eRestartService\x12%.pilab.agent.v2.RestartServiceRequest\x1a&.pilab.agent.v2.RestartServiceResponse\"\x15\xa2\xbb\x18\x11\n" +
+	"\x0eRestartService\x12%.pilab.agent.v2.RestartServiceRequest\x1a&.pilab.agent.v2.RestartServiceResponse\"\x15\xa2\xd4\x18\x11\n" +
 	"\x04Node\x12\x05admin\x18\x01 \x01\x12o\n" +
-	"\x10GetNetworkConfig\x12'.pilab.agent.v2.GetNetworkConfigRequest\x1a\x1d.pilab.agent.v2.NetworkConfig\"\x13\xa2\xbb\x18\x0f\n" +
+	"\x10GetNetworkConfig\x12'.pilab.agent.v2.GetNetworkConfigRequest\x1a\x1d.pilab.agent.v2.NetworkConfig\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12\x98\x01\n" +
-	"\x19ConfigureNetworkInterface\x120.pilab.agent.v2.ConfigureNetworkInterfaceRequest\x1a1.pilab.agent.v2.ConfigureNetworkInterfaceResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"\x19ConfigureNetworkInterface\x120.pilab.agent.v2.ConfigureNetworkInterfaceRequest\x1a1.pilab.agent.v2.ConfigureNetworkInterfaceResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\x04Node\x12\x06update\x18\x01 \x01\x12i\n" +
-	"\vTestNetwork\x12\".pilab.agent.v2.TestNetworkRequest\x1a!.pilab.agent.v2.NetworkTestResult\"\x13\xa2\xbb\x18\x0f\n" +
+	"\vTestNetwork\x12\".pilab.agent.v2.TestNetworkRequest\x1a!.pilab.agent.v2.NetworkTestResult\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12o\n" +
-	"\x10GetStorageConfig\x12'.pilab.agent.v2.GetStorageConfigRequest\x1a\x1d.pilab.agent.v2.StorageConfig\"\x13\xa2\xbb\x18\x0f\n" +
+	"\x10GetStorageConfig\x12'.pilab.agent.v2.GetStorageConfigRequest\x1a\x1d.pilab.agent.v2.StorageConfig\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12l\n" +
-	"\bMountNFS\x12\x1f.pilab.agent.v2.MountNFSRequest\x1a .pilab.agent.v2.MountNFSResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"\bMountNFS\x12\x1f.pilab.agent.v2.MountNFSRequest\x1a .pilab.agent.v2.MountNFSResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\vStoragePool\x12\x06update\x18\x01 \x01\x12r\n" +
 	"\n" +
-	"UnmountNFS\x12!.pilab.agent.v2.UnmountNFSRequest\x1a\".pilab.agent.v2.UnmountNFSResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"UnmountNFS\x12!.pilab.agent.v2.UnmountNFSRequest\x1a\".pilab.agent.v2.UnmountNFSResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\vStoragePool\x12\x06update\x18\x01 \x01\x12{\n" +
-	"\x12GetMaintenanceMode\x12).pilab.agent.v2.GetMaintenanceModeRequest\x1a%.pilab.agent.v2.MaintenanceModeStatus\"\x13\xa2\xbb\x18\x0f\n" +
+	"\x12GetMaintenanceMode\x12).pilab.agent.v2.GetMaintenanceModeRequest\x1a%.pilab.agent.v2.MaintenanceModeStatus\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12r\n" +
-	"\x10GetFirewallRules\x12'.pilab.agent.v2.GetFirewallRulesRequest\x1a .pilab.agent.v2.FirewallRuleList\"\x13\xa2\xbb\x18\x0f\n" +
+	"\x10GetFirewallRules\x12'.pilab.agent.v2.GetFirewallRulesRequest\x1a .pilab.agent.v2.FirewallRuleList\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12z\n" +
-	"\x0fAddFirewallRule\x12&.pilab.agent.v2.AddFirewallRuleRequest\x1a'.pilab.agent.v2.AddFirewallRuleResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"\x0fAddFirewallRule\x12&.pilab.agent.v2.AddFirewallRuleRequest\x1a'.pilab.agent.v2.AddFirewallRuleResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\x04Node\x12\x06update\x18\x01 \x01\x12\x83\x01\n" +
-	"\x12RemoveFirewallRule\x12).pilab.agent.v2.RemoveFirewallRuleRequest\x1a*.pilab.agent.v2.RemoveFirewallRuleResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"\x12RemoveFirewallRule\x12).pilab.agent.v2.RemoveFirewallRuleRequest\x1a*.pilab.agent.v2.RemoveFirewallRuleResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\x04Node\x12\x06update\x18\x01 \x01\x12c\n" +
-	"\fGetDNSConfig\x12#.pilab.agent.v2.GetDNSConfigRequest\x1a\x19.pilab.agent.v2.DNSConfig\"\x13\xa2\xbb\x18\x0f\n" +
+	"\fGetDNSConfig\x12#.pilab.agent.v2.GetDNSConfigRequest\x1a\x19.pilab.agent.v2.DNSConfig\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12q\n" +
-	"\fSetDNSConfig\x12#.pilab.agent.v2.SetDNSConfigRequest\x1a$.pilab.agent.v2.SetDNSConfigResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"\fSetDNSConfig\x12#.pilab.agent.v2.SetDNSConfigRequest\x1a$.pilab.agent.v2.SetDNSConfigResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\x04Node\x12\x06update\x18\x01 \x01\x12c\n" +
-	"\fGetNTPConfig\x12#.pilab.agent.v2.GetNTPConfigRequest\x1a\x19.pilab.agent.v2.NTPConfig\"\x13\xa2\xbb\x18\x0f\n" +
+	"\fGetNTPConfig\x12#.pilab.agent.v2.GetNTPConfigRequest\x1a\x19.pilab.agent.v2.NTPConfig\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12q\n" +
-	"\fSetNTPConfig\x12#.pilab.agent.v2.SetNTPConfigRequest\x1a$.pilab.agent.v2.SetNTPConfigResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"\fSetNTPConfig\x12#.pilab.agent.v2.SetNTPConfigRequest\x1a$.pilab.agent.v2.SetNTPConfigResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\x04Node\x12\x06update\x18\x01 \x01\x12i\n" +
-	"\x0eGetCloudStatus\x12%.pilab.agent.v2.GetCloudStatusRequest\x1a\x1b.pilab.agent.v2.CloudStatus\"\x13\xa2\xbb\x18\x0f\n" +
+	"\x0eGetCloudStatus\x12%.pilab.agent.v2.GetCloudStatusRequest\x1a\x1b.pilab.agent.v2.CloudStatus\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12p\n" +
-	"\fAdoptToCloud\x12#.pilab.agent.v2.AdoptToCloudRequest\x1a$.pilab.agent.v2.AdoptToCloudResponse\"\x15\xa2\xbb\x18\x11\n" +
+	"\fAdoptToCloud\x12#.pilab.agent.v2.AdoptToCloudRequest\x1a$.pilab.agent.v2.AdoptToCloudResponse\"\x15\xa2\xd4\x18\x11\n" +
 	"\x04Node\x12\x05admin\x18\x01 \x01\x12\x85\x01\n" +
-	"\x13DisconnectFromCloud\x12*.pilab.agent.v2.DisconnectFromCloudRequest\x1a+.pilab.agent.v2.DisconnectFromCloudResponse\"\x15\xa2\xbb\x18\x11\n" +
+	"\x13DisconnectFromCloud\x12*.pilab.agent.v2.DisconnectFromCloudRequest\x1a+.pilab.agent.v2.DisconnectFromCloudResponse\"\x15\xa2\xd4\x18\x11\n" +
 	"\x04Node\x12\x05admin\x18\x01 \x01\x12p\n" +
-	"\fUpdateConfig\x12#.pilab.agent.v2.UpdateConfigRequest\x1a$.pilab.agent.v2.UpdateConfigResponse\"\x15\xa2\xbb\x18\x11\n" +
+	"\fUpdateConfig\x12#.pilab.agent.v2.UpdateConfigRequest\x1a$.pilab.agent.v2.UpdateConfigResponse\"\x15\xa2\xd4\x18\x11\n" +
 	"\x04Node\x12\x05admin\x18\x01 \x01\x12t\n" +
-	"\rListSnapshots\x12$.pilab.agent.v2.ListSnapshotsRequest\x1a%.pilab.agent.v2.ListSnapshotsResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"\rListSnapshots\x12$.pilab.agent.v2.ListSnapshotsRequest\x1a%.pilab.agent.v2.ListSnapshotsResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\bSnapshot\x12\x04list\x18\x01\x12\x88\x01\n" +
-	"\x13ConsolidateSnapshot\x12*.pilab.agent.v2.ConsolidateSnapshotRequest\x1a+.pilab.agent.v2.ConsolidateSnapshotResponse\"\x18\xa2\xbb\x18\x14\n" +
+	"\x13ConsolidateSnapshot\x12*.pilab.agent.v2.ConsolidateSnapshotRequest\x1a+.pilab.agent.v2.ConsolidateSnapshotResponse\"\x18\xa2\xd4\x18\x14\n" +
 	"\bSnapshot\x12\x06update\x18\x01\x12v\n" +
-	"\rCloneSnapshot\x12$.pilab.agent.v2.CloneSnapshotRequest\x1a%.pilab.agent.v2.CloneSnapshotResponse\"\x18\xa2\xbb\x18\x14\n" +
+	"\rCloneSnapshot\x12$.pilab.agent.v2.CloneSnapshotRequest\x1a%.pilab.agent.v2.CloneSnapshotResponse\"\x18\xa2\xd4\x18\x14\n" +
 	"\bSnapshot\x12\x06create\x18\x01\x12v\n" +
-	"\fCreateVolume\x12#.pilab.agent.v2.CreateVolumeRequest\x1a$.pilab.agent.v2.CreateVolumeResponse\"\x1b\xa2\xbb\x18\x17\n" +
+	"\fCreateVolume\x12#.pilab.agent.v2.CreateVolumeRequest\x1a$.pilab.agent.v2.CreateVolumeResponse\"\x1b\xa2\xd4\x18\x17\n" +
 	"\vVirtualDisk\x12\x06create\x18\x01\x12v\n" +
-	"\fDeleteVolume\x12#.pilab.agent.v2.DeleteVolumeRequest\x1a$.pilab.agent.v2.DeleteVolumeResponse\"\x1b\xa2\xbb\x18\x17\n" +
+	"\fDeleteVolume\x12#.pilab.agent.v2.DeleteVolumeRequest\x1a$.pilab.agent.v2.DeleteVolumeResponse\"\x1b\xa2\xd4\x18\x17\n" +
 	"\vVirtualDisk\x12\x06delete\x18\x01\x12v\n" +
-	"\fResizeVolume\x12#.pilab.agent.v2.ResizeVolumeRequest\x1a$.pilab.agent.v2.ResizeVolumeResponse\"\x1b\xa2\xbb\x18\x17\n" +
+	"\fResizeVolume\x12#.pilab.agent.v2.ResizeVolumeRequest\x1a$.pilab.agent.v2.ResizeVolumeResponse\"\x1b\xa2\xd4\x18\x17\n" +
 	"\vVirtualDisk\x12\x06update\x18\x01\x12q\n" +
-	"\vListVolumes\x12\".pilab.agent.v2.ListVolumesRequest\x1a#.pilab.agent.v2.ListVolumesResponse\"\x19\xa2\xbb\x18\x15\n" +
+	"\vListVolumes\x12\".pilab.agent.v2.ListVolumesRequest\x1a#.pilab.agent.v2.ListVolumesResponse\"\x19\xa2\xd4\x18\x15\n" +
 	"\vVirtualDisk\x12\x04list\x18\x01\x12j\n" +
-	"\tGetVolume\x12 .pilab.agent.v2.GetVolumeRequest\x1a!.pilab.agent.v2.GetVolumeResponse\"\x18\xa2\xbb\x18\x14\n" +
+	"\tGetVolume\x12 .pilab.agent.v2.GetVolumeRequest\x1a!.pilab.agent.v2.GetVolumeResponse\"\x18\xa2\xd4\x18\x14\n" +
 	"\vVirtualDisk\x12\x03get\x18\x01\x12s\n" +
-	"\vCloneVolume\x12\".pilab.agent.v2.CloneVolumeRequest\x1a#.pilab.agent.v2.CloneVolumeResponse\"\x1b\xa2\xbb\x18\x17\n" +
+	"\vCloneVolume\x12\".pilab.agent.v2.CloneVolumeRequest\x1a#.pilab.agent.v2.CloneVolumeResponse\"\x1b\xa2\xd4\x18\x17\n" +
 	"\vVirtualDisk\x12\x06create\x18\x01\x12\x87\x01\n" +
-	"\x12BackupSystemVolume\x12).pilab.agent.v2.BackupSystemVolumeRequest\x1a*.pilab.agent.v2.BackupSystemVolumeResponse\"\x1a\xa2\xbb\x18\x16\n" +
+	"\x12BackupSystemVolume\x12).pilab.agent.v2.BackupSystemVolumeRequest\x1a*.pilab.agent.v2.BackupSystemVolumeResponse\"\x1a\xa2\xd4\x18\x16\n" +
 	"\vVirtualDisk\x12\x05admin\x18\x01\x12\x8a\x01\n" +
-	"\x13RestoreSystemVolume\x12*.pilab.agent.v2.RestoreSystemVolumeRequest\x1a+.pilab.agent.v2.RestoreSystemVolumeResponse\"\x1a\xa2\xbb\x18\x16\n" +
+	"\x13RestoreSystemVolume\x12*.pilab.agent.v2.RestoreSystemVolumeRequest\x1a+.pilab.agent.v2.RestoreSystemVolumeResponse\"\x1a\xa2\xd4\x18\x16\n" +
 	"\vVirtualDisk\x12\x05admin\x18\x01\x12\x9a\x01\n" +
-	"\x1aConfigureManagementNetwork\x121.pilab.agent.v2.ConfigureManagementNetworkRequest\x1a2.pilab.agent.v2.ConfigureManagementNetworkResponse\"\x15\xa2\xbb\x18\x11\n" +
+	"\x1aConfigureManagementNetwork\x121.pilab.agent.v2.ConfigureManagementNetworkRequest\x1a2.pilab.agent.v2.ConfigureManagementNetworkResponse\"\x15\xa2\xd4\x18\x11\n" +
 	"\x04Node\x12\x05admin\x18\x01 \x01\x12\x8e\x01\n" +
-	"\x16CreateMigrationPairing\x12-.pilab.agent.v2.CreateMigrationPairingRequest\x1a..pilab.agent.v2.CreateMigrationPairingResponse\"\x15\xa2\xbb\x18\x11\n" +
+	"\x16CreateMigrationPairing\x12-.pilab.agent.v2.CreateMigrationPairingRequest\x1a..pilab.agent.v2.CreateMigrationPairingResponse\"\x15\xa2\xd4\x18\x11\n" +
 	"\x04Node\x12\x05admin\x18\x01 \x01\x12\x88\x01\n" +
-	"\x14ConfirmNetworkChange\x12+.pilab.agent.v2.ConfirmNetworkChangeRequest\x1a,.pilab.agent.v2.ConfirmNetworkChangeResponse\"\x15\xa2\xbb\x18\x11\n" +
+	"\x14ConfirmNetworkChange\x12+.pilab.agent.v2.ConfirmNetworkChangeRequest\x1a,.pilab.agent.v2.ConfirmNetworkChangeResponse\"\x15\xa2\xd4\x18\x11\n" +
 	"\x04Node\x12\x05admin\x18\x01 \x01B4Z2go.pilab.hu/cloud/virtpb/v3/pilab/agent/v2;agentv2b\x06proto3"
 
 var (

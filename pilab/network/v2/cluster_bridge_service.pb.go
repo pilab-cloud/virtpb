@@ -727,19 +727,19 @@ const file_pilab_network_v2_cluster_bridge_service_proto_rawDesc = "" +
 	"interfaces\x18\x03 \x03(\tR\n" +
 	"interfaces2\xe1\x06\n" +
 	"\x14ClusterBridgeService\x12\x7f\n" +
-	"\x13CreateClusterBridge\x12,.pilab.network.v2.CreateClusterBridgeRequest\x1a\x1f.pilab.network.v2.ClusterBridge\"\x19\xa2\xbb\x18\x15\n" +
+	"\x13CreateClusterBridge\x12,.pilab.network.v2.CreateClusterBridgeRequest\x1a\x1f.pilab.network.v2.ClusterBridge\"\x19\xa2\xd4\x18\x15\n" +
 	"\tOVSBridge\x12\x06create\x18\x01\x12v\n" +
-	"\x10GetClusterBridge\x12).pilab.network.v2.GetClusterBridgeRequest\x1a\x1f.pilab.network.v2.ClusterBridge\"\x16\xa2\xbb\x18\x12\n" +
+	"\x10GetClusterBridge\x12).pilab.network.v2.GetClusterBridgeRequest\x1a\x1f.pilab.network.v2.ClusterBridge\"\x16\xa2\xd4\x18\x12\n" +
 	"\tOVSBridge\x12\x03get\x18\x01\x12\x88\x01\n" +
-	"\x12ListClusterBridges\x12+.pilab.network.v2.ListClusterBridgesRequest\x1a,.pilab.network.v2.ListClusterBridgesResponse\"\x17\xa2\xbb\x18\x13\n" +
+	"\x12ListClusterBridges\x12+.pilab.network.v2.ListClusterBridgesRequest\x1a,.pilab.network.v2.ListClusterBridgesResponse\"\x17\xa2\xd4\x18\x13\n" +
 	"\tOVSBridge\x12\x04list\x18\x01\x12\x7f\n" +
-	"\x13UpdateClusterBridge\x12,.pilab.network.v2.UpdateClusterBridgeRequest\x1a\x1f.pilab.network.v2.ClusterBridge\"\x19\xa2\xbb\x18\x15\n" +
+	"\x13UpdateClusterBridge\x12,.pilab.network.v2.UpdateClusterBridgeRequest\x1a\x1f.pilab.network.v2.ClusterBridge\"\x19\xa2\xd4\x18\x15\n" +
 	"\tOVSBridge\x12\x06update\x18\x01\x12v\n" +
-	"\x13DeleteClusterBridge\x12,.pilab.network.v2.DeleteClusterBridgeRequest\x1a\x16.google.protobuf.Empty\"\x19\xa2\xbb\x18\x15\n" +
+	"\x13DeleteClusterBridge\x12,.pilab.network.v2.DeleteClusterBridgeRequest\x1a\x16.google.protobuf.Empty\"\x19\xa2\xd4\x18\x15\n" +
 	"\tOVSBridge\x12\x06delete\x18\x01\x12b\n" +
-	"\tAddUplink\x12\".pilab.network.v2.AddUplinkRequest\x1a\x16.google.protobuf.Empty\"\x19\xa2\xbb\x18\x15\n" +
+	"\tAddUplink\x12\".pilab.network.v2.AddUplinkRequest\x1a\x16.google.protobuf.Empty\"\x19\xa2\xd4\x18\x15\n" +
 	"\tOVSBridge\x12\x06attach\x18\x01\x12h\n" +
-	"\fRemoveUplink\x12%.pilab.network.v2.RemoveUplinkRequest\x1a\x16.google.protobuf.Empty\"\x19\xa2\xbb\x18\x15\n" +
+	"\fRemoveUplink\x12%.pilab.network.v2.RemoveUplinkRequest\x1a\x16.google.protobuf.Empty\"\x19\xa2\xd4\x18\x15\n" +
 	"\tOVSBridge\x12\x06attach\x18\x01B8Z6go.pilab.hu/cloud/virtpb/v3/pilab/network/v2;networkv2b\x06proto3"
 
 var (

@@ -1350,24 +1350,24 @@ const file_pilab_network_v2_ipam_service_proto_rawDesc = "" +
 	"\ttenant_id\x18\x03 \x01(\tR\btenantId\x12\x16\n" +
 	"\x06reason\x18\x04 \x01(\tR\x06reason2\xef\a\n" +
 	"\vIPAMService\x12i\n" +
-	"\fCreateIPPool\x12%.pilab.network.v2.CreateIPPoolRequest\x1a\x18.pilab.network.v2.IPPool\"\x18\xa2\xbb\x18\x14\n" +
+	"\fCreateIPPool\x12%.pilab.network.v2.CreateIPPoolRequest\x1a\x18.pilab.network.v2.IPPool\"\x18\xa2\xd4\x18\x14\n" +
 	"\bIPAMPool\x12\x06create\x18\x01\x12`\n" +
-	"\tGetIPPool\x12\".pilab.network.v2.GetIPPoolRequest\x1a\x18.pilab.network.v2.IPPool\"\x15\xa2\xbb\x18\x11\n" +
+	"\tGetIPPool\x12\".pilab.network.v2.GetIPPoolRequest\x1a\x18.pilab.network.v2.IPPool\"\x15\xa2\xd4\x18\x11\n" +
 	"\bIPAMPool\x12\x03get\x18\x01\x12r\n" +
-	"\vListIPPools\x12$.pilab.network.v2.ListIPPoolsRequest\x1a%.pilab.network.v2.ListIPPoolsResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"\vListIPPools\x12$.pilab.network.v2.ListIPPoolsRequest\x1a%.pilab.network.v2.ListIPPoolsResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\bIPAMPool\x12\x04list\x18\x01\x12i\n" +
-	"\fUpdateIPPool\x12%.pilab.network.v2.UpdateIPPoolRequest\x1a\x18.pilab.network.v2.IPPool\"\x18\xa2\xbb\x18\x14\n" +
+	"\fUpdateIPPool\x12%.pilab.network.v2.UpdateIPPoolRequest\x1a\x18.pilab.network.v2.IPPool\"\x18\xa2\xd4\x18\x14\n" +
 	"\bIPAMPool\x12\x06update\x18\x01\x12g\n" +
-	"\fDeleteIPPool\x12%.pilab.network.v2.DeleteIPPoolRequest\x1a\x16.google.protobuf.Empty\"\x18\xa2\xbb\x18\x14\n" +
+	"\fDeleteIPPool\x12%.pilab.network.v2.DeleteIPPoolRequest\x1a\x16.google.protobuf.Empty\"\x18\xa2\xd4\x18\x14\n" +
 	"\bIPAMPool\x12\x06delete\x18\x01\x12o\n" +
 	"\n" +
-	"AllocateIP\x12#.pilab.network.v2.AllocateIPRequest\x1a\x1e.pilab.network.v2.IPAllocation\"\x1c\xa2\xbb\x18\x18\n" +
+	"AllocateIP\x12#.pilab.network.v2.AllocateIPRequest\x1a\x1e.pilab.network.v2.IPAllocation\"\x1c\xa2\xd4\x18\x18\n" +
 	"\fIPAllocation\x12\x06create\x18\x01\x12e\n" +
-	"\tReleaseIP\x12\".pilab.network.v2.ReleaseIPRequest\x1a\x16.google.protobuf.Empty\"\x1c\xa2\xbb\x18\x18\n" +
+	"\tReleaseIP\x12\".pilab.network.v2.ReleaseIPRequest\x1a\x16.google.protobuf.Empty\"\x1c\xa2\xd4\x18\x18\n" +
 	"\fIPAllocation\x12\x06delete\x18\x01\x12\x82\x01\n" +
-	"\x0fListAllocations\x12(.pilab.network.v2.ListAllocationsRequest\x1a).pilab.network.v2.ListAllocationsResponse\"\x1a\xa2\xbb\x18\x16\n" +
+	"\x0fListAllocations\x12(.pilab.network.v2.ListAllocationsRequest\x1a).pilab.network.v2.ListAllocationsResponse\"\x1a\xa2\xd4\x18\x16\n" +
 	"\fIPAllocation\x12\x04list\x18\x01\x12n\n" +
-	"\tReserveIP\x12\".pilab.network.v2.ReserveIPRequest\x1a\x1f.pilab.network.v2.IPReservation\"\x1c\xa2\xbb\x18\x18\n" +
+	"\tReserveIP\x12\".pilab.network.v2.ReserveIPRequest\x1a\x1f.pilab.network.v2.IPReservation\"\x1c\xa2\xd4\x18\x18\n" +
 	"\fIPAllocation\x12\x06create\x18\x01B8Z6go.pilab.hu/cloud/virtpb/v3/pilab/network/v2;networkv2b\x06proto3"
 
 var (

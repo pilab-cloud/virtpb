@@ -3332,66 +3332,66 @@ const file_pilab_network_v2_network_service_proto_rawDesc = "" +
 	"\x11ReleaseVNIRequest\x12\x10\n" +
 	"\x03vni\x18\x01 \x01(\rR\x03vni2\x83\x17\n" +
 	"\x0eNetworkService\x12r\n" +
-	"\rCreateNetwork\x12&.pilab.network.v2.CreateNetworkRequest\x1a .pilab.network.v2.VirtualNetwork\"\x17\xa2\xbb\x18\x13\n" +
+	"\rCreateNetwork\x12&.pilab.network.v2.CreateNetworkRequest\x1a .pilab.network.v2.VirtualNetwork\"\x17\xa2\xd4\x18\x13\n" +
 	"\aNetwork\x12\x06create\x18\x01\x12i\n" +
 	"\n" +
-	"GetNetwork\x12#.pilab.network.v2.GetNetworkRequest\x1a .pilab.network.v2.VirtualNetwork\"\x14\xa2\xbb\x18\x10\n" +
+	"GetNetwork\x12#.pilab.network.v2.GetNetworkRequest\x1a .pilab.network.v2.VirtualNetwork\"\x14\xa2\xd4\x18\x10\n" +
 	"\aNetwork\x12\x03get\x18\x01\x12t\n" +
-	"\fListNetworks\x12%.pilab.network.v2.ListNetworksRequest\x1a&.pilab.network.v2.ListNetworksResponse\"\x15\xa2\xbb\x18\x11\n" +
+	"\fListNetworks\x12%.pilab.network.v2.ListNetworksRequest\x1a&.pilab.network.v2.ListNetworksResponse\"\x15\xa2\xd4\x18\x11\n" +
 	"\aNetwork\x12\x04list\x18\x01\x12r\n" +
-	"\rUpdateNetwork\x12&.pilab.network.v2.UpdateNetworkRequest\x1a .pilab.network.v2.VirtualNetwork\"\x17\xa2\xbb\x18\x13\n" +
+	"\rUpdateNetwork\x12&.pilab.network.v2.UpdateNetworkRequest\x1a .pilab.network.v2.VirtualNetwork\"\x17\xa2\xd4\x18\x13\n" +
 	"\aNetwork\x12\x06update\x18\x01\x12h\n" +
-	"\rDeleteNetwork\x12&.pilab.network.v2.DeleteNetworkRequest\x1a\x16.google.protobuf.Empty\"\x17\xa2\xbb\x18\x13\n" +
+	"\rDeleteNetwork\x12&.pilab.network.v2.DeleteNetworkRequest\x1a\x16.google.protobuf.Empty\"\x17\xa2\xd4\x18\x13\n" +
 	"\aNetwork\x12\x06delete\x18\x01\x12d\n" +
-	"\vAttachHosts\x12$.pilab.network.v2.AttachHostsRequest\x1a\x16.google.protobuf.Empty\"\x17\xa2\xbb\x18\x13\n" +
+	"\vAttachHosts\x12$.pilab.network.v2.AttachHostsRequest\x1a\x16.google.protobuf.Empty\"\x17\xa2\xd4\x18\x13\n" +
 	"\aNetwork\x12\x06attach\x18\x01\x12d\n" +
-	"\vDetachHosts\x12$.pilab.network.v2.DetachHostsRequest\x1a\x16.google.protobuf.Empty\"\x17\xa2\xbb\x18\x13\n" +
+	"\vDetachHosts\x12$.pilab.network.v2.DetachHostsRequest\x1a\x16.google.protobuf.Empty\"\x17\xa2\xd4\x18\x13\n" +
 	"\aNetwork\x12\x06attach\x18\x01\x12f\n" +
 	"\n" +
-	"CreatePort\x12#.pilab.network.v2.CreatePortRequest\x1a\x1d.pilab.network.v2.VirtualPort\"\x14\xa2\xbb\x18\x10\n" +
+	"CreatePort\x12#.pilab.network.v2.CreatePortRequest\x1a\x1d.pilab.network.v2.VirtualPort\"\x14\xa2\xd4\x18\x10\n" +
 	"\x04Port\x12\x06create\x18\x01\x12]\n" +
-	"\aGetPort\x12 .pilab.network.v2.GetPortRequest\x1a\x1d.pilab.network.v2.VirtualPort\"\x11\xa2\xbb\x18\r\n" +
+	"\aGetPort\x12 .pilab.network.v2.GetPortRequest\x1a\x1d.pilab.network.v2.VirtualPort\"\x11\xa2\xd4\x18\r\n" +
 	"\x04Port\x12\x03get\x18\x01\x12h\n" +
-	"\tListPorts\x12\".pilab.network.v2.ListPortsRequest\x1a#.pilab.network.v2.ListPortsResponse\"\x12\xa2\xbb\x18\x0e\n" +
+	"\tListPorts\x12\".pilab.network.v2.ListPortsRequest\x1a#.pilab.network.v2.ListPortsResponse\"\x12\xa2\xd4\x18\x0e\n" +
 	"\x04Port\x12\x04list\x18\x01\x12f\n" +
 	"\n" +
-	"UpdatePort\x12#.pilab.network.v2.UpdatePortRequest\x1a\x1d.pilab.network.v2.VirtualPort\"\x14\xa2\xbb\x18\x10\n" +
+	"UpdatePort\x12#.pilab.network.v2.UpdatePortRequest\x1a\x1d.pilab.network.v2.VirtualPort\"\x14\xa2\xd4\x18\x10\n" +
 	"\x04Port\x12\x06update\x18\x01\x12_\n" +
 	"\n" +
-	"DeletePort\x12#.pilab.network.v2.DeletePortRequest\x1a\x16.google.protobuf.Empty\"\x14\xa2\xbb\x18\x10\n" +
+	"DeletePort\x12#.pilab.network.v2.DeletePortRequest\x1a\x16.google.protobuf.Empty\"\x14\xa2\xd4\x18\x10\n" +
 	"\x04Port\x12\x06delete\x18\x01\x12_\n" +
 	"\n" +
-	"AttachPort\x12#.pilab.network.v2.AttachPortRequest\x1a\x16.google.protobuf.Empty\"\x14\xa2\xbb\x18\x10\n" +
+	"AttachPort\x12#.pilab.network.v2.AttachPortRequest\x1a\x16.google.protobuf.Empty\"\x14\xa2\xd4\x18\x10\n" +
 	"\x04Port\x12\x06attach\x18\x01\x12_\n" +
 	"\n" +
-	"DetachPort\x12#.pilab.network.v2.DetachPortRequest\x1a\x16.google.protobuf.Empty\"\x14\xa2\xbb\x18\x10\n" +
+	"DetachPort\x12#.pilab.network.v2.DetachPortRequest\x1a\x16.google.protobuf.Empty\"\x14\xa2\xd4\x18\x10\n" +
 	"\x04Port\x12\x06attach\x18\x01\x12q\n" +
-	"\x0fCreateVLANRange\x12(.pilab.network.v2.CreateVLANRangeRequest\x1a\x1b.pilab.network.v2.VLANRange\"\x17\xa2\xbb\x18\x13\n" +
+	"\x0fCreateVLANRange\x12(.pilab.network.v2.CreateVLANRangeRequest\x1a\x1b.pilab.network.v2.VLANRange\"\x17\xa2\xd4\x18\x13\n" +
 	"\aNetwork\x12\x06create\x18\x01\x12z\n" +
-	"\x0eListVLANRanges\x12'.pilab.network.v2.ListVLANRangesRequest\x1a(.pilab.network.v2.ListVLANRangesResponse\"\x15\xa2\xbb\x18\x11\n" +
+	"\x0eListVLANRanges\x12'.pilab.network.v2.ListVLANRangesRequest\x1a(.pilab.network.v2.ListVLANRangesResponse\"\x15\xa2\xd4\x18\x11\n" +
 	"\aNetwork\x12\x04list\x18\x01\x12p\n" +
-	"\fAllocateVLAN\x12%.pilab.network.v2.AllocateVLANRequest\x1a .pilab.network.v2.VLANAllocation\"\x17\xa2\xbb\x18\x13\n" +
+	"\fAllocateVLAN\x12%.pilab.network.v2.AllocateVLANRequest\x1a .pilab.network.v2.VLANAllocation\"\x17\xa2\xd4\x18\x13\n" +
 	"\aNetwork\x12\x06attach\x18\x01\x12d\n" +
-	"\vReleaseVLAN\x12$.pilab.network.v2.ReleaseVLANRequest\x1a\x16.google.protobuf.Empty\"\x17\xa2\xbb\x18\x13\n" +
+	"\vReleaseVLAN\x12$.pilab.network.v2.ReleaseVLANRequest\x1a\x16.google.protobuf.Empty\"\x17\xa2\xd4\x18\x13\n" +
 	"\aNetwork\x12\x06attach\x18\x01\x12v\n" +
-	"\x12CreateVirtualCloud\x12+.pilab.network.v2.CreateVirtualCloudRequest\x1a\x1e.pilab.network.v2.VirtualCloud\"\x13\xa2\xbb\x18\x0f\n" +
+	"\x12CreateVirtualCloud\x12+.pilab.network.v2.CreateVirtualCloudRequest\x1a\x1e.pilab.network.v2.VirtualCloud\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x03VPC\x12\x06create\x18\x01\x12m\n" +
-	"\x0fGetVirtualCloud\x12(.pilab.network.v2.GetVirtualCloudRequest\x1a\x1e.pilab.network.v2.VirtualCloud\"\x10\xa2\xbb\x18\f\n" +
+	"\x0fGetVirtualCloud\x12(.pilab.network.v2.GetVirtualCloudRequest\x1a\x1e.pilab.network.v2.VirtualCloud\"\x10\xa2\xd4\x18\f\n" +
 	"\x03VPC\x12\x03get\x18\x01\x12\x7f\n" +
-	"\x11ListVirtualClouds\x12*.pilab.network.v2.ListVirtualCloudsRequest\x1a+.pilab.network.v2.ListVirtualCloudsResponse\"\x11\xa2\xbb\x18\r\n" +
+	"\x11ListVirtualClouds\x12*.pilab.network.v2.ListVirtualCloudsRequest\x1a+.pilab.network.v2.ListVirtualCloudsResponse\"\x11\xa2\xd4\x18\r\n" +
 	"\x03VPC\x12\x04list\x18\x01\x12v\n" +
-	"\x12UpdateVirtualCloud\x12+.pilab.network.v2.UpdateVirtualCloudRequest\x1a\x1e.pilab.network.v2.VirtualCloud\"\x13\xa2\xbb\x18\x0f\n" +
+	"\x12UpdateVirtualCloud\x12+.pilab.network.v2.UpdateVirtualCloudRequest\x1a\x1e.pilab.network.v2.VirtualCloud\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x03VPC\x12\x06update\x18\x01\x12n\n" +
-	"\x12DeleteVirtualCloud\x12+.pilab.network.v2.DeleteVirtualCloudRequest\x1a\x16.google.protobuf.Empty\"\x13\xa2\xbb\x18\x0f\n" +
+	"\x12DeleteVirtualCloud\x12+.pilab.network.v2.DeleteVirtualCloudRequest\x1a\x16.google.protobuf.Empty\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x03VPC\x12\x06delete\x18\x01\x12f\n" +
-	"\x0eAddVNIEndpoint\x12'.pilab.network.v2.AddVNIEndpointRequest\x1a\x16.google.protobuf.Empty\"\x13\xa2\xbb\x18\x0f\n" +
+	"\x0eAddVNIEndpoint\x12'.pilab.network.v2.AddVNIEndpointRequest\x1a\x16.google.protobuf.Empty\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x03VPC\x12\x06attach\x18\x01\x12l\n" +
-	"\x11RemoveVNIEndpoint\x12*.pilab.network.v2.RemoveVNIEndpointRequest\x1a\x16.google.protobuf.Empty\"\x13\xa2\xbb\x18\x0f\n" +
+	"\x11RemoveVNIEndpoint\x12*.pilab.network.v2.RemoveVNIEndpointRequest\x1a\x16.google.protobuf.Empty\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x03VPC\x12\x06attach\x18\x01\x12i\n" +
-	"\vAllocateVNI\x12$.pilab.network.v2.AllocateVNIRequest\x1a\x1f.pilab.network.v2.VNIAllocation\"\x13\xa2\xbb\x18\x0f\n" +
+	"\vAllocateVNI\x12$.pilab.network.v2.AllocateVNIRequest\x1a\x1f.pilab.network.v2.VNIAllocation\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x03VPC\x12\x06attach\x18\x01\x12^\n" +
 	"\n" +
-	"ReleaseVNI\x12#.pilab.network.v2.ReleaseVNIRequest\x1a\x16.google.protobuf.Empty\"\x13\xa2\xbb\x18\x0f\n" +
+	"ReleaseVNI\x12#.pilab.network.v2.ReleaseVNIRequest\x1a\x16.google.protobuf.Empty\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x03VPC\x12\x06attach\x18\x01B8Z6go.pilab.hu/cloud/virtpb/v3/pilab/network/v2;networkv2b\x06proto3"
 
 var (

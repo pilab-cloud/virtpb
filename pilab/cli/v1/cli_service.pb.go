@@ -9526,240 +9526,240 @@ const file_pilab_cli_v1_cli_service_proto_rawDesc = "" +
 	"\vtotal_count\x18\x02 \x01(\x05R\n" +
 	"totalCount2\xd3\x03\n" +
 	"\vAuthService\x12H\n" +
-	"\x05Login\x12\x1a.pilab.cli.v1.LoginRequest\x1a\x1b.pilab.cli.v1.LoginResponse\"\x06\xa2\xbb\x18\x02\x18\x02\x12o\n" +
-	"\x12InitiateDeviceAuth\x12'.pilab.cli.v1.InitiateDeviceAuthRequest\x1a(.pilab.cli.v1.InitiateDeviceAuthResponse\"\x06\xa2\xbb\x18\x02\x18\x02\x12c\n" +
-	"\x0ePollDeviceAuth\x12#.pilab.cli.v1.PollDeviceAuthRequest\x1a$.pilab.cli.v1.PollDeviceAuthResponse\"\x06\xa2\xbb\x18\x02\x18\x02\x12S\n" +
-	"\x06Logout\x12\x1b.pilab.cli.v1.LogoutRequest\x1a\x16.google.protobuf.Empty\"\x14\xa2\xbb\x18\x10\n" +
+	"\x05Login\x12\x1a.pilab.cli.v1.LoginRequest\x1a\x1b.pilab.cli.v1.LoginResponse\"\x06\xa2\xd4\x18\x02\x18\x02\x12o\n" +
+	"\x12InitiateDeviceAuth\x12'.pilab.cli.v1.InitiateDeviceAuthRequest\x1a(.pilab.cli.v1.InitiateDeviceAuthResponse\"\x06\xa2\xd4\x18\x02\x18\x02\x12c\n" +
+	"\x0ePollDeviceAuth\x12#.pilab.cli.v1.PollDeviceAuthRequest\x1a$.pilab.cli.v1.PollDeviceAuthResponse\"\x06\xa2\xd4\x18\x02\x18\x02\x12S\n" +
+	"\x06Logout\x12\x1b.pilab.cli.v1.LogoutRequest\x1a\x16.google.protobuf.Empty\"\x14\xa2\xd4\x18\x10\n" +
 	"\x04User\x12\x06update\x18\x01\x12O\n" +
-	"\x0eGetCurrentUser\x12\x16.google.protobuf.Empty\x1a\x12.pilab.cli.v1.User\"\x11\xa2\xbb\x18\r\n" +
+	"\x0eGetCurrentUser\x12\x16.google.protobuf.Empty\x1a\x12.pilab.cli.v1.User\"\x11\xa2\xd4\x18\r\n" +
 	"\x04User\x12\x03get\x18\x012\xb7\x0e\n" +
 	"\tVMService\x12^\n" +
-	"\bCreateVM\x12\x1d.pilab.cli.v1.CreateVMRequest\x1a\x13.pilab.common.v1.VM\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\bCreateVM\x12\x1d.pilab.cli.v1.CreateVMRequest\x1a\x13.pilab.common.v1.VM\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06create\x18\x01\x12U\n" +
-	"\x05GetVM\x12\x1a.pilab.cli.v1.GetVMRequest\x1a\x13.pilab.common.v1.VM\"\x1b\xa2\xbb\x18\x17\n" +
+	"\x05GetVM\x12\x1a.pilab.cli.v1.GetVMRequest\x1a\x13.pilab.common.v1.VM\"\x1b\xa2\xd4\x18\x17\n" +
 	"\x0eVirtualMachine\x12\x03get\x18\x01\x12d\n" +
-	"\aListVMs\x12\x1c.pilab.cli.v1.ListVMsRequest\x1a\x1d.pilab.cli.v1.ListVMsResponse\"\x1c\xa2\xbb\x18\x18\n" +
+	"\aListVMs\x12\x1c.pilab.cli.v1.ListVMsRequest\x1a\x1d.pilab.cli.v1.ListVMsResponse\"\x1c\xa2\xd4\x18\x18\n" +
 	"\x0eVirtualMachine\x12\x04list\x18\x01\x12^\n" +
-	"\bUpdateVM\x12\x1d.pilab.cli.v1.UpdateVMRequest\x1a\x13.pilab.common.v1.VM\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\bUpdateVM\x12\x1d.pilab.cli.v1.UpdateVMRequest\x1a\x13.pilab.common.v1.VM\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06update\x18\x01\x12a\n" +
-	"\bDeleteVM\x12\x1d.pilab.cli.v1.DeleteVMRequest\x1a\x16.google.protobuf.Empty\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\bDeleteVM\x12\x1d.pilab.cli.v1.DeleteVMRequest\x1a\x16.google.protobuf.Empty\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06delete\x18\x01\x12^\n" +
-	"\aStartVM\x12\x1c.pilab.cli.v1.StartVMRequest\x1a\x16.google.protobuf.Empty\"\x1d\xa2\xbb\x18\x19\n" +
+	"\aStartVM\x12\x1c.pilab.cli.v1.StartVMRequest\x1a\x16.google.protobuf.Empty\"\x1d\xa2\xd4\x18\x19\n" +
 	"\x0eVirtualMachine\x12\x05power\x18\x01\x12\\\n" +
-	"\x06StopVM\x12\x1b.pilab.cli.v1.StopVMRequest\x1a\x16.google.protobuf.Empty\"\x1d\xa2\xbb\x18\x19\n" +
+	"\x06StopVM\x12\x1b.pilab.cli.v1.StopVMRequest\x1a\x16.google.protobuf.Empty\"\x1d\xa2\xd4\x18\x19\n" +
 	"\x0eVirtualMachine\x12\x05power\x18\x01\x12b\n" +
-	"\tRestartVM\x12\x1e.pilab.cli.v1.RestartVMRequest\x1a\x16.google.protobuf.Empty\"\x1d\xa2\xbb\x18\x19\n" +
+	"\tRestartVM\x12\x1e.pilab.cli.v1.RestartVMRequest\x1a\x16.google.protobuf.Empty\"\x1d\xa2\xd4\x18\x19\n" +
 	"\x0eVirtualMachine\x12\x05power\x18\x01\x12^\n" +
-	"\aPauseVM\x12\x1c.pilab.cli.v1.PauseVMRequest\x1a\x16.google.protobuf.Empty\"\x1d\xa2\xbb\x18\x19\n" +
+	"\aPauseVM\x12\x1c.pilab.cli.v1.PauseVMRequest\x1a\x16.google.protobuf.Empty\"\x1d\xa2\xd4\x18\x19\n" +
 	"\x0eVirtualMachine\x12\x05power\x18\x01\x12b\n" +
-	"\tUnpauseVM\x12\x1e.pilab.cli.v1.UnpauseVMRequest\x1a\x16.google.protobuf.Empty\"\x1d\xa2\xbb\x18\x19\n" +
+	"\tUnpauseVM\x12\x1e.pilab.cli.v1.UnpauseVMRequest\x1a\x16.google.protobuf.Empty\"\x1d\xa2\xd4\x18\x19\n" +
 	"\x0eVirtualMachine\x12\x05power\x18\x01\x12d\n" +
-	"\tMigrateVM\x12\x1e.pilab.cli.v1.MigrateVMRequest\x1a\x16.google.protobuf.Empty\"\x1f\xa2\xbb\x18\x1b\n" +
+	"\tMigrateVM\x12\x1e.pilab.cli.v1.MigrateVMRequest\x1a\x16.google.protobuf.Empty\"\x1f\xa2\xd4\x18\x1b\n" +
 	"\x0eVirtualMachine\x12\amigrate\x18\x01\x12`\n" +
-	"\tRebuildVM\x12\x1e.pilab.cli.v1.RebuildVMRequest\x1a\x13.pilab.common.v1.VM\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\tRebuildVM\x12\x1e.pilab.cli.v1.RebuildVMRequest\x1a\x13.pilab.common.v1.VM\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06create\x18\x01\x12\\\n" +
-	"\aCloneVM\x12\x1c.pilab.cli.v1.CloneVMRequest\x1a\x13.pilab.common.v1.VM\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\aCloneVM\x12\x1c.pilab.cli.v1.CloneVMRequest\x1a\x13.pilab.common.v1.VM\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06create\x18\x01\x12h\n" +
-	"\rLinkedCloneVM\x12\".pilab.cli.v1.LinkedCloneVMRequest\x1a\x13.pilab.common.v1.VM\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\rLinkedCloneVM\x12\".pilab.cli.v1.LinkedCloneVMRequest\x1a\x13.pilab.common.v1.VM\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06create\x18\x01\x12v\n" +
-	"\fGetVMConsole\x12!.pilab.cli.v1.GetVMConsoleRequest\x1a\".pilab.cli.v1.GetVMConsoleResponse\"\x1f\xa2\xbb\x18\x1b\n" +
+	"\fGetVMConsole\x12!.pilab.cli.v1.GetVMConsoleRequest\x1a\".pilab.cli.v1.GetVMConsoleResponse\"\x1f\xa2\xd4\x18\x1b\n" +
 	"\x0eVirtualMachine\x12\aconsole\x18\x01\x12\x84\x01\n" +
-	"\x11UpdateVMResources\x12&.pilab.cli.v1.UpdateVMResourcesRequest\x1a'.pilab.cli.v1.UpdateVMResourcesResponse\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\x11UpdateVMResources\x12&.pilab.cli.v1.UpdateVMResourcesRequest\x1a'.pilab.cli.v1.UpdateVMResourcesResponse\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06update\x18\x01\x12x\n" +
-	"\x0eGetVMResources\x12#.pilab.cli.v1.GetVMResourcesRequest\x1a$.pilab.cli.v1.GetVMResourcesResponse\"\x1b\xa2\xbb\x18\x17\n" +
+	"\x0eGetVMResources\x12#.pilab.cli.v1.GetVMResourcesRequest\x1a$.pilab.cli.v1.GetVMResourcesResponse\"\x1b\xa2\xd4\x18\x17\n" +
 	"\x0eVirtualMachine\x12\x03get\x18\x01\x12[\n" +
-	"\aAdoptVM\x12\x1c.pilab.cli.v1.AdoptVMRequest\x1a\x13.pilab.common.v1.VM\"\x1d\xa2\xbb\x18\x19\n" +
+	"\aAdoptVM\x12\x1c.pilab.cli.v1.AdoptVMRequest\x1a\x13.pilab.common.v1.VM\"\x1d\xa2\xd4\x18\x19\n" +
 	"\x0eVirtualMachine\x12\x05admin\x18\x012\xab\x06\n" +
 	"\vDiskService\x12a\n" +
 	"\n" +
-	"CreateDisk\x12\x1f.pilab.cli.v1.CreateDiskRequest\x1a\x15.pilab.common.v1.Disk\"\x1b\xa2\xbb\x18\x17\n" +
+	"CreateDisk\x12\x1f.pilab.cli.v1.CreateDiskRequest\x1a\x15.pilab.common.v1.Disk\"\x1b\xa2\xd4\x18\x17\n" +
 	"\vVirtualDisk\x12\x06create\x18\x01\x12X\n" +
-	"\aGetDisk\x12\x1c.pilab.cli.v1.GetDiskRequest\x1a\x15.pilab.common.v1.Disk\"\x18\xa2\xbb\x18\x14\n" +
+	"\aGetDisk\x12\x1c.pilab.cli.v1.GetDiskRequest\x1a\x15.pilab.common.v1.Disk\"\x18\xa2\xd4\x18\x14\n" +
 	"\vVirtualDisk\x12\x03get\x18\x01\x12g\n" +
-	"\tListDisks\x12\x1e.pilab.cli.v1.ListDisksRequest\x1a\x1f.pilab.cli.v1.ListDisksResponse\"\x19\xa2\xbb\x18\x15\n" +
+	"\tListDisks\x12\x1e.pilab.cli.v1.ListDisksRequest\x1a\x1f.pilab.cli.v1.ListDisksResponse\"\x19\xa2\xd4\x18\x15\n" +
 	"\vVirtualDisk\x12\x04list\x18\x01\x12a\n" +
 	"\n" +
-	"UpdateDisk\x12\x1f.pilab.cli.v1.UpdateDiskRequest\x1a\x15.pilab.common.v1.Disk\"\x1b\xa2\xbb\x18\x17\n" +
+	"UpdateDisk\x12\x1f.pilab.cli.v1.UpdateDiskRequest\x1a\x15.pilab.common.v1.Disk\"\x1b\xa2\xd4\x18\x17\n" +
 	"\vVirtualDisk\x12\x06update\x18\x01\x12b\n" +
 	"\n" +
-	"DeleteDisk\x12\x1f.pilab.cli.v1.DeleteDiskRequest\x1a\x16.google.protobuf.Empty\"\x1b\xa2\xbb\x18\x17\n" +
+	"DeleteDisk\x12\x1f.pilab.cli.v1.DeleteDiskRequest\x1a\x16.google.protobuf.Empty\"\x1b\xa2\xd4\x18\x17\n" +
 	"\vVirtualDisk\x12\x06delete\x18\x01\x12a\n" +
 	"\n" +
-	"ExtendDisk\x12\x1f.pilab.cli.v1.ExtendDiskRequest\x1a\x15.pilab.common.v1.Disk\"\x1b\xa2\xbb\x18\x17\n" +
+	"ExtendDisk\x12\x1f.pilab.cli.v1.ExtendDiskRequest\x1a\x15.pilab.common.v1.Disk\"\x1b\xa2\xd4\x18\x17\n" +
 	"\vVirtualDisk\x12\x06update\x18\x01\x12e\n" +
 	"\n" +
-	"AttachDisk\x12\x1f.pilab.cli.v1.AttachDiskRequest\x1a\x16.google.protobuf.Empty\"\x1e\xa2\xbb\x18\x1a\n" +
+	"AttachDisk\x12\x1f.pilab.cli.v1.AttachDiskRequest\x1a\x16.google.protobuf.Empty\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06attach\x18\x01\x12e\n" +
 	"\n" +
-	"DetachDisk\x12\x1f.pilab.cli.v1.DetachDiskRequest\x1a\x16.google.protobuf.Empty\"\x1e\xa2\xbb\x18\x1a\n" +
+	"DetachDisk\x12\x1f.pilab.cli.v1.DetachDiskRequest\x1a\x16.google.protobuf.Empty\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06attach\x18\x012\xd2\x05\n" +
 	"\fImageService\x12U\n" +
-	"\bGetImage\x12\x1d.pilab.cli.v1.GetImageRequest\x1a\x13.pilab.cli.v1.Image\"\x15\xa2\xbb\x18\x11\n" +
+	"\bGetImage\x12\x1d.pilab.cli.v1.GetImageRequest\x1a\x13.pilab.cli.v1.Image\"\x15\xa2\xd4\x18\x11\n" +
 	"\bTemplate\x12\x03get\x18\x01\x12g\n" +
 	"\n" +
-	"ListImages\x12\x1f.pilab.cli.v1.ListImagesRequest\x1a .pilab.cli.v1.ListImagesResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"ListImages\x12\x1f.pilab.cli.v1.ListImagesRequest\x1a .pilab.cli.v1.ListImagesResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\bTemplate\x12\x04list\x18\x01\x12^\n" +
-	"\vCreateImage\x12 .pilab.cli.v1.CreateImageRequest\x1a\x13.pilab.cli.v1.Image\"\x18\xa2\xbb\x18\x14\n" +
+	"\vCreateImage\x12 .pilab.cli.v1.CreateImageRequest\x1a\x13.pilab.cli.v1.Image\"\x18\xa2\xd4\x18\x14\n" +
 	"\bTemplate\x12\x06create\x18\x01\x12^\n" +
-	"\vUploadImage\x12 .pilab.cli.v1.UploadImageRequest\x1a\x13.pilab.cli.v1.Image\"\x18\xa2\xbb\x18\x14\n" +
+	"\vUploadImage\x12 .pilab.cli.v1.UploadImageRequest\x1a\x13.pilab.cli.v1.Image\"\x18\xa2\xd4\x18\x14\n" +
 	"\bTemplate\x12\x06create\x18\x01\x12l\n" +
-	"\x11UploadImageStream\x12&.pilab.cli.v1.UploadImageStreamRequest\x1a\x13.pilab.cli.v1.Image\"\x18\xa2\xbb\x18\x14\n" +
+	"\x11UploadImageStream\x12&.pilab.cli.v1.UploadImageStreamRequest\x1a\x13.pilab.cli.v1.Image\"\x18\xa2\xd4\x18\x14\n" +
 	"\bTemplate\x12\x06create\x18\x01(\x01\x12q\n" +
-	"\rDownloadImage\x12\".pilab.cli.v1.DownloadImageRequest\x1a#.pilab.cli.v1.DownloadImageResponse\"\x15\xa2\xbb\x18\x11\n" +
+	"\rDownloadImage\x12\".pilab.cli.v1.DownloadImageRequest\x1a#.pilab.cli.v1.DownloadImageResponse\"\x15\xa2\xd4\x18\x11\n" +
 	"\bTemplate\x12\x03get\x18\x010\x01\x12a\n" +
-	"\vDeleteImage\x12 .pilab.cli.v1.DeleteImageRequest\x1a\x16.google.protobuf.Empty\"\x18\xa2\xbb\x18\x14\n" +
+	"\vDeleteImage\x12 .pilab.cli.v1.DeleteImageRequest\x1a\x16.google.protobuf.Empty\"\x18\xa2\xd4\x18\x14\n" +
 	"\bTemplate\x12\x06delete\x18\x012\x9b\x05\n" +
 	"\x0fSnapshotService\x12a\n" +
-	"\vGetSnapshot\x12 .pilab.cli.v1.GetSnapshotRequest\x1a\x19.pilab.common.v1.Snapshot\"\x15\xa2\xbb\x18\x11\n" +
+	"\vGetSnapshot\x12 .pilab.cli.v1.GetSnapshotRequest\x1a\x19.pilab.common.v1.Snapshot\"\x15\xa2\xd4\x18\x11\n" +
 	"\bSnapshot\x12\x03get\x18\x01\x12p\n" +
-	"\rListSnapshots\x12\".pilab.cli.v1.ListSnapshotsRequest\x1a#.pilab.cli.v1.ListSnapshotsResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"\rListSnapshots\x12\".pilab.cli.v1.ListSnapshotsRequest\x1a#.pilab.cli.v1.ListSnapshotsResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\bSnapshot\x12\x04list\x18\x01\x12l\n" +
-	"\x0eCreateSnapshot\x12#.pilab.cli.v1.CreateSnapshotRequest\x1a\x19.pilab.common.v1.Snapshot\"\x1a\xa2\xbb\x18\x16\n" +
+	"\x0eCreateSnapshot\x12#.pilab.cli.v1.CreateSnapshotRequest\x1a\x19.pilab.common.v1.Snapshot\"\x1a\xa2\xd4\x18\x16\n" +
 	"\bSnapshot\x12\bsnapshot\x18\x01\x12i\n" +
-	"\x0fRestoreSnapshot\x12$.pilab.cli.v1.RestoreSnapshotRequest\x1a\x16.google.protobuf.Empty\"\x18\xa2\xbb\x18\x14\n" +
+	"\x0fRestoreSnapshot\x12$.pilab.cli.v1.RestoreSnapshotRequest\x1a\x16.google.protobuf.Empty\"\x18\xa2\xd4\x18\x14\n" +
 	"\bSnapshot\x12\x06revert\x18\x01\x12g\n" +
-	"\x0eDeleteSnapshot\x12#.pilab.cli.v1.DeleteSnapshotRequest\x1a\x16.google.protobuf.Empty\"\x18\xa2\xbb\x18\x14\n" +
+	"\x0eDeleteSnapshot\x12#.pilab.cli.v1.DeleteSnapshotRequest\x1a\x16.google.protobuf.Empty\"\x18\xa2\xd4\x18\x14\n" +
 	"\bSnapshot\x12\x06delete\x18\x01\x12q\n" +
-	"\x13ConsolidateSnapshot\x12(.pilab.cli.v1.SnapshotConsolidateRequest\x1a\x16.google.protobuf.Empty\"\x18\xa2\xbb\x18\x14\n" +
+	"\x13ConsolidateSnapshot\x12(.pilab.cli.v1.SnapshotConsolidateRequest\x1a\x16.google.protobuf.Empty\"\x18\xa2\xd4\x18\x14\n" +
 	"\bSnapshot\x12\x06update\x18\x012\x83\x0f\n" +
 	"\x0eNetworkService\x12c\n" +
-	"\rCreateNetwork\x12\".pilab.cli.v1.CreateNetworkRequest\x1a\x15.pilab.cli.v1.Network\"\x17\xa2\xbb\x18\x13\n" +
+	"\rCreateNetwork\x12\".pilab.cli.v1.CreateNetworkRequest\x1a\x15.pilab.cli.v1.Network\"\x17\xa2\xd4\x18\x13\n" +
 	"\aNetwork\x12\x06create\x18\x01\x12Z\n" +
 	"\n" +
-	"GetNetwork\x12\x1f.pilab.cli.v1.GetNetworkRequest\x1a\x15.pilab.cli.v1.Network\"\x14\xa2\xbb\x18\x10\n" +
+	"GetNetwork\x12\x1f.pilab.cli.v1.GetNetworkRequest\x1a\x15.pilab.cli.v1.Network\"\x14\xa2\xd4\x18\x10\n" +
 	"\aNetwork\x12\x03get\x18\x01\x12l\n" +
-	"\fListNetworks\x12!.pilab.cli.v1.ListNetworksRequest\x1a\".pilab.cli.v1.ListNetworksResponse\"\x15\xa2\xbb\x18\x11\n" +
+	"\fListNetworks\x12!.pilab.cli.v1.ListNetworksRequest\x1a\".pilab.cli.v1.ListNetworksResponse\"\x15\xa2\xd4\x18\x11\n" +
 	"\aNetwork\x12\x04list\x18\x01\x12c\n" +
-	"\rUpdateNetwork\x12\".pilab.cli.v1.UpdateNetworkRequest\x1a\x15.pilab.cli.v1.Network\"\x17\xa2\xbb\x18\x13\n" +
+	"\rUpdateNetwork\x12\".pilab.cli.v1.UpdateNetworkRequest\x1a\x15.pilab.cli.v1.Network\"\x17\xa2\xd4\x18\x13\n" +
 	"\aNetwork\x12\x06update\x18\x01\x12d\n" +
-	"\rDeleteNetwork\x12\".pilab.cli.v1.DeleteNetworkRequest\x1a\x16.google.protobuf.Empty\"\x17\xa2\xbb\x18\x13\n" +
+	"\rDeleteNetwork\x12\".pilab.cli.v1.DeleteNetworkRequest\x1a\x16.google.protobuf.Empty\"\x17\xa2\xd4\x18\x13\n" +
 	"\aNetwork\x12\x06delete\x18\x01\x12\x7f\n" +
-	"\x13GetNetworkInterface\x12(.pilab.cli.v1.GetNetworkInterfaceRequest\x1a!.pilab.common.v1.NetworkInterface\"\x1b\xa2\xbb\x18\x17\n" +
+	"\x13GetNetworkInterface\x12(.pilab.cli.v1.GetNetworkInterfaceRequest\x1a!.pilab.common.v1.NetworkInterface\"\x1b\xa2\xd4\x18\x17\n" +
 	"\x0eVirtualMachine\x12\x03get\x18\x01\x12\x8e\x01\n" +
-	"\x15ListNetworkInterfaces\x12*.pilab.cli.v1.ListNetworkInterfacesRequest\x1a+.pilab.cli.v1.ListNetworkInterfacesResponse\"\x1c\xa2\xbb\x18\x18\n" +
+	"\x15ListNetworkInterfaces\x12*.pilab.cli.v1.ListNetworkInterfacesRequest\x1a+.pilab.cli.v1.ListNetworkInterfacesResponse\"\x1c\xa2\xd4\x18\x18\n" +
 	"\x0eVirtualMachine\x12\x04list\x18\x01\x12\x82\x01\n" +
-	"\x13AddNetworkInterface\x12(.pilab.cli.v1.AddNetworkInterfaceRequest\x1a!.pilab.common.v1.NetworkInterface\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\x13AddNetworkInterface\x12(.pilab.cli.v1.AddNetworkInterfaceRequest\x1a!.pilab.common.v1.NetworkInterface\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06create\x18\x01\x12}\n" +
-	"\x16RemoveNetworkInterface\x12+.pilab.cli.v1.RemoveNetworkInterfaceRequest\x1a\x16.google.protobuf.Empty\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\x16RemoveNetworkInterface\x12+.pilab.cli.v1.RemoveNetworkInterfaceRequest\x1a\x16.google.protobuf.Empty\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06delete\x18\x01\x12g\n" +
-	"\rCreateVSwitch\x12\".pilab.cli.v1.CreateVSwitchRequest\x1a\x15.pilab.cli.v1.VSwitch\"\x1b\xa2\xbb\x18\x17\n" +
+	"\rCreateVSwitch\x12\".pilab.cli.v1.CreateVSwitchRequest\x1a\x15.pilab.cli.v1.VSwitch\"\x1b\xa2\xd4\x18\x17\n" +
 	"\tOVSBridge\x12\x06create\x18\x01 \x01\x12^\n" +
 	"\n" +
-	"GetVSwitch\x12\x1f.pilab.cli.v1.GetVSwitchRequest\x1a\x15.pilab.cli.v1.VSwitch\"\x18\xa2\xbb\x18\x14\n" +
+	"GetVSwitch\x12\x1f.pilab.cli.v1.GetVSwitchRequest\x1a\x15.pilab.cli.v1.VSwitch\"\x18\xa2\xd4\x18\x14\n" +
 	"\tOVSBridge\x12\x03get\x18\x01 \x01\x12s\n" +
-	"\rListVSwitches\x12\".pilab.cli.v1.ListVSwitchesRequest\x1a#.pilab.cli.v1.ListVSwitchesResponse\"\x19\xa2\xbb\x18\x15\n" +
+	"\rListVSwitches\x12\".pilab.cli.v1.ListVSwitchesRequest\x1a#.pilab.cli.v1.ListVSwitchesResponse\"\x19\xa2\xd4\x18\x15\n" +
 	"\tOVSBridge\x12\x04list\x18\x01 \x01\x12h\n" +
-	"\rDeleteVSwitch\x12\".pilab.cli.v1.DeleteVSwitchRequest\x1a\x16.google.protobuf.Empty\"\x1b\xa2\xbb\x18\x17\n" +
+	"\rDeleteVSwitch\x12\".pilab.cli.v1.DeleteVSwitchRequest\x1a\x16.google.protobuf.Empty\"\x1b\xa2\xd4\x18\x17\n" +
 	"\tOVSBridge\x12\x06delete\x18\x01 \x01\x12m\n" +
-	"\x0fCreatePortGroup\x12$.pilab.cli.v1.CreatePortGroupRequest\x1a\x17.pilab.cli.v1.PortGroup\"\x1b\xa2\xbb\x18\x17\n" +
+	"\x0fCreatePortGroup\x12$.pilab.cli.v1.CreatePortGroupRequest\x1a\x17.pilab.cli.v1.PortGroup\"\x1b\xa2\xd4\x18\x17\n" +
 	"\tPortGroup\x12\x06create\x18\x01 \x01\x12d\n" +
-	"\fGetPortGroup\x12!.pilab.cli.v1.GetPortGroupRequest\x1a\x17.pilab.cli.v1.PortGroup\"\x18\xa2\xbb\x18\x14\n" +
+	"\fGetPortGroup\x12!.pilab.cli.v1.GetPortGroupRequest\x1a\x17.pilab.cli.v1.PortGroup\"\x18\xa2\xd4\x18\x14\n" +
 	"\tPortGroup\x12\x03get\x18\x01 \x01\x12v\n" +
-	"\x0eListPortGroups\x12#.pilab.cli.v1.ListPortGroupsRequest\x1a$.pilab.cli.v1.ListPortGroupsResponse\"\x19\xa2\xbb\x18\x15\n" +
+	"\x0eListPortGroups\x12#.pilab.cli.v1.ListPortGroupsRequest\x1a$.pilab.cli.v1.ListPortGroupsResponse\"\x19\xa2\xd4\x18\x15\n" +
 	"\tPortGroup\x12\x04list\x18\x01 \x01\x12l\n" +
-	"\x0fDeletePortGroup\x12$.pilab.cli.v1.DeletePortGroupRequest\x1a\x16.google.protobuf.Empty\"\x1b\xa2\xbb\x18\x17\n" +
+	"\x0fDeletePortGroup\x12$.pilab.cli.v1.DeletePortGroupRequest\x1a\x16.google.protobuf.Empty\"\x1b\xa2\xd4\x18\x17\n" +
 	"\tPortGroup\x12\x06delete\x18\x01 \x012\xf4\x05\n" +
 	"\x0fPublicIPService\x12g\n" +
-	"\x0eCreatePublicIP\x12#.pilab.cli.v1.CreatePublicIPRequest\x1a\x16.pilab.cli.v1.PublicIP\"\x18\xa2\xbb\x18\x14\n" +
+	"\x0eCreatePublicIP\x12#.pilab.cli.v1.CreatePublicIPRequest\x1a\x16.pilab.cli.v1.PublicIP\"\x18\xa2\xd4\x18\x14\n" +
 	"\bPublicIP\x12\x06create\x18\x01\x12^\n" +
-	"\vGetPublicIP\x12 .pilab.cli.v1.GetPublicIPRequest\x1a\x16.pilab.cli.v1.PublicIP\"\x15\xa2\xbb\x18\x11\n" +
+	"\vGetPublicIP\x12 .pilab.cli.v1.GetPublicIPRequest\x1a\x16.pilab.cli.v1.PublicIP\"\x15\xa2\xd4\x18\x11\n" +
 	"\bPublicIP\x12\x03get\x18\x01\x12p\n" +
-	"\rListPublicIPs\x12\".pilab.cli.v1.ListPublicIPsRequest\x1a#.pilab.cli.v1.ListPublicIPsResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"\rListPublicIPs\x12\".pilab.cli.v1.ListPublicIPsRequest\x1a#.pilab.cli.v1.ListPublicIPsResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\bPublicIP\x12\x04list\x18\x01\x12g\n" +
-	"\x0eUpdatePublicIP\x12#.pilab.cli.v1.UpdatePublicIPRequest\x1a\x16.pilab.cli.v1.PublicIP\"\x18\xa2\xbb\x18\x14\n" +
+	"\x0eUpdatePublicIP\x12#.pilab.cli.v1.UpdatePublicIPRequest\x1a\x16.pilab.cli.v1.PublicIP\"\x18\xa2\xd4\x18\x14\n" +
 	"\bPublicIP\x12\x06update\x18\x01\x12g\n" +
-	"\x0eDeletePublicIP\x12#.pilab.cli.v1.DeletePublicIPRequest\x1a\x16.google.protobuf.Empty\"\x18\xa2\xbb\x18\x14\n" +
+	"\x0eDeletePublicIP\x12#.pilab.cli.v1.DeletePublicIPRequest\x1a\x16.google.protobuf.Empty\"\x18\xa2\xd4\x18\x14\n" +
 	"\bPublicIP\x12\x06delete\x18\x01\x12g\n" +
-	"\x0eAssignPublicIP\x12#.pilab.cli.v1.AssignPublicIPRequest\x1a\x16.google.protobuf.Empty\"\x18\xa2\xbb\x18\x14\n" +
+	"\x0eAssignPublicIP\x12#.pilab.cli.v1.AssignPublicIPRequest\x1a\x16.google.protobuf.Empty\"\x18\xa2\xd4\x18\x14\n" +
 	"\bPublicIP\x12\x06attach\x18\x01\x12k\n" +
-	"\x10UnassignPublicIP\x12%.pilab.cli.v1.UnassignPublicIPRequest\x1a\x16.google.protobuf.Empty\"\x18\xa2\xbb\x18\x14\n" +
+	"\x10UnassignPublicIP\x12%.pilab.cli.v1.UnassignPublicIPRequest\x1a\x16.google.protobuf.Empty\"\x18\xa2\xd4\x18\x14\n" +
 	"\bPublicIP\x12\x06attach\x18\x012\xe8\x06\n" +
 	"\x0fSecurityService\x12{\n" +
-	"\x13CreateSecurityGroup\x12(.pilab.cli.v1.CreateSecurityGroupRequest\x1a\x1b.pilab.cli.v1.SecurityGroup\"\x1d\xa2\xbb\x18\x19\n" +
+	"\x13CreateSecurityGroup\x12(.pilab.cli.v1.CreateSecurityGroupRequest\x1a\x1b.pilab.cli.v1.SecurityGroup\"\x1d\xa2\xd4\x18\x19\n" +
 	"\rSecurityGroup\x12\x06create\x18\x01\x12r\n" +
-	"\x10GetSecurityGroup\x12%.pilab.cli.v1.GetSecurityGroupRequest\x1a\x1b.pilab.cli.v1.SecurityGroup\"\x1a\xa2\xbb\x18\x16\n" +
+	"\x10GetSecurityGroup\x12%.pilab.cli.v1.GetSecurityGroupRequest\x1a\x1b.pilab.cli.v1.SecurityGroup\"\x1a\xa2\xd4\x18\x16\n" +
 	"\rSecurityGroup\x12\x03get\x18\x01\x12\x84\x01\n" +
-	"\x12ListSecurityGroups\x12'.pilab.cli.v1.ListSecurityGroupsRequest\x1a(.pilab.cli.v1.ListSecurityGroupsResponse\"\x1b\xa2\xbb\x18\x17\n" +
+	"\x12ListSecurityGroups\x12'.pilab.cli.v1.ListSecurityGroupsRequest\x1a(.pilab.cli.v1.ListSecurityGroupsResponse\"\x1b\xa2\xd4\x18\x17\n" +
 	"\rSecurityGroup\x12\x04list\x18\x01\x12{\n" +
-	"\x13UpdateSecurityGroup\x12(.pilab.cli.v1.UpdateSecurityGroupRequest\x1a\x1b.pilab.cli.v1.SecurityGroup\"\x1d\xa2\xbb\x18\x19\n" +
+	"\x13UpdateSecurityGroup\x12(.pilab.cli.v1.UpdateSecurityGroupRequest\x1a\x1b.pilab.cli.v1.SecurityGroup\"\x1d\xa2\xd4\x18\x19\n" +
 	"\rSecurityGroup\x12\x06update\x18\x01\x12v\n" +
-	"\x13DeleteSecurityGroup\x12(.pilab.cli.v1.DeleteSecurityGroupRequest\x1a\x16.google.protobuf.Empty\"\x1d\xa2\xbb\x18\x19\n" +
+	"\x13DeleteSecurityGroup\x12(.pilab.cli.v1.DeleteSecurityGroupRequest\x1a\x16.google.protobuf.Empty\"\x1d\xa2\xd4\x18\x19\n" +
 	"\rSecurityGroup\x12\x06delete\x18\x01\x12r\n" +
-	"\x0fAddSecurityRule\x12$.pilab.cli.v1.AddSecurityRuleRequest\x1a\x1a.pilab.cli.v1.SecurityRule\"\x1d\xa2\xbb\x18\x19\n" +
+	"\x0fAddSecurityRule\x12$.pilab.cli.v1.AddSecurityRuleRequest\x1a\x1a.pilab.cli.v1.SecurityRule\"\x1d\xa2\xd4\x18\x19\n" +
 	"\rSecurityGroup\x12\x06update\x18\x01\x12t\n" +
-	"\x12RemoveSecurityRule\x12'.pilab.cli.v1.RemoveSecurityRuleRequest\x1a\x16.google.protobuf.Empty\"\x1d\xa2\xbb\x18\x19\n" +
+	"\x12RemoveSecurityRule\x12'.pilab.cli.v1.RemoveSecurityRuleRequest\x1a\x16.google.protobuf.Empty\"\x1d\xa2\xd4\x18\x19\n" +
 	"\rSecurityGroup\x12\x06update\x18\x012\x89\a\n" +
 	"\x0fTemplateService\x12g\n" +
-	"\x0eCreateTemplate\x12#.pilab.cli.v1.CreateTemplateRequest\x1a\x16.pilab.cli.v1.Template\"\x18\xa2\xbb\x18\x14\n" +
+	"\x0eCreateTemplate\x12#.pilab.cli.v1.CreateTemplateRequest\x1a\x16.pilab.cli.v1.Template\"\x18\xa2\xd4\x18\x14\n" +
 	"\bTemplate\x12\x06create\x18\x01\x12^\n" +
-	"\vGetTemplate\x12 .pilab.cli.v1.GetTemplateRequest\x1a\x16.pilab.cli.v1.Template\"\x15\xa2\xbb\x18\x11\n" +
+	"\vGetTemplate\x12 .pilab.cli.v1.GetTemplateRequest\x1a\x16.pilab.cli.v1.Template\"\x15\xa2\xd4\x18\x11\n" +
 	"\bTemplate\x12\x03get\x18\x01\x12p\n" +
-	"\rListTemplates\x12\".pilab.cli.v1.ListTemplatesRequest\x1a#.pilab.cli.v1.ListTemplatesResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"\rListTemplates\x12\".pilab.cli.v1.ListTemplatesRequest\x1a#.pilab.cli.v1.ListTemplatesResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\bTemplate\x12\x04list\x18\x01\x12g\n" +
-	"\x0eDeleteTemplate\x12#.pilab.cli.v1.DeleteTemplateRequest\x1a\x16.google.protobuf.Empty\"\x18\xa2\xbb\x18\x14\n" +
+	"\x0eDeleteTemplate\x12#.pilab.cli.v1.DeleteTemplateRequest\x1a\x16.google.protobuf.Empty\"\x18\xa2\xd4\x18\x14\n" +
 	"\bTemplate\x12\x06delete\x18\x01\x12v\n" +
-	"\x0fListOSTemplates\x12$.pilab.cli.v1.ListOSTemplatesRequest\x1a%.pilab.cli.v1.ListOSTemplatesResponse\"\x16\xa2\xbb\x18\x12\n" +
+	"\x0fListOSTemplates\x12$.pilab.cli.v1.ListOSTemplatesRequest\x1a%.pilab.cli.v1.ListOSTemplatesResponse\"\x16\xa2\xd4\x18\x12\n" +
 	"\bTemplate\x12\x04list\x18\x01\x12d\n" +
-	"\rGetOSTemplate\x12\".pilab.cli.v1.GetOSTemplateRequest\x1a\x18.pilab.cli.v1.OSTemplate\"\x15\xa2\xbb\x18\x11\n" +
+	"\rGetOSTemplate\x12\".pilab.cli.v1.GetOSTemplateRequest\x1a\x18.pilab.cli.v1.OSTemplate\"\x15\xa2\xd4\x18\x11\n" +
 	"\bTemplate\x12\x03get\x18\x01\x12x\n" +
-	"\x0fSyncOSTemplates\x12$.pilab.cli.v1.SyncOSTemplatesRequest\x1a%.pilab.cli.v1.SyncOSTemplatesResponse\"\x18\xa2\xbb\x18\x14\n" +
+	"\x0fSyncOSTemplates\x12$.pilab.cli.v1.SyncOSTemplatesRequest\x1a%.pilab.cli.v1.SyncOSTemplatesResponse\"\x18\xa2\xd4\x18\x14\n" +
 	"\bTemplate\x12\x06update\x18\x01\x12z\n" +
-	"\x16CreateVMFromOSTemplate\x12+.pilab.cli.v1.CreateVMFromOSTemplateRequest\x1a\x13.pilab.common.v1.VM\"\x1e\xa2\xbb\x18\x1a\n" +
+	"\x16CreateVMFromOSTemplate\x12+.pilab.cli.v1.CreateVMFromOSTemplateRequest\x1a\x13.pilab.common.v1.VM\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06create\x18\x012\xf2\x01\n" +
 	"\x11MonitoringService\x12l\n" +
 	"\n" +
-	"GetMetrics\x12\x1f.pilab.cli.v1.GetMetricsRequest\x1a .pilab.cli.v1.GetMetricsResponse\"\x1b\xa2\xbb\x18\x17\n" +
+	"GetMetrics\x12\x1f.pilab.cli.v1.GetMetricsRequest\x1a .pilab.cli.v1.GetMetricsResponse\"\x1b\xa2\xd4\x18\x17\n" +
 	"\x0eVirtualMachine\x12\x03get\x18\x01\x12o\n" +
-	"\vGetActivity\x12 .pilab.cli.v1.GetActivityRequest\x1a!.pilab.cli.v1.GetActivityResponse\"\x1b\xa2\xbb\x18\x17\n" +
+	"\vGetActivity\x12 .pilab.cli.v1.GetActivityRequest\x1a!.pilab.cli.v1.GetActivityResponse\"\x1b\xa2\xd4\x18\x17\n" +
 	"\x0eVirtualMachine\x12\x03get\x18\x012\xa9\b\n" +
 	"\fAdminService\x12w\n" +
-	"\x12CreateOrganization\x12'.pilab.cli.v1.CreateOrganizationRequest\x1a\x1a.pilab.cli.v1.Organization\"\x1c\xa2\xbb\x18\x18\n" +
+	"\x12CreateOrganization\x12'.pilab.cli.v1.CreateOrganizationRequest\x1a\x1a.pilab.cli.v1.Organization\"\x1c\xa2\xd4\x18\x18\n" +
 	"\fOrganization\x12\x06create\x18\x01\x12n\n" +
-	"\x0fGetOrganization\x12$.pilab.cli.v1.GetOrganizationRequest\x1a\x1a.pilab.cli.v1.Organization\"\x19\xa2\xbb\x18\x15\n" +
+	"\x0fGetOrganization\x12$.pilab.cli.v1.GetOrganizationRequest\x1a\x1a.pilab.cli.v1.Organization\"\x19\xa2\xd4\x18\x15\n" +
 	"\fOrganization\x12\x03get\x18\x01\x12\x80\x01\n" +
-	"\x11ListOrganizations\x12&.pilab.cli.v1.ListOrganizationsRequest\x1a'.pilab.cli.v1.ListOrganizationsResponse\"\x1a\xa2\xbb\x18\x16\n" +
+	"\x11ListOrganizations\x12&.pilab.cli.v1.ListOrganizationsRequest\x1a'.pilab.cli.v1.ListOrganizationsResponse\"\x1a\xa2\xd4\x18\x16\n" +
 	"\fOrganization\x12\x04list\x18\x01\x12w\n" +
-	"\x12UpdateOrganization\x12'.pilab.cli.v1.UpdateOrganizationRequest\x1a\x1a.pilab.cli.v1.Organization\"\x1c\xa2\xbb\x18\x18\n" +
+	"\x12UpdateOrganization\x12'.pilab.cli.v1.UpdateOrganizationRequest\x1a\x1a.pilab.cli.v1.Organization\"\x1c\xa2\xd4\x18\x18\n" +
 	"\fOrganization\x12\x06update\x18\x01\x12s\n" +
-	"\x12DeleteOrganization\x12'.pilab.cli.v1.DeleteOrganizationRequest\x1a\x16.google.protobuf.Empty\"\x1c\xa2\xbb\x18\x18\n" +
+	"\x12DeleteOrganization\x12'.pilab.cli.v1.DeleteOrganizationRequest\x1a\x16.google.protobuf.Empty\"\x1c\xa2\xd4\x18\x18\n" +
 	"\fOrganization\x12\x06delete\x18\x01\x12W\n" +
 	"\n" +
-	"CreateUser\x12\x1f.pilab.cli.v1.CreateUserRequest\x1a\x12.pilab.cli.v1.User\"\x14\xa2\xbb\x18\x10\n" +
+	"CreateUser\x12\x1f.pilab.cli.v1.CreateUserRequest\x1a\x12.pilab.cli.v1.User\"\x14\xa2\xd4\x18\x10\n" +
 	"\x04User\x12\x06create\x18\x01\x12N\n" +
-	"\aGetUser\x12\x1c.pilab.cli.v1.GetUserRequest\x1a\x12.pilab.cli.v1.User\"\x11\xa2\xbb\x18\r\n" +
+	"\aGetUser\x12\x1c.pilab.cli.v1.GetUserRequest\x1a\x12.pilab.cli.v1.User\"\x11\xa2\xd4\x18\r\n" +
 	"\x04User\x12\x03get\x18\x01\x12`\n" +
-	"\tListUsers\x12\x1e.pilab.cli.v1.ListUsersRequest\x1a\x1f.pilab.cli.v1.ListUsersResponse\"\x12\xa2\xbb\x18\x0e\n" +
+	"\tListUsers\x12\x1e.pilab.cli.v1.ListUsersRequest\x1a\x1f.pilab.cli.v1.ListUsersResponse\"\x12\xa2\xd4\x18\x0e\n" +
 	"\x04User\x12\x04list\x18\x01\x12W\n" +
 	"\n" +
-	"UpdateUser\x12\x1f.pilab.cli.v1.UpdateUserRequest\x1a\x12.pilab.cli.v1.User\"\x14\xa2\xbb\x18\x10\n" +
+	"UpdateUser\x12\x1f.pilab.cli.v1.UpdateUserRequest\x1a\x12.pilab.cli.v1.User\"\x14\xa2\xd4\x18\x10\n" +
 	"\x04User\x12\x06update\x18\x01\x12[\n" +
 	"\n" +
-	"DeleteUser\x12\x1f.pilab.cli.v1.DeleteUserRequest\x1a\x16.google.protobuf.Empty\"\x14\xa2\xbb\x18\x10\n" +
+	"DeleteUser\x12\x1f.pilab.cli.v1.DeleteUserRequest\x1a\x16.google.protobuf.Empty\"\x14\xa2\xd4\x18\x10\n" +
 	"\x04User\x12\x06delete\x18\x012\xf9\t\n" +
 	"\rSystemService\x12K\n" +
 	"\n" +
-	"GetVersion\x12\x16.google.protobuf.Empty\x1a\x1d.pilab.cli.v1.VersionResponse\"\x06\xa2\xbb\x18\x02\x18\x02\x12m\n" +
-	"\x0fCreateDatastore\x12$.pilab.cli.v1.CreateDatastoreRequest\x1a\x17.pilab.cli.v1.Datastore\"\x1b\xa2\xbb\x18\x17\n" +
+	"GetVersion\x12\x16.google.protobuf.Empty\x1a\x1d.pilab.cli.v1.VersionResponse\"\x06\xa2\xd4\x18\x02\x18\x02\x12m\n" +
+	"\x0fCreateDatastore\x12$.pilab.cli.v1.CreateDatastoreRequest\x1a\x17.pilab.cli.v1.Datastore\"\x1b\xa2\xd4\x18\x17\n" +
 	"\tDatastore\x12\x06create\x18\x01 \x01\x12d\n" +
-	"\fGetDatastore\x12!.pilab.cli.v1.GetDatastoreRequest\x1a\x17.pilab.cli.v1.Datastore\"\x18\xa2\xbb\x18\x14\n" +
+	"\fGetDatastore\x12!.pilab.cli.v1.GetDatastoreRequest\x1a\x17.pilab.cli.v1.Datastore\"\x18\xa2\xd4\x18\x14\n" +
 	"\tDatastore\x12\x03get\x18\x01 \x01\x12v\n" +
-	"\x0eListDatastores\x12#.pilab.cli.v1.ListDatastoresRequest\x1a$.pilab.cli.v1.ListDatastoresResponse\"\x19\xa2\xbb\x18\x15\n" +
+	"\x0eListDatastores\x12#.pilab.cli.v1.ListDatastoresRequest\x1a$.pilab.cli.v1.ListDatastoresResponse\"\x19\xa2\xd4\x18\x15\n" +
 	"\tDatastore\x12\x04list\x18\x01 \x01\x12l\n" +
-	"\x0fDeleteDatastore\x12$.pilab.cli.v1.DeleteDatastoreRequest\x1a\x16.google.protobuf.Empty\"\x1b\xa2\xbb\x18\x17\n" +
+	"\x0fDeleteDatastore\x12$.pilab.cli.v1.DeleteDatastoreRequest\x1a\x16.google.protobuf.Empty\"\x1b\xa2\xd4\x18\x17\n" +
 	"\tDatastore\x12\x06delete\x18\x01 \x01\x12j\n" +
-	"\x0eMountDatastore\x12#.pilab.cli.v1.MountDatastoreRequest\x1a\x16.google.protobuf.Empty\"\x1b\xa2\xbb\x18\x17\n" +
+	"\x0eMountDatastore\x12#.pilab.cli.v1.MountDatastoreRequest\x1a\x16.google.protobuf.Empty\"\x1b\xa2\xd4\x18\x17\n" +
 	"\tDatastore\x12\x06create\x18\x01 \x01\x12n\n" +
-	"\x10UnmountDatastore\x12%.pilab.cli.v1.UnmountDatastoreRequest\x1a\x16.google.protobuf.Empty\"\x1b\xa2\xbb\x18\x17\n" +
+	"\x10UnmountDatastore\x12%.pilab.cli.v1.UnmountDatastoreRequest\x1a\x16.google.protobuf.Empty\"\x1b\xa2\xd4\x18\x17\n" +
 	"\tDatastore\x12\x06delete\x18\x01 \x01\x12R\n" +
-	"\vGetHostInfo\x12\x16.google.protobuf.Empty\x1a\x16.pilab.cli.v1.HostInfo\"\x13\xa2\xbb\x18\x0f\n" +
+	"\vGetHostInfo\x12\x16.google.protobuf.Empty\x1a\x16.pilab.cli.v1.HostInfo\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12n\n" +
-	"\x10GetNetworkConfig\x12\x16.google.protobuf.Empty\x1a#.pilab.cli.v1.NetworkConfigResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"\x10GetNetworkConfig\x12\x16.google.protobuf.Empty\x1a#.pilab.cli.v1.NetworkConfigResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\x0eNetworkSegment\x12\x03get\x18\x01 \x01\x12k\n" +
-	"\x10GetStorageConfig\x12\x16.google.protobuf.Empty\x1a#.pilab.cli.v1.StorageConfigResponse\"\x1a\xa2\xbb\x18\x16\n" +
+	"\x10GetStorageConfig\x12\x16.google.protobuf.Empty\x1a#.pilab.cli.v1.StorageConfigResponse\"\x1a\xa2\xd4\x18\x16\n" +
 	"\vStoragePool\x12\x03get\x18\x01 \x01\x12^\n" +
-	"\rGetHostHealth\x12\x16.google.protobuf.Empty\x1a .pilab.cli.v1.HostHealthResponse\"\x13\xa2\xbb\x18\x0f\n" +
+	"\rGetHostHealth\x12\x16.google.protobuf.Empty\x1a .pilab.cli.v1.HostHealthResponse\"\x13\xa2\xd4\x18\x0f\n" +
 	"\x04Node\x12\x03get\x18\x01 \x01\x12s\n" +
-	"\x10ConfigureNetwork\x12%.pilab.cli.v1.ConfigureNetworkRequest\x1a\x16.google.protobuf.Empty\" \xa2\xbb\x18\x1c\n" +
+	"\x10ConfigureNetwork\x12%.pilab.cli.v1.ConfigureNetworkRequest\x1a\x16.google.protobuf.Empty\" \xa2\xd4\x18\x1c\n" +
 	"\x0eNetworkSegment\x12\x06update\x18\x01 \x01B0Z.go.pilab.hu/cloud/virtpb/v3/pilab/cli/v1;cliv1b\x06proto3"
 
 var (

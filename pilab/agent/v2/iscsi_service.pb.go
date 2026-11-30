@@ -1458,30 +1458,30 @@ const file_pilab_agent_v2_iscsi_service_proto_rawDesc = "" +
 	"\tautomatic\x18\x02 \x01(\bR\tautomatic\"\x17\n" +
 	"\x15ISCSISetLoginResponse2\xbe\v\n" +
 	"\fISCSIService\x12v\n" +
-	"\bDiscover\x12$.pilab.agent.v2.ISCSIDiscoverRequest\x1a%.pilab.agent.v2.ISCSIDiscoverResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"\bDiscover\x12$.pilab.agent.v2.ISCSIDiscoverRequest\x1a%.pilab.agent.v2.ISCSIDiscoverResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\vStoragePool\x12\x06update\x18\x01 \x01\x12m\n" +
-	"\x05Login\x12!.pilab.agent.v2.ISCSILoginRequest\x1a\".pilab.agent.v2.ISCSILoginResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"\x05Login\x12!.pilab.agent.v2.ISCSILoginRequest\x1a\".pilab.agent.v2.ISCSILoginResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\vStoragePool\x12\x06update\x18\x01 \x01\x12p\n" +
-	"\x06Logout\x12\".pilab.agent.v2.ISCSILogoutRequest\x1a#.pilab.agent.v2.ISCSILogoutResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"\x06Logout\x12\".pilab.agent.v2.ISCSILogoutRequest\x1a#.pilab.agent.v2.ISCSILogoutResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\vStoragePool\x12\x06update\x18\x01 \x01\x12|\n" +
 	"\n" +
-	"DeleteNode\x12&.pilab.agent.v2.ISCSIDeleteNodeRequest\x1a'.pilab.agent.v2.ISCSIDeleteNodeResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"DeleteNode\x12&.pilab.agent.v2.ISCSIDeleteNodeRequest\x1a'.pilab.agent.v2.ISCSIDeleteNodeResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\vStoragePool\x12\x06delete\x18\x01 \x01\x12p\n" +
-	"\x06Rescan\x12\".pilab.agent.v2.ISCSIRescanRequest\x1a#.pilab.agent.v2.ISCSIRescanResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"\x06Rescan\x12\".pilab.agent.v2.ISCSIRescanRequest\x1a#.pilab.agent.v2.ISCSIRescanResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\vStoragePool\x12\x06update\x18\x01 \x01\x12t\n" +
-	"\bSessions\x12$.pilab.agent.v2.ISCSISessionsRequest\x1a%.pilab.agent.v2.ISCSISessionsResponse\"\x1b\xa2\xbb\x18\x17\n" +
+	"\bSessions\x12$.pilab.agent.v2.ISCSISessionsRequest\x1a%.pilab.agent.v2.ISCSISessionsResponse\"\x1b\xa2\xd4\x18\x17\n" +
 	"\vStoragePool\x12\x04list\x18\x01 \x01\x12k\n" +
-	"\x05Nodes\x12!.pilab.agent.v2.ISCSINodesRequest\x1a\".pilab.agent.v2.ISCSINodesResponse\"\x1b\xa2\xbb\x18\x17\n" +
+	"\x05Nodes\x12!.pilab.agent.v2.ISCSINodesRequest\x1a\".pilab.agent.v2.ISCSINodesResponse\"\x1b\xa2\xd4\x18\x17\n" +
 	"\vStoragePool\x12\x04list\x18\x01 \x01\x12p\n" +
-	"\aGetLuns\x12#.pilab.agent.v2.ISCSIGetLunsRequest\x1a$.pilab.agent.v2.ISCSIGetLunsResponse\"\x1a\xa2\xbb\x18\x16\n" +
+	"\aGetLuns\x12#.pilab.agent.v2.ISCSIGetLunsRequest\x1a$.pilab.agent.v2.ISCSIGetLunsResponse\"\x1a\xa2\xd4\x18\x16\n" +
 	"\vStoragePool\x12\x03get\x18\x01 \x01\x12s\n" +
-	"\bGetPaths\x12$.pilab.agent.v2.ISCSIGetPathsRequest\x1a%.pilab.agent.v2.ISCSIGetPathsResponse\"\x1a\xa2\xbb\x18\x16\n" +
+	"\bGetPaths\x12$.pilab.agent.v2.ISCSIGetPathsRequest\x1a%.pilab.agent.v2.ISCSIGetPathsResponse\"\x1a\xa2\xd4\x18\x16\n" +
 	"\vStoragePool\x12\x03get\x18\x01 \x01\x12\x85\x01\n" +
-	"\rConfigureCHAP\x12).pilab.agent.v2.ISCSIConfigureCHAPRequest\x1a*.pilab.agent.v2.ISCSIConfigureCHAPResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"\rConfigureCHAP\x12).pilab.agent.v2.ISCSIConfigureCHAPRequest\x1a*.pilab.agent.v2.ISCSIConfigureCHAPResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\vStoragePool\x12\x06update\x18\x01 \x01\x12\x9a\x01\n" +
-	"\x14ConfigureCHAPInbound\x120.pilab.agent.v2.ISCSIConfigureCHAPInboundRequest\x1a1.pilab.agent.v2.ISCSIConfigureCHAPInboundResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"\x14ConfigureCHAPInbound\x120.pilab.agent.v2.ISCSIConfigureCHAPInboundRequest\x1a1.pilab.agent.v2.ISCSIConfigureCHAPInboundResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\vStoragePool\x12\x06update\x18\x01 \x01\x12v\n" +
-	"\bSetLogin\x12$.pilab.agent.v2.ISCSISetLoginRequest\x1a%.pilab.agent.v2.ISCSISetLoginResponse\"\x1d\xa2\xbb\x18\x19\n" +
+	"\bSetLogin\x12$.pilab.agent.v2.ISCSISetLoginRequest\x1a%.pilab.agent.v2.ISCSISetLoginResponse\"\x1d\xa2\xd4\x18\x19\n" +
 	"\vStoragePool\x12\x06update\x18\x01 \x01B4Z2go.pilab.hu/cloud/virtpb/v3/pilab/agent/v2;agentv2b\x06proto3"
 
 var (

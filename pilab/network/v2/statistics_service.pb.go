@@ -919,13 +919,13 @@ const file_pilab_network_v2_statistics_service_proto_rawDesc = "" +
 	"\n" +
 	"period_end\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tperiodEnd2\xcd\x03\n" +
 	"\x11StatisticsService\x12q\n" +
-	"\x0fGetNetworkStats\x12(.pilab.network.v2.GetNetworkStatsRequest\x1a\x1e.pilab.network.v2.NetworkStats\"\x14\xa2\xbb\x18\x10\n" +
+	"\x0fGetNetworkStats\x12(.pilab.network.v2.GetNetworkStatsRequest\x1a\x1e.pilab.network.v2.NetworkStats\"\x14\xa2\xd4\x18\x10\n" +
 	"\aNetwork\x12\x03get\x18\x01\x12h\n" +
-	"\fGetPortStats\x12%.pilab.network.v2.GetPortStatsRequest\x1a\x1b.pilab.network.v2.PortStats\"\x14\xa2\xbb\x18\x10\n" +
+	"\fGetPortStats\x12%.pilab.network.v2.GetPortStatsRequest\x1a\x1b.pilab.network.v2.PortStats\"\x14\xa2\xd4\x18\x10\n" +
 	"\aNetwork\x12\x03get\x18\x01\x12e\n" +
-	"\vGetQoSStats\x12$.pilab.network.v2.GetQoSStatsRequest\x1a\x1a.pilab.network.v2.QoSStats\"\x14\xa2\xbb\x18\x10\n" +
+	"\vGetQoSStats\x12$.pilab.network.v2.GetQoSStatsRequest\x1a\x1a.pilab.network.v2.QoSStats\"\x14\xa2\xd4\x18\x10\n" +
 	"\aNetwork\x12\x03get\x18\x01\x12t\n" +
-	"\x10GetPublicIPUsage\x12).pilab.network.v2.GetPublicIPUsageRequest\x1a\x1f.pilab.network.v2.PublicIPUsage\"\x14\xa2\xbb\x18\x10\n" +
+	"\x10GetPublicIPUsage\x12).pilab.network.v2.GetPublicIPUsageRequest\x1a\x1f.pilab.network.v2.PublicIPUsage\"\x14\xa2\xd4\x18\x10\n" +
 	"\aNetwork\x12\x03get\x18\x01B8Z6go.pilab.hu/cloud/virtpb/v3/pilab/network/v2;networkv2b\x06proto3"
 
 var (

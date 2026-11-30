@@ -478,9 +478,9 @@ const file_pilab_network_v2_flow_service_proto_rawDesc = "" +
 	"\averdict\x18\x02 \x01(\tR\averdict\x12 \n" +
 	"\vexplanation\x18\x03 \x01(\tR\vexplanation2\xe5\x01\n" +
 	"\vFlowService\x12j\n" +
-	"\tListFlows\x12\".pilab.network.v2.ListFlowsRequest\x1a#.pilab.network.v2.ListFlowsResponse\"\x14\xa2\xbb\x18\x10\n" +
+	"\tListFlows\x12\".pilab.network.v2.ListFlowsRequest\x1a#.pilab.network.v2.ListFlowsResponse\"\x14\xa2\xd4\x18\x10\n" +
 	"\aNetwork\x12\x03get\x18\x01\x12j\n" +
-	"\tDebugFlow\x12\".pilab.network.v2.DebugFlowRequest\x1a#.pilab.network.v2.DebugFlowResponse\"\x14\xa2\xbb\x18\x10\n" +
+	"\tDebugFlow\x12\".pilab.network.v2.DebugFlowRequest\x1a#.pilab.network.v2.DebugFlowResponse\"\x14\xa2\xd4\x18\x10\n" +
 	"\aNetwork\x12\x03get\x18\x01B8Z6go.pilab.hu/cloud/virtpb/v3/pilab/network/v2;networkv2b\x06proto3"
 
 var (

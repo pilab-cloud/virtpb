@@ -243,7 +243,7 @@ const file_pilab_frontend_v1_tasks_service_proto_rawDesc = "" +
 	"\x11ListTasksResponse\x123\n" +
 	"\x05tasks\x18\x01 \x03(\v2\x1d.pilab.frontend.v1.TaskStatusR\x05tasks2z\n" +
 	"\fTasksService\x12j\n" +
-	"\tListTasks\x12#.pilab.frontend.v1.ListTasksRequest\x1a$.pilab.frontend.v1.ListTasksResponse\"\x12\xa2\xbb\x18\x0e\n" +
+	"\tListTasks\x12#.pilab.frontend.v1.ListTasksRequest\x1a$.pilab.frontend.v1.ListTasksResponse\"\x12\xa2\xd4\x18\x0e\n" +
 	"\x04Task\x12\x04list\x18\x01B:Z8go.pilab.hu/cloud/virtpb/v3/pilab/frontend/v1;frontendv1b\x06proto3"
 
 var (
