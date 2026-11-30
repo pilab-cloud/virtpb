@@ -2,6 +2,11 @@
 // AuthzRule is the method option every externally reachable RPC declares
 // (PIVIRT-246, docs/pivirt/agent-modes-and-cluster.md §3.2). One interceptor
 // in pibase reads it and decides; handlers never authorise on their own.
+// FieldAuthzRule (PIVIRT-254) layers vSphere-style field-level privileges on
+// top of that: a request field only needs its extra privilege checked when
+// the caller actually sets it, so one coarse "VirtualMachine.update" call can
+// still require "VirtualMachine.resize-cpu" only from callers who touch
+// cpu_cores.
 
 syntax = "proto3";
 
@@ -54,4 +59,32 @@ message AuthzRule {
 // panic at startup.
 extend google.protobuf.MethodOptions {
   AuthzRule authz = 50500;
+}
+
+// FieldAuthzRule is a field option that only applies on a message whose RPC
+// carries (pilab.common.v1.authz) with authn == AUTHN_USER: the kind comes
+// from that method rule, this rule supplies the verb, and the pair is
+// checked only when the field is present on the wire. An unset field needs
+// no extra privilege, so "update CPU" and "update tags" in the same
+// UpdateVirtualMachine call can require different privileges without
+// splitting the RPC, the same way vSphere separates
+// VirtualMachine.Config.CPUCount from VirtualMachine.Config.AddNewDisk under
+// one reconfigure call.
+//
+// Presence is evaluated with protoreflect.Message.Has, so this only ever
+// fires on an optional scalar, a message, or a field inside a oneof; a
+// proto3 non-optional scalar has no absent state and must not carry this
+// option.
+message FieldAuthzRule {
+  // verb is appended to the method's kind to form the privilege the caller
+  // must additionally hold, e.g. kind "VirtualMachine" + verb "resize-cpu".
+  string verb = 1;
+}
+
+// Field options have their own number space, separate from MethodOptions, so
+// this would not collide with `authz` above even at the same number -- it
+// still gets its own (50501) so a number in this file always identifies one
+// specific extension, not "authz on whichever descriptor".
+extend google.protobuf.FieldOptions {
+  FieldAuthzRule field_authz = 50501;
 }

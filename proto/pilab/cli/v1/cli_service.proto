@@ -579,8 +579,10 @@ message GetVMConsoleResponse {
 
 message UpdateVMResourcesRequest {
   string vm_name = 1;
-  optional int32 cpu_cores = 2;
-  optional int32 memory_mb = 3;
+  // Only checked against VirtualMachine.resize-cpu when the caller sets it.
+  optional int32 cpu_cores = 2 [(pilab.common.v1.field_authz) = { verb: "resize-cpu" }];
+  // Only checked against VirtualMachine.resize-memory when the caller sets it.
+  optional int32 memory_mb = 3 [(pilab.common.v1.field_authz) = { verb: "resize-memory" }];
   bool hot_add = 4;
 }
 

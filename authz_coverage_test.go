@@ -151,3 +151,52 @@ func TestEveryGuardedMethodDeclaresAuthz(t *testing.T) {
 	}
 	t.Logf("checked %d methods across %d audited services", checked, len(audited))
 }
+
+// TestFieldAuthzFieldsHavePresence guards the one way (pilab.common.v1.field_authz)
+// can silently misbehave instead of refusing to compile: protoreflect.Message.Has
+// only distinguishes "set" from "absent" on fields with presence (message,
+// oneof member, proto2 scalar, or proto3 `optional` scalar). Annotate a plain
+// proto3 scalar and the pibase interceptor's FieldChecks falls back to
+// Has's "non-zero value" rule instead -- a caller who deliberately sets the
+// field to its zero value slips past the extra privilege unnoticed. A field
+// without presence must not carry the option; failing this test here is far
+// cheaper than discovering it in an authorization bypass later.
+func TestFieldAuthzFieldsHavePresence(t *testing.T) {
+	var checked int
+	protoregistry.GlobalFiles.RangeFiles(func(fd protoreflect.FileDescriptor) bool {
+		if !strings.HasPrefix(string(fd.Package()), "pilab.") {
+			return true
+		}
+		rangeMessages(fd.Messages(), func(md protoreflect.MessageDescriptor) {
+			fields := md.Fields()
+			for i := 0; i < fields.Len(); i++ {
+				field := fields.Get(i)
+				if !proto.HasExtension(field.Options(), commonv1.E_FieldAuthz) {
+					continue
+				}
+				checked++
+				rule, _ := proto.GetExtension(field.Options(), commonv1.E_FieldAuthz).(*commonv1.FieldAuthzRule)
+				name := string(field.FullName())
+				if rule.GetVerb() == "" {
+					t.Errorf("%s: (pilab.common.v1.field_authz) needs a non-empty verb", name)
+				}
+				if !field.HasPresence() {
+					t.Errorf("%s: field_authz on a field without presence (add `optional`, or drop the option)", name)
+				}
+			}
+		})
+		return true
+	})
+	t.Logf("checked %d field_authz declarations", checked)
+}
+
+// rangeMessages calls f on every message in ms and, recursively, on every
+// message nested inside each of them (map entries carry field_authz just as
+// validly as a top-level request).
+func rangeMessages(ms protoreflect.MessageDescriptors, f func(protoreflect.MessageDescriptor)) {
+	for i := 0; i < ms.Len(); i++ {
+		md := ms.Get(i)
+		f(md)
+		rangeMessages(md.Messages(), f)
+	}
+}
