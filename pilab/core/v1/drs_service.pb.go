@@ -589,15 +589,18 @@ func (x *DrsConfig) GetMemImbalanceThreshold() float64 {
 }
 
 type DrsRule struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ClusterId     string                 `protobuf:"bytes,2,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
-	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Type          DrsRule_RuleType       `protobuf:"varint,4,opt,name=type,proto3,enum=pilab.cloud.core.v1.DrsRule_RuleType" json:"type,omitempty"`
-	Enabled       bool                   `protobuf:"varint,5,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	VmIds         []string               `protobuf:"bytes,6,rep,name=vm_ids,json=vmIds,proto3" json:"vm_ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Id        string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ClusterId string                 `protobuf:"bytes,2,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	Name      string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Type      DrsRule_RuleType       `protobuf:"varint,4,opt,name=type,proto3,enum=pilab.cloud.core.v1.DrsRule_RuleType" json:"type,omitempty"`
+	Enabled   bool                   `protobuf:"varint,5,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	VmIds     []string               `protobuf:"bytes,6,rep,name=vm_ids,json=vmIds,proto3" json:"vm_ids,omitempty"`
+	// resource_group_id scopes the rule to one resource group of the cluster.
+	// Empty means the rule applies to the whole cluster.
+	ResourceGroupId string `protobuf:"bytes,7,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *DrsRule) Reset() {
@@ -670,6 +673,13 @@ func (x *DrsRule) GetVmIds() []string {
 		return x.VmIds
 	}
 	return nil
+}
+
+func (x *DrsRule) GetResourceGroupId() string {
+	if x != nil {
+		return x.ResourceGroupId
+	}
+	return ""
 }
 
 type RebalanceRecommendation struct {
@@ -957,10 +967,12 @@ func (x *UpdateDrsConfigResponse) GetConfig() *DrsConfig {
 }
 
 type ListRulesRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ClusterId     string                 `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	ClusterId string                 `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	// resource_group_id filters to one resource group; empty lists the cluster.
+	ResourceGroupId string `protobuf:"bytes,2,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ListRulesRequest) Reset() {
@@ -996,6 +1008,13 @@ func (*ListRulesRequest) Descriptor() ([]byte, []int) {
 func (x *ListRulesRequest) GetClusterId() string {
 	if x != nil {
 		return x.ClusterId
+	}
+	return ""
+}
+
+func (x *ListRulesRequest) GetResourceGroupId() string {
+	if x != nil {
+		return x.ResourceGroupId
 	}
 	return ""
 }
@@ -1045,13 +1064,16 @@ func (x *ListRulesResponse) GetRules() []*DrsRule {
 }
 
 type CreateRuleRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ClusterId     string                 `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Type          DrsRule_RuleType       `protobuf:"varint,3,opt,name=type,proto3,enum=pilab.cloud.core.v1.DrsRule_RuleType" json:"type,omitempty"`
-	VmIds         []string               `protobuf:"bytes,4,rep,name=vm_ids,json=vmIds,proto3" json:"vm_ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	ClusterId string                 `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	Name      string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Type      DrsRule_RuleType       `protobuf:"varint,3,opt,name=type,proto3,enum=pilab.cloud.core.v1.DrsRule_RuleType" json:"type,omitempty"`
+	VmIds     []string               `protobuf:"bytes,4,rep,name=vm_ids,json=vmIds,proto3" json:"vm_ids,omitempty"`
+	// resource_group_id scopes the new rule to one resource group; empty means
+	// the whole cluster.
+	ResourceGroupId string `protobuf:"bytes,5,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *CreateRuleRequest) Reset() {
@@ -1110,6 +1132,13 @@ func (x *CreateRuleRequest) GetVmIds() []string {
 		return x.VmIds
 	}
 	return nil
+}
+
+func (x *CreateRuleRequest) GetResourceGroupId() string {
+	if x != nil {
+		return x.ResourceGroupId
+	}
+	return ""
 }
 
 type CreateRuleResponse struct {
@@ -1237,10 +1266,13 @@ func (*DeleteRuleResponse) Descriptor() ([]byte, []int) {
 }
 
 type GetRebalanceRecommendationsRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ClusterId     string                 `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	ClusterId string                 `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	// resource_group_id restricts recommendations to one resource group; empty
+	// covers the whole cluster.
+	ResourceGroupId string `protobuf:"bytes,2,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *GetRebalanceRecommendationsRequest) Reset() {
@@ -1276,6 +1308,13 @@ func (*GetRebalanceRecommendationsRequest) Descriptor() ([]byte, []int) {
 func (x *GetRebalanceRecommendationsRequest) GetClusterId() string {
 	if x != nil {
 		return x.ClusterId
+	}
+	return ""
+}
+
+func (x *GetRebalanceRecommendationsRequest) GetResourceGroupId() string {
+	if x != nil {
+		return x.ResourceGroupId
 	}
 	return ""
 }
@@ -1457,7 +1496,7 @@ const file_pilab_core_v1_drs_service_proto_rawDesc = "" +
 	"\x10automation_level\x18\x03 \x01(\x0e2'.pilab.cloud.core.v1.DrsAutomationLevelR\x0fautomationLevel\x12/\n" +
 	"\x13migration_threshold\x18\x04 \x01(\rR\x12migrationThreshold\x126\n" +
 	"\x17cpu_imbalance_threshold\x18\x05 \x01(\x01R\x15cpuImbalanceThreshold\x126\n" +
-	"\x17mem_imbalance_threshold\x18\x06 \x01(\x01R\x15memImbalanceThreshold\"\xe5\x01\n" +
+	"\x17mem_imbalance_threshold\x18\x06 \x01(\x01R\x15memImbalanceThreshold\"\x91\x02\n" +
 	"\aDrsRule\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
 	"\n" +
@@ -1465,7 +1504,8 @@ const file_pilab_core_v1_drs_service_proto_rawDesc = "" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x129\n" +
 	"\x04type\x18\x04 \x01(\x0e2%.pilab.cloud.core.v1.DrsRule.RuleTypeR\x04type\x12\x18\n" +
 	"\aenabled\x18\x05 \x01(\bR\aenabled\x12\x15\n" +
-	"\x06vm_ids\x18\x06 \x03(\tR\x05vmIds\"+\n" +
+	"\x06vm_ids\x18\x06 \x03(\tR\x05vmIds\x12*\n" +
+	"\x11resource_group_id\x18\a \x01(\tR\x0fresourceGroupId\"+\n" +
 	"\bRuleType\x12\f\n" +
 	"\bAFFINITY\x10\x00\x12\x11\n" +
 	"\rANTI_AFFINITY\x10\x01\"\xad\x02\n" +
@@ -1489,26 +1529,29 @@ const file_pilab_core_v1_drs_service_proto_rawDesc = "" +
 	"\x16UpdateDrsConfigRequest\x126\n" +
 	"\x06config\x18\x01 \x01(\v2\x1e.pilab.cloud.core.v1.DrsConfigR\x06config\"Q\n" +
 	"\x17UpdateDrsConfigResponse\x126\n" +
-	"\x06config\x18\x01 \x01(\v2\x1e.pilab.cloud.core.v1.DrsConfigR\x06config\"1\n" +
+	"\x06config\x18\x01 \x01(\v2\x1e.pilab.cloud.core.v1.DrsConfigR\x06config\"]\n" +
 	"\x10ListRulesRequest\x12\x1d\n" +
 	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\"G\n" +
+	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12*\n" +
+	"\x11resource_group_id\x18\x02 \x01(\tR\x0fresourceGroupId\"G\n" +
 	"\x11ListRulesResponse\x122\n" +
-	"\x05rules\x18\x01 \x03(\v2\x1c.pilab.cloud.core.v1.DrsRuleR\x05rules\"\x98\x01\n" +
+	"\x05rules\x18\x01 \x03(\v2\x1c.pilab.cloud.core.v1.DrsRuleR\x05rules\"\xc4\x01\n" +
 	"\x11CreateRuleRequest\x12\x1d\n" +
 	"\n" +
 	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x129\n" +
 	"\x04type\x18\x03 \x01(\x0e2%.pilab.cloud.core.v1.DrsRule.RuleTypeR\x04type\x12\x15\n" +
-	"\x06vm_ids\x18\x04 \x03(\tR\x05vmIds\"F\n" +
+	"\x06vm_ids\x18\x04 \x03(\tR\x05vmIds\x12*\n" +
+	"\x11resource_group_id\x18\x05 \x01(\tR\x0fresourceGroupId\"F\n" +
 	"\x12CreateRuleResponse\x120\n" +
 	"\x04rule\x18\x01 \x01(\v2\x1c.pilab.cloud.core.v1.DrsRuleR\x04rule\",\n" +
 	"\x11DeleteRuleRequest\x12\x17\n" +
 	"\arule_id\x18\x01 \x01(\tR\x06ruleId\"\x14\n" +
-	"\x12DeleteRuleResponse\"C\n" +
+	"\x12DeleteRuleResponse\"o\n" +
 	"\"GetRebalanceRecommendationsRequest\x12\x1d\n" +
 	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\"}\n" +
+	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12*\n" +
+	"\x11resource_group_id\x18\x02 \x01(\tR\x0fresourceGroupId\"}\n" +
 	"#GetRebalanceRecommendationsResponse\x12V\n" +
 	"\x0frecommendations\x18\x01 \x03(\v2,.pilab.cloud.core.v1.RebalanceRecommendationR\x0frecommendations\"I\n" +
 	"\x1aApplyRecommendationRequest\x12+\n" +
