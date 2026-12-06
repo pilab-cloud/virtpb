@@ -523,6 +523,22 @@ message HostDevice {
   string device_name = 4;
   bool multifunction = 5;
   optional bool rom_bar = 6;
+  // Usb selects a host USB device by identity instead of a fixed /dev path,
+  // so the device follows the VM across replugs and host reboots.
+  UsbDeviceMatch usb = 7;
+}
+
+// UsbDeviceMatch identifies a host USB device. Every set field must match.
+message UsbDeviceMatch {
+  // VendorId is the 4-digit hex idVendor, e.g. "0781".
+  string vendor_id = 1;
+  // ProductId is the 4-digit hex idProduct, e.g. "5581".
+  string product_id = 2;
+  // Serial pins one physical device among identical models.
+  string serial = 3;
+  // Port is the sysfs port path "<bus>-<port>[.<port>...]", e.g. "1-4.2";
+  // alone it passes through whatever is plugged into that physical port.
+  string port = 4;
 }
 
 message Devices {

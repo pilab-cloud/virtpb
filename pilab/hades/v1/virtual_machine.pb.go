@@ -4198,6 +4198,9 @@ type HostDevice struct {
 	DeviceName    string `protobuf:"bytes,4,opt,name=device_name,json=deviceName,proto3" json:"device_name,omitempty"`
 	Multifunction bool   `protobuf:"varint,5,opt,name=multifunction,proto3" json:"multifunction,omitempty"`
 	RomBar        *bool  `protobuf:"varint,6,opt,name=rom_bar,json=romBar,proto3,oneof" json:"rom_bar,omitempty"`
+	// Usb selects a host USB device by identity instead of a fixed /dev path,
+	// so the device follows the VM across replugs and host reboots.
+	Usb           *UsbDeviceMatch `protobuf:"bytes,7,opt,name=usb,proto3" json:"usb,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4274,6 +4277,87 @@ func (x *HostDevice) GetRomBar() bool {
 	return false
 }
 
+func (x *HostDevice) GetUsb() *UsbDeviceMatch {
+	if x != nil {
+		return x.Usb
+	}
+	return nil
+}
+
+// UsbDeviceMatch identifies a host USB device. Every set field must match.
+type UsbDeviceMatch struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// VendorId is the 4-digit hex idVendor, e.g. "0781".
+	VendorId string `protobuf:"bytes,1,opt,name=vendor_id,json=vendorId,proto3" json:"vendor_id,omitempty"`
+	// ProductId is the 4-digit hex idProduct, e.g. "5581".
+	ProductId string `protobuf:"bytes,2,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	// Serial pins one physical device among identical models.
+	Serial string `protobuf:"bytes,3,opt,name=serial,proto3" json:"serial,omitempty"`
+	// Port is the sysfs port path "<bus>-<port>[.<port>...]", e.g. "1-4.2";
+	// alone it passes through whatever is plugged into that physical port.
+	Port          string `protobuf:"bytes,4,opt,name=port,proto3" json:"port,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UsbDeviceMatch) Reset() {
+	*x = UsbDeviceMatch{}
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UsbDeviceMatch) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UsbDeviceMatch) ProtoMessage() {}
+
+func (x *UsbDeviceMatch) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UsbDeviceMatch.ProtoReflect.Descriptor instead.
+func (*UsbDeviceMatch) Descriptor() ([]byte, []int) {
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *UsbDeviceMatch) GetVendorId() string {
+	if x != nil {
+		return x.VendorId
+	}
+	return ""
+}
+
+func (x *UsbDeviceMatch) GetProductId() string {
+	if x != nil {
+		return x.ProductId
+	}
+	return ""
+}
+
+func (x *UsbDeviceMatch) GetSerial() string {
+	if x != nil {
+		return x.Serial
+	}
+	return ""
+}
+
+func (x *UsbDeviceMatch) GetPort() string {
+	if x != nil {
+		return x.Port
+	}
+	return ""
+}
+
 type Devices struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	NetworkInterfaces []*NetworkInterface    `protobuf:"bytes,1,rep,name=network_interfaces,json=networkInterfaces,proto3" json:"network_interfaces,omitempty"`
@@ -4297,7 +4381,7 @@ type Devices struct {
 
 func (x *Devices) Reset() {
 	*x = Devices{}
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[53]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4309,7 +4393,7 @@ func (x *Devices) String() string {
 func (*Devices) ProtoMessage() {}
 
 func (x *Devices) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[53]
+	mi := &file_pilab_hades_v1_virtual_machine_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4322,7 +4406,7 @@ func (x *Devices) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Devices.ProtoReflect.Descriptor instead.
 func (*Devices) Descriptor() ([]byte, []int) {
-	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{53}
+	return file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *Devices) GetNetworkInterfaces() []*NetworkInterface {
@@ -4879,7 +4963,7 @@ const file_pilab_hades_v1_virtual_machine_proto_rawDesc = "" +
 	"\x06target\x18\x03 \x01(\v2\x1d.pilab.hades.v1.ChannelTargetR\x06target\x12\x12\n" +
 	"\x04type\x18\x04 \x01(\tR\x04type\x12B\n" +
 	"\vunix_source\x18\x05 \x01(\v2!.pilab.hades.v1.ChannelUnixSourceR\n" +
-	"unixSource\"\xc8\x01\n" +
+	"unixSource\"\xfa\x01\n" +
 	"\n" +
 	"HostDevice\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x1d\n" +
@@ -4889,9 +4973,16 @@ const file_pilab_hades_v1_virtual_machine_proto_rawDesc = "" +
 	"\vdevice_name\x18\x04 \x01(\tR\n" +
 	"deviceName\x12$\n" +
 	"\rmultifunction\x18\x05 \x01(\bR\rmultifunction\x12\x1c\n" +
-	"\arom_bar\x18\x06 \x01(\bH\x00R\x06romBar\x88\x01\x01B\n" +
+	"\arom_bar\x18\x06 \x01(\bH\x00R\x06romBar\x88\x01\x01\x120\n" +
+	"\x03usb\x18\a \x01(\v2\x1e.pilab.hades.v1.UsbDeviceMatchR\x03usbB\n" +
 	"\n" +
-	"\b_rom_bar\"\xc8\x06\n" +
+	"\b_rom_bar\"x\n" +
+	"\x0eUsbDeviceMatch\x12\x1b\n" +
+	"\tvendor_id\x18\x01 \x01(\tR\bvendorId\x12\x1d\n" +
+	"\n" +
+	"product_id\x18\x02 \x01(\tR\tproductId\x12\x16\n" +
+	"\x06serial\x18\x03 \x01(\tR\x06serial\x12\x12\n" +
+	"\x04port\x18\x04 \x01(\tR\x04port\"\xc8\x06\n" +
 	"\aDevices\x12O\n" +
 	"\x12network_interfaces\x18\x01 \x03(\v2 .pilab.hades.v1.NetworkInterfaceR\x11networkInterfaces\x12=\n" +
 	"\fserial_ports\x18\x02 \x03(\v2\x1a.pilab.hades.v1.SerialPortR\vserialPorts\x123\n" +
@@ -4924,7 +5015,7 @@ func file_pilab_hades_v1_virtual_machine_proto_rawDescGZIP() []byte {
 	return file_pilab_hades_v1_virtual_machine_proto_rawDescData
 }
 
-var file_pilab_hades_v1_virtual_machine_proto_msgTypes = make([]protoimpl.MessageInfo, 61)
+var file_pilab_hades_v1_virtual_machine_proto_msgTypes = make([]protoimpl.MessageInfo, 62)
 var file_pilab_hades_v1_virtual_machine_proto_goTypes = []any{
 	(*VirtualMachine)(nil),    // 0: pilab.hades.v1.VirtualMachine
 	(*SysInfoSystem)(nil),     // 1: pilab.hades.v1.SysInfoSystem
@@ -4979,15 +5070,16 @@ var file_pilab_hades_v1_virtual_machine_proto_goTypes = []any{
 	(*ChannelUnixSource)(nil), // 50: pilab.hades.v1.ChannelUnixSource
 	(*Channel)(nil),           // 51: pilab.hades.v1.Channel
 	(*HostDevice)(nil),        // 52: pilab.hades.v1.HostDevice
-	(*Devices)(nil),           // 53: pilab.hades.v1.Devices
-	nil,                       // 54: pilab.hades.v1.VirtualMachine.LabelsEntry
-	nil,                       // 55: pilab.hades.v1.VirtualMachine.AnnotationsEntry
-	nil,                       // 56: pilab.hades.v1.SysInfo.OemStringsEntry
-	nil,                       // 57: pilab.hades.v1.SysInfo.FwCfgEntry
-	nil,                       // 58: pilab.hades.v1.CpuSpec.FeaturesEntry
-	nil,                       // 59: pilab.hades.v1.Clock.TimerEntry
-	nil,                       // 60: pilab.hades.v1.EfiConfig.FeaturesEntry
-	(*structpb.Value)(nil),    // 61: google.protobuf.Value
+	(*UsbDeviceMatch)(nil),    // 53: pilab.hades.v1.UsbDeviceMatch
+	(*Devices)(nil),           // 54: pilab.hades.v1.Devices
+	nil,                       // 55: pilab.hades.v1.VirtualMachine.LabelsEntry
+	nil,                       // 56: pilab.hades.v1.VirtualMachine.AnnotationsEntry
+	nil,                       // 57: pilab.hades.v1.SysInfo.OemStringsEntry
+	nil,                       // 58: pilab.hades.v1.SysInfo.FwCfgEntry
+	nil,                       // 59: pilab.hades.v1.CpuSpec.FeaturesEntry
+	nil,                       // 60: pilab.hades.v1.Clock.TimerEntry
+	nil,                       // 61: pilab.hades.v1.EfiConfig.FeaturesEntry
+	(*structpb.Value)(nil),    // 62: google.protobuf.Value
 }
 var file_pilab_hades_v1_virtual_machine_proto_depIdxs = []int32{
 	6,  // 0: pilab.hades.v1.VirtualMachine.cpu_spec:type_name -> pilab.hades.v1.CpuSpec
@@ -4997,19 +5089,19 @@ var file_pilab_hades_v1_virtual_machine_proto_depIdxs = []int32{
 	9,  // 4: pilab.hades.v1.VirtualMachine.state_actions:type_name -> pilab.hades.v1.StateActions
 	10, // 5: pilab.hades.v1.VirtualMachine.power_management:type_name -> pilab.hades.v1.PowerManagement
 	18, // 6: pilab.hades.v1.VirtualMachine.features:type_name -> pilab.hades.v1.Features
-	53, // 7: pilab.hades.v1.VirtualMachine.devices:type_name -> pilab.hades.v1.Devices
+	54, // 7: pilab.hades.v1.VirtualMachine.devices:type_name -> pilab.hades.v1.Devices
 	19, // 8: pilab.hades.v1.VirtualMachine.tpm:type_name -> pilab.hades.v1.Tpm
-	54, // 9: pilab.hades.v1.VirtualMachine.labels:type_name -> pilab.hades.v1.VirtualMachine.LabelsEntry
-	55, // 10: pilab.hades.v1.VirtualMachine.annotations:type_name -> pilab.hades.v1.VirtualMachine.AnnotationsEntry
+	55, // 9: pilab.hades.v1.VirtualMachine.labels:type_name -> pilab.hades.v1.VirtualMachine.LabelsEntry
+	56, // 10: pilab.hades.v1.VirtualMachine.annotations:type_name -> pilab.hades.v1.VirtualMachine.AnnotationsEntry
 	1,  // 11: pilab.hades.v1.SysInfo.system:type_name -> pilab.hades.v1.SysInfoSystem
-	56, // 12: pilab.hades.v1.SysInfo.oem_strings:type_name -> pilab.hades.v1.SysInfo.OemStringsEntry
-	57, // 13: pilab.hades.v1.SysInfo.fw_cfg:type_name -> pilab.hades.v1.SysInfo.FwCfgEntry
-	58, // 14: pilab.hades.v1.CpuSpec.features:type_name -> pilab.hades.v1.CpuSpec.FeaturesEntry
+	57, // 12: pilab.hades.v1.SysInfo.oem_strings:type_name -> pilab.hades.v1.SysInfo.OemStringsEntry
+	58, // 13: pilab.hades.v1.SysInfo.fw_cfg:type_name -> pilab.hades.v1.SysInfo.FwCfgEntry
+	59, // 14: pilab.hades.v1.CpuSpec.features:type_name -> pilab.hades.v1.CpuSpec.FeaturesEntry
 	3,  // 15: pilab.hades.v1.CpuSpec.pinning:type_name -> pilab.hades.v1.CpuPinning
 	4,  // 16: pilab.hades.v1.CpuSpec.numa:type_name -> pilab.hades.v1.NumaCell
 	5,  // 17: pilab.hades.v1.CpuSpec.hugepages:type_name -> pilab.hades.v1.HugePages
-	59, // 18: pilab.hades.v1.Clock.timer:type_name -> pilab.hades.v1.Clock.TimerEntry
-	60, // 19: pilab.hades.v1.EfiConfig.features:type_name -> pilab.hades.v1.EfiConfig.FeaturesEntry
+	60, // 18: pilab.hades.v1.Clock.timer:type_name -> pilab.hades.v1.Clock.TimerEntry
+	61, // 19: pilab.hades.v1.EfiConfig.features:type_name -> pilab.hades.v1.EfiConfig.FeaturesEntry
 	12, // 20: pilab.hades.v1.EfiConfig.loader:type_name -> pilab.hades.v1.LoaderConfig
 	13, // 21: pilab.hades.v1.EfiConfig.nvram:type_name -> pilab.hades.v1.NvramConfig
 	11, // 22: pilab.hades.v1.OperatingSystem.bios:type_name -> pilab.hades.v1.BiosConfig
@@ -5069,28 +5161,29 @@ var file_pilab_hades_v1_virtual_machine_proto_depIdxs = []int32{
 	21, // 76: pilab.hades.v1.Channel.address:type_name -> pilab.hades.v1.DeviceAddress
 	49, // 77: pilab.hades.v1.Channel.target:type_name -> pilab.hades.v1.ChannelTarget
 	50, // 78: pilab.hades.v1.Channel.unix_source:type_name -> pilab.hades.v1.ChannelUnixSource
-	32, // 79: pilab.hades.v1.Devices.network_interfaces:type_name -> pilab.hades.v1.NetworkInterface
-	48, // 80: pilab.hades.v1.Devices.serial_ports:type_name -> pilab.hades.v1.SerialPort
-	43, // 81: pilab.hades.v1.Devices.consoles:type_name -> pilab.hades.v1.Console
-	33, // 82: pilab.hades.v1.Devices.inputs:type_name -> pilab.hades.v1.InputDevice
-	35, // 83: pilab.hades.v1.Devices.controllers:type_name -> pilab.hades.v1.Controller
-	36, // 84: pilab.hades.v1.Devices.videos:type_name -> pilab.hades.v1.Video
-	51, // 85: pilab.hades.v1.Devices.channels:type_name -> pilab.hades.v1.Channel
-	31, // 86: pilab.hades.v1.Devices.disks:type_name -> pilab.hades.v1.Disk
-	44, // 87: pilab.hades.v1.Devices.graphics:type_name -> pilab.hades.v1.Graphics
-	37, // 88: pilab.hades.v1.Devices.sound:type_name -> pilab.hades.v1.Sound
-	41, // 89: pilab.hades.v1.Devices.audio:type_name -> pilab.hades.v1.Audio
-	38, // 90: pilab.hades.v1.Devices.memballoon:type_name -> pilab.hades.v1.Memballoon
-	39, // 91: pilab.hades.v1.Devices.watchdog:type_name -> pilab.hades.v1.Watchdog
-	40, // 92: pilab.hades.v1.Devices.redirdev:type_name -> pilab.hades.v1.Redirdev
-	52, // 93: pilab.hades.v1.Devices.host_devices:type_name -> pilab.hades.v1.HostDevice
-	7,  // 94: pilab.hades.v1.Clock.TimerEntry.value:type_name -> pilab.hades.v1.TimerConfig
-	61, // 95: pilab.hades.v1.EfiConfig.FeaturesEntry.value:type_name -> google.protobuf.Value
-	96, // [96:96] is the sub-list for method output_type
-	96, // [96:96] is the sub-list for method input_type
-	96, // [96:96] is the sub-list for extension type_name
-	96, // [96:96] is the sub-list for extension extendee
-	0,  // [0:96] is the sub-list for field type_name
+	53, // 79: pilab.hades.v1.HostDevice.usb:type_name -> pilab.hades.v1.UsbDeviceMatch
+	32, // 80: pilab.hades.v1.Devices.network_interfaces:type_name -> pilab.hades.v1.NetworkInterface
+	48, // 81: pilab.hades.v1.Devices.serial_ports:type_name -> pilab.hades.v1.SerialPort
+	43, // 82: pilab.hades.v1.Devices.consoles:type_name -> pilab.hades.v1.Console
+	33, // 83: pilab.hades.v1.Devices.inputs:type_name -> pilab.hades.v1.InputDevice
+	35, // 84: pilab.hades.v1.Devices.controllers:type_name -> pilab.hades.v1.Controller
+	36, // 85: pilab.hades.v1.Devices.videos:type_name -> pilab.hades.v1.Video
+	51, // 86: pilab.hades.v1.Devices.channels:type_name -> pilab.hades.v1.Channel
+	31, // 87: pilab.hades.v1.Devices.disks:type_name -> pilab.hades.v1.Disk
+	44, // 88: pilab.hades.v1.Devices.graphics:type_name -> pilab.hades.v1.Graphics
+	37, // 89: pilab.hades.v1.Devices.sound:type_name -> pilab.hades.v1.Sound
+	41, // 90: pilab.hades.v1.Devices.audio:type_name -> pilab.hades.v1.Audio
+	38, // 91: pilab.hades.v1.Devices.memballoon:type_name -> pilab.hades.v1.Memballoon
+	39, // 92: pilab.hades.v1.Devices.watchdog:type_name -> pilab.hades.v1.Watchdog
+	40, // 93: pilab.hades.v1.Devices.redirdev:type_name -> pilab.hades.v1.Redirdev
+	52, // 94: pilab.hades.v1.Devices.host_devices:type_name -> pilab.hades.v1.HostDevice
+	7,  // 95: pilab.hades.v1.Clock.TimerEntry.value:type_name -> pilab.hades.v1.TimerConfig
+	62, // 96: pilab.hades.v1.EfiConfig.FeaturesEntry.value:type_name -> google.protobuf.Value
+	97, // [97:97] is the sub-list for method output_type
+	97, // [97:97] is the sub-list for method input_type
+	97, // [97:97] is the sub-list for extension type_name
+	97, // [97:97] is the sub-list for extension extendee
+	0,  // [0:97] is the sub-list for field type_name
 }
 
 func init() { file_pilab_hades_v1_virtual_machine_proto_init() }
@@ -5130,7 +5223,7 @@ func file_pilab_hades_v1_virtual_machine_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pilab_hades_v1_virtual_machine_proto_rawDesc), len(file_pilab_hades_v1_virtual_machine_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   61,
+			NumMessages:   62,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
