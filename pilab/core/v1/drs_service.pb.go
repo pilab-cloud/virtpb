@@ -7,6 +7,7 @@
 package corev1
 
 import (
+	_ "go.pilab.hu/cloud/virtpb/v3/pilab/common/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -1462,11 +1463,732 @@ func (x *ApplyRecommendationResponse) GetTaskId() string {
 	return ""
 }
 
+// PlacementRecommendation is one candidate host for powering a VM on (a
+// vSphere ClusterRecommendation of reason "initialPlacement").
+type PlacementRecommendation struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ClusterId      string                 `protobuf:"bytes,2,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	VmId           string                 `protobuf:"bytes,3,opt,name=vm_id,json=vmId,proto3" json:"vm_id,omitempty"`
+	VmName         string                 `protobuf:"bytes,4,opt,name=vm_name,json=vmName,proto3" json:"vm_name,omitempty"`
+	TargetHostId   string                 `protobuf:"bytes,5,opt,name=target_host_id,json=targetHostId,proto3" json:"target_host_id,omitempty"`
+	TargetHostName string                 `protobuf:"bytes,6,opt,name=target_host_name,json=targetHostName,proto3" json:"target_host_name,omitempty"`
+	// rating is 1 to 5 stars, 5 the best fit, as RebalanceRecommendation.rating.
+	Rating uint32 `protobuf:"varint,7,opt,name=rating,proto3" json:"rating,omitempty"`
+	// reason explains the choice in human-readable form, e.g.
+	// "Lowest projected load: CPU 41%, memory 55%".
+	Reason string `protobuf:"bytes,8,opt,name=reason,proto3" json:"reason,omitempty"`
+	// requires_relocation is set when target_host_id is not current_host_id:
+	// applying it cold-migrates the powered-off VM to the target first.
+	RequiresRelocation bool `protobuf:"varint,9,opt,name=requires_relocation,json=requiresRelocation,proto3" json:"requires_relocation,omitempty"`
+	// current_host_id / current_host_name is the host the VM is registered on.
+	CurrentHostId   string `protobuf:"bytes,10,opt,name=current_host_id,json=currentHostId,proto3" json:"current_host_id,omitempty"`
+	CurrentHostName string `protobuf:"bytes,11,opt,name=current_host_name,json=currentHostName,proto3" json:"current_host_name,omitempty"`
+	// Projected utilisation of the target host, in percent, once the VM runs
+	// there (its configured vCPUs and memory added to the host's current load).
+	ProjectedCpuUtilizationPct float64                `protobuf:"fixed64,12,opt,name=projected_cpu_utilization_pct,json=projectedCpuUtilizationPct,proto3" json:"projected_cpu_utilization_pct,omitempty"`
+	ProjectedMemUtilizationPct float64                `protobuf:"fixed64,13,opt,name=projected_mem_utilization_pct,json=projectedMemUtilizationPct,proto3" json:"projected_mem_utilization_pct,omitempty"`
+	CreatedAt                  *timestamppb.Timestamp `protobuf:"bytes,14,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	// expires_at is when the director drops the recommendation unapplied;
+	// the TTL is the director's choice.
+	ExpiresAt *timestamppb.Timestamp `protobuf:"bytes,15,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	// ResourceGroup the VM belongs to, if any.
+	ResourceGroupId string `protobuf:"bytes,16,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *PlacementRecommendation) Reset() {
+	*x = PlacementRecommendation{}
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlacementRecommendation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlacementRecommendation) ProtoMessage() {}
+
+func (x *PlacementRecommendation) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlacementRecommendation.ProtoReflect.Descriptor instead.
+func (*PlacementRecommendation) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_drs_service_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *PlacementRecommendation) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *PlacementRecommendation) GetClusterId() string {
+	if x != nil {
+		return x.ClusterId
+	}
+	return ""
+}
+
+func (x *PlacementRecommendation) GetVmId() string {
+	if x != nil {
+		return x.VmId
+	}
+	return ""
+}
+
+func (x *PlacementRecommendation) GetVmName() string {
+	if x != nil {
+		return x.VmName
+	}
+	return ""
+}
+
+func (x *PlacementRecommendation) GetTargetHostId() string {
+	if x != nil {
+		return x.TargetHostId
+	}
+	return ""
+}
+
+func (x *PlacementRecommendation) GetTargetHostName() string {
+	if x != nil {
+		return x.TargetHostName
+	}
+	return ""
+}
+
+func (x *PlacementRecommendation) GetRating() uint32 {
+	if x != nil {
+		return x.Rating
+	}
+	return 0
+}
+
+func (x *PlacementRecommendation) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *PlacementRecommendation) GetRequiresRelocation() bool {
+	if x != nil {
+		return x.RequiresRelocation
+	}
+	return false
+}
+
+func (x *PlacementRecommendation) GetCurrentHostId() string {
+	if x != nil {
+		return x.CurrentHostId
+	}
+	return ""
+}
+
+func (x *PlacementRecommendation) GetCurrentHostName() string {
+	if x != nil {
+		return x.CurrentHostName
+	}
+	return ""
+}
+
+func (x *PlacementRecommendation) GetProjectedCpuUtilizationPct() float64 {
+	if x != nil {
+		return x.ProjectedCpuUtilizationPct
+	}
+	return 0
+}
+
+func (x *PlacementRecommendation) GetProjectedMemUtilizationPct() float64 {
+	if x != nil {
+		return x.ProjectedMemUtilizationPct
+	}
+	return 0
+}
+
+func (x *PlacementRecommendation) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *PlacementRecommendation) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+func (x *PlacementRecommendation) GetResourceGroupId() string {
+	if x != nil {
+		return x.ResourceGroupId
+	}
+	return ""
+}
+
+// PlacementExcludedHost is a cluster host DRS did not recommend, and why (a
+// vSphere DRS fault on a power-on attempt).
+type PlacementExcludedHost struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	HostId   string                 `protobuf:"bytes,1,opt,name=host_id,json=hostId,proto3" json:"host_id,omitempty"`
+	HostName string                 `protobuf:"bytes,2,opt,name=host_name,json=hostName,proto3" json:"host_name,omitempty"`
+	// reason is human-readable, e.g. "Host is in maintenance mode",
+	// "Not enough free memory (needs 8192 MiB, 2048 MiB free)",
+	// "Anti-affinity rule web-tier: runs vm db-1".
+	Reason        string `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlacementExcludedHost) Reset() {
+	*x = PlacementExcludedHost{}
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlacementExcludedHost) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlacementExcludedHost) ProtoMessage() {}
+
+func (x *PlacementExcludedHost) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlacementExcludedHost.ProtoReflect.Descriptor instead.
+func (*PlacementExcludedHost) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_drs_service_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *PlacementExcludedHost) GetHostId() string {
+	if x != nil {
+		return x.HostId
+	}
+	return ""
+}
+
+func (x *PlacementExcludedHost) GetHostName() string {
+	if x != nil {
+		return x.HostName
+	}
+	return ""
+}
+
+func (x *PlacementExcludedHost) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type GetPlacementRecommendationsRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	ClusterId string                 `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	// vm_id is the VM to power on; it must be powered off.
+	VmId string `protobuf:"bytes,2,opt,name=vm_id,json=vmId,proto3" json:"vm_id,omitempty"`
+	// resource_group_id, when set, confines the candidates to the hosts of
+	// that resource group, as for DRS rules.
+	ResourceGroupId string `protobuf:"bytes,3,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *GetPlacementRecommendationsRequest) Reset() {
+	*x = GetPlacementRecommendationsRequest{}
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPlacementRecommendationsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPlacementRecommendationsRequest) ProtoMessage() {}
+
+func (x *GetPlacementRecommendationsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPlacementRecommendationsRequest.ProtoReflect.Descriptor instead.
+func (*GetPlacementRecommendationsRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_drs_service_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *GetPlacementRecommendationsRequest) GetClusterId() string {
+	if x != nil {
+		return x.ClusterId
+	}
+	return ""
+}
+
+func (x *GetPlacementRecommendationsRequest) GetVmId() string {
+	if x != nil {
+		return x.VmId
+	}
+	return ""
+}
+
+func (x *GetPlacementRecommendationsRequest) GetResourceGroupId() string {
+	if x != nil {
+		return x.ResourceGroupId
+	}
+	return ""
+}
+
+type GetPlacementRecommendationsResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// recommendations are best first; empty when DRS is not active or no host
+	// can run the VM (see excluded_hosts).
+	Recommendations []*PlacementRecommendation `protobuf:"bytes,1,rep,name=recommendations,proto3" json:"recommendations,omitempty"`
+	// placement_required is true when DRS is active in MANUAL mode: the VM
+	// should be powered on through ApplyPlacementRecommendation rather than
+	// StartVM. See the power-on contract on DrsService.
+	PlacementRequired bool `protobuf:"varint,2,opt,name=placement_required,json=placementRequired,proto3" json:"placement_required,omitempty"`
+	// drs_active is whether DRS runs for the cluster (the cluster flag and
+	// DrsConfig.enabled).
+	DrsActive       bool                     `protobuf:"varint,3,opt,name=drs_active,json=drsActive,proto3" json:"drs_active,omitempty"`
+	AutomationLevel DrsAutomationLevel       `protobuf:"varint,4,opt,name=automation_level,json=automationLevel,proto3,enum=pilab.cloud.core.v1.DrsAutomationLevel" json:"automation_level,omitempty"`
+	ExcludedHosts   []*PlacementExcludedHost `protobuf:"bytes,5,rep,name=excluded_hosts,json=excludedHosts,proto3" json:"excluded_hosts,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *GetPlacementRecommendationsResponse) Reset() {
+	*x = GetPlacementRecommendationsResponse{}
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPlacementRecommendationsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPlacementRecommendationsResponse) ProtoMessage() {}
+
+func (x *GetPlacementRecommendationsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPlacementRecommendationsResponse.ProtoReflect.Descriptor instead.
+func (*GetPlacementRecommendationsResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_drs_service_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *GetPlacementRecommendationsResponse) GetRecommendations() []*PlacementRecommendation {
+	if x != nil {
+		return x.Recommendations
+	}
+	return nil
+}
+
+func (x *GetPlacementRecommendationsResponse) GetPlacementRequired() bool {
+	if x != nil {
+		return x.PlacementRequired
+	}
+	return false
+}
+
+func (x *GetPlacementRecommendationsResponse) GetDrsActive() bool {
+	if x != nil {
+		return x.DrsActive
+	}
+	return false
+}
+
+func (x *GetPlacementRecommendationsResponse) GetAutomationLevel() DrsAutomationLevel {
+	if x != nil {
+		return x.AutomationLevel
+	}
+	return DrsAutomationLevel_DRS_AUTOMATION_UNSPECIFIED
+}
+
+func (x *GetPlacementRecommendationsResponse) GetExcludedHosts() []*PlacementExcludedHost {
+	if x != nil {
+		return x.ExcludedHosts
+	}
+	return nil
+}
+
+type ListPlacementRecommendationsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Filters; empty means any.
+	ClusterId       string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	ResourceGroupId string `protobuf:"bytes,2,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
+	VmId            string `protobuf:"bytes,3,opt,name=vm_id,json=vmId,proto3" json:"vm_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ListPlacementRecommendationsRequest) Reset() {
+	*x = ListPlacementRecommendationsRequest{}
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPlacementRecommendationsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPlacementRecommendationsRequest) ProtoMessage() {}
+
+func (x *ListPlacementRecommendationsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPlacementRecommendationsRequest.ProtoReflect.Descriptor instead.
+func (*ListPlacementRecommendationsRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_drs_service_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *ListPlacementRecommendationsRequest) GetClusterId() string {
+	if x != nil {
+		return x.ClusterId
+	}
+	return ""
+}
+
+func (x *ListPlacementRecommendationsRequest) GetResourceGroupId() string {
+	if x != nil {
+		return x.ResourceGroupId
+	}
+	return ""
+}
+
+func (x *ListPlacementRecommendationsRequest) GetVmId() string {
+	if x != nil {
+		return x.VmId
+	}
+	return ""
+}
+
+type ListPlacementRecommendationsResponse struct {
+	state           protoimpl.MessageState     `protogen:"open.v1"`
+	Recommendations []*PlacementRecommendation `protobuf:"bytes,1,rep,name=recommendations,proto3" json:"recommendations,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ListPlacementRecommendationsResponse) Reset() {
+	*x = ListPlacementRecommendationsResponse{}
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPlacementRecommendationsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPlacementRecommendationsResponse) ProtoMessage() {}
+
+func (x *ListPlacementRecommendationsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPlacementRecommendationsResponse.ProtoReflect.Descriptor instead.
+func (*ListPlacementRecommendationsResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_drs_service_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *ListPlacementRecommendationsResponse) GetRecommendations() []*PlacementRecommendation {
+	if x != nil {
+		return x.Recommendations
+	}
+	return nil
+}
+
+type ApplyPlacementRecommendationRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	RecommendationId string                 `protobuf:"bytes,1,opt,name=recommendation_id,json=recommendationId,proto3" json:"recommendation_id,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ApplyPlacementRecommendationRequest) Reset() {
+	*x = ApplyPlacementRecommendationRequest{}
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplyPlacementRecommendationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplyPlacementRecommendationRequest) ProtoMessage() {}
+
+func (x *ApplyPlacementRecommendationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApplyPlacementRecommendationRequest.ProtoReflect.Descriptor instead.
+func (*ApplyPlacementRecommendationRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_drs_service_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *ApplyPlacementRecommendationRequest) GetRecommendationId() string {
+	if x != nil {
+		return x.RecommendationId
+	}
+	return ""
+}
+
+type ApplyPlacementRecommendationResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// task_id is the director-run TASK_TYPE_VM_DRS_POWER_ON task
+	// (pilab.director.v2.TaskType) tracking the relocation, if any, and the
+	// power-on.
+	TaskId        string `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	VmId          string `protobuf:"bytes,2,opt,name=vm_id,json=vmId,proto3" json:"vm_id,omitempty"`
+	TargetHostId  string `protobuf:"bytes,3,opt,name=target_host_id,json=targetHostId,proto3" json:"target_host_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ApplyPlacementRecommendationResponse) Reset() {
+	*x = ApplyPlacementRecommendationResponse{}
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplyPlacementRecommendationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplyPlacementRecommendationResponse) ProtoMessage() {}
+
+func (x *ApplyPlacementRecommendationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApplyPlacementRecommendationResponse.ProtoReflect.Descriptor instead.
+func (*ApplyPlacementRecommendationResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_drs_service_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *ApplyPlacementRecommendationResponse) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+func (x *ApplyPlacementRecommendationResponse) GetVmId() string {
+	if x != nil {
+		return x.VmId
+	}
+	return ""
+}
+
+func (x *ApplyPlacementRecommendationResponse) GetTargetHostId() string {
+	if x != nil {
+		return x.TargetHostId
+	}
+	return ""
+}
+
+type DismissPlacementRecommendationRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Target:
+	//
+	//	*DismissPlacementRecommendationRequest_RecommendationId
+	//	*DismissPlacementRecommendationRequest_VmId
+	Target        isDismissPlacementRecommendationRequest_Target `protobuf_oneof:"target"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DismissPlacementRecommendationRequest) Reset() {
+	*x = DismissPlacementRecommendationRequest{}
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DismissPlacementRecommendationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DismissPlacementRecommendationRequest) ProtoMessage() {}
+
+func (x *DismissPlacementRecommendationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DismissPlacementRecommendationRequest.ProtoReflect.Descriptor instead.
+func (*DismissPlacementRecommendationRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_drs_service_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *DismissPlacementRecommendationRequest) GetTarget() isDismissPlacementRecommendationRequest_Target {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+func (x *DismissPlacementRecommendationRequest) GetRecommendationId() string {
+	if x != nil {
+		if x, ok := x.Target.(*DismissPlacementRecommendationRequest_RecommendationId); ok {
+			return x.RecommendationId
+		}
+	}
+	return ""
+}
+
+func (x *DismissPlacementRecommendationRequest) GetVmId() string {
+	if x != nil {
+		if x, ok := x.Target.(*DismissPlacementRecommendationRequest_VmId); ok {
+			return x.VmId
+		}
+	}
+	return ""
+}
+
+type isDismissPlacementRecommendationRequest_Target interface {
+	isDismissPlacementRecommendationRequest_Target()
+}
+
+type DismissPlacementRecommendationRequest_RecommendationId struct {
+	// recommendation_id dismisses one recommendation.
+	RecommendationId string `protobuf:"bytes,1,opt,name=recommendation_id,json=recommendationId,proto3,oneof"`
+}
+
+type DismissPlacementRecommendationRequest_VmId struct {
+	// vm_id dismisses every pending recommendation for the VM.
+	VmId string `protobuf:"bytes,2,opt,name=vm_id,json=vmId,proto3,oneof"`
+}
+
+func (*DismissPlacementRecommendationRequest_RecommendationId) isDismissPlacementRecommendationRequest_Target() {
+}
+
+func (*DismissPlacementRecommendationRequest_VmId) isDismissPlacementRecommendationRequest_Target() {}
+
+type DismissPlacementRecommendationResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DismissPlacementRecommendationResponse) Reset() {
+	*x = DismissPlacementRecommendationResponse{}
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DismissPlacementRecommendationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DismissPlacementRecommendationResponse) ProtoMessage() {}
+
+func (x *DismissPlacementRecommendationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_drs_service_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DismissPlacementRecommendationResponse.ProtoReflect.Descriptor instead.
+func (*DismissPlacementRecommendationResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_drs_service_proto_rawDescGZIP(), []int{32}
+}
+
 var File_pilab_core_v1_drs_service_proto protoreflect.FileDescriptor
 
 const file_pilab_core_v1_drs_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1fpilab/core/v1/drs_service.proto\x12\x13pilab.cloud.core.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"a\n" +
+	"\x1fpilab/core/v1/drs_service.proto\x12\x13pilab.cloud.core.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bpilab/common/v1/authz.proto\"a\n" +
 	"\x0fMetricDataPoint\x128\n" +
 	"\ttimestamp\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\ttimestamp\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x01R\x05value\"\x8a\x01\n" +
@@ -1570,7 +2292,62 @@ const file_pilab_core_v1_drs_service_proto_rawDesc = "" +
 	"\x1aApplyRecommendationRequest\x12+\n" +
 	"\x11recommendation_id\x18\x01 \x01(\tR\x10recommendationId\"6\n" +
 	"\x1bApplyRecommendationResponse\x12\x17\n" +
-	"\atask_id\x18\x01 \x01(\tR\x06taskId*n\n" +
+	"\atask_id\x18\x01 \x01(\tR\x06taskId\"\xa3\x05\n" +
+	"\x17PlacementRecommendation\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
+	"\n" +
+	"cluster_id\x18\x02 \x01(\tR\tclusterId\x12\x13\n" +
+	"\x05vm_id\x18\x03 \x01(\tR\x04vmId\x12\x17\n" +
+	"\avm_name\x18\x04 \x01(\tR\x06vmName\x12$\n" +
+	"\x0etarget_host_id\x18\x05 \x01(\tR\ftargetHostId\x12(\n" +
+	"\x10target_host_name\x18\x06 \x01(\tR\x0etargetHostName\x12\x16\n" +
+	"\x06rating\x18\a \x01(\rR\x06rating\x12\x16\n" +
+	"\x06reason\x18\b \x01(\tR\x06reason\x12/\n" +
+	"\x13requires_relocation\x18\t \x01(\bR\x12requiresRelocation\x12&\n" +
+	"\x0fcurrent_host_id\x18\n" +
+	" \x01(\tR\rcurrentHostId\x12*\n" +
+	"\x11current_host_name\x18\v \x01(\tR\x0fcurrentHostName\x12A\n" +
+	"\x1dprojected_cpu_utilization_pct\x18\f \x01(\x01R\x1aprojectedCpuUtilizationPct\x12A\n" +
+	"\x1dprojected_mem_utilization_pct\x18\r \x01(\x01R\x1aprojectedMemUtilizationPct\x129\n" +
+	"\n" +
+	"created_at\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
+	"\n" +
+	"expires_at\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12*\n" +
+	"\x11resource_group_id\x18\x10 \x01(\tR\x0fresourceGroupId\"e\n" +
+	"\x15PlacementExcludedHost\x12\x17\n" +
+	"\ahost_id\x18\x01 \x01(\tR\x06hostId\x12\x1b\n" +
+	"\thost_name\x18\x02 \x01(\tR\bhostName\x12\x16\n" +
+	"\x06reason\x18\x03 \x01(\tR\x06reason\"\x84\x01\n" +
+	"\"GetPlacementRecommendationsRequest\x12\x1d\n" +
+	"\n" +
+	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12\x13\n" +
+	"\x05vm_id\x18\x02 \x01(\tR\x04vmId\x12*\n" +
+	"\x11resource_group_id\x18\x03 \x01(\tR\x0fresourceGroupId\"\xf2\x02\n" +
+	"#GetPlacementRecommendationsResponse\x12V\n" +
+	"\x0frecommendations\x18\x01 \x03(\v2,.pilab.cloud.core.v1.PlacementRecommendationR\x0frecommendations\x12-\n" +
+	"\x12placement_required\x18\x02 \x01(\bR\x11placementRequired\x12\x1d\n" +
+	"\n" +
+	"drs_active\x18\x03 \x01(\bR\tdrsActive\x12R\n" +
+	"\x10automation_level\x18\x04 \x01(\x0e2'.pilab.cloud.core.v1.DrsAutomationLevelR\x0fautomationLevel\x12Q\n" +
+	"\x0eexcluded_hosts\x18\x05 \x03(\v2*.pilab.cloud.core.v1.PlacementExcludedHostR\rexcludedHosts\"\x85\x01\n" +
+	"#ListPlacementRecommendationsRequest\x12\x1d\n" +
+	"\n" +
+	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12*\n" +
+	"\x11resource_group_id\x18\x02 \x01(\tR\x0fresourceGroupId\x12\x13\n" +
+	"\x05vm_id\x18\x03 \x01(\tR\x04vmId\"~\n" +
+	"$ListPlacementRecommendationsResponse\x12V\n" +
+	"\x0frecommendations\x18\x01 \x03(\v2,.pilab.cloud.core.v1.PlacementRecommendationR\x0frecommendations\"R\n" +
+	"#ApplyPlacementRecommendationRequest\x12+\n" +
+	"\x11recommendation_id\x18\x01 \x01(\tR\x10recommendationId\"z\n" +
+	"$ApplyPlacementRecommendationResponse\x12\x17\n" +
+	"\atask_id\x18\x01 \x01(\tR\x06taskId\x12\x13\n" +
+	"\x05vm_id\x18\x02 \x01(\tR\x04vmId\x12$\n" +
+	"\x0etarget_host_id\x18\x03 \x01(\tR\ftargetHostId\"w\n" +
+	"%DismissPlacementRecommendationRequest\x12-\n" +
+	"\x11recommendation_id\x18\x01 \x01(\tH\x00R\x10recommendationId\x12\x15\n" +
+	"\x05vm_id\x18\x02 \x01(\tH\x00R\x04vmIdB\b\n" +
+	"\x06target\"(\n" +
+	"&DismissPlacementRecommendationResponse*n\n" +
 	"\x12DrsAutomationLevel\x12\x1e\n" +
 	"\x1aDRS_AUTOMATION_UNSPECIFIED\x10\x00\x12\n" +
 	"\n" +
@@ -1579,18 +2356,33 @@ const file_pilab_core_v1_drs_service_proto_rawDesc = "" +
 	"\x0fFULLY_AUTOMATED\x10\x032\xdc\x01\n" +
 	"\x0eMetricsService\x12c\n" +
 	"\fQueryMetrics\x12(.pilab.cloud.core.v1.QueryMetricsRequest\x1a).pilab.cloud.core.v1.QueryMetricsResponse\x12e\n" +
-	"\x0fStreamLiveStats\x12+.pilab.cloud.core.v1.StreamLiveStatsRequest\x1a#.pilab.cloud.core.v1.LiveStatsBatch0\x012\x86\x06\n" +
+	"\x0fStreamLiveStats\x12+.pilab.cloud.core.v1.StreamLiveStatsRequest\x1a#.pilab.cloud.core.v1.LiveStatsBatch0\x012\x94\r\n" +
 	"\n" +
-	"DrsService\x12c\n" +
-	"\fGetDrsConfig\x12(.pilab.cloud.core.v1.GetDrsConfigRequest\x1a).pilab.cloud.core.v1.GetDrsConfigResponse\x12l\n" +
-	"\x0fUpdateDrsConfig\x12+.pilab.cloud.core.v1.UpdateDrsConfigRequest\x1a,.pilab.cloud.core.v1.UpdateDrsConfigResponse\x12Z\n" +
-	"\tListRules\x12%.pilab.cloud.core.v1.ListRulesRequest\x1a&.pilab.cloud.core.v1.ListRulesResponse\x12]\n" +
+	"DrsService\x12{\n" +
+	"\fGetDrsConfig\x12(.pilab.cloud.core.v1.GetDrsConfigRequest\x1a).pilab.cloud.core.v1.GetDrsConfigResponse\"\x16\xa2\xd4\x18\x12\n" +
+	"\aCluster\x12\x03get\x18\x01 \x01\x12\x87\x01\n" +
+	"\x0fUpdateDrsConfig\x12+.pilab.cloud.core.v1.UpdateDrsConfigRequest\x1a,.pilab.cloud.core.v1.UpdateDrsConfigResponse\"\x19\xa2\xd4\x18\x15\n" +
+	"\aCluster\x12\x06update\x18\x01 \x01\x12r\n" +
+	"\tListRules\x12%.pilab.cloud.core.v1.ListRulesRequest\x1a&.pilab.cloud.core.v1.ListRulesResponse\"\x16\xa2\xd4\x18\x12\n" +
+	"\aCluster\x12\x03get\x18\x01 \x01\x12x\n" +
 	"\n" +
-	"CreateRule\x12&.pilab.cloud.core.v1.CreateRuleRequest\x1a'.pilab.cloud.core.v1.CreateRuleResponse\x12]\n" +
+	"CreateRule\x12&.pilab.cloud.core.v1.CreateRuleRequest\x1a'.pilab.cloud.core.v1.CreateRuleResponse\"\x19\xa2\xd4\x18\x15\n" +
+	"\aCluster\x12\x06update\x18\x01 \x01\x12x\n" +
 	"\n" +
-	"DeleteRule\x12&.pilab.cloud.core.v1.DeleteRuleRequest\x1a'.pilab.cloud.core.v1.DeleteRuleResponse\x12\x90\x01\n" +
-	"\x1bGetRebalanceRecommendations\x127.pilab.cloud.core.v1.GetRebalanceRecommendationsRequest\x1a8.pilab.cloud.core.v1.GetRebalanceRecommendationsResponse\x12x\n" +
-	"\x13ApplyRecommendation\x12/.pilab.cloud.core.v1.ApplyRecommendationRequest\x1a0.pilab.cloud.core.v1.ApplyRecommendationResponseB2Z0go.pilab.hu/cloud/virtpb/v3/pilab/core/v1;corev1b\x06proto3"
+	"DeleteRule\x12&.pilab.cloud.core.v1.DeleteRuleRequest\x1a'.pilab.cloud.core.v1.DeleteRuleResponse\"\x19\xa2\xd4\x18\x15\n" +
+	"\aCluster\x12\x06update\x18\x01 \x01\x12\xa8\x01\n" +
+	"\x1bGetRebalanceRecommendations\x127.pilab.cloud.core.v1.GetRebalanceRecommendationsRequest\x1a8.pilab.cloud.core.v1.GetRebalanceRecommendationsResponse\"\x16\xa2\xd4\x18\x12\n" +
+	"\aCluster\x12\x03get\x18\x01 \x01\x12\x9b\x01\n" +
+	"\x13ApplyRecommendation\x12/.pilab.cloud.core.v1.ApplyRecommendationRequest\x1a0.pilab.cloud.core.v1.ApplyRecommendationResponse\"!\xa2\xd4\x18\x1d\n" +
+	"\x0eVirtualMachine\x12\amigrate\x18\x01 \x01\x12\xb1\x01\n" +
+	"\x1bGetPlacementRecommendations\x127.pilab.cloud.core.v1.GetPlacementRecommendationsRequest\x1a8.pilab.cloud.core.v1.GetPlacementRecommendationsResponse\"\x1f\xa2\xd4\x18\x1b\n" +
+	"\x0eVirtualMachine\x12\x05power\x18\x01 \x01\x12\xab\x01\n" +
+	"\x1cListPlacementRecommendations\x128.pilab.cloud.core.v1.ListPlacementRecommendationsRequest\x1a9.pilab.cloud.core.v1.ListPlacementRecommendationsResponse\"\x16\xa2\xd4\x18\x12\n" +
+	"\aCluster\x12\x03get\x18\x01 \x01\x12\xb4\x01\n" +
+	"\x1cApplyPlacementRecommendation\x128.pilab.cloud.core.v1.ApplyPlacementRecommendationRequest\x1a9.pilab.cloud.core.v1.ApplyPlacementRecommendationResponse\"\x1f\xa2\xd4\x18\x1b\n" +
+	"\x0eVirtualMachine\x12\x05power\x18\x01 \x01\x12\xb4\x01\n" +
+	"\x1eDismissPlacementRecommendation\x12:.pilab.cloud.core.v1.DismissPlacementRecommendationRequest\x1a;.pilab.cloud.core.v1.DismissPlacementRecommendationResponse\"\x19\xa2\xd4\x18\x15\n" +
+	"\aCluster\x12\x06update\x18\x01 \x01B2Z0go.pilab.hu/cloud/virtpb/v3/pilab/core/v1;corev1b\x06proto3"
 
 var (
 	file_pilab_core_v1_drs_service_proto_rawDescOnce sync.Once
@@ -1605,45 +2397,55 @@ func file_pilab_core_v1_drs_service_proto_rawDescGZIP() []byte {
 }
 
 var file_pilab_core_v1_drs_service_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_pilab_core_v1_drs_service_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
+var file_pilab_core_v1_drs_service_proto_msgTypes = make([]protoimpl.MessageInfo, 33)
 var file_pilab_core_v1_drs_service_proto_goTypes = []any{
-	(DrsAutomationLevel)(0),                     // 0: pilab.cloud.core.v1.DrsAutomationLevel
-	(DrsRule_RuleType)(0),                       // 1: pilab.cloud.core.v1.DrsRule.RuleType
-	(*MetricDataPoint)(nil),                     // 2: pilab.cloud.core.v1.MetricDataPoint
-	(*MetricSeries)(nil),                        // 3: pilab.cloud.core.v1.MetricSeries
-	(*QueryMetricsRequest)(nil),                 // 4: pilab.cloud.core.v1.QueryMetricsRequest
-	(*QueryMetricsResponse)(nil),                // 5: pilab.cloud.core.v1.QueryMetricsResponse
-	(*LiveStatsBatch)(nil),                      // 6: pilab.cloud.core.v1.LiveStatsBatch
-	(*StreamLiveStatsRequest)(nil),              // 7: pilab.cloud.core.v1.StreamLiveStatsRequest
-	(*DrsConfig)(nil),                           // 8: pilab.cloud.core.v1.DrsConfig
-	(*DrsRule)(nil),                             // 9: pilab.cloud.core.v1.DrsRule
-	(*RebalanceRecommendation)(nil),             // 10: pilab.cloud.core.v1.RebalanceRecommendation
-	(*GetDrsConfigRequest)(nil),                 // 11: pilab.cloud.core.v1.GetDrsConfigRequest
-	(*GetDrsConfigResponse)(nil),                // 12: pilab.cloud.core.v1.GetDrsConfigResponse
-	(*UpdateDrsConfigRequest)(nil),              // 13: pilab.cloud.core.v1.UpdateDrsConfigRequest
-	(*UpdateDrsConfigResponse)(nil),             // 14: pilab.cloud.core.v1.UpdateDrsConfigResponse
-	(*ListRulesRequest)(nil),                    // 15: pilab.cloud.core.v1.ListRulesRequest
-	(*ListRulesResponse)(nil),                   // 16: pilab.cloud.core.v1.ListRulesResponse
-	(*CreateRuleRequest)(nil),                   // 17: pilab.cloud.core.v1.CreateRuleRequest
-	(*CreateRuleResponse)(nil),                  // 18: pilab.cloud.core.v1.CreateRuleResponse
-	(*DeleteRuleRequest)(nil),                   // 19: pilab.cloud.core.v1.DeleteRuleRequest
-	(*DeleteRuleResponse)(nil),                  // 20: pilab.cloud.core.v1.DeleteRuleResponse
-	(*GetRebalanceRecommendationsRequest)(nil),  // 21: pilab.cloud.core.v1.GetRebalanceRecommendationsRequest
-	(*GetRebalanceRecommendationsResponse)(nil), // 22: pilab.cloud.core.v1.GetRebalanceRecommendationsResponse
-	(*ApplyRecommendationRequest)(nil),          // 23: pilab.cloud.core.v1.ApplyRecommendationRequest
-	(*ApplyRecommendationResponse)(nil),         // 24: pilab.cloud.core.v1.ApplyRecommendationResponse
-	(*timestamppb.Timestamp)(nil),               // 25: google.protobuf.Timestamp
+	(DrsAutomationLevel)(0),                        // 0: pilab.cloud.core.v1.DrsAutomationLevel
+	(DrsRule_RuleType)(0),                          // 1: pilab.cloud.core.v1.DrsRule.RuleType
+	(*MetricDataPoint)(nil),                        // 2: pilab.cloud.core.v1.MetricDataPoint
+	(*MetricSeries)(nil),                           // 3: pilab.cloud.core.v1.MetricSeries
+	(*QueryMetricsRequest)(nil),                    // 4: pilab.cloud.core.v1.QueryMetricsRequest
+	(*QueryMetricsResponse)(nil),                   // 5: pilab.cloud.core.v1.QueryMetricsResponse
+	(*LiveStatsBatch)(nil),                         // 6: pilab.cloud.core.v1.LiveStatsBatch
+	(*StreamLiveStatsRequest)(nil),                 // 7: pilab.cloud.core.v1.StreamLiveStatsRequest
+	(*DrsConfig)(nil),                              // 8: pilab.cloud.core.v1.DrsConfig
+	(*DrsRule)(nil),                                // 9: pilab.cloud.core.v1.DrsRule
+	(*RebalanceRecommendation)(nil),                // 10: pilab.cloud.core.v1.RebalanceRecommendation
+	(*GetDrsConfigRequest)(nil),                    // 11: pilab.cloud.core.v1.GetDrsConfigRequest
+	(*GetDrsConfigResponse)(nil),                   // 12: pilab.cloud.core.v1.GetDrsConfigResponse
+	(*UpdateDrsConfigRequest)(nil),                 // 13: pilab.cloud.core.v1.UpdateDrsConfigRequest
+	(*UpdateDrsConfigResponse)(nil),                // 14: pilab.cloud.core.v1.UpdateDrsConfigResponse
+	(*ListRulesRequest)(nil),                       // 15: pilab.cloud.core.v1.ListRulesRequest
+	(*ListRulesResponse)(nil),                      // 16: pilab.cloud.core.v1.ListRulesResponse
+	(*CreateRuleRequest)(nil),                      // 17: pilab.cloud.core.v1.CreateRuleRequest
+	(*CreateRuleResponse)(nil),                     // 18: pilab.cloud.core.v1.CreateRuleResponse
+	(*DeleteRuleRequest)(nil),                      // 19: pilab.cloud.core.v1.DeleteRuleRequest
+	(*DeleteRuleResponse)(nil),                     // 20: pilab.cloud.core.v1.DeleteRuleResponse
+	(*GetRebalanceRecommendationsRequest)(nil),     // 21: pilab.cloud.core.v1.GetRebalanceRecommendationsRequest
+	(*GetRebalanceRecommendationsResponse)(nil),    // 22: pilab.cloud.core.v1.GetRebalanceRecommendationsResponse
+	(*ApplyRecommendationRequest)(nil),             // 23: pilab.cloud.core.v1.ApplyRecommendationRequest
+	(*ApplyRecommendationResponse)(nil),            // 24: pilab.cloud.core.v1.ApplyRecommendationResponse
+	(*PlacementRecommendation)(nil),                // 25: pilab.cloud.core.v1.PlacementRecommendation
+	(*PlacementExcludedHost)(nil),                  // 26: pilab.cloud.core.v1.PlacementExcludedHost
+	(*GetPlacementRecommendationsRequest)(nil),     // 27: pilab.cloud.core.v1.GetPlacementRecommendationsRequest
+	(*GetPlacementRecommendationsResponse)(nil),    // 28: pilab.cloud.core.v1.GetPlacementRecommendationsResponse
+	(*ListPlacementRecommendationsRequest)(nil),    // 29: pilab.cloud.core.v1.ListPlacementRecommendationsRequest
+	(*ListPlacementRecommendationsResponse)(nil),   // 30: pilab.cloud.core.v1.ListPlacementRecommendationsResponse
+	(*ApplyPlacementRecommendationRequest)(nil),    // 31: pilab.cloud.core.v1.ApplyPlacementRecommendationRequest
+	(*ApplyPlacementRecommendationResponse)(nil),   // 32: pilab.cloud.core.v1.ApplyPlacementRecommendationResponse
+	(*DismissPlacementRecommendationRequest)(nil),  // 33: pilab.cloud.core.v1.DismissPlacementRecommendationRequest
+	(*DismissPlacementRecommendationResponse)(nil), // 34: pilab.cloud.core.v1.DismissPlacementRecommendationResponse
+	(*timestamppb.Timestamp)(nil),                  // 35: google.protobuf.Timestamp
 }
 var file_pilab_core_v1_drs_service_proto_depIdxs = []int32{
-	25, // 0: pilab.cloud.core.v1.MetricDataPoint.timestamp:type_name -> google.protobuf.Timestamp
+	35, // 0: pilab.cloud.core.v1.MetricDataPoint.timestamp:type_name -> google.protobuf.Timestamp
 	2,  // 1: pilab.cloud.core.v1.MetricSeries.points:type_name -> pilab.cloud.core.v1.MetricDataPoint
-	25, // 2: pilab.cloud.core.v1.QueryMetricsRequest.start_time:type_name -> google.protobuf.Timestamp
-	25, // 3: pilab.cloud.core.v1.QueryMetricsRequest.end_time:type_name -> google.protobuf.Timestamp
+	35, // 2: pilab.cloud.core.v1.QueryMetricsRequest.start_time:type_name -> google.protobuf.Timestamp
+	35, // 3: pilab.cloud.core.v1.QueryMetricsRequest.end_time:type_name -> google.protobuf.Timestamp
 	3,  // 4: pilab.cloud.core.v1.QueryMetricsResponse.series:type_name -> pilab.cloud.core.v1.MetricSeries
-	25, // 5: pilab.cloud.core.v1.LiveStatsBatch.timestamp:type_name -> google.protobuf.Timestamp
+	35, // 5: pilab.cloud.core.v1.LiveStatsBatch.timestamp:type_name -> google.protobuf.Timestamp
 	0,  // 6: pilab.cloud.core.v1.DrsConfig.automation_level:type_name -> pilab.cloud.core.v1.DrsAutomationLevel
 	1,  // 7: pilab.cloud.core.v1.DrsRule.type:type_name -> pilab.cloud.core.v1.DrsRule.RuleType
-	25, // 8: pilab.cloud.core.v1.RebalanceRecommendation.created_at:type_name -> google.protobuf.Timestamp
+	35, // 8: pilab.cloud.core.v1.RebalanceRecommendation.created_at:type_name -> google.protobuf.Timestamp
 	8,  // 9: pilab.cloud.core.v1.GetDrsConfigResponse.config:type_name -> pilab.cloud.core.v1.DrsConfig
 	8,  // 10: pilab.cloud.core.v1.UpdateDrsConfigRequest.config:type_name -> pilab.cloud.core.v1.DrsConfig
 	8,  // 11: pilab.cloud.core.v1.UpdateDrsConfigResponse.config:type_name -> pilab.cloud.core.v1.DrsConfig
@@ -1651,29 +2453,43 @@ var file_pilab_core_v1_drs_service_proto_depIdxs = []int32{
 	1,  // 13: pilab.cloud.core.v1.CreateRuleRequest.type:type_name -> pilab.cloud.core.v1.DrsRule.RuleType
 	9,  // 14: pilab.cloud.core.v1.CreateRuleResponse.rule:type_name -> pilab.cloud.core.v1.DrsRule
 	10, // 15: pilab.cloud.core.v1.GetRebalanceRecommendationsResponse.recommendations:type_name -> pilab.cloud.core.v1.RebalanceRecommendation
-	4,  // 16: pilab.cloud.core.v1.MetricsService.QueryMetrics:input_type -> pilab.cloud.core.v1.QueryMetricsRequest
-	7,  // 17: pilab.cloud.core.v1.MetricsService.StreamLiveStats:input_type -> pilab.cloud.core.v1.StreamLiveStatsRequest
-	11, // 18: pilab.cloud.core.v1.DrsService.GetDrsConfig:input_type -> pilab.cloud.core.v1.GetDrsConfigRequest
-	13, // 19: pilab.cloud.core.v1.DrsService.UpdateDrsConfig:input_type -> pilab.cloud.core.v1.UpdateDrsConfigRequest
-	15, // 20: pilab.cloud.core.v1.DrsService.ListRules:input_type -> pilab.cloud.core.v1.ListRulesRequest
-	17, // 21: pilab.cloud.core.v1.DrsService.CreateRule:input_type -> pilab.cloud.core.v1.CreateRuleRequest
-	19, // 22: pilab.cloud.core.v1.DrsService.DeleteRule:input_type -> pilab.cloud.core.v1.DeleteRuleRequest
-	21, // 23: pilab.cloud.core.v1.DrsService.GetRebalanceRecommendations:input_type -> pilab.cloud.core.v1.GetRebalanceRecommendationsRequest
-	23, // 24: pilab.cloud.core.v1.DrsService.ApplyRecommendation:input_type -> pilab.cloud.core.v1.ApplyRecommendationRequest
-	5,  // 25: pilab.cloud.core.v1.MetricsService.QueryMetrics:output_type -> pilab.cloud.core.v1.QueryMetricsResponse
-	6,  // 26: pilab.cloud.core.v1.MetricsService.StreamLiveStats:output_type -> pilab.cloud.core.v1.LiveStatsBatch
-	12, // 27: pilab.cloud.core.v1.DrsService.GetDrsConfig:output_type -> pilab.cloud.core.v1.GetDrsConfigResponse
-	14, // 28: pilab.cloud.core.v1.DrsService.UpdateDrsConfig:output_type -> pilab.cloud.core.v1.UpdateDrsConfigResponse
-	16, // 29: pilab.cloud.core.v1.DrsService.ListRules:output_type -> pilab.cloud.core.v1.ListRulesResponse
-	18, // 30: pilab.cloud.core.v1.DrsService.CreateRule:output_type -> pilab.cloud.core.v1.CreateRuleResponse
-	20, // 31: pilab.cloud.core.v1.DrsService.DeleteRule:output_type -> pilab.cloud.core.v1.DeleteRuleResponse
-	22, // 32: pilab.cloud.core.v1.DrsService.GetRebalanceRecommendations:output_type -> pilab.cloud.core.v1.GetRebalanceRecommendationsResponse
-	24, // 33: pilab.cloud.core.v1.DrsService.ApplyRecommendation:output_type -> pilab.cloud.core.v1.ApplyRecommendationResponse
-	25, // [25:34] is the sub-list for method output_type
-	16, // [16:25] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	35, // 16: pilab.cloud.core.v1.PlacementRecommendation.created_at:type_name -> google.protobuf.Timestamp
+	35, // 17: pilab.cloud.core.v1.PlacementRecommendation.expires_at:type_name -> google.protobuf.Timestamp
+	25, // 18: pilab.cloud.core.v1.GetPlacementRecommendationsResponse.recommendations:type_name -> pilab.cloud.core.v1.PlacementRecommendation
+	0,  // 19: pilab.cloud.core.v1.GetPlacementRecommendationsResponse.automation_level:type_name -> pilab.cloud.core.v1.DrsAutomationLevel
+	26, // 20: pilab.cloud.core.v1.GetPlacementRecommendationsResponse.excluded_hosts:type_name -> pilab.cloud.core.v1.PlacementExcludedHost
+	25, // 21: pilab.cloud.core.v1.ListPlacementRecommendationsResponse.recommendations:type_name -> pilab.cloud.core.v1.PlacementRecommendation
+	4,  // 22: pilab.cloud.core.v1.MetricsService.QueryMetrics:input_type -> pilab.cloud.core.v1.QueryMetricsRequest
+	7,  // 23: pilab.cloud.core.v1.MetricsService.StreamLiveStats:input_type -> pilab.cloud.core.v1.StreamLiveStatsRequest
+	11, // 24: pilab.cloud.core.v1.DrsService.GetDrsConfig:input_type -> pilab.cloud.core.v1.GetDrsConfigRequest
+	13, // 25: pilab.cloud.core.v1.DrsService.UpdateDrsConfig:input_type -> pilab.cloud.core.v1.UpdateDrsConfigRequest
+	15, // 26: pilab.cloud.core.v1.DrsService.ListRules:input_type -> pilab.cloud.core.v1.ListRulesRequest
+	17, // 27: pilab.cloud.core.v1.DrsService.CreateRule:input_type -> pilab.cloud.core.v1.CreateRuleRequest
+	19, // 28: pilab.cloud.core.v1.DrsService.DeleteRule:input_type -> pilab.cloud.core.v1.DeleteRuleRequest
+	21, // 29: pilab.cloud.core.v1.DrsService.GetRebalanceRecommendations:input_type -> pilab.cloud.core.v1.GetRebalanceRecommendationsRequest
+	23, // 30: pilab.cloud.core.v1.DrsService.ApplyRecommendation:input_type -> pilab.cloud.core.v1.ApplyRecommendationRequest
+	27, // 31: pilab.cloud.core.v1.DrsService.GetPlacementRecommendations:input_type -> pilab.cloud.core.v1.GetPlacementRecommendationsRequest
+	29, // 32: pilab.cloud.core.v1.DrsService.ListPlacementRecommendations:input_type -> pilab.cloud.core.v1.ListPlacementRecommendationsRequest
+	31, // 33: pilab.cloud.core.v1.DrsService.ApplyPlacementRecommendation:input_type -> pilab.cloud.core.v1.ApplyPlacementRecommendationRequest
+	33, // 34: pilab.cloud.core.v1.DrsService.DismissPlacementRecommendation:input_type -> pilab.cloud.core.v1.DismissPlacementRecommendationRequest
+	5,  // 35: pilab.cloud.core.v1.MetricsService.QueryMetrics:output_type -> pilab.cloud.core.v1.QueryMetricsResponse
+	6,  // 36: pilab.cloud.core.v1.MetricsService.StreamLiveStats:output_type -> pilab.cloud.core.v1.LiveStatsBatch
+	12, // 37: pilab.cloud.core.v1.DrsService.GetDrsConfig:output_type -> pilab.cloud.core.v1.GetDrsConfigResponse
+	14, // 38: pilab.cloud.core.v1.DrsService.UpdateDrsConfig:output_type -> pilab.cloud.core.v1.UpdateDrsConfigResponse
+	16, // 39: pilab.cloud.core.v1.DrsService.ListRules:output_type -> pilab.cloud.core.v1.ListRulesResponse
+	18, // 40: pilab.cloud.core.v1.DrsService.CreateRule:output_type -> pilab.cloud.core.v1.CreateRuleResponse
+	20, // 41: pilab.cloud.core.v1.DrsService.DeleteRule:output_type -> pilab.cloud.core.v1.DeleteRuleResponse
+	22, // 42: pilab.cloud.core.v1.DrsService.GetRebalanceRecommendations:output_type -> pilab.cloud.core.v1.GetRebalanceRecommendationsResponse
+	24, // 43: pilab.cloud.core.v1.DrsService.ApplyRecommendation:output_type -> pilab.cloud.core.v1.ApplyRecommendationResponse
+	28, // 44: pilab.cloud.core.v1.DrsService.GetPlacementRecommendations:output_type -> pilab.cloud.core.v1.GetPlacementRecommendationsResponse
+	30, // 45: pilab.cloud.core.v1.DrsService.ListPlacementRecommendations:output_type -> pilab.cloud.core.v1.ListPlacementRecommendationsResponse
+	32, // 46: pilab.cloud.core.v1.DrsService.ApplyPlacementRecommendation:output_type -> pilab.cloud.core.v1.ApplyPlacementRecommendationResponse
+	34, // 47: pilab.cloud.core.v1.DrsService.DismissPlacementRecommendation:output_type -> pilab.cloud.core.v1.DismissPlacementRecommendationResponse
+	35, // [35:48] is the sub-list for method output_type
+	22, // [22:35] is the sub-list for method input_type
+	22, // [22:22] is the sub-list for extension type_name
+	22, // [22:22] is the sub-list for extension extendee
+	0,  // [0:22] is the sub-list for field type_name
 }
 
 func init() { file_pilab_core_v1_drs_service_proto_init() }
@@ -1681,13 +2497,17 @@ func file_pilab_core_v1_drs_service_proto_init() {
 	if File_pilab_core_v1_drs_service_proto != nil {
 		return
 	}
+	file_pilab_core_v1_drs_service_proto_msgTypes[31].OneofWrappers = []any{
+		(*DismissPlacementRecommendationRequest_RecommendationId)(nil),
+		(*DismissPlacementRecommendationRequest_VmId)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pilab_core_v1_drs_service_proto_rawDesc), len(file_pilab_core_v1_drs_service_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   23,
+			NumMessages:   33,
 			NumExtensions: 0,
 			NumServices:   2,
 		},

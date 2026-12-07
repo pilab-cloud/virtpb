@@ -118,6 +118,13 @@ const (
 	TaskType_TASK_TYPE_CLUSTER_REMEDIATE TaskType = 51
 	TaskType_TASK_TYPE_CLUSTER_SHUTDOWN  TaskType = 52
 	TaskType_TASK_TYPE_CLUSTER_RESTART   TaskType = 53
+	// TASK_TYPE_VM_DRS_POWER_ON is the director-run task of
+	// pilab.cloud.core.v1.DrsService.ApplyPlacementRecommendation: powering a
+	// VM on on the DRS-recommended host. vm_id is set. Its steps are
+	// "relocate" (only when the VM is registered on another host: a cold
+	// migration, child TASK_TYPE_VM_MIGRATE) and "power-on" (child
+	// TASK_TYPE_VM_START on the target host).
+	TaskType_TASK_TYPE_VM_DRS_POWER_ON TaskType = 54
 )
 
 // Enum value maps for TaskType.
@@ -177,6 +184,7 @@ var (
 		51: "TASK_TYPE_CLUSTER_REMEDIATE",
 		52: "TASK_TYPE_CLUSTER_SHUTDOWN",
 		53: "TASK_TYPE_CLUSTER_RESTART",
+		54: "TASK_TYPE_VM_DRS_POWER_ON",
 	}
 	TaskType_value = map[string]int32{
 		"TASK_TYPE_UNSPECIFIED":                0,
@@ -233,6 +241,7 @@ var (
 		"TASK_TYPE_CLUSTER_REMEDIATE":          51,
 		"TASK_TYPE_CLUSTER_SHUTDOWN":           52,
 		"TASK_TYPE_CLUSTER_RESTART":            53,
+		"TASK_TYPE_VM_DRS_POWER_ON":            54,
 	}
 )
 
@@ -2221,7 +2230,7 @@ const file_pilab_director_v2_task_service_proto_rawDesc = "" +
 	" \x01(\tR\n" +
 	"snapshotId\x12'\n" +
 	"\x0ftimeout_seconds\x18\v \x01(\x03R\x0etimeoutSeconds\x12\x14\n" +
-	"\x05force\x18\f \x01(\bR\x05force*\xb5\r\n" +
+	"\x05force\x18\f \x01(\bR\x05force*\xd4\r\n" +
 	"\bTaskType\x12\x19\n" +
 	"\x15TASK_TYPE_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13TASK_TYPE_VM_CREATE\x10\x01\x12\x16\n" +
@@ -2277,7 +2286,8 @@ const file_pilab_director_v2_task_service_proto_rawDesc = "" +
 	"\x17TASK_TYPE_HOST_SHUTDOWN\x102\x12\x1f\n" +
 	"\x1bTASK_TYPE_CLUSTER_REMEDIATE\x103\x12\x1e\n" +
 	"\x1aTASK_TYPE_CLUSTER_SHUTDOWN\x104\x12\x1d\n" +
-	"\x19TASK_TYPE_CLUSTER_RESTART\x105*\xc9\x01\n" +
+	"\x19TASK_TYPE_CLUSTER_RESTART\x105\x12\x1d\n" +
+	"\x19TASK_TYPE_VM_DRS_POWER_ON\x106*\xc9\x01\n" +
 	"\n" +
 	"TaskStatus\x12\x1b\n" +
 	"\x17TASK_STATUS_UNSPECIFIED\x10\x00\x12\x17\n" +

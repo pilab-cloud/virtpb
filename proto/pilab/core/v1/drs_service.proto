@@ -5,6 +5,7 @@ package pilab.cloud.core.v1;
 option go_package = "go.pilab.hu/cloud/virtpb/v3/pilab/core/v1;corev1";
 
 import "google/protobuf/timestamp.proto";
+import "pilab/common/v1/authz.proto";
 
 service MetricsService {
   // Query metric history for frontend charts (CPU, RAM, IOPS, Network)
@@ -56,18 +57,101 @@ message StreamLiveStatsRequest {
 // ==========================================
 // Distributed Resource Scheduler (DRS)
 // ==========================================
+// Authorization: DRS is an operator-level scheduler working on hosts, so
+// every RPC is node_scoped (operators only), as in ClusterLifecycleService.
 service DrsService {
-  rpc GetDrsConfig(GetDrsConfigRequest) returns (GetDrsConfigResponse);
-  rpc UpdateDrsConfig(UpdateDrsConfigRequest) returns (UpdateDrsConfigResponse);
+  rpc GetDrsConfig(GetDrsConfigRequest) returns (GetDrsConfigResponse) {
+    option (pilab.common.v1.authz) = { kind: "Cluster", verb: "get", authn: AUTHN_USER, node_scoped: true };
+  }
+  rpc UpdateDrsConfig(UpdateDrsConfigRequest) returns (UpdateDrsConfigResponse) {
+    option (pilab.common.v1.authz) = { kind: "Cluster", verb: "update", authn: AUTHN_USER, node_scoped: true };
+  }
 
   // DRS Affinity & Anti-Affinity rules
-  rpc ListRules(ListRulesRequest) returns (ListRulesResponse);
-  rpc CreateRule(CreateRuleRequest) returns (CreateRuleResponse);
-  rpc DeleteRule(DeleteRuleRequest) returns (DeleteRuleResponse);
+  rpc ListRules(ListRulesRequest) returns (ListRulesResponse) {
+    option (pilab.common.v1.authz) = { kind: "Cluster", verb: "get", authn: AUTHN_USER, node_scoped: true };
+  }
+  rpc CreateRule(CreateRuleRequest) returns (CreateRuleResponse) {
+    option (pilab.common.v1.authz) = { kind: "Cluster", verb: "update", authn: AUTHN_USER, node_scoped: true };
+  }
+  rpc DeleteRule(DeleteRuleRequest) returns (DeleteRuleResponse) {
+    option (pilab.common.v1.authz) = { kind: "Cluster", verb: "update", authn: AUTHN_USER, node_scoped: true };
+  }
 
   // DRS Rebalancing Proposals
-  rpc GetRebalanceRecommendations(GetRebalanceRecommendationsRequest) returns (GetRebalanceRecommendationsResponse);
-  rpc ApplyRecommendation(ApplyRecommendationRequest) returns (ApplyRecommendationResponse);
+  rpc GetRebalanceRecommendations(GetRebalanceRecommendationsRequest) returns (GetRebalanceRecommendationsResponse) {
+    option (pilab.common.v1.authz) = { kind: "Cluster", verb: "get", authn: AUTHN_USER, node_scoped: true };
+  }
+  rpc ApplyRecommendation(ApplyRecommendationRequest) returns (ApplyRecommendationResponse) {
+    option (pilab.common.v1.authz) = { kind: "VirtualMachine", verb: "migrate", authn: AUTHN_USER, node_scoped: true };
+  }
+
+  // DRS initial placement (power-on recommendations), the vSphere
+  // Datacenter.PowerOnMultiVM_Task / ClusterComputeResource.ApplyRecommendation
+  // pair.
+  //
+  // Power-on contract. StartVM (pilab.cli.v1.VMService) keeps the vSphere
+  // PowerOnVM_Task semantics in every automation level: it powers the VM on
+  // and never answers with recommendations, so CLI scripts, the VPS plugin
+  // and reconcilers keep working unchanged. A client that wants DRS to
+  // choose the host -- the vCenter "Power On" action in a DRS cluster --
+  // calls GetPlacementRecommendations first and branches on the response:
+  //
+  //   placement_required == true  (DRS active, MANUAL): show the ranked
+  //     recommendations; the operator picks one and the client calls
+  //     ApplyPlacementRecommendation, which powers the VM on on that host
+  //     (relocating it first if needed). The recommendations stay pending in
+  //     ListPlacementRecommendations until applied, dismissed, superseded or
+  //     expired.
+  //   placement_required == false (DRS not active, or PARTIALLY_AUTOMATED /
+  //     FULLY_AUTOMATED): call StartVM; in the automated levels DRS places
+  //     the VM itself.
+
+  // GetPlacementRecommendations computes fresh, ranked (best first) hosts to
+  // power a powered-off VM on. It applies the same constraints as automatic
+  // placement: hosts in maintenance or standby, disconnected hosts, hosts
+  // without capacity and hosts that would break an enabled affinity or
+  // anti-affinity rule are never recommended; they are reported in
+  // excluded_hosts instead. migration_threshold does not filter these (as in
+  // vSphere it governs load-balancing migrations only): every compatible
+  // host is returned with its rating.
+  //
+  // When DRS is active the recommendations are stored as pending, replacing
+  // any earlier pending recommendations for the same VM; when it is not,
+  // nothing is returned or stored. Errors: NOT_FOUND for an unknown cluster
+  // or VM, INVALID_ARGUMENT when the VM is not in the cluster (or resource
+  // group), FAILED_PRECONDITION when the VM is not powered off.
+  rpc GetPlacementRecommendations(GetPlacementRecommendationsRequest) returns (GetPlacementRecommendationsResponse) {
+    option (pilab.common.v1.authz) = { kind: "VirtualMachine", verb: "power", authn: AUTHN_USER, node_scoped: true };
+  }
+
+  // ListPlacementRecommendations returns the pending (not applied, dismissed,
+  // superseded or expired) power-on recommendations, the counterpart of
+  // GetRebalanceRecommendations for the cluster's DRS recommendations list.
+  rpc ListPlacementRecommendations(ListPlacementRecommendationsRequest) returns (ListPlacementRecommendationsResponse) {
+    option (pilab.common.v1.authz) = { kind: "Cluster", verb: "get", authn: AUTHN_USER, node_scoped: true };
+  }
+
+  // ApplyPlacementRecommendation powers the VM on on the recommended host. If
+  // the VM is registered on another host (requires_relocation) it is cold
+  // migrated there first. The director re-validates the target before it
+  // starts: a recommendation that no longer holds (VM no longer powered off,
+  // target in maintenance/standby/disconnected, out of capacity or breaking
+  // a rule) is refused with FAILED_PRECONDITION and dropped; the caller
+  // should ask GetPlacementRecommendations again. An unknown, applied,
+  // dismissed, superseded or expired id is NOT_FOUND. Applying one
+  // recommendation removes every pending recommendation for that VM.
+  rpc ApplyPlacementRecommendation(ApplyPlacementRecommendationRequest) returns (ApplyPlacementRecommendationResponse) {
+    option (pilab.common.v1.authz) = { kind: "VirtualMachine", verb: "power", authn: AUTHN_USER, node_scoped: true };
+  }
+
+  // DismissPlacementRecommendation drops pending power-on recommendations
+  // without acting on them: one by id, or every one for a VM (the "Cancel"
+  // of the power-on recommendations dialog). Dismissing nothing is not an
+  // error.
+  rpc DismissPlacementRecommendation(DismissPlacementRecommendationRequest) returns (DismissPlacementRecommendationResponse) {
+    option (pilab.common.v1.authz) = { kind: "Cluster", verb: "update", authn: AUTHN_USER, node_scoped: true };
+  }
 }
 
 enum DrsAutomationLevel {
@@ -137,3 +221,105 @@ message GetRebalanceRecommendationsRequest { string cluster_id = 1; string resou
 message GetRebalanceRecommendationsResponse { repeated RebalanceRecommendation recommendations = 1; }
 message ApplyRecommendationRequest { string recommendation_id = 1; }
 message ApplyRecommendationResponse { string task_id = 1; }
+
+// PlacementRecommendation is one candidate host for powering a VM on (a
+// vSphere ClusterRecommendation of reason "initialPlacement").
+message PlacementRecommendation {
+  string id = 1;
+  string cluster_id = 2;
+  string vm_id = 3;
+  string vm_name = 4;
+  string target_host_id = 5;
+  string target_host_name = 6;
+  // rating is 1 to 5 stars, 5 the best fit, as RebalanceRecommendation.rating.
+  uint32 rating = 7;
+  // reason explains the choice in human-readable form, e.g.
+  // "Lowest projected load: CPU 41%, memory 55%".
+  string reason = 8;
+  // requires_relocation is set when target_host_id is not current_host_id:
+  // applying it cold-migrates the powered-off VM to the target first.
+  bool requires_relocation = 9;
+  // current_host_id / current_host_name is the host the VM is registered on.
+  string current_host_id = 10;
+  string current_host_name = 11;
+  // Projected utilisation of the target host, in percent, once the VM runs
+  // there (its configured vCPUs and memory added to the host's current load).
+  double projected_cpu_utilization_pct = 12;
+  double projected_mem_utilization_pct = 13;
+  google.protobuf.Timestamp created_at = 14;
+  // expires_at is when the director drops the recommendation unapplied;
+  // the TTL is the director's choice.
+  google.protobuf.Timestamp expires_at = 15;
+  // ResourceGroup the VM belongs to, if any.
+  string resource_group_id = 16;
+}
+
+// PlacementExcludedHost is a cluster host DRS did not recommend, and why (a
+// vSphere DRS fault on a power-on attempt).
+message PlacementExcludedHost {
+  string host_id = 1;
+  string host_name = 2;
+  // reason is human-readable, e.g. "Host is in maintenance mode",
+  // "Not enough free memory (needs 8192 MiB, 2048 MiB free)",
+  // "Anti-affinity rule web-tier: runs vm db-1".
+  string reason = 3;
+}
+
+message GetPlacementRecommendationsRequest {
+  string cluster_id = 1;
+  // vm_id is the VM to power on; it must be powered off.
+  string vm_id = 2;
+  // resource_group_id, when set, confines the candidates to the hosts of
+  // that resource group, as for DRS rules.
+  string resource_group_id = 3;
+}
+
+message GetPlacementRecommendationsResponse {
+  // recommendations are best first; empty when DRS is not active or no host
+  // can run the VM (see excluded_hosts).
+  repeated PlacementRecommendation recommendations = 1;
+  // placement_required is true when DRS is active in MANUAL mode: the VM
+  // should be powered on through ApplyPlacementRecommendation rather than
+  // StartVM. See the power-on contract on DrsService.
+  bool placement_required = 2;
+  // drs_active is whether DRS runs for the cluster (the cluster flag and
+  // DrsConfig.enabled).
+  bool drs_active = 3;
+  DrsAutomationLevel automation_level = 4;
+  repeated PlacementExcludedHost excluded_hosts = 5;
+}
+
+message ListPlacementRecommendationsRequest {
+  // Filters; empty means any.
+  string cluster_id = 1;
+  string resource_group_id = 2;
+  string vm_id = 3;
+}
+
+message ListPlacementRecommendationsResponse {
+  repeated PlacementRecommendation recommendations = 1;
+}
+
+message ApplyPlacementRecommendationRequest {
+  string recommendation_id = 1;
+}
+
+message ApplyPlacementRecommendationResponse {
+  // task_id is the director-run TASK_TYPE_VM_DRS_POWER_ON task
+  // (pilab.director.v2.TaskType) tracking the relocation, if any, and the
+  // power-on.
+  string task_id = 1;
+  string vm_id = 2;
+  string target_host_id = 3;
+}
+
+message DismissPlacementRecommendationRequest {
+  oneof target {
+    // recommendation_id dismisses one recommendation.
+    string recommendation_id = 1;
+    // vm_id dismisses every pending recommendation for the VM.
+    string vm_id = 2;
+  }
+}
+
+message DismissPlacementRecommendationResponse {}
