@@ -32,6 +32,10 @@ service PivirtdService {
   rpc StreamVMStats(StreamVMStatsRequest) returns (stream VMStatsBatch);
   rpc UpdateVMMemory(UpdateVMMemoryRequest) returns (VMResponse);
   rpc UpdateVMCpu(UpdateVMCpuRequest) returns (VMResponse);
+  // SetVMDisplay adds or removes a stopped VM's display device (a VNC
+  // display served on a node-local unix socket). FailedPrecondition while
+  // the VM runs: QEMU's device set is fixed at launch.
+  rpc SetVMDisplay(SetVMDisplayRequest) returns (VMResponse);
   
   // QMP Passthrough
   rpc ExecuteQMP(ExecuteQMPRequest) returns (ExecuteQMPResponse);
@@ -197,6 +201,11 @@ message UpdateVMMemoryRequest {
 message UpdateVMCpuRequest {
   string name = 1;
   int32 target_vcpu_count = 2;
+}
+
+message SetVMDisplayRequest {
+  string name = 1;
+  bool enabled = 2;
 }
 
 message GetVMRequest {
