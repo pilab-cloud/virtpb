@@ -31,6 +31,10 @@ service TaskService {
   rpc CancelTask(CancelTaskRequest) returns (CancelTaskResponse) {
     option (pilab.common.v1.authz) = { kind: "Task", verb: "update", authn: AUTHN_USER };
   }
+  // GetTaskHistory pages through the tasks of one VM, host or cluster,
+  // newest first. Exactly one of vm_id, host_id and cluster_id is set.
+  // Callers see the tasks of objects they may read: a project user the
+  // tasks of their project's VMs, an operator everything.
   rpc GetTaskHistory(GetTaskHistoryRequest) returns (GetTaskHistoryResponse) {
     option (pilab.common.v1.authz) = { kind: "Task", verb: "get", authn: AUTHN_USER };
   }
@@ -113,6 +117,24 @@ enum TaskType {
   // mirror jobs that hold those exports.
   TASK_TYPE_MIGRATION_COPY_DISKS = 43;
   TASK_TYPE_MIGRATION_CANCEL_DISK_COPY = 44;
+
+  // Director-run host and cluster lifecycle tasks (HostAdminService and
+  // ClusterLifecycleService, vSphere semantics). The director runs them
+  // itself; the node work they need (HostPower objects, VM migrations) runs
+  // as child tasks with parent_task_id set. Their target is the host or
+  // cluster (Task.target), so vm_id is empty.
+  TASK_TYPE_HOST_ENTER_MAINTENANCE = 45;
+  TASK_TYPE_HOST_EXIT_MAINTENANCE = 46;
+  TASK_TYPE_HOST_ENTER_STANDBY = 47;
+  TASK_TYPE_HOST_POWER_ON = 48;
+  // HOST_REBOOT and HOST_SHUTDOWN are the director-run power steps of a
+  // rolling remediation or a cluster shutdown; the synchronous RebootHost and
+  // PowerOffHost RPCs do not create them.
+  TASK_TYPE_HOST_REBOOT = 49;
+  TASK_TYPE_HOST_SHUTDOWN = 50;
+  TASK_TYPE_CLUSTER_REMEDIATE = 51;
+  TASK_TYPE_CLUSTER_SHUTDOWN = 52;
+  TASK_TYPE_CLUSTER_RESTART = 53;
 }
 
 enum TaskStatus {
@@ -157,6 +179,84 @@ message Task {
   // result is the task's typed output once it has completed. For a step of a
   // director-run task it is what the next step is templated from.
   google.protobuf.Struct result = 20;
+
+  // progress is the latest progress report of a running task; unset before
+  // the first report. Kept after the task ends (a completed task's last
+  // report, not a synthetic 100%).
+  TaskProgress progress = 21;
+  // target is the object the task acts on. For VM tasks it repeats
+  // vm_id/vm_name (which stay filled for older readers); for host and
+  // cluster tasks it is the only place the target appears.
+  TaskTarget target = 22;
+  // namespace is the tenancy namespace ("<org>/<project>") of the target;
+  // empty for infrastructure tasks (hosts, clusters).
+  string namespace = 23;
+  // parent_task_id is set on a step or child task: the director-run task it
+  // belongs to (e.g. a migration's MIGRATION_SEND, or one host's
+  // HOST_ENTER_MAINTENANCE inside a CLUSTER_REMEDIATE).
+  string parent_task_id = 24;
+  // step is this task's step name within its parent ("send",
+  // "host-<id>/enter-maintenance"); empty when parent_task_id is.
+  string step = 25;
+  // steps is the plan of a parent task, in order, with each step's state.
+  // Empty for a task that is not run as steps.
+  repeated TaskStep steps = 26;
+  // cancelable is true while CancelTask can still stop the task.
+  bool cancelable = 27;
+}
+
+// TaskProgress is how far a running task is. Typed counterpart of the
+// pibase task status Progress (percent, message) plus the phase and time a
+// UI needs.
+message TaskProgress {
+  // percent is 0-100. Ignored when indeterminate is set.
+  int32 percent = 1;
+  // indeterminate is true when the task cannot estimate how far it is (a
+  // guest shutdown, waiting for the admin to move VMs); a UI shows a busy
+  // indicator instead of a bar.
+  bool indeterminate = 2;
+  // message is a short human-readable status, e.g. "Migrating 3 of 7 VMs"
+  // or "Copying disk vda: 12.4 of 40 GiB".
+  string message = 3;
+  // phase is a stable machine-readable stage id the UI may key on, e.g.
+  // "evacuating", "waiting-for-vms", "disk-copy", "switchover". Task-type
+  // specific; empty when the task has no phases.
+  string phase = 4;
+  // updated_at is when this report was made.
+  google.protobuf.Timestamp updated_at = 5;
+}
+
+// TaskTarget is the object a task acts on (pibase TaskSpec.TargetRef).
+message TaskTarget {
+  // kind is the resource kind: "VirtualMachine", "Host", "Cluster",
+  // "StoragePool", ...
+  string kind = 1;
+  string id = 2;
+  // name is the display name at the time the task was created.
+  string name = 3;
+}
+
+// TaskStep is one step of a parent task (pibase StepStatus). Step outputs
+// are deliberately not exposed: they carry tokens handed between nodes
+// (e.g. a migration's PREPARE_INCOMING token).
+message TaskStep {
+  // name is the step's name in the plan ("describe", "send",
+  // "host-<id>/reboot").
+  string name = 1;
+  // type is the step's task type.
+  TaskType type = 2;
+  // node_id is the host that runs the step; empty for a director-run step.
+  string node_id = 3;
+  TaskStatus status = 4;
+  // task_id is the step's own task once it has been created.
+  string task_id = 5;
+  string error_message = 6;
+  google.protobuf.Timestamp started_at = 7;
+  google.protobuf.Timestamp completed_at = 8;
+  // compensation is true for an undo step run after a failure.
+  bool compensation = 9;
+  // progress is the step task's latest progress report, if any.
+  TaskProgress progress = 10;
 }
 
 message SubscribeRequest {
@@ -206,9 +306,18 @@ message UpdateTaskStatusRequest {
   TaskStatus status = 3;
   string error_message = 4;
   google.protobuf.Timestamp completed_at = 5;
-  google.protobuf.Struct progress = 6;
+  // progress is the untyped progress report of older agents. It is read
+  // only when task_progress is unset, with the keys "percent" (number),
+  // "message", "phase" and "indeterminate" (bool).
+  google.protobuf.Struct progress = 6 [deprecated = true];
   // result carries the task's output with a terminal status (COMPLETED).
   google.protobuf.Struct result = 7;
+  // task_progress is the typed progress report; it wins over progress. A
+  // report with status IN_PROGRESS and only task_progress set is a pure
+  // progress update. The director stores it on the task and records a
+  // throttled "task.progress" domain event (see
+  // pilab.events.v1.DomainEventService.WatchDomainEvents).
+  TaskProgress task_progress = 8;
 }
 
 message UpdateTaskStatusResponse {
@@ -225,6 +334,9 @@ message TaskStatusUpdate {
   TaskStatus status = 3;
   string error_message = 4;
   google.protobuf.Timestamp completed_at = 5;
+  // progress is the typed progress report; see
+  // UpdateTaskStatusRequest.task_progress.
+  TaskProgress progress = 6;
 }
 
 message BatchUpdateTasksResponse {
@@ -249,13 +361,25 @@ message CancelTaskResponse {
 }
 
 message GetTaskHistoryRequest {
+  // Exactly one of vm_id, host_id and cluster_id selects the object.
   string vm_id = 1;
+  // limit is the page size; 0 means 50, the maximum is 500.
   int32 limit = 2;
+  // before_sequence is the next_sequence of the previous page; empty starts
+  // at the newest task. Treat it as opaque.
   string before_sequence = 3;
+  // host_id selects the tasks that target the host itself or ran on it
+  // (target_node_id), VM tasks included.
+  string host_id = 4;
+  // cluster_id selects the tasks that target the cluster, one of its hosts,
+  // or a VM placed in it.
+  string cluster_id = 5;
 }
 
 message GetTaskHistoryResponse {
   repeated Task tasks = 1;
+  // next_sequence is the cursor of the next (older) page; empty on the last
+  // page.
   string next_sequence = 2;
 }
 

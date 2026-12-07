@@ -1,0 +1,238 @@
+// ClusterLifecycleService runs whole-cluster operations modelled on vSphere:
+// rolling remediation (vLCM "Remediate": every host through maintenance in
+// turn) and the vSAN "Shutdown Cluster" / "Restart Cluster" wizards.
+//
+// Each operation is one director-run parent task whose plan (Task.steps) is
+// built from the per-host work. Host steps reuse the host tasks of
+// HostAdminService (TASK_TYPE_HOST_ENTER_MAINTENANCE, TASK_TYPE_HOST_REBOOT,
+// TASK_TYPE_HOST_POWER_ON, ...) as child tasks with parent_task_id set, so
+// the task console shows the same tasks whether a host was handled alone or
+// as part of the cluster. Progress and outcome are recorded as
+// cluster.remediation.*, cluster.shutdown.* and cluster.restart.* domain
+// events (entity_kind "cluster"), next to the task.* events.
+//
+// Authorization: host and cluster power are infrastructure, so every RPC is
+// node_scoped (operators only).
+
+syntax = "proto3";
+
+package pilab.director.v2;
+
+import "google/protobuf/timestamp.proto";
+import "pilab/common/v1/authz.proto";
+import "pilab/core/v1/drs_service.proto";
+import "pilab/director/v2/inventory_service.proto";
+
+option go_package = "go.pilab.hu/cloud/virtpb/v3/pilab/director/v2;directorv2";
+
+service ClusterLifecycleService {
+  // RemediateCluster takes hosts of a cluster through maintenance one batch
+  // at a time (vLCM remediation, "rolling maintenance"): for each host,
+  // enter maintenance mode (powered-on VMs live-migrated away through
+  // DRS/placement), run the action, wait for the host to reconnect, exit
+  // maintenance; then the next host. At most parallelism hosts are out of
+  // service at once. Returns the TASK_TYPE_CLUSTER_REMEDIATE task; the
+  // cluster's lifecycle_state is REMEDIATING until it ends. Cancelling the
+  // task finishes the host in progress (back to service) and stops.
+  //
+  // Prechecks run first (see ClusterPrecheckResult); with precheck_only, or
+  // when one FAILED, no task is started.
+  rpc RemediateCluster(RemediateClusterRequest) returns (RemediateClusterResponse) {
+    option (pilab.common.v1.authz) = { kind: "Cluster", verb: "admin", authn: AUTHN_USER, node_scoped: true };
+  }
+
+  // ShutdownCluster shuts the whole cluster down in order (vSAN Shutdown
+  // Cluster): prechecks; remember and disable HA and DRS automation; shut
+  // the VMs down (guest shutdown, forced power-off after
+  // guest_shutdown_timeout_seconds); put the hosts into maintenance mode
+  // without evacuation; power the hosts off. What it changed is persisted
+  // (ClusterLifecycleStatus.shutdown) so RestartCluster can restore it, and
+  // the cluster's lifecycle_state goes SHUTTING_DOWN -> SHUT_DOWN (or
+  // SHUTDOWN_INCOMPLETE). Returns the TASK_TYPE_CLUSTER_SHUTDOWN task.
+  rpc ShutdownCluster(ShutdownClusterRequest) returns (ShutdownClusterResponse) {
+    option (pilab.common.v1.authz) = { kind: "Cluster", verb: "power", authn: AUTHN_USER, node_scoped: true };
+  }
+
+  // RestartCluster brings a shut-down cluster back (vSAN Restart Cluster):
+  // power the hosts on through their power management settings (IPMI, then
+  // Wake-on-LAN, as PowerOnHost), wait for their agents to reconnect, take
+  // them out of maintenance, restore DRS and HA as the shutdown record
+  // says, and optionally power the VMs that were running back on. Allowed
+  // in SHUT_DOWN and SHUTDOWN_INCOMPLETE. Returns the
+  // TASK_TYPE_CLUSTER_RESTART task.
+  rpc RestartCluster(RestartClusterRequest) returns (RestartClusterResponse) {
+    option (pilab.common.v1.authz) = { kind: "Cluster", verb: "power", authn: AUTHN_USER, node_scoped: true };
+  }
+
+  // GetClusterLifecycle returns the cluster's lifecycle state, its running
+  // or last lifecycle task, and the shutdown record.
+  rpc GetClusterLifecycle(GetClusterLifecycleRequest) returns (GetClusterLifecycleResponse) {
+    option (pilab.common.v1.authz) = { kind: "Cluster", verb: "get", authn: AUTHN_USER, node_scoped: true };
+  }
+}
+
+// HostRemediationAction is what RemediateCluster does to each host while it
+// is in maintenance.
+enum HostRemediationAction {
+  HOST_REMEDIATION_ACTION_UNSPECIFIED = 0;
+  // HOST_REMEDIATION_ACTION_NONE only cycles the host through maintenance
+  // (e.g. for out-of-band work done meanwhile by the operator or tooling
+  // reacting to the host.maintenance.entered event).
+  HOST_REMEDIATION_ACTION_NONE = 1;
+  // HOST_REMEDIATION_ACTION_REBOOT reboots the host and waits for its
+  // agent to reconnect before taking it out of maintenance.
+  HOST_REMEDIATION_ACTION_REBOOT = 2;
+}
+
+// PrecheckStatus is the outcome of one precheck.
+enum PrecheckStatus {
+  PRECHECK_STATUS_UNSPECIFIED = 0;
+  PRECHECK_STATUS_PASSED = 1;
+  // PRECHECK_STATUS_WARNING does not block the operation.
+  PRECHECK_STATUS_WARNING = 2;
+  // PRECHECK_STATUS_FAILED blocks the operation: no task is started.
+  PRECHECK_STATUS_FAILED = 3;
+}
+
+// ClusterPrecheckResult is one check run before a cluster operation. A
+// check that applies per host or per VM is reported once per object.
+message ClusterPrecheckResult {
+  // id is a stable check identifier the UI can key on, e.g.
+  // "hosts-connected", "no-migrations-in-flight", "no-ha-failover",
+  // "vms-running", "director-outside-cluster", "power-management",
+  // "capacity-for-evacuation", "drs-fully-automated".
+  string id = 1;
+  PrecheckStatus status = 2;
+  // message explains the outcome in human-readable form.
+  string message = 3;
+  // host_id / vm_id name the object the result is about, if any.
+  string host_id = 4;
+  string vm_id = 5;
+}
+
+message RemediateClusterRequest {
+  string cluster_id = 1;
+  // host_ids limits the remediation to these hosts of the cluster, in this
+  // order. Empty means every host of the cluster, in the director's order
+  // (fewest running VMs first).
+  repeated string host_ids = 2;
+  HostRemediationAction action = 3;
+  // parallelism is how many hosts may be in maintenance at once; 0 means 1.
+  // The director lowers it if the remaining hosts could not hold the
+  // evacuated VMs (reported as a precheck WARNING).
+  int32 parallelism = 4;
+  // evacuate_powered_off_vms also moves powered-off VMs off each host.
+  bool evacuate_powered_off_vms = 5;
+  // fail_fast stops at the first host that fails (leaving it in
+  // maintenance for the operator). Otherwise the failed host is left in
+  // maintenance, skipped, and the remediation continues with the next
+  // host; the task then ends FAILED listing the failed hosts.
+  bool fail_fast = 6;
+  // host_timeout_seconds bounds each host's whole cycle (evacuate, action,
+  // reconnect); 0 means 3600.
+  int32 host_timeout_seconds = 7;
+  string reason = 8;
+  // precheck_only runs the prechecks and returns them without starting a
+  // task.
+  bool precheck_only = 9;
+  // migrate_powered_on_vms is passed to each host's EnterMaintenanceMode.
+  // Unset follows the cluster's DRS (migrate when FULLY_AUTOMATED).
+  // Remediation without migration waits for the operator at every host.
+  optional bool migrate_powered_on_vms = 10;
+}
+
+message RemediateClusterResponse {
+  repeated ClusterPrecheckResult prechecks = 1;
+  // task_id is the TASK_TYPE_CLUSTER_REMEDIATE task; empty when
+  // precheck_only is set or a precheck FAILED.
+  string task_id = 2;
+}
+
+message ShutdownClusterRequest {
+  string cluster_id = 1;
+  // reason is recorded in the shutdown record, the task and the events.
+  string reason = 2;
+  // precheck_only runs the prechecks and returns them without starting a
+  // task.
+  bool precheck_only = 3;
+  // power_off_vms shuts down the VMs still running. Without it, running VMs
+  // fail the "vms-running" precheck: the operator must stop them first, as
+  // in the vSAN wizard.
+  bool power_off_vms = 4;
+  // guest_shutdown_timeout_seconds is how long a VM gets to shut down
+  // through its guest OS before it is powered off forcibly; 0 means 300.
+  int32 guest_shutdown_timeout_seconds = 5;
+}
+
+message ShutdownClusterResponse {
+  // prechecks are, among others: every host connected ("hosts-connected"),
+  // no migrations or other tasks in flight ("no-tasks-in-flight"), no HA
+  // failover in progress ("no-ha-failover"), running VMs ("vms-running",
+  // FAILED unless power_off_vms), the director itself not running in this
+  // cluster ("director-outside-cluster", WARNING), and power management
+  // configured on every host ("power-management", WARNING: hosts without
+  // it must be powered on by hand to restart).
+  repeated ClusterPrecheckResult prechecks = 1;
+  // task_id is the TASK_TYPE_CLUSTER_SHUTDOWN task; empty when
+  // precheck_only is set or a precheck FAILED.
+  string task_id = 2;
+}
+
+message RestartClusterRequest {
+  string cluster_id = 1;
+  string reason = 2;
+  // power_on_vms powers the VMs that the shutdown powered off back on once
+  // HA and DRS are restored (in HA restart-priority order).
+  bool power_on_vms = 3;
+  // host_timeout_seconds bounds the wait for each host to reconnect after
+  // power-on; 0 means 900. Hosts that do not come back are left in
+  // maintenance and the task ends FAILED (lifecycle_state
+  // SHUTDOWN_INCOMPLETE) so it can be retried.
+  int32 host_timeout_seconds = 4;
+}
+
+message RestartClusterResponse {
+  // task_id is the TASK_TYPE_CLUSTER_RESTART task.
+  string task_id = 1;
+}
+
+message GetClusterLifecycleRequest {
+  string cluster_id = 1;
+}
+
+message GetClusterLifecycleResponse {
+  ClusterLifecycleStatus status = 1;
+}
+
+// ClusterLifecycleStatus is the cluster's lifecycle state and what the last
+// shutdown changed.
+message ClusterLifecycleStatus {
+  string cluster_id = 1;
+  ClusterLifecycleState state = 2;
+  // task_id is the running lifecycle task, or the last one when the state
+  // is SHUT_DOWN or SHUTDOWN_INCOMPLETE.
+  string task_id = 3;
+  // shutdown is the record of the last ShutdownCluster, kept until a
+  // RestartCluster completes. Unset when the cluster is not shut down.
+  ClusterShutdownRecord shutdown = 4;
+}
+
+// ClusterShutdownRecord is what ShutdownCluster persists on the cluster so
+// RestartCluster knows what to restore.
+message ClusterShutdownRecord {
+  google.protobuf.Timestamp initiated_at = 1;
+  string initiated_by = 2;
+  string reason = 3;
+  // ha_was_enabled / drs_was_enabled / drs_automation_level are the
+  // settings before the shutdown disabled them.
+  bool ha_was_enabled = 4;
+  bool drs_was_enabled = 5;
+  pilab.cloud.core.v1.DrsAutomationLevel drs_automation_level = 6;
+  // powered_off_vm_ids are the VMs the shutdown powered off (not those that
+  // were already off), for RestartClusterRequest.power_on_vms.
+  repeated string powered_off_vm_ids = 7;
+  // powered_off_host_ids are the hosts the shutdown powered off; hosts
+  // already off or unreachable are not listed and are not powered on.
+  repeated string powered_off_host_ids = 8;
+  google.protobuf.Timestamp completed_at = 9;
+}

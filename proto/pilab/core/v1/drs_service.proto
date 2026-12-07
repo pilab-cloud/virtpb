@@ -79,6 +79,12 @@ enum DrsAutomationLevel {
 
 message DrsConfig {
   string cluster_id = 1;
+  // enabled is the cluster's DRS switch. UpdateDrsConfig also writes it to
+  // the cluster object (pilab.director.v2.Cluster.drs_enabled), the way
+  // UpdateHaConfig does for ha_enabled, so placement, maintenance-mode
+  // evacuation (EnterMaintenanceMode) and the UI agree on whether DRS runs.
+  // DRS automation is temporarily turned off by ClusterLifecycleService
+  // during a cluster shutdown and restored by RestartCluster.
   bool enabled = 2;
   DrsAutomationLevel automation_level = 3;
   uint32 migration_threshold = 4;   // 1 (conservative) to 5 (aggressive)

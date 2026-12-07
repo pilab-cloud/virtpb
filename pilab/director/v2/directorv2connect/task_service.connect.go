@@ -65,6 +65,10 @@ type TaskServiceClient interface {
 	GetTask(context.Context, *connect.Request[v2.GetTaskRequest]) (*connect.Response[v2.GetTaskResponse], error)
 	UpdateTaskStatus(context.Context, *connect.Request[v2.UpdateTaskStatusRequest]) (*connect.Response[v2.UpdateTaskStatusResponse], error)
 	CancelTask(context.Context, *connect.Request[v2.CancelTaskRequest]) (*connect.Response[v2.CancelTaskResponse], error)
+	// GetTaskHistory pages through the tasks of one VM, host or cluster,
+	// newest first. Exactly one of vm_id, host_id and cluster_id is set.
+	// Callers see the tasks of objects they may read: a project user the
+	// tasks of their project's VMs, an operator everything.
 	GetTaskHistory(context.Context, *connect.Request[v2.GetTaskHistoryRequest]) (*connect.Response[v2.GetTaskHistoryResponse], error)
 	BatchUpdateTasks(context.Context, *connect.Request[v2.BatchUpdateTasksRequest]) (*connect.Response[v2.BatchUpdateTasksResponse], error)
 }
@@ -191,6 +195,10 @@ type TaskServiceHandler interface {
 	GetTask(context.Context, *connect.Request[v2.GetTaskRequest]) (*connect.Response[v2.GetTaskResponse], error)
 	UpdateTaskStatus(context.Context, *connect.Request[v2.UpdateTaskStatusRequest]) (*connect.Response[v2.UpdateTaskStatusResponse], error)
 	CancelTask(context.Context, *connect.Request[v2.CancelTaskRequest]) (*connect.Response[v2.CancelTaskResponse], error)
+	// GetTaskHistory pages through the tasks of one VM, host or cluster,
+	// newest first. Exactly one of vm_id, host_id and cluster_id is set.
+	// Callers see the tasks of objects they may read: a project user the
+	// tasks of their project's VMs, an operator everything.
 	GetTaskHistory(context.Context, *connect.Request[v2.GetTaskHistoryRequest]) (*connect.Response[v2.GetTaskHistoryResponse], error)
 	BatchUpdateTasks(context.Context, *connect.Request[v2.BatchUpdateTasksRequest]) (*connect.Response[v2.BatchUpdateTasksResponse], error)
 }

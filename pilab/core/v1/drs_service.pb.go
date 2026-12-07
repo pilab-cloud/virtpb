@@ -505,13 +505,19 @@ func (x *StreamLiveStatsRequest) GetEntityIds() []string {
 }
 
 type DrsConfig struct {
-	state                 protoimpl.MessageState `protogen:"open.v1"`
-	ClusterId             string                 `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
-	Enabled               bool                   `protobuf:"varint,2,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	AutomationLevel       DrsAutomationLevel     `protobuf:"varint,3,opt,name=automation_level,json=automationLevel,proto3,enum=pilab.cloud.core.v1.DrsAutomationLevel" json:"automation_level,omitempty"`
-	MigrationThreshold    uint32                 `protobuf:"varint,4,opt,name=migration_threshold,json=migrationThreshold,proto3" json:"migration_threshold,omitempty"`             // 1 (conservative) to 5 (aggressive)
-	CpuImbalanceThreshold float64                `protobuf:"fixed64,5,opt,name=cpu_imbalance_threshold,json=cpuImbalanceThreshold,proto3" json:"cpu_imbalance_threshold,omitempty"` // e.g. 75%
-	MemImbalanceThreshold float64                `protobuf:"fixed64,6,opt,name=mem_imbalance_threshold,json=memImbalanceThreshold,proto3" json:"mem_imbalance_threshold,omitempty"` // e.g. 80%
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	ClusterId string                 `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	// enabled is the cluster's DRS switch. UpdateDrsConfig also writes it to
+	// the cluster object (pilab.director.v2.Cluster.drs_enabled), the way
+	// UpdateHaConfig does for ha_enabled, so placement, maintenance-mode
+	// evacuation (EnterMaintenanceMode) and the UI agree on whether DRS runs.
+	// DRS automation is temporarily turned off by ClusterLifecycleService
+	// during a cluster shutdown and restored by RestartCluster.
+	Enabled               bool               `protobuf:"varint,2,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	AutomationLevel       DrsAutomationLevel `protobuf:"varint,3,opt,name=automation_level,json=automationLevel,proto3,enum=pilab.cloud.core.v1.DrsAutomationLevel" json:"automation_level,omitempty"`
+	MigrationThreshold    uint32             `protobuf:"varint,4,opt,name=migration_threshold,json=migrationThreshold,proto3" json:"migration_threshold,omitempty"`             // 1 (conservative) to 5 (aggressive)
+	CpuImbalanceThreshold float64            `protobuf:"fixed64,5,opt,name=cpu_imbalance_threshold,json=cpuImbalanceThreshold,proto3" json:"cpu_imbalance_threshold,omitempty"` // e.g. 75%
+	MemImbalanceThreshold float64            `protobuf:"fixed64,6,opt,name=mem_imbalance_threshold,json=memImbalanceThreshold,proto3" json:"mem_imbalance_threshold,omitempty"` // e.g. 80%
 	unknownFields         protoimpl.UnknownFields
 	sizeCache             protoimpl.SizeCache
 }

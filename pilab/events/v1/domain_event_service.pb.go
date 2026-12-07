@@ -7,6 +7,7 @@
 package eventsv1
 
 import (
+	_ "go.pilab.hu/cloud/virtpb/v3/pilab/common/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -38,8 +39,16 @@ type ListDomainEventsRequest struct {
 	Since *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=since,proto3" json:"since,omitempty"`
 	Until *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=until,proto3" json:"until,omitempty"`
 	// page_size defaults to 100 and is capped at 1000.
-	PageSize      int32  `protobuf:"varint,8,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	PageToken     string `protobuf:"bytes,9,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	PageSize  int32  `protobuf:"varint,8,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken string `protobuf:"bytes,9,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// cluster_id matches events about the cluster or any object in it.
+	ClusterId string `protobuf:"bytes,10,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	// types widens type to several patterns, each exact or a "."-terminated
+	// prefix; an event matches when it matches type or any of types.
+	Types []string `protobuf:"bytes,11,rep,name=types,proto3" json:"types,omitempty"`
+	// min_severity keeps events at or above this severity; events recorded
+	// with SEVERITY_UNSPECIFIED count as INFO. Unset keeps everything.
+	MinSeverity   Severity `protobuf:"varint,12,opt,name=min_severity,json=minSeverity,proto3,enum=pilab.events.v1.Severity" json:"min_severity,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -137,11 +146,39 @@ func (x *ListDomainEventsRequest) GetPageToken() string {
 	return ""
 }
 
+func (x *ListDomainEventsRequest) GetClusterId() string {
+	if x != nil {
+		return x.ClusterId
+	}
+	return ""
+}
+
+func (x *ListDomainEventsRequest) GetTypes() []string {
+	if x != nil {
+		return x.Types
+	}
+	return nil
+}
+
+func (x *ListDomainEventsRequest) GetMinSeverity() Severity {
+	if x != nil {
+		return x.MinSeverity
+	}
+	return Severity_SEVERITY_UNSPECIFIED
+}
+
 type ListDomainEventsResponse struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
 	Events []*DomainEvent         `protobuf:"bytes,1,rep,name=events,proto3" json:"events,omitempty"`
 	// next_page_token is empty on the last page.
 	NextPageToken string `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	// watch_cursor hands a list over to WatchDomainEvents without a gap: pass
+	// it as after_cursor with the same filters. It is the stream position up
+	// to which the projection this list was read from is complete, taken
+	// before the read, so every matching event after it arrives on the watch.
+	// Events recorded during the read can be in both: de-duplicate by id.
+	// Set on the first page only (no page_token).
+	WatchCursor   string `protobuf:"bytes,3,opt,name=watch_cursor,json=watchCursor,proto3" json:"watch_cursor,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -190,11 +227,396 @@ func (x *ListDomainEventsResponse) GetNextPageToken() string {
 	return ""
 }
 
+func (x *ListDomainEventsResponse) GetWatchCursor() string {
+	if x != nil {
+		return x.WatchCursor
+	}
+	return ""
+}
+
+// WatchDomainEventsRequest takes the same filters as
+// ListDomainEventsRequest (combined with AND, empty matches everything)
+// plus a start position.
+type WatchDomainEventsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	VmId  string                 `protobuf:"bytes,1,opt,name=vm_id,json=vmId,proto3" json:"vm_id,omitempty"`
+	// host_id matches events about the host or targeting it.
+	HostId string `protobuf:"bytes,2,opt,name=host_id,json=hostId,proto3" json:"host_id,omitempty"`
+	// cluster_id matches events about the cluster or any object in it.
+	ClusterId string `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	// types are exact types or "."-terminated prefixes ("task.", "host.");
+	// an event matches when it matches any of them. Empty matches all types.
+	Types         []string `protobuf:"bytes,4,rep,name=types,proto3" json:"types,omitempty"`
+	CorrelationId string   `protobuf:"bytes,5,opt,name=correlation_id,json=correlationId,proto3" json:"correlation_id,omitempty"`
+	TaskId        string   `protobuf:"bytes,6,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	// min_severity keeps events at or above this severity; see
+	// ListDomainEventsRequest.min_severity.
+	MinSeverity Severity `protobuf:"varint,7,opt,name=min_severity,json=minSeverity,proto3,enum=pilab.events.v1.Severity" json:"min_severity,omitempty"`
+	// start selects the backlog replayed before live events. Unset means
+	// "latest": no backlog, only events recorded after the call is accepted
+	// (replay_complete is still sent, immediately).
+	//
+	// Types that are valid to be assigned to Start:
+	//
+	//	*WatchDomainEventsRequest_Since
+	//	*WatchDomainEventsRequest_AfterCursor
+	Start isWatchDomainEventsRequest_Start `protobuf_oneof:"start"`
+	// heartbeat_interval_seconds is how often the server sends a heartbeat
+	// item while nothing else is sent; 0 means 15, the allowed range is 5..60.
+	// A client that misses two intervals should treat the stream as dead and
+	// reconnect with its last cursor.
+	HeartbeatIntervalSeconds int32 `protobuf:"varint,10,opt,name=heartbeat_interval_seconds,json=heartbeatIntervalSeconds,proto3" json:"heartbeat_interval_seconds,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *WatchDomainEventsRequest) Reset() {
+	*x = WatchDomainEventsRequest{}
+	mi := &file_pilab_events_v1_domain_event_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WatchDomainEventsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WatchDomainEventsRequest) ProtoMessage() {}
+
+func (x *WatchDomainEventsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_events_v1_domain_event_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WatchDomainEventsRequest.ProtoReflect.Descriptor instead.
+func (*WatchDomainEventsRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_events_v1_domain_event_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *WatchDomainEventsRequest) GetVmId() string {
+	if x != nil {
+		return x.VmId
+	}
+	return ""
+}
+
+func (x *WatchDomainEventsRequest) GetHostId() string {
+	if x != nil {
+		return x.HostId
+	}
+	return ""
+}
+
+func (x *WatchDomainEventsRequest) GetClusterId() string {
+	if x != nil {
+		return x.ClusterId
+	}
+	return ""
+}
+
+func (x *WatchDomainEventsRequest) GetTypes() []string {
+	if x != nil {
+		return x.Types
+	}
+	return nil
+}
+
+func (x *WatchDomainEventsRequest) GetCorrelationId() string {
+	if x != nil {
+		return x.CorrelationId
+	}
+	return ""
+}
+
+func (x *WatchDomainEventsRequest) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+func (x *WatchDomainEventsRequest) GetMinSeverity() Severity {
+	if x != nil {
+		return x.MinSeverity
+	}
+	return Severity_SEVERITY_UNSPECIFIED
+}
+
+func (x *WatchDomainEventsRequest) GetStart() isWatchDomainEventsRequest_Start {
+	if x != nil {
+		return x.Start
+	}
+	return nil
+}
+
+func (x *WatchDomainEventsRequest) GetSince() *timestamppb.Timestamp {
+	if x != nil {
+		if x, ok := x.Start.(*WatchDomainEventsRequest_Since); ok {
+			return x.Since
+		}
+	}
+	return nil
+}
+
+func (x *WatchDomainEventsRequest) GetAfterCursor() string {
+	if x != nil {
+		if x, ok := x.Start.(*WatchDomainEventsRequest_AfterCursor); ok {
+			return x.AfterCursor
+		}
+	}
+	return ""
+}
+
+func (x *WatchDomainEventsRequest) GetHeartbeatIntervalSeconds() int32 {
+	if x != nil {
+		return x.HeartbeatIntervalSeconds
+	}
+	return 0
+}
+
+type isWatchDomainEventsRequest_Start interface {
+	isWatchDomainEventsRequest_Start()
+}
+
+type WatchDomainEventsRequest_Since struct {
+	// since replays the retained events recorded at or after this time.
+	Since *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=since,proto3,oneof"`
+}
+
+type WatchDomainEventsRequest_AfterCursor struct {
+	// after_cursor resumes after an item the client already has: a cursor
+	// from a WatchDomainEventsResponse or a watch_cursor from
+	// ListDomainEventsResponse. The cursor is opaque (the server encodes the
+	// JetStream stream sequence in it). A cursor older than the stream's
+	// retention fails with OUT_OF_RANGE: the client has missed events and
+	// must re-list before watching again.
+	AfterCursor string `protobuf:"bytes,9,opt,name=after_cursor,json=afterCursor,proto3,oneof"`
+}
+
+func (*WatchDomainEventsRequest_Since) isWatchDomainEventsRequest_Start() {}
+
+func (*WatchDomainEventsRequest_AfterCursor) isWatchDomainEventsRequest_Start() {}
+
+// WatchDomainEventsResponse is one item of the watch stream.
+type WatchDomainEventsResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// cursor is the stream position of this item. For an event it is the
+	// event's own position; for a heartbeat or replay_complete it is the
+	// position the server has scanned up to (matching or not), so resuming
+	// from it does not re-scan filtered-out events. Always set; resume with
+	// the last cursor received.
+	Cursor string `protobuf:"bytes,1,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	// Types that are valid to be assigned to Item:
+	//
+	//	*WatchDomainEventsResponse_Event
+	//	*WatchDomainEventsResponse_Heartbeat
+	//	*WatchDomainEventsResponse_ReplayComplete
+	Item          isWatchDomainEventsResponse_Item `protobuf_oneof:"item"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WatchDomainEventsResponse) Reset() {
+	*x = WatchDomainEventsResponse{}
+	mi := &file_pilab_events_v1_domain_event_service_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WatchDomainEventsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WatchDomainEventsResponse) ProtoMessage() {}
+
+func (x *WatchDomainEventsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_events_v1_domain_event_service_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WatchDomainEventsResponse.ProtoReflect.Descriptor instead.
+func (*WatchDomainEventsResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_events_v1_domain_event_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *WatchDomainEventsResponse) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *WatchDomainEventsResponse) GetItem() isWatchDomainEventsResponse_Item {
+	if x != nil {
+		return x.Item
+	}
+	return nil
+}
+
+func (x *WatchDomainEventsResponse) GetEvent() *DomainEvent {
+	if x != nil {
+		if x, ok := x.Item.(*WatchDomainEventsResponse_Event); ok {
+			return x.Event
+		}
+	}
+	return nil
+}
+
+func (x *WatchDomainEventsResponse) GetHeartbeat() *WatchHeartbeat {
+	if x != nil {
+		if x, ok := x.Item.(*WatchDomainEventsResponse_Heartbeat); ok {
+			return x.Heartbeat
+		}
+	}
+	return nil
+}
+
+func (x *WatchDomainEventsResponse) GetReplayComplete() *WatchReplayComplete {
+	if x != nil {
+		if x, ok := x.Item.(*WatchDomainEventsResponse_ReplayComplete); ok {
+			return x.ReplayComplete
+		}
+	}
+	return nil
+}
+
+type isWatchDomainEventsResponse_Item interface {
+	isWatchDomainEventsResponse_Item()
+}
+
+type WatchDomainEventsResponse_Event struct {
+	// event is one matching event.
+	Event *DomainEvent `protobuf:"bytes,2,opt,name=event,proto3,oneof"`
+}
+
+type WatchDomainEventsResponse_Heartbeat struct {
+	// heartbeat is sent when no event was sent for the heartbeat interval.
+	Heartbeat *WatchHeartbeat `protobuf:"bytes,3,opt,name=heartbeat,proto3,oneof"`
+}
+
+type WatchDomainEventsResponse_ReplayComplete struct {
+	// replay_complete is sent exactly once, after the backlog and before the
+	// first live event.
+	ReplayComplete *WatchReplayComplete `protobuf:"bytes,4,opt,name=replay_complete,json=replayComplete,proto3,oneof"`
+}
+
+func (*WatchDomainEventsResponse_Event) isWatchDomainEventsResponse_Item() {}
+
+func (*WatchDomainEventsResponse_Heartbeat) isWatchDomainEventsResponse_Item() {}
+
+func (*WatchDomainEventsResponse_ReplayComplete) isWatchDomainEventsResponse_Item() {}
+
+// WatchHeartbeat proves the stream is alive.
+type WatchHeartbeat struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// time is the server time the heartbeat was sent.
+	Time          *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=time,proto3" json:"time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WatchHeartbeat) Reset() {
+	*x = WatchHeartbeat{}
+	mi := &file_pilab_events_v1_domain_event_service_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WatchHeartbeat) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WatchHeartbeat) ProtoMessage() {}
+
+func (x *WatchHeartbeat) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_events_v1_domain_event_service_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WatchHeartbeat.ProtoReflect.Descriptor instead.
+func (*WatchHeartbeat) Descriptor() ([]byte, []int) {
+	return file_pilab_events_v1_domain_event_service_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *WatchHeartbeat) GetTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.Time
+	}
+	return nil
+}
+
+// WatchReplayComplete marks the end of the backlog.
+type WatchReplayComplete struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// replayed is the number of matching events sent as backlog.
+	Replayed      int64 `protobuf:"varint,1,opt,name=replayed,proto3" json:"replayed,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WatchReplayComplete) Reset() {
+	*x = WatchReplayComplete{}
+	mi := &file_pilab_events_v1_domain_event_service_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WatchReplayComplete) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WatchReplayComplete) ProtoMessage() {}
+
+func (x *WatchReplayComplete) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_events_v1_domain_event_service_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WatchReplayComplete.ProtoReflect.Descriptor instead.
+func (*WatchReplayComplete) Descriptor() ([]byte, []int) {
+	return file_pilab_events_v1_domain_event_service_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *WatchReplayComplete) GetReplayed() int64 {
+	if x != nil {
+		return x.Replayed
+	}
+	return 0
+}
+
 var File_pilab_events_v1_domain_event_service_proto protoreflect.FileDescriptor
 
 const file_pilab_events_v1_domain_event_service_proto_rawDesc = "" +
 	"\n" +
-	"*pilab/events/v1/domain_event_service.proto\x12\x0fpilab.events.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\"pilab/events/v1/domain_event.proto\"\xbb\x02\n" +
+	"*pilab/events/v1/domain_event_service.proto\x12\x0fpilab.events.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bpilab/common/v1/authz.proto\x1a\"pilab/events/v1/domain_event.proto\"\xae\x03\n" +
 	"\x17ListDomainEventsRequest\x12\x13\n" +
 	"\x05vm_id\x18\x01 \x01(\tR\x04vmId\x12\x17\n" +
 	"\ahost_id\x18\x02 \x01(\tR\x06hostId\x12\x12\n" +
@@ -205,12 +627,45 @@ const file_pilab_events_v1_domain_event_service_proto_rawDesc = "" +
 	"\x05until\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\x05until\x12\x1b\n" +
 	"\tpage_size\x18\b \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\t \x01(\tR\tpageToken\"x\n" +
+	"page_token\x18\t \x01(\tR\tpageToken\x12\x1d\n" +
+	"\n" +
+	"cluster_id\x18\n" +
+	" \x01(\tR\tclusterId\x12\x14\n" +
+	"\x05types\x18\v \x03(\tR\x05types\x12<\n" +
+	"\fmin_severity\x18\f \x01(\x0e2\x19.pilab.events.v1.SeverityR\vminSeverity\"\x9b\x01\n" +
 	"\x18ListDomainEventsResponse\x124\n" +
 	"\x06events\x18\x01 \x03(\v2\x1c.pilab.events.v1.DomainEventR\x06events\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2}\n" +
-	"\x12DomainEventService\x12g\n" +
-	"\x10ListDomainEvents\x12(.pilab.events.v1.ListDomainEventsRequest\x1a).pilab.events.v1.ListDomainEventsResponseB6Z4go.pilab.hu/cloud/virtpb/v3/pilab/events/v1;eventsv1b\x06proto3"
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12!\n" +
+	"\fwatch_cursor\x18\x03 \x01(\tR\vwatchCursor\"\x9b\x03\n" +
+	"\x18WatchDomainEventsRequest\x12\x13\n" +
+	"\x05vm_id\x18\x01 \x01(\tR\x04vmId\x12\x17\n" +
+	"\ahost_id\x18\x02 \x01(\tR\x06hostId\x12\x1d\n" +
+	"\n" +
+	"cluster_id\x18\x03 \x01(\tR\tclusterId\x12\x14\n" +
+	"\x05types\x18\x04 \x03(\tR\x05types\x12%\n" +
+	"\x0ecorrelation_id\x18\x05 \x01(\tR\rcorrelationId\x12\x17\n" +
+	"\atask_id\x18\x06 \x01(\tR\x06taskId\x12<\n" +
+	"\fmin_severity\x18\a \x01(\x0e2\x19.pilab.events.v1.SeverityR\vminSeverity\x122\n" +
+	"\x05since\x18\b \x01(\v2\x1a.google.protobuf.TimestampH\x00R\x05since\x12#\n" +
+	"\fafter_cursor\x18\t \x01(\tH\x00R\vafterCursor\x12<\n" +
+	"\x1aheartbeat_interval_seconds\x18\n" +
+	" \x01(\x05R\x18heartbeatIntervalSecondsB\a\n" +
+	"\x05start\"\x83\x02\n" +
+	"\x19WatchDomainEventsResponse\x12\x16\n" +
+	"\x06cursor\x18\x01 \x01(\tR\x06cursor\x124\n" +
+	"\x05event\x18\x02 \x01(\v2\x1c.pilab.events.v1.DomainEventH\x00R\x05event\x12?\n" +
+	"\theartbeat\x18\x03 \x01(\v2\x1f.pilab.events.v1.WatchHeartbeatH\x00R\theartbeat\x12O\n" +
+	"\x0freplay_complete\x18\x04 \x01(\v2$.pilab.events.v1.WatchReplayCompleteH\x00R\x0ereplayCompleteB\x06\n" +
+	"\x04item\"@\n" +
+	"\x0eWatchHeartbeat\x12.\n" +
+	"\x04time\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x04time\"1\n" +
+	"\x13WatchReplayComplete\x12\x1a\n" +
+	"\breplayed\x18\x01 \x01(\x03R\breplayed2\x97\x02\n" +
+	"\x12DomainEventService\x12|\n" +
+	"\x10ListDomainEvents\x12(.pilab.events.v1.ListDomainEventsRequest\x1a).pilab.events.v1.ListDomainEventsResponse\"\x13\xa2\xd4\x18\x0f\n" +
+	"\x05Event\x12\x04list\x18\x01\x12\x82\x01\n" +
+	"\x11WatchDomainEvents\x12).pilab.events.v1.WatchDomainEventsRequest\x1a*.pilab.events.v1.WatchDomainEventsResponse\"\x14\xa2\xd4\x18\x10\n" +
+	"\x05Event\x12\x05watch\x18\x010\x01B6Z4go.pilab.hu/cloud/virtpb/v3/pilab/events/v1;eventsv1b\x06proto3"
 
 var (
 	file_pilab_events_v1_domain_event_service_proto_rawDescOnce sync.Once
@@ -224,24 +679,38 @@ func file_pilab_events_v1_domain_event_service_proto_rawDescGZIP() []byte {
 	return file_pilab_events_v1_domain_event_service_proto_rawDescData
 }
 
-var file_pilab_events_v1_domain_event_service_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_pilab_events_v1_domain_event_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_pilab_events_v1_domain_event_service_proto_goTypes = []any{
-	(*ListDomainEventsRequest)(nil),  // 0: pilab.events.v1.ListDomainEventsRequest
-	(*ListDomainEventsResponse)(nil), // 1: pilab.events.v1.ListDomainEventsResponse
-	(*timestamppb.Timestamp)(nil),    // 2: google.protobuf.Timestamp
-	(*DomainEvent)(nil),              // 3: pilab.events.v1.DomainEvent
+	(*ListDomainEventsRequest)(nil),   // 0: pilab.events.v1.ListDomainEventsRequest
+	(*ListDomainEventsResponse)(nil),  // 1: pilab.events.v1.ListDomainEventsResponse
+	(*WatchDomainEventsRequest)(nil),  // 2: pilab.events.v1.WatchDomainEventsRequest
+	(*WatchDomainEventsResponse)(nil), // 3: pilab.events.v1.WatchDomainEventsResponse
+	(*WatchHeartbeat)(nil),            // 4: pilab.events.v1.WatchHeartbeat
+	(*WatchReplayComplete)(nil),       // 5: pilab.events.v1.WatchReplayComplete
+	(*timestamppb.Timestamp)(nil),     // 6: google.protobuf.Timestamp
+	(Severity)(0),                     // 7: pilab.events.v1.Severity
+	(*DomainEvent)(nil),               // 8: pilab.events.v1.DomainEvent
 }
 var file_pilab_events_v1_domain_event_service_proto_depIdxs = []int32{
-	2, // 0: pilab.events.v1.ListDomainEventsRequest.since:type_name -> google.protobuf.Timestamp
-	2, // 1: pilab.events.v1.ListDomainEventsRequest.until:type_name -> google.protobuf.Timestamp
-	3, // 2: pilab.events.v1.ListDomainEventsResponse.events:type_name -> pilab.events.v1.DomainEvent
-	0, // 3: pilab.events.v1.DomainEventService.ListDomainEvents:input_type -> pilab.events.v1.ListDomainEventsRequest
-	1, // 4: pilab.events.v1.DomainEventService.ListDomainEvents:output_type -> pilab.events.v1.ListDomainEventsResponse
-	4, // [4:5] is the sub-list for method output_type
-	3, // [3:4] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	6,  // 0: pilab.events.v1.ListDomainEventsRequest.since:type_name -> google.protobuf.Timestamp
+	6,  // 1: pilab.events.v1.ListDomainEventsRequest.until:type_name -> google.protobuf.Timestamp
+	7,  // 2: pilab.events.v1.ListDomainEventsRequest.min_severity:type_name -> pilab.events.v1.Severity
+	8,  // 3: pilab.events.v1.ListDomainEventsResponse.events:type_name -> pilab.events.v1.DomainEvent
+	7,  // 4: pilab.events.v1.WatchDomainEventsRequest.min_severity:type_name -> pilab.events.v1.Severity
+	6,  // 5: pilab.events.v1.WatchDomainEventsRequest.since:type_name -> google.protobuf.Timestamp
+	8,  // 6: pilab.events.v1.WatchDomainEventsResponse.event:type_name -> pilab.events.v1.DomainEvent
+	4,  // 7: pilab.events.v1.WatchDomainEventsResponse.heartbeat:type_name -> pilab.events.v1.WatchHeartbeat
+	5,  // 8: pilab.events.v1.WatchDomainEventsResponse.replay_complete:type_name -> pilab.events.v1.WatchReplayComplete
+	6,  // 9: pilab.events.v1.WatchHeartbeat.time:type_name -> google.protobuf.Timestamp
+	0,  // 10: pilab.events.v1.DomainEventService.ListDomainEvents:input_type -> pilab.events.v1.ListDomainEventsRequest
+	2,  // 11: pilab.events.v1.DomainEventService.WatchDomainEvents:input_type -> pilab.events.v1.WatchDomainEventsRequest
+	1,  // 12: pilab.events.v1.DomainEventService.ListDomainEvents:output_type -> pilab.events.v1.ListDomainEventsResponse
+	3,  // 13: pilab.events.v1.DomainEventService.WatchDomainEvents:output_type -> pilab.events.v1.WatchDomainEventsResponse
+	12, // [12:14] is the sub-list for method output_type
+	10, // [10:12] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_pilab_events_v1_domain_event_service_proto_init() }
@@ -250,13 +719,22 @@ func file_pilab_events_v1_domain_event_service_proto_init() {
 		return
 	}
 	file_pilab_events_v1_domain_event_proto_init()
+	file_pilab_events_v1_domain_event_service_proto_msgTypes[2].OneofWrappers = []any{
+		(*WatchDomainEventsRequest_Since)(nil),
+		(*WatchDomainEventsRequest_AfterCursor)(nil),
+	}
+	file_pilab_events_v1_domain_event_service_proto_msgTypes[3].OneofWrappers = []any{
+		(*WatchDomainEventsResponse_Event)(nil),
+		(*WatchDomainEventsResponse_Heartbeat)(nil),
+		(*WatchDomainEventsResponse_ReplayComplete)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pilab_events_v1_domain_event_service_proto_rawDesc), len(file_pilab_events_v1_domain_event_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

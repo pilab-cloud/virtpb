@@ -101,6 +101,23 @@ const (
 	// mirror jobs that hold those exports.
 	TaskType_TASK_TYPE_MIGRATION_COPY_DISKS       TaskType = 43
 	TaskType_TASK_TYPE_MIGRATION_CANCEL_DISK_COPY TaskType = 44
+	// Director-run host and cluster lifecycle tasks (HostAdminService and
+	// ClusterLifecycleService, vSphere semantics). The director runs them
+	// itself; the node work they need (HostPower objects, VM migrations) runs
+	// as child tasks with parent_task_id set. Their target is the host or
+	// cluster (Task.target), so vm_id is empty.
+	TaskType_TASK_TYPE_HOST_ENTER_MAINTENANCE TaskType = 45
+	TaskType_TASK_TYPE_HOST_EXIT_MAINTENANCE  TaskType = 46
+	TaskType_TASK_TYPE_HOST_ENTER_STANDBY     TaskType = 47
+	TaskType_TASK_TYPE_HOST_POWER_ON          TaskType = 48
+	// HOST_REBOOT and HOST_SHUTDOWN are the director-run power steps of a
+	// rolling remediation or a cluster shutdown; the synchronous RebootHost and
+	// PowerOffHost RPCs do not create them.
+	TaskType_TASK_TYPE_HOST_REBOOT       TaskType = 49
+	TaskType_TASK_TYPE_HOST_SHUTDOWN     TaskType = 50
+	TaskType_TASK_TYPE_CLUSTER_REMEDIATE TaskType = 51
+	TaskType_TASK_TYPE_CLUSTER_SHUTDOWN  TaskType = 52
+	TaskType_TASK_TYPE_CLUSTER_RESTART   TaskType = 53
 )
 
 // Enum value maps for TaskType.
@@ -151,6 +168,15 @@ var (
 		42: "TASK_TYPE_MIGRATION_ABORT_INCOMING",
 		43: "TASK_TYPE_MIGRATION_COPY_DISKS",
 		44: "TASK_TYPE_MIGRATION_CANCEL_DISK_COPY",
+		45: "TASK_TYPE_HOST_ENTER_MAINTENANCE",
+		46: "TASK_TYPE_HOST_EXIT_MAINTENANCE",
+		47: "TASK_TYPE_HOST_ENTER_STANDBY",
+		48: "TASK_TYPE_HOST_POWER_ON",
+		49: "TASK_TYPE_HOST_REBOOT",
+		50: "TASK_TYPE_HOST_SHUTDOWN",
+		51: "TASK_TYPE_CLUSTER_REMEDIATE",
+		52: "TASK_TYPE_CLUSTER_SHUTDOWN",
+		53: "TASK_TYPE_CLUSTER_RESTART",
 	}
 	TaskType_value = map[string]int32{
 		"TASK_TYPE_UNSPECIFIED":                0,
@@ -198,6 +224,15 @@ var (
 		"TASK_TYPE_MIGRATION_ABORT_INCOMING":   42,
 		"TASK_TYPE_MIGRATION_COPY_DISKS":       43,
 		"TASK_TYPE_MIGRATION_CANCEL_DISK_COPY": 44,
+		"TASK_TYPE_HOST_ENTER_MAINTENANCE":     45,
+		"TASK_TYPE_HOST_EXIT_MAINTENANCE":      46,
+		"TASK_TYPE_HOST_ENTER_STANDBY":         47,
+		"TASK_TYPE_HOST_POWER_ON":              48,
+		"TASK_TYPE_HOST_REBOOT":                49,
+		"TASK_TYPE_HOST_SHUTDOWN":              50,
+		"TASK_TYPE_CLUSTER_REMEDIATE":          51,
+		"TASK_TYPE_CLUSTER_SHUTDOWN":           52,
+		"TASK_TYPE_CLUSTER_RESTART":            53,
 	}
 )
 
@@ -321,7 +356,30 @@ type Task struct {
 	Generation uint64 `protobuf:"varint,19,opt,name=generation,proto3" json:"generation,omitempty"`
 	// result is the task's typed output once it has completed. For a step of a
 	// director-run task it is what the next step is templated from.
-	Result        *structpb.Struct `protobuf:"bytes,20,opt,name=result,proto3" json:"result,omitempty"`
+	Result *structpb.Struct `protobuf:"bytes,20,opt,name=result,proto3" json:"result,omitempty"`
+	// progress is the latest progress report of a running task; unset before
+	// the first report. Kept after the task ends (a completed task's last
+	// report, not a synthetic 100%).
+	Progress *TaskProgress `protobuf:"bytes,21,opt,name=progress,proto3" json:"progress,omitempty"`
+	// target is the object the task acts on. For VM tasks it repeats
+	// vm_id/vm_name (which stay filled for older readers); for host and
+	// cluster tasks it is the only place the target appears.
+	Target *TaskTarget `protobuf:"bytes,22,opt,name=target,proto3" json:"target,omitempty"`
+	// namespace is the tenancy namespace ("<org>/<project>") of the target;
+	// empty for infrastructure tasks (hosts, clusters).
+	Namespace string `protobuf:"bytes,23,opt,name=namespace,proto3" json:"namespace,omitempty"`
+	// parent_task_id is set on a step or child task: the director-run task it
+	// belongs to (e.g. a migration's MIGRATION_SEND, or one host's
+	// HOST_ENTER_MAINTENANCE inside a CLUSTER_REMEDIATE).
+	ParentTaskId string `protobuf:"bytes,24,opt,name=parent_task_id,json=parentTaskId,proto3" json:"parent_task_id,omitempty"`
+	// step is this task's step name within its parent ("send",
+	// "host-<id>/enter-maintenance"); empty when parent_task_id is.
+	Step string `protobuf:"bytes,25,opt,name=step,proto3" json:"step,omitempty"`
+	// steps is the plan of a parent task, in order, with each step's state.
+	// Empty for a task that is not run as steps.
+	Steps []*TaskStep `protobuf:"bytes,26,rep,name=steps,proto3" json:"steps,omitempty"`
+	// cancelable is true while CancelTask can still stop the task.
+	Cancelable    bool `protobuf:"varint,27,opt,name=cancelable,proto3" json:"cancelable,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -496,6 +554,334 @@ func (x *Task) GetResult() *structpb.Struct {
 	return nil
 }
 
+func (x *Task) GetProgress() *TaskProgress {
+	if x != nil {
+		return x.Progress
+	}
+	return nil
+}
+
+func (x *Task) GetTarget() *TaskTarget {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+func (x *Task) GetNamespace() string {
+	if x != nil {
+		return x.Namespace
+	}
+	return ""
+}
+
+func (x *Task) GetParentTaskId() string {
+	if x != nil {
+		return x.ParentTaskId
+	}
+	return ""
+}
+
+func (x *Task) GetStep() string {
+	if x != nil {
+		return x.Step
+	}
+	return ""
+}
+
+func (x *Task) GetSteps() []*TaskStep {
+	if x != nil {
+		return x.Steps
+	}
+	return nil
+}
+
+func (x *Task) GetCancelable() bool {
+	if x != nil {
+		return x.Cancelable
+	}
+	return false
+}
+
+// TaskProgress is how far a running task is. Typed counterpart of the
+// pibase task status Progress (percent, message) plus the phase and time a
+// UI needs.
+type TaskProgress struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// percent is 0-100. Ignored when indeterminate is set.
+	Percent int32 `protobuf:"varint,1,opt,name=percent,proto3" json:"percent,omitempty"`
+	// indeterminate is true when the task cannot estimate how far it is (a
+	// guest shutdown, waiting for the admin to move VMs); a UI shows a busy
+	// indicator instead of a bar.
+	Indeterminate bool `protobuf:"varint,2,opt,name=indeterminate,proto3" json:"indeterminate,omitempty"`
+	// message is a short human-readable status, e.g. "Migrating 3 of 7 VMs"
+	// or "Copying disk vda: 12.4 of 40 GiB".
+	Message string `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
+	// phase is a stable machine-readable stage id the UI may key on, e.g.
+	// "evacuating", "waiting-for-vms", "disk-copy", "switchover". Task-type
+	// specific; empty when the task has no phases.
+	Phase string `protobuf:"bytes,4,opt,name=phase,proto3" json:"phase,omitempty"`
+	// updated_at is when this report was made.
+	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TaskProgress) Reset() {
+	*x = TaskProgress{}
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TaskProgress) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TaskProgress) ProtoMessage() {}
+
+func (x *TaskProgress) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TaskProgress.ProtoReflect.Descriptor instead.
+func (*TaskProgress) Descriptor() ([]byte, []int) {
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *TaskProgress) GetPercent() int32 {
+	if x != nil {
+		return x.Percent
+	}
+	return 0
+}
+
+func (x *TaskProgress) GetIndeterminate() bool {
+	if x != nil {
+		return x.Indeterminate
+	}
+	return false
+}
+
+func (x *TaskProgress) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *TaskProgress) GetPhase() string {
+	if x != nil {
+		return x.Phase
+	}
+	return ""
+}
+
+func (x *TaskProgress) GetUpdatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return nil
+}
+
+// TaskTarget is the object a task acts on (pibase TaskSpec.TargetRef).
+type TaskTarget struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// kind is the resource kind: "VirtualMachine", "Host", "Cluster",
+	// "StoragePool", ...
+	Kind string `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
+	Id   string `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	// name is the display name at the time the task was created.
+	Name          string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TaskTarget) Reset() {
+	*x = TaskTarget{}
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TaskTarget) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TaskTarget) ProtoMessage() {}
+
+func (x *TaskTarget) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TaskTarget.ProtoReflect.Descriptor instead.
+func (*TaskTarget) Descriptor() ([]byte, []int) {
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *TaskTarget) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *TaskTarget) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *TaskTarget) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// TaskStep is one step of a parent task (pibase StepStatus). Step outputs
+// are deliberately not exposed: they carry tokens handed between nodes
+// (e.g. a migration's PREPARE_INCOMING token).
+type TaskStep struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// name is the step's name in the plan ("describe", "send",
+	// "host-<id>/reboot").
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// type is the step's task type.
+	Type TaskType `protobuf:"varint,2,opt,name=type,proto3,enum=pilab.director.v2.TaskType" json:"type,omitempty"`
+	// node_id is the host that runs the step; empty for a director-run step.
+	NodeId string     `protobuf:"bytes,3,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	Status TaskStatus `protobuf:"varint,4,opt,name=status,proto3,enum=pilab.director.v2.TaskStatus" json:"status,omitempty"`
+	// task_id is the step's own task once it has been created.
+	TaskId       string                 `protobuf:"bytes,5,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	ErrorMessage string                 `protobuf:"bytes,6,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`
+	StartedAt    *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`
+	CompletedAt  *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=completed_at,json=completedAt,proto3" json:"completed_at,omitempty"`
+	// compensation is true for an undo step run after a failure.
+	Compensation bool `protobuf:"varint,9,opt,name=compensation,proto3" json:"compensation,omitempty"`
+	// progress is the step task's latest progress report, if any.
+	Progress      *TaskProgress `protobuf:"bytes,10,opt,name=progress,proto3" json:"progress,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TaskStep) Reset() {
+	*x = TaskStep{}
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TaskStep) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TaskStep) ProtoMessage() {}
+
+func (x *TaskStep) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TaskStep.ProtoReflect.Descriptor instead.
+func (*TaskStep) Descriptor() ([]byte, []int) {
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *TaskStep) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *TaskStep) GetType() TaskType {
+	if x != nil {
+		return x.Type
+	}
+	return TaskType_TASK_TYPE_UNSPECIFIED
+}
+
+func (x *TaskStep) GetNodeId() string {
+	if x != nil {
+		return x.NodeId
+	}
+	return ""
+}
+
+func (x *TaskStep) GetStatus() TaskStatus {
+	if x != nil {
+		return x.Status
+	}
+	return TaskStatus_TASK_STATUS_UNSPECIFIED
+}
+
+func (x *TaskStep) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+func (x *TaskStep) GetErrorMessage() string {
+	if x != nil {
+		return x.ErrorMessage
+	}
+	return ""
+}
+
+func (x *TaskStep) GetStartedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StartedAt
+	}
+	return nil
+}
+
+func (x *TaskStep) GetCompletedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CompletedAt
+	}
+	return nil
+}
+
+func (x *TaskStep) GetCompensation() bool {
+	if x != nil {
+		return x.Compensation
+	}
+	return false
+}
+
+func (x *TaskStep) GetProgress() *TaskProgress {
+	if x != nil {
+		return x.Progress
+	}
+	return nil
+}
+
 type SubscribeRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	NodeId        string                 `protobuf:"bytes,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
@@ -506,7 +892,7 @@ type SubscribeRequest struct {
 
 func (x *SubscribeRequest) Reset() {
 	*x = SubscribeRequest{}
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[1]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -518,7 +904,7 @@ func (x *SubscribeRequest) String() string {
 func (*SubscribeRequest) ProtoMessage() {}
 
 func (x *SubscribeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[1]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -531,7 +917,7 @@ func (x *SubscribeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscribeRequest.ProtoReflect.Descriptor instead.
 func (*SubscribeRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{1}
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *SubscribeRequest) GetNodeId() string {
@@ -564,7 +950,7 @@ type CreateTaskRequest struct {
 
 func (x *CreateTaskRequest) Reset() {
 	*x = CreateTaskRequest{}
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[2]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -576,7 +962,7 @@ func (x *CreateTaskRequest) String() string {
 func (*CreateTaskRequest) ProtoMessage() {}
 
 func (x *CreateTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[2]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -589,7 +975,7 @@ func (x *CreateTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTaskRequest.ProtoReflect.Descriptor instead.
 func (*CreateTaskRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{2}
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *CreateTaskRequest) GetType() TaskType {
@@ -658,7 +1044,7 @@ type CreateTaskResponse struct {
 
 func (x *CreateTaskResponse) Reset() {
 	*x = CreateTaskResponse{}
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[3]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -670,7 +1056,7 @@ func (x *CreateTaskResponse) String() string {
 func (*CreateTaskResponse) ProtoMessage() {}
 
 func (x *CreateTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[3]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -683,7 +1069,7 @@ func (x *CreateTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTaskResponse.ProtoReflect.Descriptor instead.
 func (*CreateTaskResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{3}
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *CreateTaskResponse) GetTask() *Task {
@@ -712,7 +1098,7 @@ type GetTasksRequest struct {
 
 func (x *GetTasksRequest) Reset() {
 	*x = GetTasksRequest{}
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[4]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -724,7 +1110,7 @@ func (x *GetTasksRequest) String() string {
 func (*GetTasksRequest) ProtoMessage() {}
 
 func (x *GetTasksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[4]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -737,7 +1123,7 @@ func (x *GetTasksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTasksRequest.ProtoReflect.Descriptor instead.
 func (*GetTasksRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{4}
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *GetTasksRequest) GetNodeId() string {
@@ -778,7 +1164,7 @@ type GetTasksResponse struct {
 
 func (x *GetTasksResponse) Reset() {
 	*x = GetTasksResponse{}
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[5]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -790,7 +1176,7 @@ func (x *GetTasksResponse) String() string {
 func (*GetTasksResponse) ProtoMessage() {}
 
 func (x *GetTasksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[5]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -803,7 +1189,7 @@ func (x *GetTasksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTasksResponse.ProtoReflect.Descriptor instead.
 func (*GetTasksResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{5}
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *GetTasksResponse) GetTasks() []*Task {
@@ -829,7 +1215,7 @@ type GetTaskRequest struct {
 
 func (x *GetTaskRequest) Reset() {
 	*x = GetTaskRequest{}
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[6]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -841,7 +1227,7 @@ func (x *GetTaskRequest) String() string {
 func (*GetTaskRequest) ProtoMessage() {}
 
 func (x *GetTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[6]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -854,7 +1240,7 @@ func (x *GetTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTaskRequest.ProtoReflect.Descriptor instead.
 func (*GetTaskRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{6}
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetTaskRequest) GetTaskId() string {
@@ -873,7 +1259,7 @@ type GetTaskResponse struct {
 
 func (x *GetTaskResponse) Reset() {
 	*x = GetTaskResponse{}
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[7]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -885,7 +1271,7 @@ func (x *GetTaskResponse) String() string {
 func (*GetTaskResponse) ProtoMessage() {}
 
 func (x *GetTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[7]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -898,7 +1284,7 @@ func (x *GetTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTaskResponse.ProtoReflect.Descriptor instead.
 func (*GetTaskResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{7}
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GetTaskResponse) GetTask() *Task {
@@ -915,16 +1301,27 @@ type UpdateTaskStatusRequest struct {
 	Status       TaskStatus             `protobuf:"varint,3,opt,name=status,proto3,enum=pilab.director.v2.TaskStatus" json:"status,omitempty"`
 	ErrorMessage string                 `protobuf:"bytes,4,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`
 	CompletedAt  *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=completed_at,json=completedAt,proto3" json:"completed_at,omitempty"`
-	Progress     *structpb.Struct       `protobuf:"bytes,6,opt,name=progress,proto3" json:"progress,omitempty"`
+	// progress is the untyped progress report of older agents. It is read
+	// only when task_progress is unset, with the keys "percent" (number),
+	// "message", "phase" and "indeterminate" (bool).
+	//
+	// Deprecated: Marked as deprecated in pilab/director/v2/task_service.proto.
+	Progress *structpb.Struct `protobuf:"bytes,6,opt,name=progress,proto3" json:"progress,omitempty"`
 	// result carries the task's output with a terminal status (COMPLETED).
-	Result        *structpb.Struct `protobuf:"bytes,7,opt,name=result,proto3" json:"result,omitempty"`
+	Result *structpb.Struct `protobuf:"bytes,7,opt,name=result,proto3" json:"result,omitempty"`
+	// task_progress is the typed progress report; it wins over progress. A
+	// report with status IN_PROGRESS and only task_progress set is a pure
+	// progress update. The director stores it on the task and records a
+	// throttled "task.progress" domain event (see
+	// pilab.events.v1.DomainEventService.WatchDomainEvents).
+	TaskProgress  *TaskProgress `protobuf:"bytes,8,opt,name=task_progress,json=taskProgress,proto3" json:"task_progress,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *UpdateTaskStatusRequest) Reset() {
 	*x = UpdateTaskStatusRequest{}
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[8]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -936,7 +1333,7 @@ func (x *UpdateTaskStatusRequest) String() string {
 func (*UpdateTaskStatusRequest) ProtoMessage() {}
 
 func (x *UpdateTaskStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[8]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -949,7 +1346,7 @@ func (x *UpdateTaskStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTaskStatusRequest.ProtoReflect.Descriptor instead.
 func (*UpdateTaskStatusRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{8}
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *UpdateTaskStatusRequest) GetTaskId() string {
@@ -987,6 +1384,7 @@ func (x *UpdateTaskStatusRequest) GetCompletedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in pilab/director/v2/task_service.proto.
 func (x *UpdateTaskStatusRequest) GetProgress() *structpb.Struct {
 	if x != nil {
 		return x.Progress
@@ -1001,6 +1399,13 @@ func (x *UpdateTaskStatusRequest) GetResult() *structpb.Struct {
 	return nil
 }
 
+func (x *UpdateTaskStatusRequest) GetTaskProgress() *TaskProgress {
+	if x != nil {
+		return x.TaskProgress
+	}
+	return nil
+}
+
 type UpdateTaskStatusResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Task          *Task                  `protobuf:"bytes,1,opt,name=task,proto3" json:"task,omitempty"`
@@ -1010,7 +1415,7 @@ type UpdateTaskStatusResponse struct {
 
 func (x *UpdateTaskStatusResponse) Reset() {
 	*x = UpdateTaskStatusResponse{}
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[9]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1022,7 +1427,7 @@ func (x *UpdateTaskStatusResponse) String() string {
 func (*UpdateTaskStatusResponse) ProtoMessage() {}
 
 func (x *UpdateTaskStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[9]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1035,7 +1440,7 @@ func (x *UpdateTaskStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTaskStatusResponse.ProtoReflect.Descriptor instead.
 func (*UpdateTaskStatusResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{9}
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *UpdateTaskStatusResponse) GetTask() *Task {
@@ -1054,7 +1459,7 @@ type BatchUpdateTasksRequest struct {
 
 func (x *BatchUpdateTasksRequest) Reset() {
 	*x = BatchUpdateTasksRequest{}
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[10]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1066,7 +1471,7 @@ func (x *BatchUpdateTasksRequest) String() string {
 func (*BatchUpdateTasksRequest) ProtoMessage() {}
 
 func (x *BatchUpdateTasksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[10]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1079,7 +1484,7 @@ func (x *BatchUpdateTasksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchUpdateTasksRequest.ProtoReflect.Descriptor instead.
 func (*BatchUpdateTasksRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{10}
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *BatchUpdateTasksRequest) GetUpdates() []*TaskStatusUpdate {
@@ -1090,19 +1495,22 @@ func (x *BatchUpdateTasksRequest) GetUpdates() []*TaskStatusUpdate {
 }
 
 type TaskStatusUpdate struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TaskId        string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
-	NodeId        string                 `protobuf:"bytes,2,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
-	Status        TaskStatus             `protobuf:"varint,3,opt,name=status,proto3,enum=pilab.director.v2.TaskStatus" json:"status,omitempty"`
-	ErrorMessage  string                 `protobuf:"bytes,4,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`
-	CompletedAt   *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=completed_at,json=completedAt,proto3" json:"completed_at,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	TaskId       string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	NodeId       string                 `protobuf:"bytes,2,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	Status       TaskStatus             `protobuf:"varint,3,opt,name=status,proto3,enum=pilab.director.v2.TaskStatus" json:"status,omitempty"`
+	ErrorMessage string                 `protobuf:"bytes,4,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`
+	CompletedAt  *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=completed_at,json=completedAt,proto3" json:"completed_at,omitempty"`
+	// progress is the typed progress report; see
+	// UpdateTaskStatusRequest.task_progress.
+	Progress      *TaskProgress `protobuf:"bytes,6,opt,name=progress,proto3" json:"progress,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *TaskStatusUpdate) Reset() {
 	*x = TaskStatusUpdate{}
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[11]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1114,7 +1522,7 @@ func (x *TaskStatusUpdate) String() string {
 func (*TaskStatusUpdate) ProtoMessage() {}
 
 func (x *TaskStatusUpdate) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[11]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1127,7 +1535,7 @@ func (x *TaskStatusUpdate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskStatusUpdate.ProtoReflect.Descriptor instead.
 func (*TaskStatusUpdate) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{11}
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *TaskStatusUpdate) GetTaskId() string {
@@ -1165,6 +1573,13 @@ func (x *TaskStatusUpdate) GetCompletedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *TaskStatusUpdate) GetProgress() *TaskProgress {
+	if x != nil {
+		return x.Progress
+	}
+	return nil
+}
+
 type BatchUpdateTasksResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UpdatedTasks  []*Task                `protobuf:"bytes,1,rep,name=updated_tasks,json=updatedTasks,proto3" json:"updated_tasks,omitempty"`
@@ -1175,7 +1590,7 @@ type BatchUpdateTasksResponse struct {
 
 func (x *BatchUpdateTasksResponse) Reset() {
 	*x = BatchUpdateTasksResponse{}
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[12]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1187,7 +1602,7 @@ func (x *BatchUpdateTasksResponse) String() string {
 func (*BatchUpdateTasksResponse) ProtoMessage() {}
 
 func (x *BatchUpdateTasksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[12]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1200,7 +1615,7 @@ func (x *BatchUpdateTasksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchUpdateTasksResponse.ProtoReflect.Descriptor instead.
 func (*BatchUpdateTasksResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{12}
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *BatchUpdateTasksResponse) GetUpdatedTasks() []*Task {
@@ -1227,7 +1642,7 @@ type FailedUpdate struct {
 
 func (x *FailedUpdate) Reset() {
 	*x = FailedUpdate{}
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[13]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1239,7 +1654,7 @@ func (x *FailedUpdate) String() string {
 func (*FailedUpdate) ProtoMessage() {}
 
 func (x *FailedUpdate) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[13]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1252,7 +1667,7 @@ func (x *FailedUpdate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FailedUpdate.ProtoReflect.Descriptor instead.
 func (*FailedUpdate) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{13}
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *FailedUpdate) GetTaskId() string {
@@ -1280,7 +1695,7 @@ type CancelTaskRequest struct {
 
 func (x *CancelTaskRequest) Reset() {
 	*x = CancelTaskRequest{}
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[14]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1292,7 +1707,7 @@ func (x *CancelTaskRequest) String() string {
 func (*CancelTaskRequest) ProtoMessage() {}
 
 func (x *CancelTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[14]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1305,7 +1720,7 @@ func (x *CancelTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelTaskRequest.ProtoReflect.Descriptor instead.
 func (*CancelTaskRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{14}
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *CancelTaskRequest) GetTaskId() string {
@@ -1339,7 +1754,7 @@ type CancelTaskResponse struct {
 
 func (x *CancelTaskResponse) Reset() {
 	*x = CancelTaskResponse{}
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[15]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1351,7 +1766,7 @@ func (x *CancelTaskResponse) String() string {
 func (*CancelTaskResponse) ProtoMessage() {}
 
 func (x *CancelTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[15]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1364,7 +1779,7 @@ func (x *CancelTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelTaskResponse.ProtoReflect.Descriptor instead.
 func (*CancelTaskResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{15}
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *CancelTaskResponse) GetTask() *Task {
@@ -1382,17 +1797,27 @@ func (x *CancelTaskResponse) GetCancelled() bool {
 }
 
 type GetTaskHistoryRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	VmId           string                 `protobuf:"bytes,1,opt,name=vm_id,json=vmId,proto3" json:"vm_id,omitempty"`
-	Limit          int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
-	BeforeSequence string                 `protobuf:"bytes,3,opt,name=before_sequence,json=beforeSequence,proto3" json:"before_sequence,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Exactly one of vm_id, host_id and cluster_id selects the object.
+	VmId string `protobuf:"bytes,1,opt,name=vm_id,json=vmId,proto3" json:"vm_id,omitempty"`
+	// limit is the page size; 0 means 50, the maximum is 500.
+	Limit int32 `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	// before_sequence is the next_sequence of the previous page; empty starts
+	// at the newest task. Treat it as opaque.
+	BeforeSequence string `protobuf:"bytes,3,opt,name=before_sequence,json=beforeSequence,proto3" json:"before_sequence,omitempty"`
+	// host_id selects the tasks that target the host itself or ran on it
+	// (target_node_id), VM tasks included.
+	HostId string `protobuf:"bytes,4,opt,name=host_id,json=hostId,proto3" json:"host_id,omitempty"`
+	// cluster_id selects the tasks that target the cluster, one of its hosts,
+	// or a VM placed in it.
+	ClusterId     string `protobuf:"bytes,5,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetTaskHistoryRequest) Reset() {
 	*x = GetTaskHistoryRequest{}
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[16]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1404,7 +1829,7 @@ func (x *GetTaskHistoryRequest) String() string {
 func (*GetTaskHistoryRequest) ProtoMessage() {}
 
 func (x *GetTaskHistoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[16]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1417,7 +1842,7 @@ func (x *GetTaskHistoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTaskHistoryRequest.ProtoReflect.Descriptor instead.
 func (*GetTaskHistoryRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{16}
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *GetTaskHistoryRequest) GetVmId() string {
@@ -1441,17 +1866,33 @@ func (x *GetTaskHistoryRequest) GetBeforeSequence() string {
 	return ""
 }
 
+func (x *GetTaskHistoryRequest) GetHostId() string {
+	if x != nil {
+		return x.HostId
+	}
+	return ""
+}
+
+func (x *GetTaskHistoryRequest) GetClusterId() string {
+	if x != nil {
+		return x.ClusterId
+	}
+	return ""
+}
+
 type GetTaskHistoryResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Tasks         []*Task                `protobuf:"bytes,1,rep,name=tasks,proto3" json:"tasks,omitempty"`
-	NextSequence  string                 `protobuf:"bytes,2,opt,name=next_sequence,json=nextSequence,proto3" json:"next_sequence,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Tasks []*Task                `protobuf:"bytes,1,rep,name=tasks,proto3" json:"tasks,omitempty"`
+	// next_sequence is the cursor of the next (older) page; empty on the last
+	// page.
+	NextSequence  string `protobuf:"bytes,2,opt,name=next_sequence,json=nextSequence,proto3" json:"next_sequence,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetTaskHistoryResponse) Reset() {
 	*x = GetTaskHistoryResponse{}
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[17]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1463,7 +1904,7 @@ func (x *GetTaskHistoryResponse) String() string {
 func (*GetTaskHistoryResponse) ProtoMessage() {}
 
 func (x *GetTaskHistoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[17]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1476,7 +1917,7 @@ func (x *GetTaskHistoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTaskHistoryResponse.ProtoReflect.Descriptor instead.
 func (*GetTaskHistoryResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{17}
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *GetTaskHistoryResponse) GetTasks() []*Task {
@@ -1513,7 +1954,7 @@ type TaskParams struct {
 
 func (x *TaskParams) Reset() {
 	*x = TaskParams{}
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[18]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1525,7 +1966,7 @@ func (x *TaskParams) String() string {
 func (*TaskParams) ProtoMessage() {}
 
 func (x *TaskParams) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_task_service_proto_msgTypes[18]
+	mi := &file_pilab_director_v2_task_service_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1538,7 +1979,7 @@ func (x *TaskParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskParams.ProtoReflect.Descriptor instead.
 func (*TaskParams) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{18}
+	return file_pilab_director_v2_task_service_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *TaskParams) GetCpuCores() int32 {
@@ -1629,7 +2070,7 @@ var File_pilab_director_v2_task_service_proto protoreflect.FileDescriptor
 
 const file_pilab_director_v2_task_service_proto_rawDesc = "" +
 	"\n" +
-	"$pilab/director/v2/task_service.proto\x12\x11pilab.director.v2\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1bpilab/common/v1/authz.proto\"\x9b\x06\n" +
+	"$pilab/director/v2/task_service.proto\x12\x11pilab.director.v2\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1bpilab/common/v1/authz.proto\"\xba\b\n" +
 	"\x04Task\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12/\n" +
 	"\x04type\x18\x02 \x01(\x0e2\x1b.pilab.director.v2.TaskTypeR\x04type\x12\x13\n" +
@@ -1657,7 +2098,41 @@ const file_pilab_director_v2_task_service_proto_rawDesc = "" +
 	"\n" +
 	"generation\x18\x13 \x01(\x04R\n" +
 	"generation\x12/\n" +
-	"\x06result\x18\x14 \x01(\v2\x17.google.protobuf.StructR\x06result\"g\n" +
+	"\x06result\x18\x14 \x01(\v2\x17.google.protobuf.StructR\x06result\x12;\n" +
+	"\bprogress\x18\x15 \x01(\v2\x1f.pilab.director.v2.TaskProgressR\bprogress\x125\n" +
+	"\x06target\x18\x16 \x01(\v2\x1d.pilab.director.v2.TaskTargetR\x06target\x12\x1c\n" +
+	"\tnamespace\x18\x17 \x01(\tR\tnamespace\x12$\n" +
+	"\x0eparent_task_id\x18\x18 \x01(\tR\fparentTaskId\x12\x12\n" +
+	"\x04step\x18\x19 \x01(\tR\x04step\x121\n" +
+	"\x05steps\x18\x1a \x03(\v2\x1b.pilab.director.v2.TaskStepR\x05steps\x12\x1e\n" +
+	"\n" +
+	"cancelable\x18\x1b \x01(\bR\n" +
+	"cancelable\"\xb9\x01\n" +
+	"\fTaskProgress\x12\x18\n" +
+	"\apercent\x18\x01 \x01(\x05R\apercent\x12$\n" +
+	"\rindeterminate\x18\x02 \x01(\bR\rindeterminate\x12\x18\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage\x12\x14\n" +
+	"\x05phase\x18\x04 \x01(\tR\x05phase\x129\n" +
+	"\n" +
+	"updated_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"D\n" +
+	"\n" +
+	"TaskTarget\x12\x12\n" +
+	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x0e\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\"\xb8\x03\n" +
+	"\bTaskStep\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12/\n" +
+	"\x04type\x18\x02 \x01(\x0e2\x1b.pilab.director.v2.TaskTypeR\x04type\x12\x17\n" +
+	"\anode_id\x18\x03 \x01(\tR\x06nodeId\x125\n" +
+	"\x06status\x18\x04 \x01(\x0e2\x1d.pilab.director.v2.TaskStatusR\x06status\x12\x17\n" +
+	"\atask_id\x18\x05 \x01(\tR\x06taskId\x12#\n" +
+	"\rerror_message\x18\x06 \x01(\tR\ferrorMessage\x129\n" +
+	"\n" +
+	"started_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tstartedAt\x12=\n" +
+	"\fcompleted_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\vcompletedAt\x12\"\n" +
+	"\fcompensation\x18\t \x01(\bR\fcompensation\x12;\n" +
+	"\bprogress\x18\n" +
+	" \x01(\v2\x1f.pilab.director.v2.TaskProgressR\bprogress\"g\n" +
 	"\x10SubscribeRequest\x12\x17\n" +
 	"\anode_id\x18\x01 \x01(\tR\x06nodeId\x12:\n" +
 	"\n" +
@@ -1686,25 +2161,27 @@ const file_pilab_director_v2_task_service_proto_rawDesc = "" +
 	"\x0eGetTaskRequest\x12\x17\n" +
 	"\atask_id\x18\x01 \x01(\tR\x06taskId\">\n" +
 	"\x0fGetTaskResponse\x12+\n" +
-	"\x04task\x18\x01 \x01(\v2\x17.pilab.director.v2.TaskR\x04task\"\xcc\x02\n" +
+	"\x04task\x18\x01 \x01(\v2\x17.pilab.director.v2.TaskR\x04task\"\x96\x03\n" +
 	"\x17UpdateTaskStatusRequest\x12\x17\n" +
 	"\atask_id\x18\x01 \x01(\tR\x06taskId\x12\x17\n" +
 	"\anode_id\x18\x02 \x01(\tR\x06nodeId\x125\n" +
 	"\x06status\x18\x03 \x01(\x0e2\x1d.pilab.director.v2.TaskStatusR\x06status\x12#\n" +
 	"\rerror_message\x18\x04 \x01(\tR\ferrorMessage\x12=\n" +
-	"\fcompleted_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\vcompletedAt\x123\n" +
-	"\bprogress\x18\x06 \x01(\v2\x17.google.protobuf.StructR\bprogress\x12/\n" +
-	"\x06result\x18\a \x01(\v2\x17.google.protobuf.StructR\x06result\"G\n" +
+	"\fcompleted_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\vcompletedAt\x127\n" +
+	"\bprogress\x18\x06 \x01(\v2\x17.google.protobuf.StructB\x02\x18\x01R\bprogress\x12/\n" +
+	"\x06result\x18\a \x01(\v2\x17.google.protobuf.StructR\x06result\x12D\n" +
+	"\rtask_progress\x18\b \x01(\v2\x1f.pilab.director.v2.TaskProgressR\ftaskProgress\"G\n" +
 	"\x18UpdateTaskStatusResponse\x12+\n" +
 	"\x04task\x18\x01 \x01(\v2\x17.pilab.director.v2.TaskR\x04task\"X\n" +
 	"\x17BatchUpdateTasksRequest\x12=\n" +
-	"\aupdates\x18\x01 \x03(\v2#.pilab.director.v2.TaskStatusUpdateR\aupdates\"\xdf\x01\n" +
+	"\aupdates\x18\x01 \x03(\v2#.pilab.director.v2.TaskStatusUpdateR\aupdates\"\x9c\x02\n" +
 	"\x10TaskStatusUpdate\x12\x17\n" +
 	"\atask_id\x18\x01 \x01(\tR\x06taskId\x12\x17\n" +
 	"\anode_id\x18\x02 \x01(\tR\x06nodeId\x125\n" +
 	"\x06status\x18\x03 \x01(\x0e2\x1d.pilab.director.v2.TaskStatusR\x06status\x12#\n" +
 	"\rerror_message\x18\x04 \x01(\tR\ferrorMessage\x12=\n" +
-	"\fcompleted_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\vcompletedAt\"\x91\x01\n" +
+	"\fcompleted_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\vcompletedAt\x12;\n" +
+	"\bprogress\x18\x06 \x01(\v2\x1f.pilab.director.v2.TaskProgressR\bprogress\"\x91\x01\n" +
 	"\x18BatchUpdateTasksResponse\x12<\n" +
 	"\rupdated_tasks\x18\x01 \x03(\v2\x17.pilab.director.v2.TaskR\fupdatedTasks\x127\n" +
 	"\x06errors\x18\x02 \x03(\v2\x1f.pilab.director.v2.FailedUpdateR\x06errors\"=\n" +
@@ -1717,11 +2194,14 @@ const file_pilab_director_v2_task_service_proto_rawDesc = "" +
 	"\x06reason\x18\x03 \x01(\tR\x06reason\"_\n" +
 	"\x12CancelTaskResponse\x12+\n" +
 	"\x04task\x18\x01 \x01(\v2\x17.pilab.director.v2.TaskR\x04task\x12\x1c\n" +
-	"\tcancelled\x18\x02 \x01(\bR\tcancelled\"k\n" +
+	"\tcancelled\x18\x02 \x01(\bR\tcancelled\"\xa3\x01\n" +
 	"\x15GetTaskHistoryRequest\x12\x13\n" +
 	"\x05vm_id\x18\x01 \x01(\tR\x04vmId\x12\x14\n" +
 	"\x05limit\x18\x02 \x01(\x05R\x05limit\x12'\n" +
-	"\x0fbefore_sequence\x18\x03 \x01(\tR\x0ebeforeSequence\"l\n" +
+	"\x0fbefore_sequence\x18\x03 \x01(\tR\x0ebeforeSequence\x12\x17\n" +
+	"\ahost_id\x18\x04 \x01(\tR\x06hostId\x12\x1d\n" +
+	"\n" +
+	"cluster_id\x18\x05 \x01(\tR\tclusterId\"l\n" +
 	"\x16GetTaskHistoryResponse\x12-\n" +
 	"\x05tasks\x18\x01 \x03(\v2\x17.pilab.director.v2.TaskR\x05tasks\x12#\n" +
 	"\rnext_sequence\x18\x02 \x01(\tR\fnextSequence\"\x8e\x03\n" +
@@ -1741,7 +2221,7 @@ const file_pilab_director_v2_task_service_proto_rawDesc = "" +
 	" \x01(\tR\n" +
 	"snapshotId\x12'\n" +
 	"\x0ftimeout_seconds\x18\v \x01(\x03R\x0etimeoutSeconds\x12\x14\n" +
-	"\x05force\x18\f \x01(\bR\x05force*\x93\v\n" +
+	"\x05force\x18\f \x01(\bR\x05force*\xb5\r\n" +
 	"\bTaskType\x12\x19\n" +
 	"\x15TASK_TYPE_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13TASK_TYPE_VM_CREATE\x10\x01\x12\x16\n" +
@@ -1788,7 +2268,16 @@ const file_pilab_director_v2_task_service_proto_rawDesc = "" +
 	"\x1cTASK_TYPE_MIGRATION_FINALIZE\x10)\x12&\n" +
 	"\"TASK_TYPE_MIGRATION_ABORT_INCOMING\x10*\x12\"\n" +
 	"\x1eTASK_TYPE_MIGRATION_COPY_DISKS\x10+\x12(\n" +
-	"$TASK_TYPE_MIGRATION_CANCEL_DISK_COPY\x10,*\xc9\x01\n" +
+	"$TASK_TYPE_MIGRATION_CANCEL_DISK_COPY\x10,\x12$\n" +
+	" TASK_TYPE_HOST_ENTER_MAINTENANCE\x10-\x12#\n" +
+	"\x1fTASK_TYPE_HOST_EXIT_MAINTENANCE\x10.\x12 \n" +
+	"\x1cTASK_TYPE_HOST_ENTER_STANDBY\x10/\x12\x1b\n" +
+	"\x17TASK_TYPE_HOST_POWER_ON\x100\x12\x19\n" +
+	"\x15TASK_TYPE_HOST_REBOOT\x101\x12\x1b\n" +
+	"\x17TASK_TYPE_HOST_SHUTDOWN\x102\x12\x1f\n" +
+	"\x1bTASK_TYPE_CLUSTER_REMEDIATE\x103\x12\x1e\n" +
+	"\x1aTASK_TYPE_CLUSTER_SHUTDOWN\x104\x12\x1d\n" +
+	"\x19TASK_TYPE_CLUSTER_RESTART\x105*\xc9\x01\n" +
 	"\n" +
 	"TaskStatus\x12\x1b\n" +
 	"\x17TASK_STATUS_UNSPECIFIED\x10\x00\x12\x17\n" +
@@ -1828,81 +2317,95 @@ func file_pilab_director_v2_task_service_proto_rawDescGZIP() []byte {
 }
 
 var file_pilab_director_v2_task_service_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_pilab_director_v2_task_service_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
+var file_pilab_director_v2_task_service_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
 var file_pilab_director_v2_task_service_proto_goTypes = []any{
 	(TaskType)(0),                    // 0: pilab.director.v2.TaskType
 	(TaskStatus)(0),                  // 1: pilab.director.v2.TaskStatus
 	(*Task)(nil),                     // 2: pilab.director.v2.Task
-	(*SubscribeRequest)(nil),         // 3: pilab.director.v2.SubscribeRequest
-	(*CreateTaskRequest)(nil),        // 4: pilab.director.v2.CreateTaskRequest
-	(*CreateTaskResponse)(nil),       // 5: pilab.director.v2.CreateTaskResponse
-	(*GetTasksRequest)(nil),          // 6: pilab.director.v2.GetTasksRequest
-	(*GetTasksResponse)(nil),         // 7: pilab.director.v2.GetTasksResponse
-	(*GetTaskRequest)(nil),           // 8: pilab.director.v2.GetTaskRequest
-	(*GetTaskResponse)(nil),          // 9: pilab.director.v2.GetTaskResponse
-	(*UpdateTaskStatusRequest)(nil),  // 10: pilab.director.v2.UpdateTaskStatusRequest
-	(*UpdateTaskStatusResponse)(nil), // 11: pilab.director.v2.UpdateTaskStatusResponse
-	(*BatchUpdateTasksRequest)(nil),  // 12: pilab.director.v2.BatchUpdateTasksRequest
-	(*TaskStatusUpdate)(nil),         // 13: pilab.director.v2.TaskStatusUpdate
-	(*BatchUpdateTasksResponse)(nil), // 14: pilab.director.v2.BatchUpdateTasksResponse
-	(*FailedUpdate)(nil),             // 15: pilab.director.v2.FailedUpdate
-	(*CancelTaskRequest)(nil),        // 16: pilab.director.v2.CancelTaskRequest
-	(*CancelTaskResponse)(nil),       // 17: pilab.director.v2.CancelTaskResponse
-	(*GetTaskHistoryRequest)(nil),    // 18: pilab.director.v2.GetTaskHistoryRequest
-	(*GetTaskHistoryResponse)(nil),   // 19: pilab.director.v2.GetTaskHistoryResponse
-	(*TaskParams)(nil),               // 20: pilab.director.v2.TaskParams
-	(*structpb.Struct)(nil),          // 21: google.protobuf.Struct
-	(*timestamppb.Timestamp)(nil),    // 22: google.protobuf.Timestamp
+	(*TaskProgress)(nil),             // 3: pilab.director.v2.TaskProgress
+	(*TaskTarget)(nil),               // 4: pilab.director.v2.TaskTarget
+	(*TaskStep)(nil),                 // 5: pilab.director.v2.TaskStep
+	(*SubscribeRequest)(nil),         // 6: pilab.director.v2.SubscribeRequest
+	(*CreateTaskRequest)(nil),        // 7: pilab.director.v2.CreateTaskRequest
+	(*CreateTaskResponse)(nil),       // 8: pilab.director.v2.CreateTaskResponse
+	(*GetTasksRequest)(nil),          // 9: pilab.director.v2.GetTasksRequest
+	(*GetTasksResponse)(nil),         // 10: pilab.director.v2.GetTasksResponse
+	(*GetTaskRequest)(nil),           // 11: pilab.director.v2.GetTaskRequest
+	(*GetTaskResponse)(nil),          // 12: pilab.director.v2.GetTaskResponse
+	(*UpdateTaskStatusRequest)(nil),  // 13: pilab.director.v2.UpdateTaskStatusRequest
+	(*UpdateTaskStatusResponse)(nil), // 14: pilab.director.v2.UpdateTaskStatusResponse
+	(*BatchUpdateTasksRequest)(nil),  // 15: pilab.director.v2.BatchUpdateTasksRequest
+	(*TaskStatusUpdate)(nil),         // 16: pilab.director.v2.TaskStatusUpdate
+	(*BatchUpdateTasksResponse)(nil), // 17: pilab.director.v2.BatchUpdateTasksResponse
+	(*FailedUpdate)(nil),             // 18: pilab.director.v2.FailedUpdate
+	(*CancelTaskRequest)(nil),        // 19: pilab.director.v2.CancelTaskRequest
+	(*CancelTaskResponse)(nil),       // 20: pilab.director.v2.CancelTaskResponse
+	(*GetTaskHistoryRequest)(nil),    // 21: pilab.director.v2.GetTaskHistoryRequest
+	(*GetTaskHistoryResponse)(nil),   // 22: pilab.director.v2.GetTaskHistoryResponse
+	(*TaskParams)(nil),               // 23: pilab.director.v2.TaskParams
+	(*structpb.Struct)(nil),          // 24: google.protobuf.Struct
+	(*timestamppb.Timestamp)(nil),    // 25: google.protobuf.Timestamp
 }
 var file_pilab_director_v2_task_service_proto_depIdxs = []int32{
 	0,  // 0: pilab.director.v2.Task.type:type_name -> pilab.director.v2.TaskType
-	21, // 1: pilab.director.v2.Task.params:type_name -> google.protobuf.Struct
-	22, // 2: pilab.director.v2.Task.created_at:type_name -> google.protobuf.Timestamp
+	24, // 1: pilab.director.v2.Task.params:type_name -> google.protobuf.Struct
+	25, // 2: pilab.director.v2.Task.created_at:type_name -> google.protobuf.Timestamp
 	1,  // 3: pilab.director.v2.Task.status:type_name -> pilab.director.v2.TaskStatus
-	22, // 4: pilab.director.v2.Task.started_at:type_name -> google.protobuf.Timestamp
-	22, // 5: pilab.director.v2.Task.completed_at:type_name -> google.protobuf.Timestamp
-	22, // 6: pilab.director.v2.Task.assigned_at:type_name -> google.protobuf.Timestamp
-	21, // 7: pilab.director.v2.Task.result:type_name -> google.protobuf.Struct
-	0,  // 8: pilab.director.v2.SubscribeRequest.task_types:type_name -> pilab.director.v2.TaskType
-	0,  // 9: pilab.director.v2.CreateTaskRequest.type:type_name -> pilab.director.v2.TaskType
-	21, // 10: pilab.director.v2.CreateTaskRequest.params:type_name -> google.protobuf.Struct
-	2,  // 11: pilab.director.v2.CreateTaskResponse.task:type_name -> pilab.director.v2.Task
-	1,  // 12: pilab.director.v2.GetTasksRequest.statuses:type_name -> pilab.director.v2.TaskStatus
-	2,  // 13: pilab.director.v2.GetTasksResponse.tasks:type_name -> pilab.director.v2.Task
-	2,  // 14: pilab.director.v2.GetTaskResponse.task:type_name -> pilab.director.v2.Task
-	1,  // 15: pilab.director.v2.UpdateTaskStatusRequest.status:type_name -> pilab.director.v2.TaskStatus
-	22, // 16: pilab.director.v2.UpdateTaskStatusRequest.completed_at:type_name -> google.protobuf.Timestamp
-	21, // 17: pilab.director.v2.UpdateTaskStatusRequest.progress:type_name -> google.protobuf.Struct
-	21, // 18: pilab.director.v2.UpdateTaskStatusRequest.result:type_name -> google.protobuf.Struct
-	2,  // 19: pilab.director.v2.UpdateTaskStatusResponse.task:type_name -> pilab.director.v2.Task
-	13, // 20: pilab.director.v2.BatchUpdateTasksRequest.updates:type_name -> pilab.director.v2.TaskStatusUpdate
-	1,  // 21: pilab.director.v2.TaskStatusUpdate.status:type_name -> pilab.director.v2.TaskStatus
-	22, // 22: pilab.director.v2.TaskStatusUpdate.completed_at:type_name -> google.protobuf.Timestamp
-	2,  // 23: pilab.director.v2.BatchUpdateTasksResponse.updated_tasks:type_name -> pilab.director.v2.Task
-	15, // 24: pilab.director.v2.BatchUpdateTasksResponse.errors:type_name -> pilab.director.v2.FailedUpdate
-	2,  // 25: pilab.director.v2.CancelTaskResponse.task:type_name -> pilab.director.v2.Task
-	2,  // 26: pilab.director.v2.GetTaskHistoryResponse.tasks:type_name -> pilab.director.v2.Task
-	3,  // 27: pilab.director.v2.TaskService.Subscribe:input_type -> pilab.director.v2.SubscribeRequest
-	4,  // 28: pilab.director.v2.TaskService.CreateTask:input_type -> pilab.director.v2.CreateTaskRequest
-	6,  // 29: pilab.director.v2.TaskService.GetTasks:input_type -> pilab.director.v2.GetTasksRequest
-	8,  // 30: pilab.director.v2.TaskService.GetTask:input_type -> pilab.director.v2.GetTaskRequest
-	10, // 31: pilab.director.v2.TaskService.UpdateTaskStatus:input_type -> pilab.director.v2.UpdateTaskStatusRequest
-	16, // 32: pilab.director.v2.TaskService.CancelTask:input_type -> pilab.director.v2.CancelTaskRequest
-	18, // 33: pilab.director.v2.TaskService.GetTaskHistory:input_type -> pilab.director.v2.GetTaskHistoryRequest
-	12, // 34: pilab.director.v2.TaskService.BatchUpdateTasks:input_type -> pilab.director.v2.BatchUpdateTasksRequest
-	2,  // 35: pilab.director.v2.TaskService.Subscribe:output_type -> pilab.director.v2.Task
-	5,  // 36: pilab.director.v2.TaskService.CreateTask:output_type -> pilab.director.v2.CreateTaskResponse
-	7,  // 37: pilab.director.v2.TaskService.GetTasks:output_type -> pilab.director.v2.GetTasksResponse
-	9,  // 38: pilab.director.v2.TaskService.GetTask:output_type -> pilab.director.v2.GetTaskResponse
-	11, // 39: pilab.director.v2.TaskService.UpdateTaskStatus:output_type -> pilab.director.v2.UpdateTaskStatusResponse
-	17, // 40: pilab.director.v2.TaskService.CancelTask:output_type -> pilab.director.v2.CancelTaskResponse
-	19, // 41: pilab.director.v2.TaskService.GetTaskHistory:output_type -> pilab.director.v2.GetTaskHistoryResponse
-	14, // 42: pilab.director.v2.TaskService.BatchUpdateTasks:output_type -> pilab.director.v2.BatchUpdateTasksResponse
-	35, // [35:43] is the sub-list for method output_type
-	27, // [27:35] is the sub-list for method input_type
-	27, // [27:27] is the sub-list for extension type_name
-	27, // [27:27] is the sub-list for extension extendee
-	0,  // [0:27] is the sub-list for field type_name
+	25, // 4: pilab.director.v2.Task.started_at:type_name -> google.protobuf.Timestamp
+	25, // 5: pilab.director.v2.Task.completed_at:type_name -> google.protobuf.Timestamp
+	25, // 6: pilab.director.v2.Task.assigned_at:type_name -> google.protobuf.Timestamp
+	24, // 7: pilab.director.v2.Task.result:type_name -> google.protobuf.Struct
+	3,  // 8: pilab.director.v2.Task.progress:type_name -> pilab.director.v2.TaskProgress
+	4,  // 9: pilab.director.v2.Task.target:type_name -> pilab.director.v2.TaskTarget
+	5,  // 10: pilab.director.v2.Task.steps:type_name -> pilab.director.v2.TaskStep
+	25, // 11: pilab.director.v2.TaskProgress.updated_at:type_name -> google.protobuf.Timestamp
+	0,  // 12: pilab.director.v2.TaskStep.type:type_name -> pilab.director.v2.TaskType
+	1,  // 13: pilab.director.v2.TaskStep.status:type_name -> pilab.director.v2.TaskStatus
+	25, // 14: pilab.director.v2.TaskStep.started_at:type_name -> google.protobuf.Timestamp
+	25, // 15: pilab.director.v2.TaskStep.completed_at:type_name -> google.protobuf.Timestamp
+	3,  // 16: pilab.director.v2.TaskStep.progress:type_name -> pilab.director.v2.TaskProgress
+	0,  // 17: pilab.director.v2.SubscribeRequest.task_types:type_name -> pilab.director.v2.TaskType
+	0,  // 18: pilab.director.v2.CreateTaskRequest.type:type_name -> pilab.director.v2.TaskType
+	24, // 19: pilab.director.v2.CreateTaskRequest.params:type_name -> google.protobuf.Struct
+	2,  // 20: pilab.director.v2.CreateTaskResponse.task:type_name -> pilab.director.v2.Task
+	1,  // 21: pilab.director.v2.GetTasksRequest.statuses:type_name -> pilab.director.v2.TaskStatus
+	2,  // 22: pilab.director.v2.GetTasksResponse.tasks:type_name -> pilab.director.v2.Task
+	2,  // 23: pilab.director.v2.GetTaskResponse.task:type_name -> pilab.director.v2.Task
+	1,  // 24: pilab.director.v2.UpdateTaskStatusRequest.status:type_name -> pilab.director.v2.TaskStatus
+	25, // 25: pilab.director.v2.UpdateTaskStatusRequest.completed_at:type_name -> google.protobuf.Timestamp
+	24, // 26: pilab.director.v2.UpdateTaskStatusRequest.progress:type_name -> google.protobuf.Struct
+	24, // 27: pilab.director.v2.UpdateTaskStatusRequest.result:type_name -> google.protobuf.Struct
+	3,  // 28: pilab.director.v2.UpdateTaskStatusRequest.task_progress:type_name -> pilab.director.v2.TaskProgress
+	2,  // 29: pilab.director.v2.UpdateTaskStatusResponse.task:type_name -> pilab.director.v2.Task
+	16, // 30: pilab.director.v2.BatchUpdateTasksRequest.updates:type_name -> pilab.director.v2.TaskStatusUpdate
+	1,  // 31: pilab.director.v2.TaskStatusUpdate.status:type_name -> pilab.director.v2.TaskStatus
+	25, // 32: pilab.director.v2.TaskStatusUpdate.completed_at:type_name -> google.protobuf.Timestamp
+	3,  // 33: pilab.director.v2.TaskStatusUpdate.progress:type_name -> pilab.director.v2.TaskProgress
+	2,  // 34: pilab.director.v2.BatchUpdateTasksResponse.updated_tasks:type_name -> pilab.director.v2.Task
+	18, // 35: pilab.director.v2.BatchUpdateTasksResponse.errors:type_name -> pilab.director.v2.FailedUpdate
+	2,  // 36: pilab.director.v2.CancelTaskResponse.task:type_name -> pilab.director.v2.Task
+	2,  // 37: pilab.director.v2.GetTaskHistoryResponse.tasks:type_name -> pilab.director.v2.Task
+	6,  // 38: pilab.director.v2.TaskService.Subscribe:input_type -> pilab.director.v2.SubscribeRequest
+	7,  // 39: pilab.director.v2.TaskService.CreateTask:input_type -> pilab.director.v2.CreateTaskRequest
+	9,  // 40: pilab.director.v2.TaskService.GetTasks:input_type -> pilab.director.v2.GetTasksRequest
+	11, // 41: pilab.director.v2.TaskService.GetTask:input_type -> pilab.director.v2.GetTaskRequest
+	13, // 42: pilab.director.v2.TaskService.UpdateTaskStatus:input_type -> pilab.director.v2.UpdateTaskStatusRequest
+	19, // 43: pilab.director.v2.TaskService.CancelTask:input_type -> pilab.director.v2.CancelTaskRequest
+	21, // 44: pilab.director.v2.TaskService.GetTaskHistory:input_type -> pilab.director.v2.GetTaskHistoryRequest
+	15, // 45: pilab.director.v2.TaskService.BatchUpdateTasks:input_type -> pilab.director.v2.BatchUpdateTasksRequest
+	2,  // 46: pilab.director.v2.TaskService.Subscribe:output_type -> pilab.director.v2.Task
+	8,  // 47: pilab.director.v2.TaskService.CreateTask:output_type -> pilab.director.v2.CreateTaskResponse
+	10, // 48: pilab.director.v2.TaskService.GetTasks:output_type -> pilab.director.v2.GetTasksResponse
+	12, // 49: pilab.director.v2.TaskService.GetTask:output_type -> pilab.director.v2.GetTaskResponse
+	14, // 50: pilab.director.v2.TaskService.UpdateTaskStatus:output_type -> pilab.director.v2.UpdateTaskStatusResponse
+	20, // 51: pilab.director.v2.TaskService.CancelTask:output_type -> pilab.director.v2.CancelTaskResponse
+	22, // 52: pilab.director.v2.TaskService.GetTaskHistory:output_type -> pilab.director.v2.GetTaskHistoryResponse
+	17, // 53: pilab.director.v2.TaskService.BatchUpdateTasks:output_type -> pilab.director.v2.BatchUpdateTasksResponse
+	46, // [46:54] is the sub-list for method output_type
+	38, // [38:46] is the sub-list for method input_type
+	38, // [38:38] is the sub-list for extension type_name
+	38, // [38:38] is the sub-list for extension extendee
+	0,  // [0:38] is the sub-list for field type_name
 }
 
 func init() { file_pilab_director_v2_task_service_proto_init() }
@@ -1916,7 +2419,7 @@ func file_pilab_director_v2_task_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pilab_director_v2_task_service_proto_rawDesc), len(file_pilab_director_v2_task_service_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   19,
+			NumMessages:   22,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
