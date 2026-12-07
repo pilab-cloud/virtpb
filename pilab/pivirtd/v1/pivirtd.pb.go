@@ -1720,6 +1720,12 @@ func (x *NetworkConfig) GetLinkUp() bool {
 	return false
 }
 
+// GraphicsConfig is the VM's display device. type "vnc" gives the VM a
+// display whose VNC server listens on a unix socket in the VM's run
+// directory, reachable only through ConsoleService.AttachConsole; "none" (or no
+// GraphicsConfig) means no display device. port, listen and
+// password_protected configure TCP listeners (spice); they are ignored for
+// vnc.
 type GraphicsConfig struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	Type              string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"` // vnc, spice, none

@@ -302,6 +302,12 @@ message NetworkConfig {
   bool link_up = 7;
 }
 
+// GraphicsConfig is the VM's display device. type "vnc" gives the VM a
+// display whose VNC server listens on a unix socket in the VM's run
+// directory, reachable only through ConsoleService.AttachConsole; "none" (or no
+// GraphicsConfig) means no display device. port, listen and
+// password_protected configure TCP listeners (spice); they are ignored for
+// vnc.
 message GraphicsConfig {
   string type = 1;  // vnc, spice, none
   int32 port = 2;
