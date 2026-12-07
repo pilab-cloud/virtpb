@@ -58,6 +58,18 @@ const (
 	// DrsServiceApplyRecommendationProcedure is the fully-qualified name of the DrsService's
 	// ApplyRecommendation RPC.
 	DrsServiceApplyRecommendationProcedure = "/pilab.cloud.core.v1.DrsService/ApplyRecommendation"
+	// DrsServiceGetPlacementRecommendationsProcedure is the fully-qualified name of the DrsService's
+	// GetPlacementRecommendations RPC.
+	DrsServiceGetPlacementRecommendationsProcedure = "/pilab.cloud.core.v1.DrsService/GetPlacementRecommendations"
+	// DrsServiceListPlacementRecommendationsProcedure is the fully-qualified name of the DrsService's
+	// ListPlacementRecommendations RPC.
+	DrsServiceListPlacementRecommendationsProcedure = "/pilab.cloud.core.v1.DrsService/ListPlacementRecommendations"
+	// DrsServiceApplyPlacementRecommendationProcedure is the fully-qualified name of the DrsService's
+	// ApplyPlacementRecommendation RPC.
+	DrsServiceApplyPlacementRecommendationProcedure = "/pilab.cloud.core.v1.DrsService/ApplyPlacementRecommendation"
+	// DrsServiceDismissPlacementRecommendationProcedure is the fully-qualified name of the DrsService's
+	// DismissPlacementRecommendation RPC.
+	DrsServiceDismissPlacementRecommendationProcedure = "/pilab.cloud.core.v1.DrsService/DismissPlacementRecommendation"
 )
 
 // MetricsServiceClient is a client for the pilab.cloud.core.v1.MetricsService service.
@@ -171,6 +183,40 @@ type DrsServiceClient interface {
 	// DRS Rebalancing Proposals
 	GetRebalanceRecommendations(context.Context, *connect.Request[v1.GetRebalanceRecommendationsRequest]) (*connect.Response[v1.GetRebalanceRecommendationsResponse], error)
 	ApplyRecommendation(context.Context, *connect.Request[v1.ApplyRecommendationRequest]) (*connect.Response[v1.ApplyRecommendationResponse], error)
+	// GetPlacementRecommendations computes fresh, ranked (best first) hosts to
+	// power a powered-off VM on. It applies the same constraints as automatic
+	// placement: hosts in maintenance or standby, disconnected hosts, hosts
+	// without capacity and hosts that would break an enabled affinity or
+	// anti-affinity rule are never recommended; they are reported in
+	// excluded_hosts instead. migration_threshold does not filter these (as in
+	// vSphere it governs load-balancing migrations only): every compatible
+	// host is returned with its rating.
+	//
+	// When DRS is active the recommendations are stored as pending, replacing
+	// any earlier pending recommendations for the same VM; when it is not,
+	// nothing is returned or stored. Errors: NOT_FOUND for an unknown cluster
+	// or VM, INVALID_ARGUMENT when the VM is not in the cluster (or resource
+	// group), FAILED_PRECONDITION when the VM is not powered off.
+	GetPlacementRecommendations(context.Context, *connect.Request[v1.GetPlacementRecommendationsRequest]) (*connect.Response[v1.GetPlacementRecommendationsResponse], error)
+	// ListPlacementRecommendations returns the pending (not applied, dismissed,
+	// superseded or expired) power-on recommendations, the counterpart of
+	// GetRebalanceRecommendations for the cluster's DRS recommendations list.
+	ListPlacementRecommendations(context.Context, *connect.Request[v1.ListPlacementRecommendationsRequest]) (*connect.Response[v1.ListPlacementRecommendationsResponse], error)
+	// ApplyPlacementRecommendation powers the VM on on the recommended host. If
+	// the VM is registered on another host (requires_relocation) it is cold
+	// migrated there first. The director re-validates the target before it
+	// starts: a recommendation that no longer holds (VM no longer powered off,
+	// target in maintenance/standby/disconnected, out of capacity or breaking
+	// a rule) is refused with FAILED_PRECONDITION and dropped; the caller
+	// should ask GetPlacementRecommendations again. An unknown, applied,
+	// dismissed, superseded or expired id is NOT_FOUND. Applying one
+	// recommendation removes every pending recommendation for that VM.
+	ApplyPlacementRecommendation(context.Context, *connect.Request[v1.ApplyPlacementRecommendationRequest]) (*connect.Response[v1.ApplyPlacementRecommendationResponse], error)
+	// DismissPlacementRecommendation drops pending power-on recommendations
+	// without acting on them: one by id, or every one for a VM (the "Cancel"
+	// of the power-on recommendations dialog). Dismissing nothing is not an
+	// error.
+	DismissPlacementRecommendation(context.Context, *connect.Request[v1.DismissPlacementRecommendationRequest]) (*connect.Response[v1.DismissPlacementRecommendationResponse], error)
 }
 
 // NewDrsServiceClient constructs a client for the pilab.cloud.core.v1.DrsService service. By
@@ -226,18 +272,46 @@ func NewDrsServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...
 			connect.WithSchema(drsServiceMethods.ByName("ApplyRecommendation")),
 			connect.WithClientOptions(opts...),
 		),
+		getPlacementRecommendations: connect.NewClient[v1.GetPlacementRecommendationsRequest, v1.GetPlacementRecommendationsResponse](
+			httpClient,
+			baseURL+DrsServiceGetPlacementRecommendationsProcedure,
+			connect.WithSchema(drsServiceMethods.ByName("GetPlacementRecommendations")),
+			connect.WithClientOptions(opts...),
+		),
+		listPlacementRecommendations: connect.NewClient[v1.ListPlacementRecommendationsRequest, v1.ListPlacementRecommendationsResponse](
+			httpClient,
+			baseURL+DrsServiceListPlacementRecommendationsProcedure,
+			connect.WithSchema(drsServiceMethods.ByName("ListPlacementRecommendations")),
+			connect.WithClientOptions(opts...),
+		),
+		applyPlacementRecommendation: connect.NewClient[v1.ApplyPlacementRecommendationRequest, v1.ApplyPlacementRecommendationResponse](
+			httpClient,
+			baseURL+DrsServiceApplyPlacementRecommendationProcedure,
+			connect.WithSchema(drsServiceMethods.ByName("ApplyPlacementRecommendation")),
+			connect.WithClientOptions(opts...),
+		),
+		dismissPlacementRecommendation: connect.NewClient[v1.DismissPlacementRecommendationRequest, v1.DismissPlacementRecommendationResponse](
+			httpClient,
+			baseURL+DrsServiceDismissPlacementRecommendationProcedure,
+			connect.WithSchema(drsServiceMethods.ByName("DismissPlacementRecommendation")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // drsServiceClient implements DrsServiceClient.
 type drsServiceClient struct {
-	getDrsConfig                *connect.Client[v1.GetDrsConfigRequest, v1.GetDrsConfigResponse]
-	updateDrsConfig             *connect.Client[v1.UpdateDrsConfigRequest, v1.UpdateDrsConfigResponse]
-	listRules                   *connect.Client[v1.ListRulesRequest, v1.ListRulesResponse]
-	createRule                  *connect.Client[v1.CreateRuleRequest, v1.CreateRuleResponse]
-	deleteRule                  *connect.Client[v1.DeleteRuleRequest, v1.DeleteRuleResponse]
-	getRebalanceRecommendations *connect.Client[v1.GetRebalanceRecommendationsRequest, v1.GetRebalanceRecommendationsResponse]
-	applyRecommendation         *connect.Client[v1.ApplyRecommendationRequest, v1.ApplyRecommendationResponse]
+	getDrsConfig                   *connect.Client[v1.GetDrsConfigRequest, v1.GetDrsConfigResponse]
+	updateDrsConfig                *connect.Client[v1.UpdateDrsConfigRequest, v1.UpdateDrsConfigResponse]
+	listRules                      *connect.Client[v1.ListRulesRequest, v1.ListRulesResponse]
+	createRule                     *connect.Client[v1.CreateRuleRequest, v1.CreateRuleResponse]
+	deleteRule                     *connect.Client[v1.DeleteRuleRequest, v1.DeleteRuleResponse]
+	getRebalanceRecommendations    *connect.Client[v1.GetRebalanceRecommendationsRequest, v1.GetRebalanceRecommendationsResponse]
+	applyRecommendation            *connect.Client[v1.ApplyRecommendationRequest, v1.ApplyRecommendationResponse]
+	getPlacementRecommendations    *connect.Client[v1.GetPlacementRecommendationsRequest, v1.GetPlacementRecommendationsResponse]
+	listPlacementRecommendations   *connect.Client[v1.ListPlacementRecommendationsRequest, v1.ListPlacementRecommendationsResponse]
+	applyPlacementRecommendation   *connect.Client[v1.ApplyPlacementRecommendationRequest, v1.ApplyPlacementRecommendationResponse]
+	dismissPlacementRecommendation *connect.Client[v1.DismissPlacementRecommendationRequest, v1.DismissPlacementRecommendationResponse]
 }
 
 // GetDrsConfig calls pilab.cloud.core.v1.DrsService.GetDrsConfig.
@@ -275,6 +349,27 @@ func (c *drsServiceClient) ApplyRecommendation(ctx context.Context, req *connect
 	return c.applyRecommendation.CallUnary(ctx, req)
 }
 
+// GetPlacementRecommendations calls pilab.cloud.core.v1.DrsService.GetPlacementRecommendations.
+func (c *drsServiceClient) GetPlacementRecommendations(ctx context.Context, req *connect.Request[v1.GetPlacementRecommendationsRequest]) (*connect.Response[v1.GetPlacementRecommendationsResponse], error) {
+	return c.getPlacementRecommendations.CallUnary(ctx, req)
+}
+
+// ListPlacementRecommendations calls pilab.cloud.core.v1.DrsService.ListPlacementRecommendations.
+func (c *drsServiceClient) ListPlacementRecommendations(ctx context.Context, req *connect.Request[v1.ListPlacementRecommendationsRequest]) (*connect.Response[v1.ListPlacementRecommendationsResponse], error) {
+	return c.listPlacementRecommendations.CallUnary(ctx, req)
+}
+
+// ApplyPlacementRecommendation calls pilab.cloud.core.v1.DrsService.ApplyPlacementRecommendation.
+func (c *drsServiceClient) ApplyPlacementRecommendation(ctx context.Context, req *connect.Request[v1.ApplyPlacementRecommendationRequest]) (*connect.Response[v1.ApplyPlacementRecommendationResponse], error) {
+	return c.applyPlacementRecommendation.CallUnary(ctx, req)
+}
+
+// DismissPlacementRecommendation calls
+// pilab.cloud.core.v1.DrsService.DismissPlacementRecommendation.
+func (c *drsServiceClient) DismissPlacementRecommendation(ctx context.Context, req *connect.Request[v1.DismissPlacementRecommendationRequest]) (*connect.Response[v1.DismissPlacementRecommendationResponse], error) {
+	return c.dismissPlacementRecommendation.CallUnary(ctx, req)
+}
+
 // DrsServiceHandler is an implementation of the pilab.cloud.core.v1.DrsService service.
 type DrsServiceHandler interface {
 	GetDrsConfig(context.Context, *connect.Request[v1.GetDrsConfigRequest]) (*connect.Response[v1.GetDrsConfigResponse], error)
@@ -286,6 +381,40 @@ type DrsServiceHandler interface {
 	// DRS Rebalancing Proposals
 	GetRebalanceRecommendations(context.Context, *connect.Request[v1.GetRebalanceRecommendationsRequest]) (*connect.Response[v1.GetRebalanceRecommendationsResponse], error)
 	ApplyRecommendation(context.Context, *connect.Request[v1.ApplyRecommendationRequest]) (*connect.Response[v1.ApplyRecommendationResponse], error)
+	// GetPlacementRecommendations computes fresh, ranked (best first) hosts to
+	// power a powered-off VM on. It applies the same constraints as automatic
+	// placement: hosts in maintenance or standby, disconnected hosts, hosts
+	// without capacity and hosts that would break an enabled affinity or
+	// anti-affinity rule are never recommended; they are reported in
+	// excluded_hosts instead. migration_threshold does not filter these (as in
+	// vSphere it governs load-balancing migrations only): every compatible
+	// host is returned with its rating.
+	//
+	// When DRS is active the recommendations are stored as pending, replacing
+	// any earlier pending recommendations for the same VM; when it is not,
+	// nothing is returned or stored. Errors: NOT_FOUND for an unknown cluster
+	// or VM, INVALID_ARGUMENT when the VM is not in the cluster (or resource
+	// group), FAILED_PRECONDITION when the VM is not powered off.
+	GetPlacementRecommendations(context.Context, *connect.Request[v1.GetPlacementRecommendationsRequest]) (*connect.Response[v1.GetPlacementRecommendationsResponse], error)
+	// ListPlacementRecommendations returns the pending (not applied, dismissed,
+	// superseded or expired) power-on recommendations, the counterpart of
+	// GetRebalanceRecommendations for the cluster's DRS recommendations list.
+	ListPlacementRecommendations(context.Context, *connect.Request[v1.ListPlacementRecommendationsRequest]) (*connect.Response[v1.ListPlacementRecommendationsResponse], error)
+	// ApplyPlacementRecommendation powers the VM on on the recommended host. If
+	// the VM is registered on another host (requires_relocation) it is cold
+	// migrated there first. The director re-validates the target before it
+	// starts: a recommendation that no longer holds (VM no longer powered off,
+	// target in maintenance/standby/disconnected, out of capacity or breaking
+	// a rule) is refused with FAILED_PRECONDITION and dropped; the caller
+	// should ask GetPlacementRecommendations again. An unknown, applied,
+	// dismissed, superseded or expired id is NOT_FOUND. Applying one
+	// recommendation removes every pending recommendation for that VM.
+	ApplyPlacementRecommendation(context.Context, *connect.Request[v1.ApplyPlacementRecommendationRequest]) (*connect.Response[v1.ApplyPlacementRecommendationResponse], error)
+	// DismissPlacementRecommendation drops pending power-on recommendations
+	// without acting on them: one by id, or every one for a VM (the "Cancel"
+	// of the power-on recommendations dialog). Dismissing nothing is not an
+	// error.
+	DismissPlacementRecommendation(context.Context, *connect.Request[v1.DismissPlacementRecommendationRequest]) (*connect.Response[v1.DismissPlacementRecommendationResponse], error)
 }
 
 // NewDrsServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -337,6 +466,30 @@ func NewDrsServiceHandler(svc DrsServiceHandler, opts ...connect.HandlerOption) 
 		connect.WithSchema(drsServiceMethods.ByName("ApplyRecommendation")),
 		connect.WithHandlerOptions(opts...),
 	)
+	drsServiceGetPlacementRecommendationsHandler := connect.NewUnaryHandler(
+		DrsServiceGetPlacementRecommendationsProcedure,
+		svc.GetPlacementRecommendations,
+		connect.WithSchema(drsServiceMethods.ByName("GetPlacementRecommendations")),
+		connect.WithHandlerOptions(opts...),
+	)
+	drsServiceListPlacementRecommendationsHandler := connect.NewUnaryHandler(
+		DrsServiceListPlacementRecommendationsProcedure,
+		svc.ListPlacementRecommendations,
+		connect.WithSchema(drsServiceMethods.ByName("ListPlacementRecommendations")),
+		connect.WithHandlerOptions(opts...),
+	)
+	drsServiceApplyPlacementRecommendationHandler := connect.NewUnaryHandler(
+		DrsServiceApplyPlacementRecommendationProcedure,
+		svc.ApplyPlacementRecommendation,
+		connect.WithSchema(drsServiceMethods.ByName("ApplyPlacementRecommendation")),
+		connect.WithHandlerOptions(opts...),
+	)
+	drsServiceDismissPlacementRecommendationHandler := connect.NewUnaryHandler(
+		DrsServiceDismissPlacementRecommendationProcedure,
+		svc.DismissPlacementRecommendation,
+		connect.WithSchema(drsServiceMethods.ByName("DismissPlacementRecommendation")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/pilab.cloud.core.v1.DrsService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case DrsServiceGetDrsConfigProcedure:
@@ -353,6 +506,14 @@ func NewDrsServiceHandler(svc DrsServiceHandler, opts ...connect.HandlerOption) 
 			drsServiceGetRebalanceRecommendationsHandler.ServeHTTP(w, r)
 		case DrsServiceApplyRecommendationProcedure:
 			drsServiceApplyRecommendationHandler.ServeHTTP(w, r)
+		case DrsServiceGetPlacementRecommendationsProcedure:
+			drsServiceGetPlacementRecommendationsHandler.ServeHTTP(w, r)
+		case DrsServiceListPlacementRecommendationsProcedure:
+			drsServiceListPlacementRecommendationsHandler.ServeHTTP(w, r)
+		case DrsServiceApplyPlacementRecommendationProcedure:
+			drsServiceApplyPlacementRecommendationHandler.ServeHTTP(w, r)
+		case DrsServiceDismissPlacementRecommendationProcedure:
+			drsServiceDismissPlacementRecommendationHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -388,4 +549,20 @@ func (UnimplementedDrsServiceHandler) GetRebalanceRecommendations(context.Contex
 
 func (UnimplementedDrsServiceHandler) ApplyRecommendation(context.Context, *connect.Request[v1.ApplyRecommendationRequest]) (*connect.Response[v1.ApplyRecommendationResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.cloud.core.v1.DrsService.ApplyRecommendation is not implemented"))
+}
+
+func (UnimplementedDrsServiceHandler) GetPlacementRecommendations(context.Context, *connect.Request[v1.GetPlacementRecommendationsRequest]) (*connect.Response[v1.GetPlacementRecommendationsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.cloud.core.v1.DrsService.GetPlacementRecommendations is not implemented"))
+}
+
+func (UnimplementedDrsServiceHandler) ListPlacementRecommendations(context.Context, *connect.Request[v1.ListPlacementRecommendationsRequest]) (*connect.Response[v1.ListPlacementRecommendationsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.cloud.core.v1.DrsService.ListPlacementRecommendations is not implemented"))
+}
+
+func (UnimplementedDrsServiceHandler) ApplyPlacementRecommendation(context.Context, *connect.Request[v1.ApplyPlacementRecommendationRequest]) (*connect.Response[v1.ApplyPlacementRecommendationResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.cloud.core.v1.DrsService.ApplyPlacementRecommendation is not implemented"))
+}
+
+func (UnimplementedDrsServiceHandler) DismissPlacementRecommendation(context.Context, *connect.Request[v1.DismissPlacementRecommendationRequest]) (*connect.Response[v1.DismissPlacementRecommendationResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.cloud.core.v1.DrsService.DismissPlacementRecommendation is not implemented"))
 }

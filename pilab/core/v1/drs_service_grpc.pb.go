@@ -167,13 +167,17 @@ var MetricsService_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
-	DrsService_GetDrsConfig_FullMethodName                = "/pilab.cloud.core.v1.DrsService/GetDrsConfig"
-	DrsService_UpdateDrsConfig_FullMethodName             = "/pilab.cloud.core.v1.DrsService/UpdateDrsConfig"
-	DrsService_ListRules_FullMethodName                   = "/pilab.cloud.core.v1.DrsService/ListRules"
-	DrsService_CreateRule_FullMethodName                  = "/pilab.cloud.core.v1.DrsService/CreateRule"
-	DrsService_DeleteRule_FullMethodName                  = "/pilab.cloud.core.v1.DrsService/DeleteRule"
-	DrsService_GetRebalanceRecommendations_FullMethodName = "/pilab.cloud.core.v1.DrsService/GetRebalanceRecommendations"
-	DrsService_ApplyRecommendation_FullMethodName         = "/pilab.cloud.core.v1.DrsService/ApplyRecommendation"
+	DrsService_GetDrsConfig_FullMethodName                   = "/pilab.cloud.core.v1.DrsService/GetDrsConfig"
+	DrsService_UpdateDrsConfig_FullMethodName                = "/pilab.cloud.core.v1.DrsService/UpdateDrsConfig"
+	DrsService_ListRules_FullMethodName                      = "/pilab.cloud.core.v1.DrsService/ListRules"
+	DrsService_CreateRule_FullMethodName                     = "/pilab.cloud.core.v1.DrsService/CreateRule"
+	DrsService_DeleteRule_FullMethodName                     = "/pilab.cloud.core.v1.DrsService/DeleteRule"
+	DrsService_GetRebalanceRecommendations_FullMethodName    = "/pilab.cloud.core.v1.DrsService/GetRebalanceRecommendations"
+	DrsService_ApplyRecommendation_FullMethodName            = "/pilab.cloud.core.v1.DrsService/ApplyRecommendation"
+	DrsService_GetPlacementRecommendations_FullMethodName    = "/pilab.cloud.core.v1.DrsService/GetPlacementRecommendations"
+	DrsService_ListPlacementRecommendations_FullMethodName   = "/pilab.cloud.core.v1.DrsService/ListPlacementRecommendations"
+	DrsService_ApplyPlacementRecommendation_FullMethodName   = "/pilab.cloud.core.v1.DrsService/ApplyPlacementRecommendation"
+	DrsService_DismissPlacementRecommendation_FullMethodName = "/pilab.cloud.core.v1.DrsService/DismissPlacementRecommendation"
 )
 
 // DrsServiceClient is the client API for DrsService service.
@@ -183,6 +187,8 @@ const (
 // ==========================================
 // Distributed Resource Scheduler (DRS)
 // ==========================================
+// Authorization: DRS is an operator-level scheduler working on hosts, so
+// every RPC is node_scoped (operators only), as in ClusterLifecycleService.
 type DrsServiceClient interface {
 	GetDrsConfig(ctx context.Context, in *GetDrsConfigRequest, opts ...grpc.CallOption) (*GetDrsConfigResponse, error)
 	UpdateDrsConfig(ctx context.Context, in *UpdateDrsConfigRequest, opts ...grpc.CallOption) (*UpdateDrsConfigResponse, error)
@@ -193,6 +199,40 @@ type DrsServiceClient interface {
 	// DRS Rebalancing Proposals
 	GetRebalanceRecommendations(ctx context.Context, in *GetRebalanceRecommendationsRequest, opts ...grpc.CallOption) (*GetRebalanceRecommendationsResponse, error)
 	ApplyRecommendation(ctx context.Context, in *ApplyRecommendationRequest, opts ...grpc.CallOption) (*ApplyRecommendationResponse, error)
+	// GetPlacementRecommendations computes fresh, ranked (best first) hosts to
+	// power a powered-off VM on. It applies the same constraints as automatic
+	// placement: hosts in maintenance or standby, disconnected hosts, hosts
+	// without capacity and hosts that would break an enabled affinity or
+	// anti-affinity rule are never recommended; they are reported in
+	// excluded_hosts instead. migration_threshold does not filter these (as in
+	// vSphere it governs load-balancing migrations only): every compatible
+	// host is returned with its rating.
+	//
+	// When DRS is active the recommendations are stored as pending, replacing
+	// any earlier pending recommendations for the same VM; when it is not,
+	// nothing is returned or stored. Errors: NOT_FOUND for an unknown cluster
+	// or VM, INVALID_ARGUMENT when the VM is not in the cluster (or resource
+	// group), FAILED_PRECONDITION when the VM is not powered off.
+	GetPlacementRecommendations(ctx context.Context, in *GetPlacementRecommendationsRequest, opts ...grpc.CallOption) (*GetPlacementRecommendationsResponse, error)
+	// ListPlacementRecommendations returns the pending (not applied, dismissed,
+	// superseded or expired) power-on recommendations, the counterpart of
+	// GetRebalanceRecommendations for the cluster's DRS recommendations list.
+	ListPlacementRecommendations(ctx context.Context, in *ListPlacementRecommendationsRequest, opts ...grpc.CallOption) (*ListPlacementRecommendationsResponse, error)
+	// ApplyPlacementRecommendation powers the VM on on the recommended host. If
+	// the VM is registered on another host (requires_relocation) it is cold
+	// migrated there first. The director re-validates the target before it
+	// starts: a recommendation that no longer holds (VM no longer powered off,
+	// target in maintenance/standby/disconnected, out of capacity or breaking
+	// a rule) is refused with FAILED_PRECONDITION and dropped; the caller
+	// should ask GetPlacementRecommendations again. An unknown, applied,
+	// dismissed, superseded or expired id is NOT_FOUND. Applying one
+	// recommendation removes every pending recommendation for that VM.
+	ApplyPlacementRecommendation(ctx context.Context, in *ApplyPlacementRecommendationRequest, opts ...grpc.CallOption) (*ApplyPlacementRecommendationResponse, error)
+	// DismissPlacementRecommendation drops pending power-on recommendations
+	// without acting on them: one by id, or every one for a VM (the "Cancel"
+	// of the power-on recommendations dialog). Dismissing nothing is not an
+	// error.
+	DismissPlacementRecommendation(ctx context.Context, in *DismissPlacementRecommendationRequest, opts ...grpc.CallOption) (*DismissPlacementRecommendationResponse, error)
 }
 
 type drsServiceClient struct {
@@ -273,6 +313,46 @@ func (c *drsServiceClient) ApplyRecommendation(ctx context.Context, in *ApplyRec
 	return out, nil
 }
 
+func (c *drsServiceClient) GetPlacementRecommendations(ctx context.Context, in *GetPlacementRecommendationsRequest, opts ...grpc.CallOption) (*GetPlacementRecommendationsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetPlacementRecommendationsResponse)
+	err := c.cc.Invoke(ctx, DrsService_GetPlacementRecommendations_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *drsServiceClient) ListPlacementRecommendations(ctx context.Context, in *ListPlacementRecommendationsRequest, opts ...grpc.CallOption) (*ListPlacementRecommendationsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListPlacementRecommendationsResponse)
+	err := c.cc.Invoke(ctx, DrsService_ListPlacementRecommendations_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *drsServiceClient) ApplyPlacementRecommendation(ctx context.Context, in *ApplyPlacementRecommendationRequest, opts ...grpc.CallOption) (*ApplyPlacementRecommendationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ApplyPlacementRecommendationResponse)
+	err := c.cc.Invoke(ctx, DrsService_ApplyPlacementRecommendation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *drsServiceClient) DismissPlacementRecommendation(ctx context.Context, in *DismissPlacementRecommendationRequest, opts ...grpc.CallOption) (*DismissPlacementRecommendationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DismissPlacementRecommendationResponse)
+	err := c.cc.Invoke(ctx, DrsService_DismissPlacementRecommendation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // DrsServiceServer is the server API for DrsService service.
 // All implementations must embed UnimplementedDrsServiceServer
 // for forward compatibility.
@@ -280,6 +360,8 @@ func (c *drsServiceClient) ApplyRecommendation(ctx context.Context, in *ApplyRec
 // ==========================================
 // Distributed Resource Scheduler (DRS)
 // ==========================================
+// Authorization: DRS is an operator-level scheduler working on hosts, so
+// every RPC is node_scoped (operators only), as in ClusterLifecycleService.
 type DrsServiceServer interface {
 	GetDrsConfig(context.Context, *GetDrsConfigRequest) (*GetDrsConfigResponse, error)
 	UpdateDrsConfig(context.Context, *UpdateDrsConfigRequest) (*UpdateDrsConfigResponse, error)
@@ -290,6 +372,40 @@ type DrsServiceServer interface {
 	// DRS Rebalancing Proposals
 	GetRebalanceRecommendations(context.Context, *GetRebalanceRecommendationsRequest) (*GetRebalanceRecommendationsResponse, error)
 	ApplyRecommendation(context.Context, *ApplyRecommendationRequest) (*ApplyRecommendationResponse, error)
+	// GetPlacementRecommendations computes fresh, ranked (best first) hosts to
+	// power a powered-off VM on. It applies the same constraints as automatic
+	// placement: hosts in maintenance or standby, disconnected hosts, hosts
+	// without capacity and hosts that would break an enabled affinity or
+	// anti-affinity rule are never recommended; they are reported in
+	// excluded_hosts instead. migration_threshold does not filter these (as in
+	// vSphere it governs load-balancing migrations only): every compatible
+	// host is returned with its rating.
+	//
+	// When DRS is active the recommendations are stored as pending, replacing
+	// any earlier pending recommendations for the same VM; when it is not,
+	// nothing is returned or stored. Errors: NOT_FOUND for an unknown cluster
+	// or VM, INVALID_ARGUMENT when the VM is not in the cluster (or resource
+	// group), FAILED_PRECONDITION when the VM is not powered off.
+	GetPlacementRecommendations(context.Context, *GetPlacementRecommendationsRequest) (*GetPlacementRecommendationsResponse, error)
+	// ListPlacementRecommendations returns the pending (not applied, dismissed,
+	// superseded or expired) power-on recommendations, the counterpart of
+	// GetRebalanceRecommendations for the cluster's DRS recommendations list.
+	ListPlacementRecommendations(context.Context, *ListPlacementRecommendationsRequest) (*ListPlacementRecommendationsResponse, error)
+	// ApplyPlacementRecommendation powers the VM on on the recommended host. If
+	// the VM is registered on another host (requires_relocation) it is cold
+	// migrated there first. The director re-validates the target before it
+	// starts: a recommendation that no longer holds (VM no longer powered off,
+	// target in maintenance/standby/disconnected, out of capacity or breaking
+	// a rule) is refused with FAILED_PRECONDITION and dropped; the caller
+	// should ask GetPlacementRecommendations again. An unknown, applied,
+	// dismissed, superseded or expired id is NOT_FOUND. Applying one
+	// recommendation removes every pending recommendation for that VM.
+	ApplyPlacementRecommendation(context.Context, *ApplyPlacementRecommendationRequest) (*ApplyPlacementRecommendationResponse, error)
+	// DismissPlacementRecommendation drops pending power-on recommendations
+	// without acting on them: one by id, or every one for a VM (the "Cancel"
+	// of the power-on recommendations dialog). Dismissing nothing is not an
+	// error.
+	DismissPlacementRecommendation(context.Context, *DismissPlacementRecommendationRequest) (*DismissPlacementRecommendationResponse, error)
 	mustEmbedUnimplementedDrsServiceServer()
 }
 
@@ -320,6 +436,18 @@ func (UnimplementedDrsServiceServer) GetRebalanceRecommendations(context.Context
 }
 func (UnimplementedDrsServiceServer) ApplyRecommendation(context.Context, *ApplyRecommendationRequest) (*ApplyRecommendationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ApplyRecommendation not implemented")
+}
+func (UnimplementedDrsServiceServer) GetPlacementRecommendations(context.Context, *GetPlacementRecommendationsRequest) (*GetPlacementRecommendationsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPlacementRecommendations not implemented")
+}
+func (UnimplementedDrsServiceServer) ListPlacementRecommendations(context.Context, *ListPlacementRecommendationsRequest) (*ListPlacementRecommendationsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListPlacementRecommendations not implemented")
+}
+func (UnimplementedDrsServiceServer) ApplyPlacementRecommendation(context.Context, *ApplyPlacementRecommendationRequest) (*ApplyPlacementRecommendationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ApplyPlacementRecommendation not implemented")
+}
+func (UnimplementedDrsServiceServer) DismissPlacementRecommendation(context.Context, *DismissPlacementRecommendationRequest) (*DismissPlacementRecommendationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DismissPlacementRecommendation not implemented")
 }
 func (UnimplementedDrsServiceServer) mustEmbedUnimplementedDrsServiceServer() {}
 func (UnimplementedDrsServiceServer) testEmbeddedByValue()                    {}
@@ -468,6 +596,78 @@ func _DrsService_ApplyRecommendation_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _DrsService_GetPlacementRecommendations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPlacementRecommendationsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DrsServiceServer).GetPlacementRecommendations(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DrsService_GetPlacementRecommendations_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DrsServiceServer).GetPlacementRecommendations(ctx, req.(*GetPlacementRecommendationsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DrsService_ListPlacementRecommendations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPlacementRecommendationsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DrsServiceServer).ListPlacementRecommendations(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DrsService_ListPlacementRecommendations_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DrsServiceServer).ListPlacementRecommendations(ctx, req.(*ListPlacementRecommendationsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DrsService_ApplyPlacementRecommendation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ApplyPlacementRecommendationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DrsServiceServer).ApplyPlacementRecommendation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DrsService_ApplyPlacementRecommendation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DrsServiceServer).ApplyPlacementRecommendation(ctx, req.(*ApplyPlacementRecommendationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DrsService_DismissPlacementRecommendation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DismissPlacementRecommendationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DrsServiceServer).DismissPlacementRecommendation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DrsService_DismissPlacementRecommendation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DrsServiceServer).DismissPlacementRecommendation(ctx, req.(*DismissPlacementRecommendationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // DrsService_ServiceDesc is the grpc.ServiceDesc for DrsService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -502,6 +702,22 @@ var DrsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ApplyRecommendation",
 			Handler:    _DrsService_ApplyRecommendation_Handler,
+		},
+		{
+			MethodName: "GetPlacementRecommendations",
+			Handler:    _DrsService_GetPlacementRecommendations_Handler,
+		},
+		{
+			MethodName: "ListPlacementRecommendations",
+			Handler:    _DrsService_ListPlacementRecommendations_Handler,
+		},
+		{
+			MethodName: "ApplyPlacementRecommendation",
+			Handler:    _DrsService_ApplyPlacementRecommendation_Handler,
+		},
+		{
+			MethodName: "DismissPlacementRecommendation",
+			Handler:    _DrsService_DismissPlacementRecommendation_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

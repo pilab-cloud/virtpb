@@ -35,6 +35,7 @@ var unguarded = map[string]bool{
 var audited = map[string]bool{
 	"pilab.agent.v2.AgentService":               true,
 	"pilab.agent.v2.ISCSIService":               true,
+	"pilab.cloud.core.v1.DrsService":            true,
 	"pilab.cli.v1.AdminService":                 true,
 	"pilab.cli.v1.AuthService":                  true,
 	"pilab.cli.v1.DiskService":                  true,
@@ -73,7 +74,6 @@ var audited = map[string]bool{
 var pending = map[string]bool{
 	"pilab.cloud.core.v1.BackupService":        true,
 	"pilab.cloud.core.v1.DatastoreService":     true,
-	"pilab.cloud.core.v1.DrsService":           true,
 	"pilab.cloud.core.v1.HaService":            true,
 	"pilab.cloud.core.v1.MetricsService":       true,
 	"pilab.cloud.core.v1.RbacService":          true,

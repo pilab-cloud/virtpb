@@ -135,6 +135,13 @@ enum TaskType {
   TASK_TYPE_CLUSTER_REMEDIATE = 51;
   TASK_TYPE_CLUSTER_SHUTDOWN = 52;
   TASK_TYPE_CLUSTER_RESTART = 53;
+  // TASK_TYPE_VM_DRS_POWER_ON is the director-run task of
+  // pilab.cloud.core.v1.DrsService.ApplyPlacementRecommendation: powering a
+  // VM on on the DRS-recommended host. vm_id is set. Its steps are
+  // "relocate" (only when the VM is registered on another host: a cold
+  // migration, child TASK_TYPE_VM_MIGRATE) and "power-on" (child
+  // TASK_TYPE_VM_START on the target host).
+  TASK_TYPE_VM_DRS_POWER_ON = 54;
 }
 
 enum TaskStatus {
