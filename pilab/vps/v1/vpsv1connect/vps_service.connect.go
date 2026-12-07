@@ -67,6 +67,9 @@ const (
 	// DropletServiceGetConsoleTicketProcedure is the fully-qualified name of the DropletService's
 	// GetConsoleTicket RPC.
 	DropletServiceGetConsoleTicketProcedure = "/pilab.cloud.vps.v1.DropletService/GetConsoleTicket"
+	// DropletServiceGetSerialPortOutputProcedure is the fully-qualified name of the DropletService's
+	// GetSerialPortOutput RPC.
+	DropletServiceGetSerialPortOutputProcedure = "/pilab.cloud.vps.v1.DropletService/GetSerialPortOutput"
 	// PlanServiceListPlansProcedure is the fully-qualified name of the PlanService's ListPlans RPC.
 	PlanServiceListPlansProcedure = "/pilab.cloud.vps.v1.PlanService/ListPlans"
 	// PlanServiceGetPlanProcedure is the fully-qualified name of the PlanService's GetPlan RPC.
@@ -90,6 +93,10 @@ type DropletServiceClient interface {
 	RestoreSnapshot(context.Context, *connect.Request[v1.RestoreSnapshotRequest]) (*connect.Response[v1.RestoreSnapshotResponse], error)
 	// Web console access (noVNC / xterm)
 	GetConsoleTicket(context.Context, *connect.Request[v1.GetConsoleTicketRequest]) (*connect.Response[v1.GetConsoleTicketResponse], error)
+	// Serial port 1 output history, read from the node's console log (like
+	// GCE getSerialPortOutput). History is node-local: it is bounded by the
+	// node's log rotation and is gone once the VM is deleted.
+	GetSerialPortOutput(context.Context, *connect.Request[v1.GetSerialPortOutputRequest]) (*connect.Response[v1.GetSerialPortOutputResponse], error)
 }
 
 // NewDropletServiceClient constructs a client for the pilab.cloud.vps.v1.DropletService service. By
@@ -163,21 +170,28 @@ func NewDropletServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			connect.WithSchema(dropletServiceMethods.ByName("GetConsoleTicket")),
 			connect.WithClientOptions(opts...),
 		),
+		getSerialPortOutput: connect.NewClient[v1.GetSerialPortOutputRequest, v1.GetSerialPortOutputResponse](
+			httpClient,
+			baseURL+DropletServiceGetSerialPortOutputProcedure,
+			connect.WithSchema(dropletServiceMethods.ByName("GetSerialPortOutput")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // dropletServiceClient implements DropletServiceClient.
 type dropletServiceClient struct {
-	createDroplet    *connect.Client[v1.CreateDropletRequest, v1.CreateDropletResponse]
-	getDroplet       *connect.Client[v1.GetDropletRequest, v1.GetDropletResponse]
-	listDroplets     *connect.Client[v1.ListDropletsRequest, v1.ListDropletsResponse]
-	deleteDroplet    *connect.Client[v1.DeleteDropletRequest, v1.DeleteDropletResponse]
-	powerAction      *connect.Client[v1.PowerActionRequest, v1.PowerActionResponse]
-	resizeDroplet    *connect.Client[v1.ResizeDropletRequest, v1.ResizeDropletResponse]
-	rebuildDroplet   *connect.Client[v1.RebuildDropletRequest, v1.RebuildDropletResponse]
-	createSnapshot   *connect.Client[v1.CreateSnapshotRequest, v1.CreateSnapshotResponse]
-	restoreSnapshot  *connect.Client[v1.RestoreSnapshotRequest, v1.RestoreSnapshotResponse]
-	getConsoleTicket *connect.Client[v1.GetConsoleTicketRequest, v1.GetConsoleTicketResponse]
+	createDroplet       *connect.Client[v1.CreateDropletRequest, v1.CreateDropletResponse]
+	getDroplet          *connect.Client[v1.GetDropletRequest, v1.GetDropletResponse]
+	listDroplets        *connect.Client[v1.ListDropletsRequest, v1.ListDropletsResponse]
+	deleteDroplet       *connect.Client[v1.DeleteDropletRequest, v1.DeleteDropletResponse]
+	powerAction         *connect.Client[v1.PowerActionRequest, v1.PowerActionResponse]
+	resizeDroplet       *connect.Client[v1.ResizeDropletRequest, v1.ResizeDropletResponse]
+	rebuildDroplet      *connect.Client[v1.RebuildDropletRequest, v1.RebuildDropletResponse]
+	createSnapshot      *connect.Client[v1.CreateSnapshotRequest, v1.CreateSnapshotResponse]
+	restoreSnapshot     *connect.Client[v1.RestoreSnapshotRequest, v1.RestoreSnapshotResponse]
+	getConsoleTicket    *connect.Client[v1.GetConsoleTicketRequest, v1.GetConsoleTicketResponse]
+	getSerialPortOutput *connect.Client[v1.GetSerialPortOutputRequest, v1.GetSerialPortOutputResponse]
 }
 
 // CreateDroplet calls pilab.cloud.vps.v1.DropletService.CreateDroplet.
@@ -230,6 +244,11 @@ func (c *dropletServiceClient) GetConsoleTicket(ctx context.Context, req *connec
 	return c.getConsoleTicket.CallUnary(ctx, req)
 }
 
+// GetSerialPortOutput calls pilab.cloud.vps.v1.DropletService.GetSerialPortOutput.
+func (c *dropletServiceClient) GetSerialPortOutput(ctx context.Context, req *connect.Request[v1.GetSerialPortOutputRequest]) (*connect.Response[v1.GetSerialPortOutputResponse], error) {
+	return c.getSerialPortOutput.CallUnary(ctx, req)
+}
+
 // DropletServiceHandler is an implementation of the pilab.cloud.vps.v1.DropletService service.
 type DropletServiceHandler interface {
 	CreateDroplet(context.Context, *connect.Request[v1.CreateDropletRequest]) (*connect.Response[v1.CreateDropletResponse], error)
@@ -245,6 +264,10 @@ type DropletServiceHandler interface {
 	RestoreSnapshot(context.Context, *connect.Request[v1.RestoreSnapshotRequest]) (*connect.Response[v1.RestoreSnapshotResponse], error)
 	// Web console access (noVNC / xterm)
 	GetConsoleTicket(context.Context, *connect.Request[v1.GetConsoleTicketRequest]) (*connect.Response[v1.GetConsoleTicketResponse], error)
+	// Serial port 1 output history, read from the node's console log (like
+	// GCE getSerialPortOutput). History is node-local: it is bounded by the
+	// node's log rotation and is gone once the VM is deleted.
+	GetSerialPortOutput(context.Context, *connect.Request[v1.GetSerialPortOutputRequest]) (*connect.Response[v1.GetSerialPortOutputResponse], error)
 }
 
 // NewDropletServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -314,6 +337,12 @@ func NewDropletServiceHandler(svc DropletServiceHandler, opts ...connect.Handler
 		connect.WithSchema(dropletServiceMethods.ByName("GetConsoleTicket")),
 		connect.WithHandlerOptions(opts...),
 	)
+	dropletServiceGetSerialPortOutputHandler := connect.NewUnaryHandler(
+		DropletServiceGetSerialPortOutputProcedure,
+		svc.GetSerialPortOutput,
+		connect.WithSchema(dropletServiceMethods.ByName("GetSerialPortOutput")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/pilab.cloud.vps.v1.DropletService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case DropletServiceCreateDropletProcedure:
@@ -336,6 +365,8 @@ func NewDropletServiceHandler(svc DropletServiceHandler, opts ...connect.Handler
 			dropletServiceRestoreSnapshotHandler.ServeHTTP(w, r)
 		case DropletServiceGetConsoleTicketProcedure:
 			dropletServiceGetConsoleTicketHandler.ServeHTTP(w, r)
+		case DropletServiceGetSerialPortOutputProcedure:
+			dropletServiceGetSerialPortOutputHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -383,6 +414,10 @@ func (UnimplementedDropletServiceHandler) RestoreSnapshot(context.Context, *conn
 
 func (UnimplementedDropletServiceHandler) GetConsoleTicket(context.Context, *connect.Request[v1.GetConsoleTicketRequest]) (*connect.Response[v1.GetConsoleTicketResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.cloud.vps.v1.DropletService.GetConsoleTicket is not implemented"))
+}
+
+func (UnimplementedDropletServiceHandler) GetSerialPortOutput(context.Context, *connect.Request[v1.GetSerialPortOutputRequest]) (*connect.Response[v1.GetSerialPortOutputResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.cloud.vps.v1.DropletService.GetSerialPortOutput is not implemented"))
 }
 
 // PlanServiceClient is a client for the pilab.cloud.vps.v1.PlanService service.

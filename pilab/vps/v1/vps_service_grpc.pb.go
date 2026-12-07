@@ -19,16 +19,17 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	DropletService_CreateDroplet_FullMethodName    = "/pilab.cloud.vps.v1.DropletService/CreateDroplet"
-	DropletService_GetDroplet_FullMethodName       = "/pilab.cloud.vps.v1.DropletService/GetDroplet"
-	DropletService_ListDroplets_FullMethodName     = "/pilab.cloud.vps.v1.DropletService/ListDroplets"
-	DropletService_DeleteDroplet_FullMethodName    = "/pilab.cloud.vps.v1.DropletService/DeleteDroplet"
-	DropletService_PowerAction_FullMethodName      = "/pilab.cloud.vps.v1.DropletService/PowerAction"
-	DropletService_ResizeDroplet_FullMethodName    = "/pilab.cloud.vps.v1.DropletService/ResizeDroplet"
-	DropletService_RebuildDroplet_FullMethodName   = "/pilab.cloud.vps.v1.DropletService/RebuildDroplet"
-	DropletService_CreateSnapshot_FullMethodName   = "/pilab.cloud.vps.v1.DropletService/CreateSnapshot"
-	DropletService_RestoreSnapshot_FullMethodName  = "/pilab.cloud.vps.v1.DropletService/RestoreSnapshot"
-	DropletService_GetConsoleTicket_FullMethodName = "/pilab.cloud.vps.v1.DropletService/GetConsoleTicket"
+	DropletService_CreateDroplet_FullMethodName       = "/pilab.cloud.vps.v1.DropletService/CreateDroplet"
+	DropletService_GetDroplet_FullMethodName          = "/pilab.cloud.vps.v1.DropletService/GetDroplet"
+	DropletService_ListDroplets_FullMethodName        = "/pilab.cloud.vps.v1.DropletService/ListDroplets"
+	DropletService_DeleteDroplet_FullMethodName       = "/pilab.cloud.vps.v1.DropletService/DeleteDroplet"
+	DropletService_PowerAction_FullMethodName         = "/pilab.cloud.vps.v1.DropletService/PowerAction"
+	DropletService_ResizeDroplet_FullMethodName       = "/pilab.cloud.vps.v1.DropletService/ResizeDroplet"
+	DropletService_RebuildDroplet_FullMethodName      = "/pilab.cloud.vps.v1.DropletService/RebuildDroplet"
+	DropletService_CreateSnapshot_FullMethodName      = "/pilab.cloud.vps.v1.DropletService/CreateSnapshot"
+	DropletService_RestoreSnapshot_FullMethodName     = "/pilab.cloud.vps.v1.DropletService/RestoreSnapshot"
+	DropletService_GetConsoleTicket_FullMethodName    = "/pilab.cloud.vps.v1.DropletService/GetConsoleTicket"
+	DropletService_GetSerialPortOutput_FullMethodName = "/pilab.cloud.vps.v1.DropletService/GetSerialPortOutput"
 )
 
 // DropletServiceClient is the client API for DropletService service.
@@ -52,6 +53,10 @@ type DropletServiceClient interface {
 	RestoreSnapshot(ctx context.Context, in *RestoreSnapshotRequest, opts ...grpc.CallOption) (*RestoreSnapshotResponse, error)
 	// Web console access (noVNC / xterm)
 	GetConsoleTicket(ctx context.Context, in *GetConsoleTicketRequest, opts ...grpc.CallOption) (*GetConsoleTicketResponse, error)
+	// Serial port 1 output history, read from the node's console log (like
+	// GCE getSerialPortOutput). History is node-local: it is bounded by the
+	// node's log rotation and is gone once the VM is deleted.
+	GetSerialPortOutput(ctx context.Context, in *GetSerialPortOutputRequest, opts ...grpc.CallOption) (*GetSerialPortOutputResponse, error)
 }
 
 type dropletServiceClient struct {
@@ -162,6 +167,16 @@ func (c *dropletServiceClient) GetConsoleTicket(ctx context.Context, in *GetCons
 	return out, nil
 }
 
+func (c *dropletServiceClient) GetSerialPortOutput(ctx context.Context, in *GetSerialPortOutputRequest, opts ...grpc.CallOption) (*GetSerialPortOutputResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetSerialPortOutputResponse)
+	err := c.cc.Invoke(ctx, DropletService_GetSerialPortOutput_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // DropletServiceServer is the server API for DropletService service.
 // All implementations must embed UnimplementedDropletServiceServer
 // for forward compatibility.
@@ -183,6 +198,10 @@ type DropletServiceServer interface {
 	RestoreSnapshot(context.Context, *RestoreSnapshotRequest) (*RestoreSnapshotResponse, error)
 	// Web console access (noVNC / xterm)
 	GetConsoleTicket(context.Context, *GetConsoleTicketRequest) (*GetConsoleTicketResponse, error)
+	// Serial port 1 output history, read from the node's console log (like
+	// GCE getSerialPortOutput). History is node-local: it is bounded by the
+	// node's log rotation and is gone once the VM is deleted.
+	GetSerialPortOutput(context.Context, *GetSerialPortOutputRequest) (*GetSerialPortOutputResponse, error)
 	mustEmbedUnimplementedDropletServiceServer()
 }
 
@@ -222,6 +241,9 @@ func (UnimplementedDropletServiceServer) RestoreSnapshot(context.Context, *Resto
 }
 func (UnimplementedDropletServiceServer) GetConsoleTicket(context.Context, *GetConsoleTicketRequest) (*GetConsoleTicketResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetConsoleTicket not implemented")
+}
+func (UnimplementedDropletServiceServer) GetSerialPortOutput(context.Context, *GetSerialPortOutputRequest) (*GetSerialPortOutputResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetSerialPortOutput not implemented")
 }
 func (UnimplementedDropletServiceServer) mustEmbedUnimplementedDropletServiceServer() {}
 func (UnimplementedDropletServiceServer) testEmbeddedByValue()                        {}
@@ -424,6 +446,24 @@ func _DropletService_GetConsoleTicket_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _DropletService_GetSerialPortOutput_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetSerialPortOutputRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DropletServiceServer).GetSerialPortOutput(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DropletService_GetSerialPortOutput_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DropletServiceServer).GetSerialPortOutput(ctx, req.(*GetSerialPortOutputRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // DropletService_ServiceDesc is the grpc.ServiceDesc for DropletService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -470,6 +510,10 @@ var DropletService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetConsoleTicket",
 			Handler:    _DropletService_GetConsoleTicket_Handler,
+		},
+		{
+			MethodName: "GetSerialPortOutput",
+			Handler:    _DropletService_GetSerialPortOutput_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

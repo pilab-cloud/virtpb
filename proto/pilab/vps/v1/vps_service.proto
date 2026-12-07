@@ -27,6 +27,11 @@ service DropletService {
 
   // Web console access (noVNC / xterm)
   rpc GetConsoleTicket(GetConsoleTicketRequest) returns (GetConsoleTicketResponse);
+
+  // Serial port 1 output history, read from the node's console log (like
+  // GCE getSerialPortOutput). History is node-local: it is bounded by the
+  // node's log rotation and is gone once the VM is deleted.
+  rpc GetSerialPortOutput(GetSerialPortOutputRequest) returns (GetSerialPortOutputResponse);
 }
 
 message Droplet {
@@ -112,6 +117,25 @@ message GetConsoleTicketResponse {
   string ticket = 1;
   string websocket_url = 2;
   google.protobuf.Timestamp expires_at = 3;
+}
+
+message GetSerialPortOutputRequest {
+  string droplet_id = 1;
+  // Byte offset to read from. Negative counts back from the newest output;
+  // 0 with no history yet returns empty contents.
+  int64 start = 2;
+  // Upper bound on returned bytes; 0 means 64 KiB.
+  int64 max_bytes = 3;
+}
+
+message GetSerialPortOutputResponse {
+  // Raw serial bytes (not necessarily valid UTF-8).
+  bytes contents = 1;
+  // Offset of contents[0]; greater than the requested start when older
+  // output has been rotated away.
+  int64 start = 2;
+  // Offset to pass as start to continue reading.
+  int64 next = 3;
 }
 
 // ==========================================
