@@ -24,6 +24,74 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// Severity is how much attention an event needs, in vSphere's
+// info/warning/error terms. It describes the fact, not the reader: a
+// "vm.start.failed" is ERROR even for a tenant who does not care.
+type Severity int32
+
+const (
+	// SEVERITY_UNSPECIFIED is what events recorded before the field existed
+	// carry. Readers treat it as INFO unless the type says otherwise
+	// ("*.failed" -> ERROR).
+	Severity_SEVERITY_UNSPECIFIED Severity = 0
+	// SEVERITY_INFO: something happened as asked ("host.maintenance.entered").
+	Severity_SEVERITY_INFO Severity = 1
+	// SEVERITY_WARNING: something needs a look but nothing is broken yet
+	// ("host.unreachable", "vm.admission.denied", a rejected request).
+	Severity_SEVERITY_WARNING Severity = 2
+	// SEVERITY_ERROR: an operation failed ("*.failed", "datastore.rejected").
+	Severity_SEVERITY_ERROR Severity = 3
+	// SEVERITY_CRITICAL: an alarm. Availability is at risk and someone has to
+	// act ("host.failed", "host.fence.failed", "vm.failover.failed",
+	// "vm.fence.failed"). The UI raises these as banners, not only as rows.
+	Severity_SEVERITY_CRITICAL Severity = 4
+)
+
+// Enum value maps for Severity.
+var (
+	Severity_name = map[int32]string{
+		0: "SEVERITY_UNSPECIFIED",
+		1: "SEVERITY_INFO",
+		2: "SEVERITY_WARNING",
+		3: "SEVERITY_ERROR",
+		4: "SEVERITY_CRITICAL",
+	}
+	Severity_value = map[string]int32{
+		"SEVERITY_UNSPECIFIED": 0,
+		"SEVERITY_INFO":        1,
+		"SEVERITY_WARNING":     2,
+		"SEVERITY_ERROR":       3,
+		"SEVERITY_CRITICAL":    4,
+	}
+)
+
+func (x Severity) Enum() *Severity {
+	p := new(Severity)
+	*p = x
+	return p
+}
+
+func (x Severity) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Severity) Descriptor() protoreflect.EnumDescriptor {
+	return file_pilab_events_v1_domain_event_proto_enumTypes[0].Descriptor()
+}
+
+func (Severity) Type() protoreflect.EnumType {
+	return &file_pilab_events_v1_domain_event_proto_enumTypes[0]
+}
+
+func (x Severity) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Severity.Descriptor instead.
+func (Severity) EnumDescriptor() ([]byte, []int) {
+	return file_pilab_events_v1_domain_event_proto_rawDescGZIP(), []int{0}
+}
+
 // DomainEvent is a fact the director recorded: a request it accepted, an
 // outcome a node reported, or a decision it made (failover, fencing).
 // Events are published on the JetStream subject
@@ -36,7 +104,10 @@ type DomainEvent struct {
 	// type is "<entity_kind>.<action>", e.g. "vm.stop.requested".
 	Type string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
 	Time *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=time,proto3" json:"time,omitempty"`
-	// entity_kind is the first token of type: "vm", "host" or "cluster".
+	// entity_kind is the first token of type: "vm", "host", "cluster",
+	// "datastore" or "task". Task events ("task.*", see
+	// DomainEventService.WatchDomainEvents) use the task id as entity_id and
+	// still fill vm_id/host_id/cluster_id with the task's target.
 	EntityKind   string `protobuf:"bytes,4,opt,name=entity_kind,json=entityKind,proto3" json:"entity_kind,omitempty"`
 	EntityId     string `protobuf:"bytes,5,opt,name=entity_id,json=entityId,proto3" json:"entity_id,omitempty"`
 	VmId         string `protobuf:"bytes,6,opt,name=vm_id,json=vmId,proto3" json:"vm_id,omitempty"`
@@ -54,8 +125,22 @@ type DomainEvent struct {
 	Reason string `protobuf:"bytes,14,opt,name=reason,proto3" json:"reason,omitempty"`
 	Error  string `protobuf:"bytes,15,opt,name=error,proto3" json:"error,omitempty"`
 	// source is the director replica that recorded the event.
-	Source        string            `protobuf:"bytes,16,opt,name=source,proto3" json:"source,omitempty"`
-	Attributes    map[string]string `protobuf:"bytes,17,rep,name=attributes,proto3" json:"attributes,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Source     string            `protobuf:"bytes,16,opt,name=source,proto3" json:"source,omitempty"`
+	Attributes map[string]string `protobuf:"bytes,17,rep,name=attributes,proto3" json:"attributes,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// severity is set by the producer from the event type; see Severity.
+	Severity Severity `protobuf:"varint,18,opt,name=severity,proto3,enum=pilab.events.v1.Severity" json:"severity,omitempty"`
+	// message is a short, human-readable sentence for event consoles, e.g.
+	// "Host hades entered maintenance mode". Rendered once at record time
+	// (like vSphere's fullFormattedMessage) so every reader shows the same
+	// text; empty on events recorded before the field existed, where readers
+	// fall back to type.
+	Message string `protobuf:"bytes,19,opt,name=message,proto3" json:"message,omitempty"`
+	// namespace is the tenancy namespace ("<org>/<project>") of the object the
+	// event is about, stamped at record time so the event stays visible to
+	// that project after the object is deleted. Empty for infrastructure
+	// events (hosts, clusters, datastores, director decisions), which only
+	// operators see.
+	Namespace     string `protobuf:"bytes,20,opt,name=namespace,proto3" json:"namespace,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -209,11 +294,32 @@ func (x *DomainEvent) GetAttributes() map[string]string {
 	return nil
 }
 
+func (x *DomainEvent) GetSeverity() Severity {
+	if x != nil {
+		return x.Severity
+	}
+	return Severity_SEVERITY_UNSPECIFIED
+}
+
+func (x *DomainEvent) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *DomainEvent) GetNamespace() string {
+	if x != nil {
+		return x.Namespace
+	}
+	return ""
+}
+
 var File_pilab_events_v1_domain_event_proto protoreflect.FileDescriptor
 
 const file_pilab_events_v1_domain_event_proto_rawDesc = "" +
 	"\n" +
-	"\"pilab/events/v1/domain_event.proto\x12\x0fpilab.events.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xde\x04\n" +
+	"\"pilab/events/v1/domain_event.proto\x12\x0fpilab.events.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xcd\x05\n" +
 	"\vDomainEvent\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04type\x18\x02 \x01(\tR\x04type\x12.\n" +
@@ -236,10 +342,19 @@ const file_pilab_events_v1_domain_event_proto_rawDesc = "" +
 	"\x06source\x18\x10 \x01(\tR\x06source\x12L\n" +
 	"\n" +
 	"attributes\x18\x11 \x03(\v2,.pilab.events.v1.DomainEvent.AttributesEntryR\n" +
-	"attributes\x1a=\n" +
+	"attributes\x125\n" +
+	"\bseverity\x18\x12 \x01(\x0e2\x19.pilab.events.v1.SeverityR\bseverity\x12\x18\n" +
+	"\amessage\x18\x13 \x01(\tR\amessage\x12\x1c\n" +
+	"\tnamespace\x18\x14 \x01(\tR\tnamespace\x1a=\n" +
 	"\x0fAttributesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B6Z4go.pilab.hu/cloud/virtpb/v3/pilab/events/v1;eventsv1b\x06proto3"
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01*x\n" +
+	"\bSeverity\x12\x18\n" +
+	"\x14SEVERITY_UNSPECIFIED\x10\x00\x12\x11\n" +
+	"\rSEVERITY_INFO\x10\x01\x12\x14\n" +
+	"\x10SEVERITY_WARNING\x10\x02\x12\x12\n" +
+	"\x0eSEVERITY_ERROR\x10\x03\x12\x15\n" +
+	"\x11SEVERITY_CRITICAL\x10\x04B6Z4go.pilab.hu/cloud/virtpb/v3/pilab/events/v1;eventsv1b\x06proto3"
 
 var (
 	file_pilab_events_v1_domain_event_proto_rawDescOnce sync.Once
@@ -253,20 +368,23 @@ func file_pilab_events_v1_domain_event_proto_rawDescGZIP() []byte {
 	return file_pilab_events_v1_domain_event_proto_rawDescData
 }
 
+var file_pilab_events_v1_domain_event_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_pilab_events_v1_domain_event_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_pilab_events_v1_domain_event_proto_goTypes = []any{
-	(*DomainEvent)(nil),           // 0: pilab.events.v1.DomainEvent
-	nil,                           // 1: pilab.events.v1.DomainEvent.AttributesEntry
-	(*timestamppb.Timestamp)(nil), // 2: google.protobuf.Timestamp
+	(Severity)(0),                 // 0: pilab.events.v1.Severity
+	(*DomainEvent)(nil),           // 1: pilab.events.v1.DomainEvent
+	nil,                           // 2: pilab.events.v1.DomainEvent.AttributesEntry
+	(*timestamppb.Timestamp)(nil), // 3: google.protobuf.Timestamp
 }
 var file_pilab_events_v1_domain_event_proto_depIdxs = []int32{
-	2, // 0: pilab.events.v1.DomainEvent.time:type_name -> google.protobuf.Timestamp
-	1, // 1: pilab.events.v1.DomainEvent.attributes:type_name -> pilab.events.v1.DomainEvent.AttributesEntry
-	2, // [2:2] is the sub-list for method output_type
-	2, // [2:2] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	3, // 0: pilab.events.v1.DomainEvent.time:type_name -> google.protobuf.Timestamp
+	2, // 1: pilab.events.v1.DomainEvent.attributes:type_name -> pilab.events.v1.DomainEvent.AttributesEntry
+	0, // 2: pilab.events.v1.DomainEvent.severity:type_name -> pilab.events.v1.Severity
+	3, // [3:3] is the sub-list for method output_type
+	3, // [3:3] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_pilab_events_v1_domain_event_proto_init() }
@@ -279,13 +397,14 @@ func file_pilab_events_v1_domain_event_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pilab_events_v1_domain_event_proto_rawDesc), len(file_pilab_events_v1_domain_event_proto_rawDesc)),
-			NumEnums:      0,
+			NumEnums:      1,
 			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_pilab_events_v1_domain_event_proto_goTypes,
 		DependencyIndexes: file_pilab_events_v1_domain_event_proto_depIdxs,
+		EnumInfos:         file_pilab_events_v1_domain_event_proto_enumTypes,
 		MessageInfos:      file_pilab_events_v1_domain_event_proto_msgTypes,
 	}.Build()
 	File_pilab_events_v1_domain_event_proto = out.File

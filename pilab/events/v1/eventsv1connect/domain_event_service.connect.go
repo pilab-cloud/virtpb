@@ -36,12 +36,45 @@ const (
 	// DomainEventServiceListDomainEventsProcedure is the fully-qualified name of the
 	// DomainEventService's ListDomainEvents RPC.
 	DomainEventServiceListDomainEventsProcedure = "/pilab.events.v1.DomainEventService/ListDomainEvents"
+	// DomainEventServiceWatchDomainEventsProcedure is the fully-qualified name of the
+	// DomainEventService's WatchDomainEvents RPC.
+	DomainEventServiceWatchDomainEventsProcedure = "/pilab.events.v1.DomainEventService/WatchDomainEvents"
 )
 
 // DomainEventServiceClient is a client for the pilab.events.v1.DomainEventService service.
 type DomainEventServiceClient interface {
-	// ListDomainEvents returns matching events, newest first.
+	// ListDomainEvents returns matching events, newest first, from the Mongo
+	// projection of the stream.
 	ListDomainEvents(context.Context, *connect.Request[v1.ListDomainEventsRequest]) (*connect.Response[v1.ListDomainEventsResponse], error)
+	// WatchDomainEvents follows the PIVIRT_DOMAIN JetStream stream: it first
+	// replays the backlog selected by the start position, sends one
+	// replay_complete marker, then streams new events as they are recorded,
+	// oldest first. Every item carries a cursor; after a disconnect the client
+	// reconnects with after_cursor set to the last cursor it received and
+	// gets every later matching event exactly once per connection, without
+	// gaps. Delivery across reconnects is at least once: de-duplicate by
+	// DomainEvent.id.
+	//
+	// Task changes are followed here rather than on a separate task stream:
+	// watch types ["task."] (optionally narrowed by vm_id/host_id/cluster_id)
+	// and apply each event to the task list. The task.* types are:
+	//
+	//	task.created    a task was accepted (PENDING)
+	//	task.started    it left PENDING (IN_PROGRESS)
+	//	task.progress   progress moved; throttled to at most one event per
+	//	                task per second, plus one on every phase change
+	//	task.completed, task.failed, task.cancelled, task.superseded
+	//	                terminal; error is set on task.failed
+	//
+	// Every task.* event has entity_id = task_id, the target in
+	// vm_id/host_id/cluster_id, and these attributes: "task_type"
+	// (TaskType name), "status" (TaskStatus name), "percent" (0-100, absent
+	// when indeterminate), "progress_message", "progress_phase",
+	// "parent_task_id" and "step" (for child/step tasks), "target_kind",
+	// "target_name". The entity-typed events that already exist
+	// ("vm.start.requested", "vm.start.completed", ...) keep being recorded
+	// for audit; a UI should not need them to keep a task list current.
+	WatchDomainEvents(context.Context, *connect.Request[v1.WatchDomainEventsRequest]) (*connect.ServerStreamForClient[v1.WatchDomainEventsResponse], error)
 }
 
 // NewDomainEventServiceClient constructs a client for the pilab.events.v1.DomainEventService
@@ -61,12 +94,19 @@ func NewDomainEventServiceClient(httpClient connect.HTTPClient, baseURL string, 
 			connect.WithSchema(domainEventServiceMethods.ByName("ListDomainEvents")),
 			connect.WithClientOptions(opts...),
 		),
+		watchDomainEvents: connect.NewClient[v1.WatchDomainEventsRequest, v1.WatchDomainEventsResponse](
+			httpClient,
+			baseURL+DomainEventServiceWatchDomainEventsProcedure,
+			connect.WithSchema(domainEventServiceMethods.ByName("WatchDomainEvents")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // domainEventServiceClient implements DomainEventServiceClient.
 type domainEventServiceClient struct {
-	listDomainEvents *connect.Client[v1.ListDomainEventsRequest, v1.ListDomainEventsResponse]
+	listDomainEvents  *connect.Client[v1.ListDomainEventsRequest, v1.ListDomainEventsResponse]
+	watchDomainEvents *connect.Client[v1.WatchDomainEventsRequest, v1.WatchDomainEventsResponse]
 }
 
 // ListDomainEvents calls pilab.events.v1.DomainEventService.ListDomainEvents.
@@ -74,10 +114,45 @@ func (c *domainEventServiceClient) ListDomainEvents(ctx context.Context, req *co
 	return c.listDomainEvents.CallUnary(ctx, req)
 }
 
+// WatchDomainEvents calls pilab.events.v1.DomainEventService.WatchDomainEvents.
+func (c *domainEventServiceClient) WatchDomainEvents(ctx context.Context, req *connect.Request[v1.WatchDomainEventsRequest]) (*connect.ServerStreamForClient[v1.WatchDomainEventsResponse], error) {
+	return c.watchDomainEvents.CallServerStream(ctx, req)
+}
+
 // DomainEventServiceHandler is an implementation of the pilab.events.v1.DomainEventService service.
 type DomainEventServiceHandler interface {
-	// ListDomainEvents returns matching events, newest first.
+	// ListDomainEvents returns matching events, newest first, from the Mongo
+	// projection of the stream.
 	ListDomainEvents(context.Context, *connect.Request[v1.ListDomainEventsRequest]) (*connect.Response[v1.ListDomainEventsResponse], error)
+	// WatchDomainEvents follows the PIVIRT_DOMAIN JetStream stream: it first
+	// replays the backlog selected by the start position, sends one
+	// replay_complete marker, then streams new events as they are recorded,
+	// oldest first. Every item carries a cursor; after a disconnect the client
+	// reconnects with after_cursor set to the last cursor it received and
+	// gets every later matching event exactly once per connection, without
+	// gaps. Delivery across reconnects is at least once: de-duplicate by
+	// DomainEvent.id.
+	//
+	// Task changes are followed here rather than on a separate task stream:
+	// watch types ["task."] (optionally narrowed by vm_id/host_id/cluster_id)
+	// and apply each event to the task list. The task.* types are:
+	//
+	//	task.created    a task was accepted (PENDING)
+	//	task.started    it left PENDING (IN_PROGRESS)
+	//	task.progress   progress moved; throttled to at most one event per
+	//	                task per second, plus one on every phase change
+	//	task.completed, task.failed, task.cancelled, task.superseded
+	//	                terminal; error is set on task.failed
+	//
+	// Every task.* event has entity_id = task_id, the target in
+	// vm_id/host_id/cluster_id, and these attributes: "task_type"
+	// (TaskType name), "status" (TaskStatus name), "percent" (0-100, absent
+	// when indeterminate), "progress_message", "progress_phase",
+	// "parent_task_id" and "step" (for child/step tasks), "target_kind",
+	// "target_name". The entity-typed events that already exist
+	// ("vm.start.requested", "vm.start.completed", ...) keep being recorded
+	// for audit; a UI should not need them to keep a task list current.
+	WatchDomainEvents(context.Context, *connect.Request[v1.WatchDomainEventsRequest], *connect.ServerStream[v1.WatchDomainEventsResponse]) error
 }
 
 // NewDomainEventServiceHandler builds an HTTP handler from the service implementation. It returns
@@ -93,10 +168,18 @@ func NewDomainEventServiceHandler(svc DomainEventServiceHandler, opts ...connect
 		connect.WithSchema(domainEventServiceMethods.ByName("ListDomainEvents")),
 		connect.WithHandlerOptions(opts...),
 	)
+	domainEventServiceWatchDomainEventsHandler := connect.NewServerStreamHandler(
+		DomainEventServiceWatchDomainEventsProcedure,
+		svc.WatchDomainEvents,
+		connect.WithSchema(domainEventServiceMethods.ByName("WatchDomainEvents")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/pilab.events.v1.DomainEventService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case DomainEventServiceListDomainEventsProcedure:
 			domainEventServiceListDomainEventsHandler.ServeHTTP(w, r)
+		case DomainEventServiceWatchDomainEventsProcedure:
+			domainEventServiceWatchDomainEventsHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -108,4 +191,8 @@ type UnimplementedDomainEventServiceHandler struct{}
 
 func (UnimplementedDomainEventServiceHandler) ListDomainEvents(context.Context, *connect.Request[v1.ListDomainEventsRequest]) (*connect.Response[v1.ListDomainEventsResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.events.v1.DomainEventService.ListDomainEvents is not implemented"))
+}
+
+func (UnimplementedDomainEventServiceHandler) WatchDomainEvents(context.Context, *connect.Request[v1.WatchDomainEventsRequest], *connect.ServerStream[v1.WatchDomainEventsResponse]) error {
+	return connect.NewError(connect.CodeUnimplemented, errors.New("pilab.events.v1.DomainEventService.WatchDomainEvents is not implemented"))
 }

@@ -74,6 +74,36 @@ message Cluster {
   // cluster that never set them reports true (legacy behaviour).
   bool ha_enabled = 12;
   bool drs_enabled = 13;
+  // lifecycle_state is where the cluster is in a whole-cluster operation
+  // run by ClusterLifecycleService (rolling remediation, shutdown,
+  // restart). Independent of state, which is the cluster's health.
+  ClusterLifecycleState lifecycle_state = 14;
+  // lifecycle_task_id is the running (or, for SHUT_DOWN and
+  // SHUTDOWN_INCOMPLETE, the last) lifecycle task.
+  string lifecycle_task_id = 15;
+}
+
+// ClusterLifecycleState is the cluster-wide operation state.
+enum ClusterLifecycleState {
+  // CLUSTER_LIFECYCLE_STATE_UNSPECIFIED is reported by directors that do
+  // not track it; treat it as NORMAL.
+  CLUSTER_LIFECYCLE_STATE_UNSPECIFIED = 0;
+  CLUSTER_LIFECYCLE_STATE_NORMAL = 1;
+  // CLUSTER_LIFECYCLE_STATE_REMEDIATING: a rolling remediation is taking
+  // hosts through maintenance one batch at a time.
+  CLUSTER_LIFECYCLE_STATE_REMEDIATING = 2;
+  // CLUSTER_LIFECYCLE_STATE_SHUTTING_DOWN: ShutdownCluster is running.
+  CLUSTER_LIFECYCLE_STATE_SHUTTING_DOWN = 3;
+  // CLUSTER_LIFECYCLE_STATE_SHUT_DOWN: the cluster was shut down on
+  // purpose. Its hosts are off on purpose (no HA failover, no alarms) and
+  // RestartCluster restores what the shutdown record remembers.
+  CLUSTER_LIFECYCLE_STATE_SHUT_DOWN = 4;
+  // CLUSTER_LIFECYCLE_STATE_RESTARTING: RestartCluster is running.
+  CLUSTER_LIFECYCLE_STATE_RESTARTING = 5;
+  // CLUSTER_LIFECYCLE_STATE_SHUTDOWN_INCOMPLETE: a shutdown or restart
+  // failed part-way. HA and DRS stay as the failed step left them; the
+  // operator retries ShutdownCluster or RestartCluster.
+  CLUSTER_LIFECYCLE_STATE_SHUTDOWN_INCOMPLETE = 6;
 }
 
 message ListClustersRequest {

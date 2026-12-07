@@ -19,17 +19,56 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	DomainEventService_ListDomainEvents_FullMethodName = "/pilab.events.v1.DomainEventService/ListDomainEvents"
+	DomainEventService_ListDomainEvents_FullMethodName  = "/pilab.events.v1.DomainEventService/ListDomainEvents"
+	DomainEventService_WatchDomainEvents_FullMethodName = "/pilab.events.v1.DomainEventService/WatchDomainEvents"
 )
 
 // DomainEventServiceClient is the client API for DomainEventService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// DomainEventService queries the recorded domain events. Operator-only.
+// DomainEventService queries and follows the recorded domain events.
+//
+// Visibility: operators (a cluster-scope binding) see every event. Any other
+// caller sees only the events whose namespace is one they may read, which
+// is the events about the VMs (and their tasks) their projects own;
+// infrastructure events carry no namespace and stay operator-only. The
+// authz rules are read verbs on the "Event" kind, so a project-scoped
+// binding is admitted without a resolved namespace and the handler filters
+// by the caller's namespaces (pibase rbac Decision.Namespaces).
 type DomainEventServiceClient interface {
-	// ListDomainEvents returns matching events, newest first.
+	// ListDomainEvents returns matching events, newest first, from the Mongo
+	// projection of the stream.
 	ListDomainEvents(ctx context.Context, in *ListDomainEventsRequest, opts ...grpc.CallOption) (*ListDomainEventsResponse, error)
+	// WatchDomainEvents follows the PIVIRT_DOMAIN JetStream stream: it first
+	// replays the backlog selected by the start position, sends one
+	// replay_complete marker, then streams new events as they are recorded,
+	// oldest first. Every item carries a cursor; after a disconnect the client
+	// reconnects with after_cursor set to the last cursor it received and
+	// gets every later matching event exactly once per connection, without
+	// gaps. Delivery across reconnects is at least once: de-duplicate by
+	// DomainEvent.id.
+	//
+	// Task changes are followed here rather than on a separate task stream:
+	// watch types ["task."] (optionally narrowed by vm_id/host_id/cluster_id)
+	// and apply each event to the task list. The task.* types are:
+	//
+	//	task.created    a task was accepted (PENDING)
+	//	task.started    it left PENDING (IN_PROGRESS)
+	//	task.progress   progress moved; throttled to at most one event per
+	//	                task per second, plus one on every phase change
+	//	task.completed, task.failed, task.cancelled, task.superseded
+	//	                terminal; error is set on task.failed
+	//
+	// Every task.* event has entity_id = task_id, the target in
+	// vm_id/host_id/cluster_id, and these attributes: "task_type"
+	// (TaskType name), "status" (TaskStatus name), "percent" (0-100, absent
+	// when indeterminate), "progress_message", "progress_phase",
+	// "parent_task_id" and "step" (for child/step tasks), "target_kind",
+	// "target_name". The entity-typed events that already exist
+	// ("vm.start.requested", "vm.start.completed", ...) keep being recorded
+	// for audit; a UI should not need them to keep a task list current.
+	WatchDomainEvents(ctx context.Context, in *WatchDomainEventsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[WatchDomainEventsResponse], error)
 }
 
 type domainEventServiceClient struct {
@@ -50,14 +89,71 @@ func (c *domainEventServiceClient) ListDomainEvents(ctx context.Context, in *Lis
 	return out, nil
 }
 
+func (c *domainEventServiceClient) WatchDomainEvents(ctx context.Context, in *WatchDomainEventsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[WatchDomainEventsResponse], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &DomainEventService_ServiceDesc.Streams[0], DomainEventService_WatchDomainEvents_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[WatchDomainEventsRequest, WatchDomainEventsResponse]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type DomainEventService_WatchDomainEventsClient = grpc.ServerStreamingClient[WatchDomainEventsResponse]
+
 // DomainEventServiceServer is the server API for DomainEventService service.
 // All implementations must embed UnimplementedDomainEventServiceServer
 // for forward compatibility.
 //
-// DomainEventService queries the recorded domain events. Operator-only.
+// DomainEventService queries and follows the recorded domain events.
+//
+// Visibility: operators (a cluster-scope binding) see every event. Any other
+// caller sees only the events whose namespace is one they may read, which
+// is the events about the VMs (and their tasks) their projects own;
+// infrastructure events carry no namespace and stay operator-only. The
+// authz rules are read verbs on the "Event" kind, so a project-scoped
+// binding is admitted without a resolved namespace and the handler filters
+// by the caller's namespaces (pibase rbac Decision.Namespaces).
 type DomainEventServiceServer interface {
-	// ListDomainEvents returns matching events, newest first.
+	// ListDomainEvents returns matching events, newest first, from the Mongo
+	// projection of the stream.
 	ListDomainEvents(context.Context, *ListDomainEventsRequest) (*ListDomainEventsResponse, error)
+	// WatchDomainEvents follows the PIVIRT_DOMAIN JetStream stream: it first
+	// replays the backlog selected by the start position, sends one
+	// replay_complete marker, then streams new events as they are recorded,
+	// oldest first. Every item carries a cursor; after a disconnect the client
+	// reconnects with after_cursor set to the last cursor it received and
+	// gets every later matching event exactly once per connection, without
+	// gaps. Delivery across reconnects is at least once: de-duplicate by
+	// DomainEvent.id.
+	//
+	// Task changes are followed here rather than on a separate task stream:
+	// watch types ["task."] (optionally narrowed by vm_id/host_id/cluster_id)
+	// and apply each event to the task list. The task.* types are:
+	//
+	//	task.created    a task was accepted (PENDING)
+	//	task.started    it left PENDING (IN_PROGRESS)
+	//	task.progress   progress moved; throttled to at most one event per
+	//	                task per second, plus one on every phase change
+	//	task.completed, task.failed, task.cancelled, task.superseded
+	//	                terminal; error is set on task.failed
+	//
+	// Every task.* event has entity_id = task_id, the target in
+	// vm_id/host_id/cluster_id, and these attributes: "task_type"
+	// (TaskType name), "status" (TaskStatus name), "percent" (0-100, absent
+	// when indeterminate), "progress_message", "progress_phase",
+	// "parent_task_id" and "step" (for child/step tasks), "target_kind",
+	// "target_name". The entity-typed events that already exist
+	// ("vm.start.requested", "vm.start.completed", ...) keep being recorded
+	// for audit; a UI should not need them to keep a task list current.
+	WatchDomainEvents(*WatchDomainEventsRequest, grpc.ServerStreamingServer[WatchDomainEventsResponse]) error
 	mustEmbedUnimplementedDomainEventServiceServer()
 }
 
@@ -70,6 +166,9 @@ type UnimplementedDomainEventServiceServer struct{}
 
 func (UnimplementedDomainEventServiceServer) ListDomainEvents(context.Context, *ListDomainEventsRequest) (*ListDomainEventsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListDomainEvents not implemented")
+}
+func (UnimplementedDomainEventServiceServer) WatchDomainEvents(*WatchDomainEventsRequest, grpc.ServerStreamingServer[WatchDomainEventsResponse]) error {
+	return status.Error(codes.Unimplemented, "method WatchDomainEvents not implemented")
 }
 func (UnimplementedDomainEventServiceServer) mustEmbedUnimplementedDomainEventServiceServer() {}
 func (UnimplementedDomainEventServiceServer) testEmbeddedByValue()                            {}
@@ -110,6 +209,17 @@ func _DomainEventService_ListDomainEvents_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
+func _DomainEventService_WatchDomainEvents_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(WatchDomainEventsRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(DomainEventServiceServer).WatchDomainEvents(m, &grpc.GenericServerStream[WatchDomainEventsRequest, WatchDomainEventsResponse]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type DomainEventService_WatchDomainEventsServer = grpc.ServerStreamingServer[WatchDomainEventsResponse]
+
 // DomainEventService_ServiceDesc is the grpc.ServiceDesc for DomainEventService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -122,6 +232,12 @@ var DomainEventService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _DomainEventService_ListDomainEvents_Handler,
 		},
 	},
-	Streams:  []grpc.StreamDesc{},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "WatchDomainEvents",
+			Handler:       _DomainEventService_WatchDomainEvents_Handler,
+			ServerStreams: true,
+		},
+	},
 	Metadata: "pilab/events/v1/domain_event_service.proto",
 }

@@ -42,6 +42,10 @@ type TaskServiceClient interface {
 	GetTask(ctx context.Context, in *GetTaskRequest, opts ...grpc.CallOption) (*GetTaskResponse, error)
 	UpdateTaskStatus(ctx context.Context, in *UpdateTaskStatusRequest, opts ...grpc.CallOption) (*UpdateTaskStatusResponse, error)
 	CancelTask(ctx context.Context, in *CancelTaskRequest, opts ...grpc.CallOption) (*CancelTaskResponse, error)
+	// GetTaskHistory pages through the tasks of one VM, host or cluster,
+	// newest first. Exactly one of vm_id, host_id and cluster_id is set.
+	// Callers see the tasks of objects they may read: a project user the
+	// tasks of their project's VMs, an operator everything.
 	GetTaskHistory(ctx context.Context, in *GetTaskHistoryRequest, opts ...grpc.CallOption) (*GetTaskHistoryResponse, error)
 	BatchUpdateTasks(ctx context.Context, in *BatchUpdateTasksRequest, opts ...grpc.CallOption) (*BatchUpdateTasksResponse, error)
 }
@@ -153,6 +157,10 @@ type TaskServiceServer interface {
 	GetTask(context.Context, *GetTaskRequest) (*GetTaskResponse, error)
 	UpdateTaskStatus(context.Context, *UpdateTaskStatusRequest) (*UpdateTaskStatusResponse, error)
 	CancelTask(context.Context, *CancelTaskRequest) (*CancelTaskResponse, error)
+	// GetTaskHistory pages through the tasks of one VM, host or cluster,
+	// newest first. Exactly one of vm_id, host_id and cluster_id is set.
+	// Callers see the tasks of objects they may read: a project user the
+	// tasks of their project's VMs, an operator everything.
 	GetTaskHistory(context.Context, *GetTaskHistoryRequest) (*GetTaskHistoryResponse, error)
 	BatchUpdateTasks(context.Context, *BatchUpdateTasksRequest) (*BatchUpdateTasksResponse, error)
 	mustEmbedUnimplementedTaskServiceServer()

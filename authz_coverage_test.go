@@ -12,6 +12,7 @@ import (
 	_ "go.pilab.hu/cloud/virtpb/v3/pilab/cli/v1"
 	commonv1 "go.pilab.hu/cloud/virtpb/v3/pilab/common/v1"
 	_ "go.pilab.hu/cloud/virtpb/v3/pilab/director/v2"
+	_ "go.pilab.hu/cloud/virtpb/v3/pilab/events/v1"
 	_ "go.pilab.hu/cloud/virtpb/v3/pilab/frontend/v1"
 	_ "go.pilab.hu/cloud/virtpb/v3/pilab/network/v2"
 	_ "go.pilab.hu/cloud/virtpb/v3/pilab/pivirtd/v1"
@@ -32,33 +33,36 @@ var unguarded = map[string]bool{
 // option: a partial service would be a half-enforced boundary, and the
 // interceptor would deny the rest of it.
 var audited = map[string]bool{
-	"pilab.agent.v2.AgentService":           true,
-	"pilab.agent.v2.ISCSIService":           true,
-	"pilab.cli.v1.AdminService":             true,
-	"pilab.cli.v1.AuthService":              true,
-	"pilab.cli.v1.DiskService":              true,
-	"pilab.cli.v1.ImageService":             true,
-	"pilab.cli.v1.MonitoringService":        true,
-	"pilab.cli.v1.NetworkService":           true,
-	"pilab.cli.v1.PublicIPService":          true,
-	"pilab.cli.v1.SecurityService":          true,
-	"pilab.cli.v1.SnapshotService":          true,
-	"pilab.cli.v1.SystemService":            true,
-	"pilab.cli.v1.TemplateService":          true,
-	"pilab.cli.v1.VMService":                true,
-	"pilab.director.v2.NodeService":         true,
-	"pilab.director.v2.TaskService":         true,
-	"pilab.frontend.v1.HostService":         true,
-	"pilab.frontend.v1.ManagementService":   true,
-	"pilab.frontend.v1.TasksService":        true,
-	"pilab.network.v2.ClusterBridgeService": true,
-	"pilab.network.v2.DVSService":           true,
-	"pilab.network.v2.FlowService":          true,
-	"pilab.network.v2.IPAMService":          true,
-	"pilab.network.v2.NetworkService":       true,
-	"pilab.network.v2.PublicIPService":      true,
-	"pilab.network.v2.QoSSecurityService":   true,
-	"pilab.network.v2.StatisticsService":    true,
+	"pilab.agent.v2.AgentService":               true,
+	"pilab.agent.v2.ISCSIService":               true,
+	"pilab.cli.v1.AdminService":                 true,
+	"pilab.cli.v1.AuthService":                  true,
+	"pilab.cli.v1.DiskService":                  true,
+	"pilab.cli.v1.ImageService":                 true,
+	"pilab.cli.v1.MonitoringService":            true,
+	"pilab.cli.v1.NetworkService":               true,
+	"pilab.cli.v1.PublicIPService":              true,
+	"pilab.cli.v1.SecurityService":              true,
+	"pilab.cli.v1.SnapshotService":              true,
+	"pilab.cli.v1.SystemService":                true,
+	"pilab.cli.v1.TemplateService":              true,
+	"pilab.cli.v1.VMService":                    true,
+	"pilab.director.v2.ClusterLifecycleService": true,
+	"pilab.director.v2.HostAdminService":        true,
+	"pilab.director.v2.NodeService":             true,
+	"pilab.director.v2.TaskService":             true,
+	"pilab.events.v1.DomainEventService":        true,
+	"pilab.frontend.v1.HostService":             true,
+	"pilab.frontend.v1.ManagementService":       true,
+	"pilab.frontend.v1.TasksService":            true,
+	"pilab.network.v2.ClusterBridgeService":     true,
+	"pilab.network.v2.DVSService":               true,
+	"pilab.network.v2.FlowService":              true,
+	"pilab.network.v2.IPAMService":              true,
+	"pilab.network.v2.NetworkService":           true,
+	"pilab.network.v2.PublicIPService":          true,
+	"pilab.network.v2.QoSSecurityService":       true,
+	"pilab.network.v2.StatisticsService":        true,
 }
 
 // pending lists services that exist but are not audited yet. They carry no
@@ -80,7 +84,6 @@ var pending = map[string]bool{
 	"pilab.core.v1.OverlayNetworkService":      true,
 	"pilab.core.v1.StorageProvisioningService": true,
 	"pilab.director.v2.EventStreamService":     true,
-	"pilab.director.v2.HostAdminService":       true,
 	"pilab.director.v2.InventoryService":       true,
 }
 

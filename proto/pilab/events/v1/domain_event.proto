@@ -8,6 +8,27 @@ import "google/protobuf/timestamp.proto";
 
 option go_package = "go.pilab.hu/cloud/virtpb/v3/pilab/events/v1;eventsv1";
 
+// Severity is how much attention an event needs, in vSphere's
+// info/warning/error terms. It describes the fact, not the reader: a
+// "vm.start.failed" is ERROR even for a tenant who does not care.
+enum Severity {
+  // SEVERITY_UNSPECIFIED is what events recorded before the field existed
+  // carry. Readers treat it as INFO unless the type says otherwise
+  // ("*.failed" -> ERROR).
+  SEVERITY_UNSPECIFIED = 0;
+  // SEVERITY_INFO: something happened as asked ("host.maintenance.entered").
+  SEVERITY_INFO = 1;
+  // SEVERITY_WARNING: something needs a look but nothing is broken yet
+  // ("host.unreachable", "vm.admission.denied", a rejected request).
+  SEVERITY_WARNING = 2;
+  // SEVERITY_ERROR: an operation failed ("*.failed", "datastore.rejected").
+  SEVERITY_ERROR = 3;
+  // SEVERITY_CRITICAL: an alarm. Availability is at risk and someone has to
+  // act ("host.failed", "host.fence.failed", "vm.failover.failed",
+  // "vm.fence.failed"). The UI raises these as banners, not only as rows.
+  SEVERITY_CRITICAL = 4;
+}
+
 // DomainEvent is a fact the director recorded: a request it accepted, an
 // outcome a node reported, or a decision it made (failover, fencing).
 // Events are published on the JetStream subject
@@ -20,7 +41,10 @@ message DomainEvent {
   string type = 2;
   google.protobuf.Timestamp time = 3;
 
-  // entity_kind is the first token of type: "vm", "host" or "cluster".
+  // entity_kind is the first token of type: "vm", "host", "cluster",
+  // "datastore" or "task". Task events ("task.*", see
+  // DomainEventService.WatchDomainEvents) use the task id as entity_id and
+  // still fill vm_id/host_id/cluster_id with the task's target.
   string entity_kind = 4;
   string entity_id = 5;
 
@@ -44,4 +68,19 @@ message DomainEvent {
   string source = 16;
 
   map<string, string> attributes = 17;
+
+  // severity is set by the producer from the event type; see Severity.
+  Severity severity = 18;
+  // message is a short, human-readable sentence for event consoles, e.g.
+  // "Host hades entered maintenance mode". Rendered once at record time
+  // (like vSphere's fullFormattedMessage) so every reader shows the same
+  // text; empty on events recorded before the field existed, where readers
+  // fall back to type.
+  string message = 19;
+  // namespace is the tenancy namespace ("<org>/<project>") of the object the
+  // event is about, stamped at record time so the event stays visible to
+  // that project after the object is deleted. Empty for infrastructure
+  // events (hosts, clusters, datastores, director decisions), which only
+  // operators see.
+  string namespace = 20;
 }

@@ -26,6 +26,80 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// ClusterLifecycleState is the cluster-wide operation state.
+type ClusterLifecycleState int32
+
+const (
+	// CLUSTER_LIFECYCLE_STATE_UNSPECIFIED is reported by directors that do
+	// not track it; treat it as NORMAL.
+	ClusterLifecycleState_CLUSTER_LIFECYCLE_STATE_UNSPECIFIED ClusterLifecycleState = 0
+	ClusterLifecycleState_CLUSTER_LIFECYCLE_STATE_NORMAL      ClusterLifecycleState = 1
+	// CLUSTER_LIFECYCLE_STATE_REMEDIATING: a rolling remediation is taking
+	// hosts through maintenance one batch at a time.
+	ClusterLifecycleState_CLUSTER_LIFECYCLE_STATE_REMEDIATING ClusterLifecycleState = 2
+	// CLUSTER_LIFECYCLE_STATE_SHUTTING_DOWN: ShutdownCluster is running.
+	ClusterLifecycleState_CLUSTER_LIFECYCLE_STATE_SHUTTING_DOWN ClusterLifecycleState = 3
+	// CLUSTER_LIFECYCLE_STATE_SHUT_DOWN: the cluster was shut down on
+	// purpose. Its hosts are off on purpose (no HA failover, no alarms) and
+	// RestartCluster restores what the shutdown record remembers.
+	ClusterLifecycleState_CLUSTER_LIFECYCLE_STATE_SHUT_DOWN ClusterLifecycleState = 4
+	// CLUSTER_LIFECYCLE_STATE_RESTARTING: RestartCluster is running.
+	ClusterLifecycleState_CLUSTER_LIFECYCLE_STATE_RESTARTING ClusterLifecycleState = 5
+	// CLUSTER_LIFECYCLE_STATE_SHUTDOWN_INCOMPLETE: a shutdown or restart
+	// failed part-way. HA and DRS stay as the failed step left them; the
+	// operator retries ShutdownCluster or RestartCluster.
+	ClusterLifecycleState_CLUSTER_LIFECYCLE_STATE_SHUTDOWN_INCOMPLETE ClusterLifecycleState = 6
+)
+
+// Enum value maps for ClusterLifecycleState.
+var (
+	ClusterLifecycleState_name = map[int32]string{
+		0: "CLUSTER_LIFECYCLE_STATE_UNSPECIFIED",
+		1: "CLUSTER_LIFECYCLE_STATE_NORMAL",
+		2: "CLUSTER_LIFECYCLE_STATE_REMEDIATING",
+		3: "CLUSTER_LIFECYCLE_STATE_SHUTTING_DOWN",
+		4: "CLUSTER_LIFECYCLE_STATE_SHUT_DOWN",
+		5: "CLUSTER_LIFECYCLE_STATE_RESTARTING",
+		6: "CLUSTER_LIFECYCLE_STATE_SHUTDOWN_INCOMPLETE",
+	}
+	ClusterLifecycleState_value = map[string]int32{
+		"CLUSTER_LIFECYCLE_STATE_UNSPECIFIED":         0,
+		"CLUSTER_LIFECYCLE_STATE_NORMAL":              1,
+		"CLUSTER_LIFECYCLE_STATE_REMEDIATING":         2,
+		"CLUSTER_LIFECYCLE_STATE_SHUTTING_DOWN":       3,
+		"CLUSTER_LIFECYCLE_STATE_SHUT_DOWN":           4,
+		"CLUSTER_LIFECYCLE_STATE_RESTARTING":          5,
+		"CLUSTER_LIFECYCLE_STATE_SHUTDOWN_INCOMPLETE": 6,
+	}
+)
+
+func (x ClusterLifecycleState) Enum() *ClusterLifecycleState {
+	p := new(ClusterLifecycleState)
+	*p = x
+	return p
+}
+
+func (x ClusterLifecycleState) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ClusterLifecycleState) Descriptor() protoreflect.EnumDescriptor {
+	return file_pilab_director_v2_inventory_service_proto_enumTypes[0].Descriptor()
+}
+
+func (ClusterLifecycleState) Type() protoreflect.EnumType {
+	return &file_pilab_director_v2_inventory_service_proto_enumTypes[0]
+}
+
+func (x ClusterLifecycleState) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ClusterLifecycleState.Descriptor instead.
+func (ClusterLifecycleState) EnumDescriptor() ([]byte, []int) {
+	return file_pilab_director_v2_inventory_service_proto_rawDescGZIP(), []int{0}
+}
+
 type Datacenter struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -289,10 +363,17 @@ type Cluster struct {
 	ResourceGroupCount int32                  `protobuf:"varint,11,opt,name=resource_group_count,json=resourceGroupCount,proto3" json:"resource_group_count,omitempty"`
 	// ha_enabled and drs_enabled are the effective automation switches; a
 	// cluster that never set them reports true (legacy behaviour).
-	HaEnabled     bool `protobuf:"varint,12,opt,name=ha_enabled,json=haEnabled,proto3" json:"ha_enabled,omitempty"`
-	DrsEnabled    bool `protobuf:"varint,13,opt,name=drs_enabled,json=drsEnabled,proto3" json:"drs_enabled,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	HaEnabled  bool `protobuf:"varint,12,opt,name=ha_enabled,json=haEnabled,proto3" json:"ha_enabled,omitempty"`
+	DrsEnabled bool `protobuf:"varint,13,opt,name=drs_enabled,json=drsEnabled,proto3" json:"drs_enabled,omitempty"`
+	// lifecycle_state is where the cluster is in a whole-cluster operation
+	// run by ClusterLifecycleService (rolling remediation, shutdown,
+	// restart). Independent of state, which is the cluster's health.
+	LifecycleState ClusterLifecycleState `protobuf:"varint,14,opt,name=lifecycle_state,json=lifecycleState,proto3,enum=pilab.director.v2.ClusterLifecycleState" json:"lifecycle_state,omitempty"`
+	// lifecycle_task_id is the running (or, for SHUT_DOWN and
+	// SHUTDOWN_INCOMPLETE, the last) lifecycle task.
+	LifecycleTaskId string `protobuf:"bytes,15,opt,name=lifecycle_task_id,json=lifecycleTaskId,proto3" json:"lifecycle_task_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *Cluster) Reset() {
@@ -414,6 +495,20 @@ func (x *Cluster) GetDrsEnabled() bool {
 		return x.DrsEnabled
 	}
 	return false
+}
+
+func (x *Cluster) GetLifecycleState() ClusterLifecycleState {
+	if x != nil {
+		return x.LifecycleState
+	}
+	return ClusterLifecycleState_CLUSTER_LIFECYCLE_STATE_UNSPECIFIED
+}
+
+func (x *Cluster) GetLifecycleTaskId() string {
+	if x != nil {
+		return x.LifecycleTaskId
+	}
+	return ""
 }
 
 type ListClustersRequest struct {
@@ -2164,7 +2259,7 @@ const file_pilab_director_v2_inventory_service_proto_rawDesc = "" +
 	"\vdatacenters\x18\x01 \x03(\v2\x1d.pilab.director.v2.DatacenterR\vdatacenters\x12\x14\n" +
 	"\x05total\x18\x02 \x01(\x05R\x05total\"&\n" +
 	"\x14GetDatacenterRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"\xb5\x03\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"\xb4\x04\n" +
 	"\aCluster\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x16\n" +
@@ -2185,7 +2280,9 @@ const file_pilab_director_v2_inventory_service_proto_rawDesc = "" +
 	"\n" +
 	"ha_enabled\x18\f \x01(\bR\thaEnabled\x12\x1f\n" +
 	"\vdrs_enabled\x18\r \x01(\bR\n" +
-	"drsEnabled\"5\n" +
+	"drsEnabled\x12Q\n" +
+	"\x0flifecycle_state\x18\x0e \x01(\x0e2(.pilab.director.v2.ClusterLifecycleStateR\x0elifecycleState\x12*\n" +
+	"\x11lifecycle_task_id\x18\x0f \x01(\tR\x0flifecycleTaskId\"5\n" +
 	"\x13ListClustersRequest\x12\x1e\n" +
 	"\n" +
 	"datacenter\x18\x01 \x01(\tR\n" +
@@ -2322,7 +2419,15 @@ const file_pilab_director_v2_inventory_service_proto_rawDesc = "" +
 	"\apool_id\x18\x01 \x01(\tR\x06poolId\x12\x16\n" +
 	"\x06target\x18\x02 \x01(\tR\x06target\"g\n" +
 	"\x19ListIPAllocationsResponse\x12J\n" +
-	"\vallocations\x18\x01 \x03(\v2(.pilab.director.v2.InventoryIPAllocationR\vallocations2\xdf\n" +
+	"\vallocations\x18\x01 \x03(\v2(.pilab.director.v2.InventoryIPAllocationR\vallocations*\xb8\x02\n" +
+	"\x15ClusterLifecycleState\x12'\n" +
+	"#CLUSTER_LIFECYCLE_STATE_UNSPECIFIED\x10\x00\x12\"\n" +
+	"\x1eCLUSTER_LIFECYCLE_STATE_NORMAL\x10\x01\x12'\n" +
+	"#CLUSTER_LIFECYCLE_STATE_REMEDIATING\x10\x02\x12)\n" +
+	"%CLUSTER_LIFECYCLE_STATE_SHUTTING_DOWN\x10\x03\x12%\n" +
+	"!CLUSTER_LIFECYCLE_STATE_SHUT_DOWN\x10\x04\x12&\n" +
+	"\"CLUSTER_LIFECYCLE_STATE_RESTARTING\x10\x05\x12/\n" +
+	"+CLUSTER_LIFECYCLE_STATE_SHUTDOWN_INCOMPLETE\x10\x062\xdf\n" +
 	"\n" +
 	"\x10InventoryService\x12h\n" +
 	"\x0fListDatacenters\x12).pilab.director.v2.ListDatacentersRequest\x1a*.pilab.director.v2.ListDatacentersResponse\x12b\n" +
@@ -2352,98 +2457,101 @@ func file_pilab_director_v2_inventory_service_proto_rawDescGZIP() []byte {
 	return file_pilab_director_v2_inventory_service_proto_rawDescData
 }
 
+var file_pilab_director_v2_inventory_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_pilab_director_v2_inventory_service_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
 var file_pilab_director_v2_inventory_service_proto_goTypes = []any{
-	(*Datacenter)(nil),                  // 0: pilab.director.v2.Datacenter
-	(*ListDatacentersRequest)(nil),      // 1: pilab.director.v2.ListDatacentersRequest
-	(*ListDatacentersResponse)(nil),     // 2: pilab.director.v2.ListDatacentersResponse
-	(*GetDatacenterRequest)(nil),        // 3: pilab.director.v2.GetDatacenterRequest
-	(*Cluster)(nil),                     // 4: pilab.director.v2.Cluster
-	(*ListClustersRequest)(nil),         // 5: pilab.director.v2.ListClustersRequest
-	(*ListClustersResponse)(nil),        // 6: pilab.director.v2.ListClustersResponse
-	(*GetClusterRequest)(nil),           // 7: pilab.director.v2.GetClusterRequest
-	(*ResourceGroup)(nil),               // 8: pilab.director.v2.ResourceGroup
-	(*ResourceAllocation)(nil),          // 9: pilab.director.v2.ResourceAllocation
-	(*ListResourceGroupsRequest)(nil),   // 10: pilab.director.v2.ListResourceGroupsRequest
-	(*ListResourceGroupsResponse)(nil),  // 11: pilab.director.v2.ListResourceGroupsResponse
-	(*GetResourceGroupRequest)(nil),     // 12: pilab.director.v2.GetResourceGroupRequest
-	(*CreateResourceGroupRequest)(nil),  // 13: pilab.director.v2.CreateResourceGroupRequest
-	(*UpdateResourceGroupRequest)(nil),  // 14: pilab.director.v2.UpdateResourceGroupRequest
-	(*DeleteResourceGroupRequest)(nil),  // 15: pilab.director.v2.DeleteResourceGroupRequest
-	(*InventoryVM)(nil),                 // 16: pilab.director.v2.InventoryVM
-	(*ListVMsRequest)(nil),              // 17: pilab.director.v2.ListVMsRequest
-	(*ListVMsResponse)(nil),             // 18: pilab.director.v2.ListVMsResponse
-	(*GetDatacenterResponse)(nil),       // 19: pilab.director.v2.GetDatacenterResponse
-	(*GetClusterResponse)(nil),          // 20: pilab.director.v2.GetClusterResponse
-	(*GetResourceGroupResponse)(nil),    // 21: pilab.director.v2.GetResourceGroupResponse
-	(*CreateResourceGroupResponse)(nil), // 22: pilab.director.v2.CreateResourceGroupResponse
-	(*UpdateResourceGroupResponse)(nil), // 23: pilab.director.v2.UpdateResourceGroupResponse
-	(*DeleteResourceGroupResponse)(nil), // 24: pilab.director.v2.DeleteResourceGroupResponse
-	(*InventoryNetwork)(nil),            // 25: pilab.director.v2.InventoryNetwork
-	(*ListNetworksRequest)(nil),         // 26: pilab.director.v2.ListNetworksRequest
-	(*ListNetworksResponse)(nil),        // 27: pilab.director.v2.ListNetworksResponse
-	(*InventoryIPPool)(nil),             // 28: pilab.director.v2.InventoryIPPool
-	(*ListIPPoolsRequest)(nil),          // 29: pilab.director.v2.ListIPPoolsRequest
-	(*ListIPPoolsResponse)(nil),         // 30: pilab.director.v2.ListIPPoolsResponse
-	(*InventoryIPAllocation)(nil),       // 31: pilab.director.v2.InventoryIPAllocation
-	(*ListIPAllocationsRequest)(nil),    // 32: pilab.director.v2.ListIPAllocationsRequest
-	(*ListIPAllocationsResponse)(nil),   // 33: pilab.director.v2.ListIPAllocationsResponse
-	nil,                                 // 34: pilab.director.v2.ResourceGroup.LabelsEntry
-	(*timestamppb.Timestamp)(nil),       // 35: google.protobuf.Timestamp
+	(ClusterLifecycleState)(0),          // 0: pilab.director.v2.ClusterLifecycleState
+	(*Datacenter)(nil),                  // 1: pilab.director.v2.Datacenter
+	(*ListDatacentersRequest)(nil),      // 2: pilab.director.v2.ListDatacentersRequest
+	(*ListDatacentersResponse)(nil),     // 3: pilab.director.v2.ListDatacentersResponse
+	(*GetDatacenterRequest)(nil),        // 4: pilab.director.v2.GetDatacenterRequest
+	(*Cluster)(nil),                     // 5: pilab.director.v2.Cluster
+	(*ListClustersRequest)(nil),         // 6: pilab.director.v2.ListClustersRequest
+	(*ListClustersResponse)(nil),        // 7: pilab.director.v2.ListClustersResponse
+	(*GetClusterRequest)(nil),           // 8: pilab.director.v2.GetClusterRequest
+	(*ResourceGroup)(nil),               // 9: pilab.director.v2.ResourceGroup
+	(*ResourceAllocation)(nil),          // 10: pilab.director.v2.ResourceAllocation
+	(*ListResourceGroupsRequest)(nil),   // 11: pilab.director.v2.ListResourceGroupsRequest
+	(*ListResourceGroupsResponse)(nil),  // 12: pilab.director.v2.ListResourceGroupsResponse
+	(*GetResourceGroupRequest)(nil),     // 13: pilab.director.v2.GetResourceGroupRequest
+	(*CreateResourceGroupRequest)(nil),  // 14: pilab.director.v2.CreateResourceGroupRequest
+	(*UpdateResourceGroupRequest)(nil),  // 15: pilab.director.v2.UpdateResourceGroupRequest
+	(*DeleteResourceGroupRequest)(nil),  // 16: pilab.director.v2.DeleteResourceGroupRequest
+	(*InventoryVM)(nil),                 // 17: pilab.director.v2.InventoryVM
+	(*ListVMsRequest)(nil),              // 18: pilab.director.v2.ListVMsRequest
+	(*ListVMsResponse)(nil),             // 19: pilab.director.v2.ListVMsResponse
+	(*GetDatacenterResponse)(nil),       // 20: pilab.director.v2.GetDatacenterResponse
+	(*GetClusterResponse)(nil),          // 21: pilab.director.v2.GetClusterResponse
+	(*GetResourceGroupResponse)(nil),    // 22: pilab.director.v2.GetResourceGroupResponse
+	(*CreateResourceGroupResponse)(nil), // 23: pilab.director.v2.CreateResourceGroupResponse
+	(*UpdateResourceGroupResponse)(nil), // 24: pilab.director.v2.UpdateResourceGroupResponse
+	(*DeleteResourceGroupResponse)(nil), // 25: pilab.director.v2.DeleteResourceGroupResponse
+	(*InventoryNetwork)(nil),            // 26: pilab.director.v2.InventoryNetwork
+	(*ListNetworksRequest)(nil),         // 27: pilab.director.v2.ListNetworksRequest
+	(*ListNetworksResponse)(nil),        // 28: pilab.director.v2.ListNetworksResponse
+	(*InventoryIPPool)(nil),             // 29: pilab.director.v2.InventoryIPPool
+	(*ListIPPoolsRequest)(nil),          // 30: pilab.director.v2.ListIPPoolsRequest
+	(*ListIPPoolsResponse)(nil),         // 31: pilab.director.v2.ListIPPoolsResponse
+	(*InventoryIPAllocation)(nil),       // 32: pilab.director.v2.InventoryIPAllocation
+	(*ListIPAllocationsRequest)(nil),    // 33: pilab.director.v2.ListIPAllocationsRequest
+	(*ListIPAllocationsResponse)(nil),   // 34: pilab.director.v2.ListIPAllocationsResponse
+	nil,                                 // 35: pilab.director.v2.ResourceGroup.LabelsEntry
+	(*timestamppb.Timestamp)(nil),       // 36: google.protobuf.Timestamp
 }
 var file_pilab_director_v2_inventory_service_proto_depIdxs = []int32{
-	0,  // 0: pilab.director.v2.ListDatacentersResponse.datacenters:type_name -> pilab.director.v2.Datacenter
-	35, // 1: pilab.director.v2.Cluster.updated_at:type_name -> google.protobuf.Timestamp
-	4,  // 2: pilab.director.v2.ListClustersResponse.clusters:type_name -> pilab.director.v2.Cluster
-	9,  // 3: pilab.director.v2.ResourceGroup.cpu:type_name -> pilab.director.v2.ResourceAllocation
-	9,  // 4: pilab.director.v2.ResourceGroup.memory:type_name -> pilab.director.v2.ResourceAllocation
-	34, // 5: pilab.director.v2.ResourceGroup.labels:type_name -> pilab.director.v2.ResourceGroup.LabelsEntry
-	35, // 6: pilab.director.v2.ResourceGroup.created_at:type_name -> google.protobuf.Timestamp
-	35, // 7: pilab.director.v2.ResourceGroup.updated_at:type_name -> google.protobuf.Timestamp
-	8,  // 8: pilab.director.v2.ListResourceGroupsResponse.resource_groups:type_name -> pilab.director.v2.ResourceGroup
-	8,  // 9: pilab.director.v2.CreateResourceGroupRequest.resource_group:type_name -> pilab.director.v2.ResourceGroup
-	8,  // 10: pilab.director.v2.UpdateResourceGroupRequest.resource_group:type_name -> pilab.director.v2.ResourceGroup
-	16, // 11: pilab.director.v2.ListVMsResponse.vms:type_name -> pilab.director.v2.InventoryVM
-	0,  // 12: pilab.director.v2.GetDatacenterResponse.datacenter:type_name -> pilab.director.v2.Datacenter
-	4,  // 13: pilab.director.v2.GetClusterResponse.cluster:type_name -> pilab.director.v2.Cluster
-	8,  // 14: pilab.director.v2.GetResourceGroupResponse.resource_group:type_name -> pilab.director.v2.ResourceGroup
-	8,  // 15: pilab.director.v2.CreateResourceGroupResponse.resource_group:type_name -> pilab.director.v2.ResourceGroup
-	8,  // 16: pilab.director.v2.UpdateResourceGroupResponse.resource_group:type_name -> pilab.director.v2.ResourceGroup
-	25, // 17: pilab.director.v2.ListNetworksResponse.networks:type_name -> pilab.director.v2.InventoryNetwork
-	28, // 18: pilab.director.v2.ListIPPoolsResponse.pools:type_name -> pilab.director.v2.InventoryIPPool
-	35, // 19: pilab.director.v2.InventoryIPAllocation.lease_expiration:type_name -> google.protobuf.Timestamp
-	31, // 20: pilab.director.v2.ListIPAllocationsResponse.allocations:type_name -> pilab.director.v2.InventoryIPAllocation
-	1,  // 21: pilab.director.v2.InventoryService.ListDatacenters:input_type -> pilab.director.v2.ListDatacentersRequest
-	3,  // 22: pilab.director.v2.InventoryService.GetDatacenter:input_type -> pilab.director.v2.GetDatacenterRequest
-	5,  // 23: pilab.director.v2.InventoryService.ListClusters:input_type -> pilab.director.v2.ListClustersRequest
-	7,  // 24: pilab.director.v2.InventoryService.GetCluster:input_type -> pilab.director.v2.GetClusterRequest
-	10, // 25: pilab.director.v2.InventoryService.ListResourceGroups:input_type -> pilab.director.v2.ListResourceGroupsRequest
-	12, // 26: pilab.director.v2.InventoryService.GetResourceGroup:input_type -> pilab.director.v2.GetResourceGroupRequest
-	13, // 27: pilab.director.v2.InventoryService.CreateResourceGroup:input_type -> pilab.director.v2.CreateResourceGroupRequest
-	14, // 28: pilab.director.v2.InventoryService.UpdateResourceGroup:input_type -> pilab.director.v2.UpdateResourceGroupRequest
-	15, // 29: pilab.director.v2.InventoryService.DeleteResourceGroup:input_type -> pilab.director.v2.DeleteResourceGroupRequest
-	17, // 30: pilab.director.v2.InventoryService.ListVMs:input_type -> pilab.director.v2.ListVMsRequest
-	26, // 31: pilab.director.v2.InventoryService.ListNetworks:input_type -> pilab.director.v2.ListNetworksRequest
-	29, // 32: pilab.director.v2.InventoryService.ListIPPools:input_type -> pilab.director.v2.ListIPPoolsRequest
-	32, // 33: pilab.director.v2.InventoryService.ListIPAllocations:input_type -> pilab.director.v2.ListIPAllocationsRequest
-	2,  // 34: pilab.director.v2.InventoryService.ListDatacenters:output_type -> pilab.director.v2.ListDatacentersResponse
-	19, // 35: pilab.director.v2.InventoryService.GetDatacenter:output_type -> pilab.director.v2.GetDatacenterResponse
-	6,  // 36: pilab.director.v2.InventoryService.ListClusters:output_type -> pilab.director.v2.ListClustersResponse
-	20, // 37: pilab.director.v2.InventoryService.GetCluster:output_type -> pilab.director.v2.GetClusterResponse
-	11, // 38: pilab.director.v2.InventoryService.ListResourceGroups:output_type -> pilab.director.v2.ListResourceGroupsResponse
-	21, // 39: pilab.director.v2.InventoryService.GetResourceGroup:output_type -> pilab.director.v2.GetResourceGroupResponse
-	22, // 40: pilab.director.v2.InventoryService.CreateResourceGroup:output_type -> pilab.director.v2.CreateResourceGroupResponse
-	23, // 41: pilab.director.v2.InventoryService.UpdateResourceGroup:output_type -> pilab.director.v2.UpdateResourceGroupResponse
-	24, // 42: pilab.director.v2.InventoryService.DeleteResourceGroup:output_type -> pilab.director.v2.DeleteResourceGroupResponse
-	18, // 43: pilab.director.v2.InventoryService.ListVMs:output_type -> pilab.director.v2.ListVMsResponse
-	27, // 44: pilab.director.v2.InventoryService.ListNetworks:output_type -> pilab.director.v2.ListNetworksResponse
-	30, // 45: pilab.director.v2.InventoryService.ListIPPools:output_type -> pilab.director.v2.ListIPPoolsResponse
-	33, // 46: pilab.director.v2.InventoryService.ListIPAllocations:output_type -> pilab.director.v2.ListIPAllocationsResponse
-	34, // [34:47] is the sub-list for method output_type
-	21, // [21:34] is the sub-list for method input_type
-	21, // [21:21] is the sub-list for extension type_name
-	21, // [21:21] is the sub-list for extension extendee
-	0,  // [0:21] is the sub-list for field type_name
+	1,  // 0: pilab.director.v2.ListDatacentersResponse.datacenters:type_name -> pilab.director.v2.Datacenter
+	36, // 1: pilab.director.v2.Cluster.updated_at:type_name -> google.protobuf.Timestamp
+	0,  // 2: pilab.director.v2.Cluster.lifecycle_state:type_name -> pilab.director.v2.ClusterLifecycleState
+	5,  // 3: pilab.director.v2.ListClustersResponse.clusters:type_name -> pilab.director.v2.Cluster
+	10, // 4: pilab.director.v2.ResourceGroup.cpu:type_name -> pilab.director.v2.ResourceAllocation
+	10, // 5: pilab.director.v2.ResourceGroup.memory:type_name -> pilab.director.v2.ResourceAllocation
+	35, // 6: pilab.director.v2.ResourceGroup.labels:type_name -> pilab.director.v2.ResourceGroup.LabelsEntry
+	36, // 7: pilab.director.v2.ResourceGroup.created_at:type_name -> google.protobuf.Timestamp
+	36, // 8: pilab.director.v2.ResourceGroup.updated_at:type_name -> google.protobuf.Timestamp
+	9,  // 9: pilab.director.v2.ListResourceGroupsResponse.resource_groups:type_name -> pilab.director.v2.ResourceGroup
+	9,  // 10: pilab.director.v2.CreateResourceGroupRequest.resource_group:type_name -> pilab.director.v2.ResourceGroup
+	9,  // 11: pilab.director.v2.UpdateResourceGroupRequest.resource_group:type_name -> pilab.director.v2.ResourceGroup
+	17, // 12: pilab.director.v2.ListVMsResponse.vms:type_name -> pilab.director.v2.InventoryVM
+	1,  // 13: pilab.director.v2.GetDatacenterResponse.datacenter:type_name -> pilab.director.v2.Datacenter
+	5,  // 14: pilab.director.v2.GetClusterResponse.cluster:type_name -> pilab.director.v2.Cluster
+	9,  // 15: pilab.director.v2.GetResourceGroupResponse.resource_group:type_name -> pilab.director.v2.ResourceGroup
+	9,  // 16: pilab.director.v2.CreateResourceGroupResponse.resource_group:type_name -> pilab.director.v2.ResourceGroup
+	9,  // 17: pilab.director.v2.UpdateResourceGroupResponse.resource_group:type_name -> pilab.director.v2.ResourceGroup
+	26, // 18: pilab.director.v2.ListNetworksResponse.networks:type_name -> pilab.director.v2.InventoryNetwork
+	29, // 19: pilab.director.v2.ListIPPoolsResponse.pools:type_name -> pilab.director.v2.InventoryIPPool
+	36, // 20: pilab.director.v2.InventoryIPAllocation.lease_expiration:type_name -> google.protobuf.Timestamp
+	32, // 21: pilab.director.v2.ListIPAllocationsResponse.allocations:type_name -> pilab.director.v2.InventoryIPAllocation
+	2,  // 22: pilab.director.v2.InventoryService.ListDatacenters:input_type -> pilab.director.v2.ListDatacentersRequest
+	4,  // 23: pilab.director.v2.InventoryService.GetDatacenter:input_type -> pilab.director.v2.GetDatacenterRequest
+	6,  // 24: pilab.director.v2.InventoryService.ListClusters:input_type -> pilab.director.v2.ListClustersRequest
+	8,  // 25: pilab.director.v2.InventoryService.GetCluster:input_type -> pilab.director.v2.GetClusterRequest
+	11, // 26: pilab.director.v2.InventoryService.ListResourceGroups:input_type -> pilab.director.v2.ListResourceGroupsRequest
+	13, // 27: pilab.director.v2.InventoryService.GetResourceGroup:input_type -> pilab.director.v2.GetResourceGroupRequest
+	14, // 28: pilab.director.v2.InventoryService.CreateResourceGroup:input_type -> pilab.director.v2.CreateResourceGroupRequest
+	15, // 29: pilab.director.v2.InventoryService.UpdateResourceGroup:input_type -> pilab.director.v2.UpdateResourceGroupRequest
+	16, // 30: pilab.director.v2.InventoryService.DeleteResourceGroup:input_type -> pilab.director.v2.DeleteResourceGroupRequest
+	18, // 31: pilab.director.v2.InventoryService.ListVMs:input_type -> pilab.director.v2.ListVMsRequest
+	27, // 32: pilab.director.v2.InventoryService.ListNetworks:input_type -> pilab.director.v2.ListNetworksRequest
+	30, // 33: pilab.director.v2.InventoryService.ListIPPools:input_type -> pilab.director.v2.ListIPPoolsRequest
+	33, // 34: pilab.director.v2.InventoryService.ListIPAllocations:input_type -> pilab.director.v2.ListIPAllocationsRequest
+	3,  // 35: pilab.director.v2.InventoryService.ListDatacenters:output_type -> pilab.director.v2.ListDatacentersResponse
+	20, // 36: pilab.director.v2.InventoryService.GetDatacenter:output_type -> pilab.director.v2.GetDatacenterResponse
+	7,  // 37: pilab.director.v2.InventoryService.ListClusters:output_type -> pilab.director.v2.ListClustersResponse
+	21, // 38: pilab.director.v2.InventoryService.GetCluster:output_type -> pilab.director.v2.GetClusterResponse
+	12, // 39: pilab.director.v2.InventoryService.ListResourceGroups:output_type -> pilab.director.v2.ListResourceGroupsResponse
+	22, // 40: pilab.director.v2.InventoryService.GetResourceGroup:output_type -> pilab.director.v2.GetResourceGroupResponse
+	23, // 41: pilab.director.v2.InventoryService.CreateResourceGroup:output_type -> pilab.director.v2.CreateResourceGroupResponse
+	24, // 42: pilab.director.v2.InventoryService.UpdateResourceGroup:output_type -> pilab.director.v2.UpdateResourceGroupResponse
+	25, // 43: pilab.director.v2.InventoryService.DeleteResourceGroup:output_type -> pilab.director.v2.DeleteResourceGroupResponse
+	19, // 44: pilab.director.v2.InventoryService.ListVMs:output_type -> pilab.director.v2.ListVMsResponse
+	28, // 45: pilab.director.v2.InventoryService.ListNetworks:output_type -> pilab.director.v2.ListNetworksResponse
+	31, // 46: pilab.director.v2.InventoryService.ListIPPools:output_type -> pilab.director.v2.ListIPPoolsResponse
+	34, // 47: pilab.director.v2.InventoryService.ListIPAllocations:output_type -> pilab.director.v2.ListIPAllocationsResponse
+	35, // [35:48] is the sub-list for method output_type
+	22, // [22:35] is the sub-list for method input_type
+	22, // [22:22] is the sub-list for extension type_name
+	22, // [22:22] is the sub-list for extension extendee
+	0,  // [0:22] is the sub-list for field type_name
 }
 
 func init() { file_pilab_director_v2_inventory_service_proto_init() }
@@ -2456,13 +2564,14 @@ func file_pilab_director_v2_inventory_service_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pilab_director_v2_inventory_service_proto_rawDesc), len(file_pilab_director_v2_inventory_service_proto_rawDesc)),
-			NumEnums:      0,
+			NumEnums:      1,
 			NumMessages:   35,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_pilab_director_v2_inventory_service_proto_goTypes,
 		DependencyIndexes: file_pilab_director_v2_inventory_service_proto_depIdxs,
+		EnumInfos:         file_pilab_director_v2_inventory_service_proto_enumTypes,
 		MessageInfos:      file_pilab_director_v2_inventory_service_proto_msgTypes,
 	}.Build()
 	File_pilab_director_v2_inventory_service_proto = out.File

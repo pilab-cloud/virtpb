@@ -1,12 +1,19 @@
 // HostAdminService is the operator-facing view of the hypervisor hosts the
 // director manages: inventory, maintenance mode, and applying host objects
 // (networks, bridges, storage pools) to a host through its agent.
+//
+// Authorization: hosts are cluster infrastructure, so every host RPC is
+// node_scoped (only a cluster-scope binding, i.e. an operator, satisfies
+// it). The exceptions are MigrateVM, which is a VM operation, and
+// ListDirectorTasks, whose read rule admits project users and is filtered
+// to the tasks of their own objects.
 
 syntax = "proto3";
 
 package pilab.director.v2;
 
 import "google/protobuf/timestamp.proto";
+import "pilab/common/v1/authz.proto";
 import "pilab/core/v1/storage_provisioning_service.proto";
 import "pilab/director/v2/node_service.proto";
 import "pilab/director/v2/task_service.proto";
@@ -17,74 +24,241 @@ import "pilab/resource/v1/resource.proto";
 option go_package = "go.pilab.hu/cloud/virtpb/v3/pilab/director/v2;directorv2";
 
 service HostAdminService {
-  rpc ListHosts(ListHostsRequest) returns (ListHostsResponse);
-  rpc GetHost(GetHostRequest) returns (GetHostResponse);
+  rpc ListHosts(ListHostsRequest) returns (ListHostsResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "list", authn: AUTHN_USER, node_scoped: true };
+  }
+  rpc GetHost(GetHostRequest) returns (GetHostResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "get", authn: AUTHN_USER, node_scoped: true };
+  }
   // SetMaintenance toggles maintenance mode. A host in maintenance is
   // skipped by VM placement. With evacuate set, entering maintenance also
   // live-migrates every running VM off the host; each VM's outcome is
   // reported in evacuations.
-  rpc SetMaintenance(SetMaintenanceRequest) returns (SetMaintenanceResponse);
+  //
+  // SetMaintenance is the immediate flag flip: the host is in maintenance
+  // as soon as it returns, whether or not its VMs have left. Prefer
+  // EnterMaintenanceMode/ExitMaintenanceMode, which follow vSphere: the
+  // host only reaches maintenance once it is empty, as a task.
+  rpc SetMaintenance(SetMaintenanceRequest) returns (SetMaintenanceResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "admin", authn: AUTHN_USER, node_scoped: true };
+  }
   // MigrateVM live-migrates a running VM to another host (vMotion). An
   // empty target_host_id lets placement pick the best eligible host in
   // the VM's cluster. The migration runs as a task; its id is returned.
-  rpc MigrateVM(MigrateVMRequest) returns (MigrateVMResponse);
+  rpc MigrateVM(MigrateVMRequest) returns (MigrateVMResponse) {
+    option (pilab.common.v1.authz) = { kind: "VirtualMachine", verb: "migrate", authn: AUTHN_USER };
+  }
   // ApplyHostResources ships host objects to the host's agent and returns the
   // per-object outcome once the agent answers (or the timeout elapses).
-  rpc ApplyHostResources(ApplyHostResourcesRequest) returns (ApplyHostResourcesResponse);
+  rpc ApplyHostResources(ApplyHostResourcesRequest) returns (ApplyHostResourcesResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "update", authn: AUTHN_USER, node_scoped: true };
+  }
 
   // ListHostResources reads host objects of one kind back from the host's
   // pivirtd through its agent, optionally filtered by a label selector.
-  rpc ListHostResources(ListHostResourcesRequest) returns (ListHostResourcesResponse);
+  rpc ListHostResources(ListHostResourcesRequest) returns (ListHostResourcesResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "get", authn: AUTHN_USER, node_scoped: true };
+  }
 
   // CreateDisk creates a standalone disk image on the host, optionally
   // allocated from one of its storage pools.
-  rpc CreateDisk(CreateDiskRequest) returns (CreateDiskResponse);
+  rpc CreateDisk(CreateDiskRequest) returns (CreateDiskResponse) {
+    option (pilab.common.v1.authz) = { kind: "VirtualDisk", verb: "create", authn: AUTHN_USER, node_scoped: true };
+  }
 
   // DeleteDisk removes a standalone disk image created by CreateDisk.
-  rpc DeleteDisk(DeleteDiskRequest) returns (DeleteDiskResponse);
+  rpc DeleteDisk(DeleteDiskRequest) returns (DeleteDiskResponse) {
+    option (pilab.common.v1.authz) = { kind: "VirtualDisk", verb: "delete", authn: AUTHN_USER, node_scoped: true };
+  }
 
   // ResizeDisk grows a standalone disk image. Shrinking is refused: a
   // filesystem may already fill the disk.
-  rpc ResizeDisk(ResizeDiskRequest) returns (ResizeDiskResponse);
+  rpc ResizeDisk(ResizeDiskRequest) returns (ResizeDiskResponse) {
+    option (pilab.common.v1.authz) = { kind: "VirtualDisk", verb: "update", authn: AUTHN_USER, node_scoped: true };
+  }
 
   // SetDiskQoS sets a VirtualDisk's own QoS override, or clears it so the
   // disk follows its pool default again. A running VM's throttling is
   // updated live where the backend supports it.
-  rpc SetDiskQoS(SetDiskQoSRequest) returns (SetDiskQoSResponse);
+  rpc SetDiskQoS(SetDiskQoSRequest) returns (SetDiskQoSResponse) {
+    option (pilab.common.v1.authz) = { kind: "VirtualDisk", verb: "update", authn: AUTHN_USER, node_scoped: true };
+  }
 
   // GetDiskQoS returns the QoS the disk will actually get: its own override
   // or the inherited pool default, and which of the two it is.
-  rpc GetDiskQoS(GetDiskQoSRequest) returns (GetDiskQoSResponse);
+  rpc GetDiskQoS(GetDiskQoSRequest) returns (GetDiskQoSResponse) {
+    option (pilab.common.v1.authz) = { kind: "VirtualDisk", verb: "get", authn: AUTHN_USER, node_scoped: true };
+  }
 
-  // RebootHost reboots the hypervisor through its agent. The host should be
-  // in maintenance unless force is set.
-  rpc RebootHost(RebootHostRequest) returns (RebootHostResponse);
+  // RebootHost reboots the hypervisor through its agent. As in vSphere, the
+  // host must be in maintenance mode; force skips that check (running VMs
+  // die with the host). Refused with FAILED_PRECONDITION otherwise.
+  rpc RebootHost(RebootHostRequest) returns (RebootHostResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "power", authn: AUTHN_USER, node_scoped: true };
+  }
 
-  // PowerOffHost powers the hypervisor off through its agent. The host
-  // should be in maintenance unless force is set.
-  rpc PowerOffHost(PowerOffHostRequest) returns (PowerOffHostResponse);
+  // PowerOffHost shuts the hypervisor down through its agent (vSphere
+  // ShutdownHost). As in vSphere, the host must be in maintenance mode;
+  // force skips that check. A host shut down this way reports power_state
+  // POWERED_OFF (not a failure: HA does not fail its VMs over) and can be
+  // started again with PowerOnHost when it has power management settings.
+  rpc PowerOffHost(PowerOffHostRequest) returns (PowerOffHostResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "power", authn: AUTHN_USER, node_scoped: true };
+  }
 
   // DeleteHost removes a host from the inventory. The host must be in
   // maintenance, and is refused while VMs remain on it unless force is set.
-  rpc DeleteHost(DeleteHostRequest) returns (DeleteHostResponse);
+  rpc DeleteHost(DeleteHostRequest) returns (DeleteHostResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "delete", authn: AUTHN_USER, node_scoped: true };
+  }
 
   // GetHostStats returns the latest utilisation sample the host's agent
   // reported.
-  rpc GetHostStats(GetHostStatsRequest) returns (GetHostStatsResponse);
+  rpc GetHostStats(GetHostStatsRequest) returns (GetHostStatsResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "get", authn: AUTHN_USER, node_scoped: true };
+  }
 
   // GetHostHardware returns the physical hardware inventory (disks, network
   // adapters and PCI devices) the host's agent last reported. Inventory is
   // remembered per host and refreshed by the agent's periodic host report;
   // an empty response with no reported_at means the host has not reported
   // hardware yet.
-  rpc GetHostHardware(GetHostHardwareRequest) returns (GetHostHardwareResponse);
+  rpc GetHostHardware(GetHostHardwareRequest) returns (GetHostHardwareResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "get", authn: AUTHN_USER, node_scoped: true };
+  }
 
   // ListInventoryVolumes lists the disks of the VMs in the inventory, optionally
   // narrowed to one host.
-  rpc ListInventoryVolumes(ListInventoryVolumesRequest) returns (ListInventoryVolumesResponse);
+  rpc ListInventoryVolumes(ListInventoryVolumesRequest) returns (ListInventoryVolumesResponse) {
+    option (pilab.common.v1.authz) = { kind: "VirtualDisk", verb: "list", authn: AUTHN_USER, node_scoped: true };
+  }
 
-  // ListDirectorTasks lists recent director tasks, newest first.
-  rpc ListDirectorTasks(ListDirectorTasksRequest) returns (ListDirectorTasksResponse);
+  // ListDirectorTasks lists director tasks, newest first (created_at, then
+  // id), filtered and paged. Operators see every task; any other caller
+  // sees only the tasks whose target lives in a namespace they may read.
+  // Live changes come from DomainEventService.WatchDomainEvents with types
+  // ["task."]; see the event types documented there.
+  rpc ListDirectorTasks(ListDirectorTasksRequest) returns (ListDirectorTasksResponse) {
+    option (pilab.common.v1.authz) = { kind: "Task", verb: "list", authn: AUTHN_USER };
+  }
+
+  // EnterMaintenanceMode puts a host into maintenance mode the vSphere way
+  // (HostSystem.EnterMaintenanceMode_Task) and returns the
+  // TASK_TYPE_HOST_ENTER_MAINTENANCE task that tracks it.
+  //
+  // From the moment the call is accepted the host gets no new placements
+  // (create, power-on, migration target, DRS) and HA will not restart VMs
+  // on it; maintenance_state is ENTERING. Powered-on VMs are then
+  // live-migrated away when migrate_powered_on_vms says so (by default:
+  // when the cluster's DRS is FULLY_AUTOMATED); otherwise the task waits
+  // for the administrator to move or power them off. Powered-off VMs are
+  // moved too when evacuate_powered_off_vms is set. The task completes, and
+  // maintenance_state becomes IN_MAINTENANCE, once no powered-on VM (and,
+  // with evacuate_powered_off_vms, no VM at all) is left on the host. It
+  // fails when timeout_seconds elapses first; cancelling it (or a timeout)
+  // returns the host to service, as in vSphere.
+  //
+  // Domain events: host.maintenance.entering when accepted,
+  // host.maintenance.entered on success, host.maintenance.failed on
+  // timeout, failure or cancellation; each VM move is its own migration task
+  // (parent_task_id = the maintenance task).
+  rpc EnterMaintenanceMode(EnterMaintenanceModeRequest) returns (EnterMaintenanceModeResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "admin", authn: AUTHN_USER, node_scoped: true };
+  }
+
+  // ExitMaintenanceMode takes a host out of maintenance mode
+  // (HostSystem.ExitMaintenanceMode_Task): it waits for the host's agent to
+  // be connected (up to timeout_seconds), then makes the host eligible for
+  // placement and HA again. Returns the TASK_TYPE_HOST_EXIT_MAINTENANCE
+  // task. Domain events: host.maintenance.exited (existing type), or
+  // host.maintenance.exit_failed.
+  rpc ExitMaintenanceMode(ExitMaintenanceModeRequest) returns (ExitMaintenanceModeResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "admin", authn: AUTHN_USER, node_scoped: true };
+  }
+
+  // GetHostPowerManagement returns the host's out-of-band power management
+  // settings (vSphere HostIpmiInfo). The password is never returned.
+  // Admin rather than get: the BMC address and user are credentials
+  // material, so only those who may change them may read them.
+  rpc GetHostPowerManagement(GetHostPowerManagementRequest) returns (GetHostPowerManagementResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "admin", authn: AUTHN_USER, node_scoped: true };
+  }
+
+  // UpdateHostPowerManagement stores the host's power management settings
+  // (vSphere HostSystem.UpdateIpmi). They are what PowerOnHost,
+  // EnterStandbyMode and RestartCluster use to power the host on. HA's
+  // IPMI_POWER_OFF fencing will prefer these per-host settings over the
+  // BMCs listed in the director's config file (ha.fencing.bmcs), which then
+  // only serve hosts without settings. Records
+  // host.power_management.updated (never with the password).
+  rpc UpdateHostPowerManagement(UpdateHostPowerManagementRequest) returns (UpdateHostPowerManagementResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "admin", authn: AUTHN_USER, node_scoped: true };
+  }
+
+  // EnterStandbyMode evacuates a host and powers it down to standby, the
+  // way vSphere DPM does (HostSystem.PowerDownHostToStandBy_Task). The host
+  // first gets no new placements and its VMs are moved off exactly as in
+  // EnterMaintenanceMode (powered-on VMs are always live-migrated; the task
+  // fails rather than waits when one cannot be), then it is shut down
+  // through its agent and reports power_state STANDBY. Standby is not a
+  // failure: HA does not fail over a standby host. Requires power
+  // management settings (IPMI or Wake-on-LAN), since a host that cannot be
+  // woken must not be put to sleep. Returns the
+  // TASK_TYPE_HOST_ENTER_STANDBY task. Domain events:
+  // host.standby.entering, host.standby.entered, host.standby.failed.
+  rpc EnterStandbyMode(EnterStandbyModeRequest) returns (EnterStandbyModeResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "power", authn: AUTHN_USER, node_scoped: true };
+  }
+
+  // PowerOnHost powers a standby or powered-off host on through its power
+  // management settings: IPMI "chassis power on" first, then a Wake-on-LAN
+  // magic packet (sent by a connected host of the same cluster, since the
+  // director need not share the host's L2 segment) when IPMI is not
+  // configured or fails. The task waits until the host's agent reconnects
+  // (up to timeout_seconds). A host coming out of STANDBY returns to
+  // service (vSphere PowerUpHostFromStandBy_Task); a POWERED_OFF host keeps
+  // its maintenance mode. Returns the TASK_TYPE_HOST_POWER_ON task. Domain
+  // events: host.power_on.requested, host.powered_on, host.power_on.failed.
+  rpc PowerOnHost(PowerOnHostRequest) returns (PowerOnHostResponse) {
+    option (pilab.common.v1.authz) = { kind: "Node", verb: "power", authn: AUTHN_USER, node_scoped: true };
+  }
+}
+
+// HostPowerState is the host's power state as the director knows it
+// (vSphere HostSystemPowerState).
+enum HostPowerState {
+  HOST_POWER_STATE_UNSPECIFIED = 0;
+  // HOST_POWER_STATE_POWERED_ON: the host is running (its agent is or was
+  // last connected, or its BMC says the chassis is on).
+  HOST_POWER_STATE_POWERED_ON = 1;
+  // HOST_POWER_STATE_POWERED_OFF: the host was shut down on purpose
+  // (PowerOffHost, cluster shutdown) or its BMC reports the chassis off. Not
+  // an HA failure.
+  HOST_POWER_STATE_POWERED_OFF = 2;
+  // HOST_POWER_STATE_STANDBY: the host was put to standby by
+  // EnterStandbyMode and can be woken by PowerOnHost. Not an HA failure.
+  HOST_POWER_STATE_STANDBY = 3;
+  // HOST_POWER_STATE_UNKNOWN: the agent is disconnected and nothing (no
+  // deliberate power-down, no BMC) explains why.
+  HOST_POWER_STATE_UNKNOWN = 4;
+}
+
+// HostMaintenanceState is where a host is in the maintenance-mode
+// lifecycle. Host.maintenance stays the boolean view: it is true in
+// ENTERING and IN_MAINTENANCE (placement already skips the host) and
+// during EXITING.
+enum HostMaintenanceState {
+  HOST_MAINTENANCE_STATE_UNSPECIFIED = 0;
+  // HOST_MAINTENANCE_STATE_NONE: in service.
+  HOST_MAINTENANCE_STATE_NONE = 1;
+  // HOST_MAINTENANCE_STATE_ENTERING: an EnterMaintenanceMode or
+  // EnterStandbyMode task is evacuating the host.
+  HOST_MAINTENANCE_STATE_ENTERING = 2;
+  // HOST_MAINTENANCE_STATE_IN_MAINTENANCE: empty and out of service.
+  HOST_MAINTENANCE_STATE_IN_MAINTENANCE = 3;
+  // HOST_MAINTENANCE_STATE_EXITING: an ExitMaintenanceMode task is waiting
+  // for the host to be ready.
+  HOST_MAINTENANCE_STATE_EXITING = 4;
 }
 
 message Host {
@@ -104,6 +278,15 @@ message Host {
   int32 physical_cpus = 13;
   int64 memory_total_mb = 14;
   bool kvm_available = 15;
+  HostPowerState power_state = 16;
+  HostMaintenanceState maintenance_state = 17;
+  // maintenance_task_id is the running enter/exit maintenance or standby
+  // task, if any.
+  string maintenance_task_id = 18;
+  // power_management_configured is true when the host has IPMI or
+  // Wake-on-LAN settings (GetHostPowerManagement), i.e. PowerOnHost can
+  // work. The UI enables "Power On" and "Enter Standby Mode" on it.
+  bool power_management_configured = 19;
 }
 
 message ListHostsRequest {
@@ -350,17 +533,183 @@ message ListInventoryVolumesResponse {
   repeated InventoryVolume volumes = 1;
 }
 
+// ListDirectorTasksRequest filters are combined with AND; empty filters
+// match everything.
 message ListDirectorTasksRequest {
-  // limit caps the result; 0 means 100, the maximum is 1000.
+  // limit caps the result; 0 means 100, the maximum is 1000. Superseded by
+  // page_size, which wins when both are set.
   int32 limit = 1;
-  // host_id keeps only tasks targeting this host.
+  // host_id keeps only tasks that target this host or run on it
+  // (target_node_id).
   string host_id = 2;
   // vm_id keeps only tasks targeting this VM.
   string vm_id = 3;
   // statuses keeps only tasks in one of these states; empty keeps all.
   repeated TaskStatus statuses = 4;
+  // types keeps only tasks of one of these types; empty keeps all.
+  repeated TaskType types = 5;
+  // cluster_id keeps only tasks that target the cluster, one of its hosts,
+  // or a VM placed in it.
+  string cluster_id = 6;
+  // created_since is inclusive, created_until exclusive.
+  google.protobuf.Timestamp created_since = 7;
+  google.protobuf.Timestamp created_until = 8;
+  // created_by keeps only tasks initiated by this subject (Task.created_by:
+  // "user:<id>", "serviceaccount:<id>", or a director component such as
+  // "system:drs").
+  string created_by = 9;
+  // parent_task_id keeps only the steps/child tasks of this task.
+  string parent_task_id = 10;
+  // top_level_only drops step and child tasks (those with a
+  // parent_task_id), the way vSphere's task console shows only the tasks a
+  // user started.
+  bool top_level_only = 11;
+  // page_size defaults to 100 and is capped at 1000.
+  int32 page_size = 12;
+  // page_token is the next_page_token of the previous page, with the same
+  // filters.
+  string page_token = 13;
 }
 
 message ListDirectorTasksResponse {
   repeated Task tasks = 1;
+  // next_page_token is empty on the last page.
+  string next_page_token = 2;
+}
+
+message EnterMaintenanceModeRequest {
+  string host_id = 1;
+  // timeout_seconds bounds how long the task waits for the host to empty;
+  // 0 waits until it is cancelled, as vSphere's timeout 0 does.
+  int32 timeout_seconds = 2;
+  // evacuate_powered_off_vms also moves the host's powered-off and
+  // suspended VMs to other hosts (re-homing them; node-local disks are
+  // copied), so the host can be removed or rebuilt.
+  bool evacuate_powered_off_vms = 3;
+  // reason is recorded on the host (maintenance_reason), the task and the
+  // domain events.
+  string reason = 4;
+  // migrate_powered_on_vms decides whether the director live-migrates the
+  // powered-on VMs away. Unset follows the cluster's DRS: migrate when DRS
+  // is enabled and FULLY_AUTOMATED, otherwise wait for the administrator.
+  // true always migrates (placement picks the targets, honouring DRS rules);
+  // false never does.
+  optional bool migrate_powered_on_vms = 5;
+}
+
+message EnterMaintenanceModeResponse {
+  // task_id is the TASK_TYPE_HOST_ENTER_MAINTENANCE task.
+  string task_id = 1;
+  // host is the host as of acceptance (maintenance_state ENTERING).
+  Host host = 2;
+}
+
+message ExitMaintenanceModeRequest {
+  string host_id = 1;
+  // timeout_seconds bounds the wait for the host's agent to be connected;
+  // 0 means 600.
+  int32 timeout_seconds = 2;
+}
+
+message ExitMaintenanceModeResponse {
+  // task_id is the TASK_TYPE_HOST_EXIT_MAINTENANCE task.
+  string task_id = 1;
+  Host host = 2;
+}
+
+// HostPowerManagement is how the director powers a host on and off out of
+// band: an IPMI BMC (vSphere HostIpmiInfo) and/or Wake-on-LAN.
+message HostPowerManagement {
+  string host_id = 1;
+  // bmc_address is the BMC's IP address or hostname. Empty means no IPMI.
+  // The director talks IPMI v2.0 over LAN (ipmitool -I lanplus), the same
+  // as HA fencing.
+  string bmc_address = 2;
+  // bmc_mac_address is the BMC's own MAC address, as vSphere records it.
+  // Informational; used to recognise the BMC on the network.
+  string bmc_mac_address = 3;
+  string username = 4;
+  // password_set is true when a password is stored. Output only: the
+  // password itself is write-only (UpdateHostPowerManagementRequest).
+  bool password_set = 5;
+  // wake_on_lan_enabled allows PowerOnHost to wake the host with a magic
+  // packet when IPMI is not configured or fails.
+  bool wake_on_lan_enabled = 6;
+  // wake_on_lan_mac_address is the MAC of the NIC that listens for the
+  // magic packet. Empty uses the host's management NIC from its hardware
+  // inventory.
+  string wake_on_lan_mac_address = 7;
+  // Output only.
+  google.protobuf.Timestamp updated_at = 8;
+  string updated_by = 9;
+  // last_check is the result of the most recent BMC probe (validate on
+  // update, or a power operation). Output only; unset before the first.
+  HostPowerManagementCheck last_check = 10;
+}
+
+// HostPowerManagementCheck is the outcome of probing a host's BMC.
+message HostPowerManagementCheck {
+  google.protobuf.Timestamp checked_at = 1;
+  // ok is true when the BMC answered with the given credentials.
+  bool ok = 2;
+  // chassis_power_on is what the BMC reported; meaningful when ok.
+  bool chassis_power_on = 3;
+  // error explains a failed probe.
+  string error = 4;
+}
+
+message GetHostPowerManagementRequest {
+  string host_id = 1;
+}
+
+message GetHostPowerManagementResponse {
+  // power_management is unset when the host has no settings.
+  HostPowerManagement power_management = 1;
+}
+
+message UpdateHostPowerManagementRequest {
+  // power_management replaces the stored settings, except the output-only
+  // fields and the password (below). An empty bmc_address with
+  // wake_on_lan_enabled false removes the settings.
+  HostPowerManagement power_management = 1;
+  // password is write-only. Unset keeps the stored password; set to the
+  // empty string clears it. Stored encrypted and never returned or logged.
+  optional string password = 2;
+  // validate probes the BMC ("chassis power status") with the new settings
+  // and refuses the update with FAILED_PRECONDITION if it does not answer.
+  bool validate = 3;
+}
+
+message UpdateHostPowerManagementResponse {
+  HostPowerManagement power_management = 1;
+}
+
+message EnterStandbyModeRequest {
+  string host_id = 1;
+  // timeout_seconds bounds the evacuation; 0 waits until cancelled.
+  int32 timeout_seconds = 2;
+  // evacuate_powered_off_vms also moves the powered-off VMs; see
+  // EnterMaintenanceModeRequest.
+  bool evacuate_powered_off_vms = 3;
+  string reason = 4;
+}
+
+message EnterStandbyModeResponse {
+  // task_id is the TASK_TYPE_HOST_ENTER_STANDBY task.
+  string task_id = 1;
+  Host host = 2;
+}
+
+message PowerOnHostRequest {
+  string host_id = 1;
+  // timeout_seconds bounds the wait for the host's agent to reconnect;
+  // 0 means 900.
+  int32 timeout_seconds = 2;
+  string reason = 3;
+}
+
+message PowerOnHostResponse {
+  // task_id is the TASK_TYPE_HOST_POWER_ON task.
+  string task_id = 1;
+  Host host = 2;
 }
