@@ -125,6 +125,10 @@ const (
 	// migration, child TASK_TYPE_VM_MIGRATE) and "power-on" (child
 	// TASK_TYPE_VM_START on the target host).
 	TaskType_TASK_TYPE_VM_DRS_POWER_ON TaskType = 54
+	// TASK_TYPE_VM_SET_NIC_LINK_STATE toggles a NIC's link state (up/down)
+	// on a running VM through pivirtd's live SetLinkState API, without an
+	// attach/detach; params carry nic_id and link_up.
+	TaskType_TASK_TYPE_VM_SET_NIC_LINK_STATE TaskType = 55
 )
 
 // Enum value maps for TaskType.
@@ -185,6 +189,7 @@ var (
 		52: "TASK_TYPE_CLUSTER_SHUTDOWN",
 		53: "TASK_TYPE_CLUSTER_RESTART",
 		54: "TASK_TYPE_VM_DRS_POWER_ON",
+		55: "TASK_TYPE_VM_SET_NIC_LINK_STATE",
 	}
 	TaskType_value = map[string]int32{
 		"TASK_TYPE_UNSPECIFIED":                0,
@@ -242,6 +247,7 @@ var (
 		"TASK_TYPE_CLUSTER_SHUTDOWN":           52,
 		"TASK_TYPE_CLUSTER_RESTART":            53,
 		"TASK_TYPE_VM_DRS_POWER_ON":            54,
+		"TASK_TYPE_VM_SET_NIC_LINK_STATE":      55,
 	}
 )
 
@@ -2230,7 +2236,7 @@ const file_pilab_director_v2_task_service_proto_rawDesc = "" +
 	" \x01(\tR\n" +
 	"snapshotId\x12'\n" +
 	"\x0ftimeout_seconds\x18\v \x01(\x03R\x0etimeoutSeconds\x12\x14\n" +
-	"\x05force\x18\f \x01(\bR\x05force*\xd4\r\n" +
+	"\x05force\x18\f \x01(\bR\x05force*\xf9\r\n" +
 	"\bTaskType\x12\x19\n" +
 	"\x15TASK_TYPE_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13TASK_TYPE_VM_CREATE\x10\x01\x12\x16\n" +
@@ -2287,7 +2293,8 @@ const file_pilab_director_v2_task_service_proto_rawDesc = "" +
 	"\x1bTASK_TYPE_CLUSTER_REMEDIATE\x103\x12\x1e\n" +
 	"\x1aTASK_TYPE_CLUSTER_SHUTDOWN\x104\x12\x1d\n" +
 	"\x19TASK_TYPE_CLUSTER_RESTART\x105\x12\x1d\n" +
-	"\x19TASK_TYPE_VM_DRS_POWER_ON\x106*\xc9\x01\n" +
+	"\x19TASK_TYPE_VM_DRS_POWER_ON\x106\x12#\n" +
+	"\x1fTASK_TYPE_VM_SET_NIC_LINK_STATE\x107*\xc9\x01\n" +
 	"\n" +
 	"TaskStatus\x12\x1b\n" +
 	"\x17TASK_STATUS_UNSPECIFIED\x10\x00\x12\x17\n" +

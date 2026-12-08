@@ -142,6 +142,11 @@ enum TaskType {
   // migration, child TASK_TYPE_VM_MIGRATE) and "power-on" (child
   // TASK_TYPE_VM_START on the target host).
   TASK_TYPE_VM_DRS_POWER_ON = 54;
+
+  // TASK_TYPE_VM_SET_NIC_LINK_STATE toggles a NIC's link state (up/down)
+  // on a running VM through pivirtd's live SetLinkState API, without an
+  // attach/detach; params carry nic_id and link_up.
+  TASK_TYPE_VM_SET_NIC_LINK_STATE = 55;
 }
 
 enum TaskStatus {
