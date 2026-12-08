@@ -767,6 +767,133 @@ func (x *GetConsoleTicketResponse) GetExpiresAt() *timestamppb.Timestamp {
 	return nil
 }
 
+type GetSerialPortOutputRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	DropletId string                 `protobuf:"bytes,1,opt,name=droplet_id,json=dropletId,proto3" json:"droplet_id,omitempty"`
+	// Byte offset to read from. Negative counts back from the newest output;
+	// 0 with no history yet returns empty contents.
+	Start int64 `protobuf:"varint,2,opt,name=start,proto3" json:"start,omitempty"`
+	// Upper bound on returned bytes; 0 means 64 KiB.
+	MaxBytes      int64 `protobuf:"varint,3,opt,name=max_bytes,json=maxBytes,proto3" json:"max_bytes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetSerialPortOutputRequest) Reset() {
+	*x = GetSerialPortOutputRequest{}
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetSerialPortOutputRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetSerialPortOutputRequest) ProtoMessage() {}
+
+func (x *GetSerialPortOutputRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetSerialPortOutputRequest.ProtoReflect.Descriptor instead.
+func (*GetSerialPortOutputRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *GetSerialPortOutputRequest) GetDropletId() string {
+	if x != nil {
+		return x.DropletId
+	}
+	return ""
+}
+
+func (x *GetSerialPortOutputRequest) GetStart() int64 {
+	if x != nil {
+		return x.Start
+	}
+	return 0
+}
+
+func (x *GetSerialPortOutputRequest) GetMaxBytes() int64 {
+	if x != nil {
+		return x.MaxBytes
+	}
+	return 0
+}
+
+type GetSerialPortOutputResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Raw serial bytes (not necessarily valid UTF-8).
+	Contents []byte `protobuf:"bytes,1,opt,name=contents,proto3" json:"contents,omitempty"`
+	// Offset of contents[0]; greater than the requested start when older
+	// output has been rotated away.
+	Start int64 `protobuf:"varint,2,opt,name=start,proto3" json:"start,omitempty"`
+	// Offset to pass as start to continue reading.
+	Next          int64 `protobuf:"varint,3,opt,name=next,proto3" json:"next,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetSerialPortOutputResponse) Reset() {
+	*x = GetSerialPortOutputResponse{}
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetSerialPortOutputResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetSerialPortOutputResponse) ProtoMessage() {}
+
+func (x *GetSerialPortOutputResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetSerialPortOutputResponse.ProtoReflect.Descriptor instead.
+func (*GetSerialPortOutputResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *GetSerialPortOutputResponse) GetContents() []byte {
+	if x != nil {
+		return x.Contents
+	}
+	return nil
+}
+
+func (x *GetSerialPortOutputResponse) GetStart() int64 {
+	if x != nil {
+		return x.Start
+	}
+	return 0
+}
+
+func (x *GetSerialPortOutputResponse) GetNext() int64 {
+	if x != nil {
+		return x.Next
+	}
+	return 0
+}
+
 type Plan struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`     // "s-2vcpu-4gb"
@@ -789,7 +916,7 @@ type Plan struct {
 
 func (x *Plan) Reset() {
 	*x = Plan{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[9]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -801,7 +928,7 @@ func (x *Plan) String() string {
 func (*Plan) ProtoMessage() {}
 
 func (x *Plan) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[9]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -814,7 +941,7 @@ func (x *Plan) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Plan.ProtoReflect.Descriptor instead.
 func (*Plan) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{9}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *Plan) GetId() string {
@@ -922,7 +1049,7 @@ type Image struct {
 
 func (x *Image) Reset() {
 	*x = Image{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[10]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -934,7 +1061,7 @@ func (x *Image) String() string {
 func (*Image) ProtoMessage() {}
 
 func (x *Image) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[10]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -947,7 +1074,7 @@ func (x *Image) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Image.ProtoReflect.Descriptor instead.
 func (*Image) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{10}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *Image) GetId() string {
@@ -1002,7 +1129,7 @@ type GetDropletRequest struct {
 
 func (x *GetDropletRequest) Reset() {
 	*x = GetDropletRequest{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[11]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1014,7 +1141,7 @@ func (x *GetDropletRequest) String() string {
 func (*GetDropletRequest) ProtoMessage() {}
 
 func (x *GetDropletRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[11]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1027,7 +1154,7 @@ func (x *GetDropletRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDropletRequest.ProtoReflect.Descriptor instead.
 func (*GetDropletRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{11}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GetDropletRequest) GetDropletId() string {
@@ -1046,7 +1173,7 @@ type GetDropletResponse struct {
 
 func (x *GetDropletResponse) Reset() {
 	*x = GetDropletResponse{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[12]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1058,7 +1185,7 @@ func (x *GetDropletResponse) String() string {
 func (*GetDropletResponse) ProtoMessage() {}
 
 func (x *GetDropletResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[12]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1071,7 +1198,7 @@ func (x *GetDropletResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDropletResponse.ProtoReflect.Descriptor instead.
 func (*GetDropletResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{12}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *GetDropletResponse) GetDroplet() *Droplet {
@@ -1091,7 +1218,7 @@ type ListDropletsRequest struct {
 
 func (x *ListDropletsRequest) Reset() {
 	*x = ListDropletsRequest{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[13]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1103,7 +1230,7 @@ func (x *ListDropletsRequest) String() string {
 func (*ListDropletsRequest) ProtoMessage() {}
 
 func (x *ListDropletsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[13]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1116,7 +1243,7 @@ func (x *ListDropletsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDropletsRequest.ProtoReflect.Descriptor instead.
 func (*ListDropletsRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{13}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ListDropletsRequest) GetProjectId() string {
@@ -1142,7 +1269,7 @@ type ListDropletsResponse struct {
 
 func (x *ListDropletsResponse) Reset() {
 	*x = ListDropletsResponse{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[14]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1154,7 +1281,7 @@ func (x *ListDropletsResponse) String() string {
 func (*ListDropletsResponse) ProtoMessage() {}
 
 func (x *ListDropletsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[14]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1167,7 +1294,7 @@ func (x *ListDropletsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDropletsResponse.ProtoReflect.Descriptor instead.
 func (*ListDropletsResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{14}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ListDropletsResponse) GetDroplets() []*Droplet {
@@ -1186,7 +1313,7 @@ type DeleteDropletRequest struct {
 
 func (x *DeleteDropletRequest) Reset() {
 	*x = DeleteDropletRequest{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[15]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1198,7 +1325,7 @@ func (x *DeleteDropletRequest) String() string {
 func (*DeleteDropletRequest) ProtoMessage() {}
 
 func (x *DeleteDropletRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[15]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1211,7 +1338,7 @@ func (x *DeleteDropletRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDropletRequest.ProtoReflect.Descriptor instead.
 func (*DeleteDropletRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{15}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *DeleteDropletRequest) GetDropletId() string {
@@ -1230,7 +1357,7 @@ type DeleteDropletResponse struct {
 
 func (x *DeleteDropletResponse) Reset() {
 	*x = DeleteDropletResponse{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[16]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1242,7 +1369,7 @@ func (x *DeleteDropletResponse) String() string {
 func (*DeleteDropletResponse) ProtoMessage() {}
 
 func (x *DeleteDropletResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[16]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1255,7 +1382,7 @@ func (x *DeleteDropletResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDropletResponse.ProtoReflect.Descriptor instead.
 func (*DeleteDropletResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{16}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *DeleteDropletResponse) GetTaskId() string {
@@ -1275,7 +1402,7 @@ type RebuildDropletRequest struct {
 
 func (x *RebuildDropletRequest) Reset() {
 	*x = RebuildDropletRequest{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[17]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1287,7 +1414,7 @@ func (x *RebuildDropletRequest) String() string {
 func (*RebuildDropletRequest) ProtoMessage() {}
 
 func (x *RebuildDropletRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[17]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1300,7 +1427,7 @@ func (x *RebuildDropletRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RebuildDropletRequest.ProtoReflect.Descriptor instead.
 func (*RebuildDropletRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{17}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *RebuildDropletRequest) GetDropletId() string {
@@ -1326,7 +1453,7 @@ type RebuildDropletResponse struct {
 
 func (x *RebuildDropletResponse) Reset() {
 	*x = RebuildDropletResponse{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[18]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1338,7 +1465,7 @@ func (x *RebuildDropletResponse) String() string {
 func (*RebuildDropletResponse) ProtoMessage() {}
 
 func (x *RebuildDropletResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[18]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1351,7 +1478,7 @@ func (x *RebuildDropletResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RebuildDropletResponse.ProtoReflect.Descriptor instead.
 func (*RebuildDropletResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{18}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *RebuildDropletResponse) GetTaskId() string {
@@ -1371,7 +1498,7 @@ type CreateSnapshotRequest struct {
 
 func (x *CreateSnapshotRequest) Reset() {
 	*x = CreateSnapshotRequest{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[19]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1383,7 +1510,7 @@ func (x *CreateSnapshotRequest) String() string {
 func (*CreateSnapshotRequest) ProtoMessage() {}
 
 func (x *CreateSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[19]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1396,7 +1523,7 @@ func (x *CreateSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*CreateSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{19}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *CreateSnapshotRequest) GetDropletId() string {
@@ -1422,7 +1549,7 @@ type CreateSnapshotResponse struct {
 
 func (x *CreateSnapshotResponse) Reset() {
 	*x = CreateSnapshotResponse{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[20]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1434,7 +1561,7 @@ func (x *CreateSnapshotResponse) String() string {
 func (*CreateSnapshotResponse) ProtoMessage() {}
 
 func (x *CreateSnapshotResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[20]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1447,7 +1574,7 @@ func (x *CreateSnapshotResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSnapshotResponse.ProtoReflect.Descriptor instead.
 func (*CreateSnapshotResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{20}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *CreateSnapshotResponse) GetTaskId() string {
@@ -1467,7 +1594,7 @@ type RestoreSnapshotRequest struct {
 
 func (x *RestoreSnapshotRequest) Reset() {
 	*x = RestoreSnapshotRequest{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[21]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1479,7 +1606,7 @@ func (x *RestoreSnapshotRequest) String() string {
 func (*RestoreSnapshotRequest) ProtoMessage() {}
 
 func (x *RestoreSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[21]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1492,7 +1619,7 @@ func (x *RestoreSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*RestoreSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{21}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *RestoreSnapshotRequest) GetDropletId() string {
@@ -1518,7 +1645,7 @@ type RestoreSnapshotResponse struct {
 
 func (x *RestoreSnapshotResponse) Reset() {
 	*x = RestoreSnapshotResponse{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[22]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1530,7 +1657,7 @@ func (x *RestoreSnapshotResponse) String() string {
 func (*RestoreSnapshotResponse) ProtoMessage() {}
 
 func (x *RestoreSnapshotResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[22]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1543,7 +1670,7 @@ func (x *RestoreSnapshotResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreSnapshotResponse.ProtoReflect.Descriptor instead.
 func (*RestoreSnapshotResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{22}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *RestoreSnapshotResponse) GetTaskId() string {
@@ -1561,7 +1688,7 @@ type ListPlansRequest struct {
 
 func (x *ListPlansRequest) Reset() {
 	*x = ListPlansRequest{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[23]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1573,7 +1700,7 @@ func (x *ListPlansRequest) String() string {
 func (*ListPlansRequest) ProtoMessage() {}
 
 func (x *ListPlansRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[23]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1586,7 +1713,7 @@ func (x *ListPlansRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPlansRequest.ProtoReflect.Descriptor instead.
 func (*ListPlansRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{23}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{25}
 }
 
 type ListPlansResponse struct {
@@ -1598,7 +1725,7 @@ type ListPlansResponse struct {
 
 func (x *ListPlansResponse) Reset() {
 	*x = ListPlansResponse{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[24]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1610,7 +1737,7 @@ func (x *ListPlansResponse) String() string {
 func (*ListPlansResponse) ProtoMessage() {}
 
 func (x *ListPlansResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[24]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1623,7 +1750,7 @@ func (x *ListPlansResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPlansResponse.ProtoReflect.Descriptor instead.
 func (*ListPlansResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{24}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ListPlansResponse) GetPlans() []*Plan {
@@ -1642,7 +1769,7 @@ type GetPlanRequest struct {
 
 func (x *GetPlanRequest) Reset() {
 	*x = GetPlanRequest{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[25]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1654,7 +1781,7 @@ func (x *GetPlanRequest) String() string {
 func (*GetPlanRequest) ProtoMessage() {}
 
 func (x *GetPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[25]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1667,7 +1794,7 @@ func (x *GetPlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPlanRequest.ProtoReflect.Descriptor instead.
 func (*GetPlanRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{25}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *GetPlanRequest) GetPlanId() string {
@@ -1686,7 +1813,7 @@ type GetPlanResponse struct {
 
 func (x *GetPlanResponse) Reset() {
 	*x = GetPlanResponse{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[26]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1698,7 +1825,7 @@ func (x *GetPlanResponse) String() string {
 func (*GetPlanResponse) ProtoMessage() {}
 
 func (x *GetPlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[26]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1711,7 +1838,7 @@ func (x *GetPlanResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPlanResponse.ProtoReflect.Descriptor instead.
 func (*GetPlanResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{26}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *GetPlanResponse) GetPlan() *Plan {
@@ -1730,7 +1857,7 @@ type ListImagesRequest struct {
 
 func (x *ListImagesRequest) Reset() {
 	*x = ListImagesRequest{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[27]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1742,7 +1869,7 @@ func (x *ListImagesRequest) String() string {
 func (*ListImagesRequest) ProtoMessage() {}
 
 func (x *ListImagesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[27]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1755,7 +1882,7 @@ func (x *ListImagesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListImagesRequest.ProtoReflect.Descriptor instead.
 func (*ListImagesRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{27}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ListImagesRequest) GetDistribution() string {
@@ -1774,7 +1901,7 @@ type ListImagesResponse struct {
 
 func (x *ListImagesResponse) Reset() {
 	*x = ListImagesResponse{}
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[28]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1786,7 +1913,7 @@ func (x *ListImagesResponse) String() string {
 func (*ListImagesResponse) ProtoMessage() {}
 
 func (x *ListImagesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[28]
+	mi := &file_pilab_vps_v1_vps_service_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1799,7 +1926,7 @@ func (x *ListImagesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListImagesResponse.ProtoReflect.Descriptor instead.
 func (*ListImagesResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{28}
+	return file_pilab_vps_v1_vps_service_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ListImagesResponse) GetImages() []*Image {
@@ -1889,7 +2016,16 @@ const file_pilab_vps_v1_vps_service_proto_rawDesc = "" +
 	"\x06ticket\x18\x01 \x01(\tR\x06ticket\x12#\n" +
 	"\rwebsocket_url\x18\x02 \x01(\tR\fwebsocketUrl\x129\n" +
 	"\n" +
-	"expires_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\xc0\x03\n" +
+	"expires_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"n\n" +
+	"\x1aGetSerialPortOutputRequest\x12\x1d\n" +
+	"\n" +
+	"droplet_id\x18\x01 \x01(\tR\tdropletId\x12\x14\n" +
+	"\x05start\x18\x02 \x01(\x03R\x05start\x12\x1b\n" +
+	"\tmax_bytes\x18\x03 \x01(\x03R\bmaxBytes\"c\n" +
+	"\x1bGetSerialPortOutputResponse\x12\x1a\n" +
+	"\bcontents\x18\x01 \x01(\fR\bcontents\x12\x14\n" +
+	"\x05start\x18\x02 \x01(\x03R\x05start\x12\x12\n" +
+	"\x04next\x18\x03 \x01(\x03R\x04next\"\xc0\x03\n" +
 	"\x04Plan\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
@@ -1957,7 +2093,7 @@ const file_pilab_vps_v1_vps_service_proto_rawDesc = "" +
 	"\x11ListImagesRequest\x12\"\n" +
 	"\fdistribution\x18\x01 \x01(\tR\fdistribution\"G\n" +
 	"\x12ListImagesResponse\x121\n" +
-	"\x06images\x18\x01 \x03(\v2\x19.pilab.cloud.vps.v1.ImageR\x06images2\x8f\b\n" +
+	"\x06images\x18\x01 \x03(\v2\x19.pilab.cloud.vps.v1.ImageR\x06images2\x87\t\n" +
 	"\x0eDropletService\x12d\n" +
 	"\rCreateDroplet\x12(.pilab.cloud.vps.v1.CreateDropletRequest\x1a).pilab.cloud.vps.v1.CreateDropletResponse\x12[\n" +
 	"\n" +
@@ -1969,7 +2105,8 @@ const file_pilab_vps_v1_vps_service_proto_rawDesc = "" +
 	"\x0eRebuildDroplet\x12).pilab.cloud.vps.v1.RebuildDropletRequest\x1a*.pilab.cloud.vps.v1.RebuildDropletResponse\x12g\n" +
 	"\x0eCreateSnapshot\x12).pilab.cloud.vps.v1.CreateSnapshotRequest\x1a*.pilab.cloud.vps.v1.CreateSnapshotResponse\x12j\n" +
 	"\x0fRestoreSnapshot\x12*.pilab.cloud.vps.v1.RestoreSnapshotRequest\x1a+.pilab.cloud.vps.v1.RestoreSnapshotResponse\x12m\n" +
-	"\x10GetConsoleTicket\x12+.pilab.cloud.vps.v1.GetConsoleTicketRequest\x1a,.pilab.cloud.vps.v1.GetConsoleTicketResponse2\xbb\x01\n" +
+	"\x10GetConsoleTicket\x12+.pilab.cloud.vps.v1.GetConsoleTicketRequest\x1a,.pilab.cloud.vps.v1.GetConsoleTicketResponse\x12v\n" +
+	"\x13GetSerialPortOutput\x12..pilab.cloud.vps.v1.GetSerialPortOutputRequest\x1a/.pilab.cloud.vps.v1.GetSerialPortOutputResponse2\xbb\x01\n" +
 	"\vPlanService\x12X\n" +
 	"\tListPlans\x12$.pilab.cloud.vps.v1.ListPlansRequest\x1a%.pilab.cloud.vps.v1.ListPlansResponse\x12R\n" +
 	"\aGetPlan\x12\".pilab.cloud.vps.v1.GetPlanRequest\x1a#.pilab.cloud.vps.v1.GetPlanResponse2k\n" +
@@ -1990,78 +2127,82 @@ func file_pilab_vps_v1_vps_service_proto_rawDescGZIP() []byte {
 }
 
 var file_pilab_vps_v1_vps_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_pilab_vps_v1_vps_service_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
+var file_pilab_vps_v1_vps_service_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
 var file_pilab_vps_v1_vps_service_proto_goTypes = []any{
-	(PowerActionRequest_Action)(0),   // 0: pilab.cloud.vps.v1.PowerActionRequest.Action
-	(*Droplet)(nil),                  // 1: pilab.cloud.vps.v1.Droplet
-	(*CreateDropletRequest)(nil),     // 2: pilab.cloud.vps.v1.CreateDropletRequest
-	(*CreateDropletResponse)(nil),    // 3: pilab.cloud.vps.v1.CreateDropletResponse
-	(*PowerActionRequest)(nil),       // 4: pilab.cloud.vps.v1.PowerActionRequest
-	(*PowerActionResponse)(nil),      // 5: pilab.cloud.vps.v1.PowerActionResponse
-	(*ResizeDropletRequest)(nil),     // 6: pilab.cloud.vps.v1.ResizeDropletRequest
-	(*ResizeDropletResponse)(nil),    // 7: pilab.cloud.vps.v1.ResizeDropletResponse
-	(*GetConsoleTicketRequest)(nil),  // 8: pilab.cloud.vps.v1.GetConsoleTicketRequest
-	(*GetConsoleTicketResponse)(nil), // 9: pilab.cloud.vps.v1.GetConsoleTicketResponse
-	(*Plan)(nil),                     // 10: pilab.cloud.vps.v1.Plan
-	(*Image)(nil),                    // 11: pilab.cloud.vps.v1.Image
-	(*GetDropletRequest)(nil),        // 12: pilab.cloud.vps.v1.GetDropletRequest
-	(*GetDropletResponse)(nil),       // 13: pilab.cloud.vps.v1.GetDropletResponse
-	(*ListDropletsRequest)(nil),      // 14: pilab.cloud.vps.v1.ListDropletsRequest
-	(*ListDropletsResponse)(nil),     // 15: pilab.cloud.vps.v1.ListDropletsResponse
-	(*DeleteDropletRequest)(nil),     // 16: pilab.cloud.vps.v1.DeleteDropletRequest
-	(*DeleteDropletResponse)(nil),    // 17: pilab.cloud.vps.v1.DeleteDropletResponse
-	(*RebuildDropletRequest)(nil),    // 18: pilab.cloud.vps.v1.RebuildDropletRequest
-	(*RebuildDropletResponse)(nil),   // 19: pilab.cloud.vps.v1.RebuildDropletResponse
-	(*CreateSnapshotRequest)(nil),    // 20: pilab.cloud.vps.v1.CreateSnapshotRequest
-	(*CreateSnapshotResponse)(nil),   // 21: pilab.cloud.vps.v1.CreateSnapshotResponse
-	(*RestoreSnapshotRequest)(nil),   // 22: pilab.cloud.vps.v1.RestoreSnapshotRequest
-	(*RestoreSnapshotResponse)(nil),  // 23: pilab.cloud.vps.v1.RestoreSnapshotResponse
-	(*ListPlansRequest)(nil),         // 24: pilab.cloud.vps.v1.ListPlansRequest
-	(*ListPlansResponse)(nil),        // 25: pilab.cloud.vps.v1.ListPlansResponse
-	(*GetPlanRequest)(nil),           // 26: pilab.cloud.vps.v1.GetPlanRequest
-	(*GetPlanResponse)(nil),          // 27: pilab.cloud.vps.v1.GetPlanResponse
-	(*ListImagesRequest)(nil),        // 28: pilab.cloud.vps.v1.ListImagesRequest
-	(*ListImagesResponse)(nil),       // 29: pilab.cloud.vps.v1.ListImagesResponse
-	(*timestamppb.Timestamp)(nil),    // 30: google.protobuf.Timestamp
+	(PowerActionRequest_Action)(0),      // 0: pilab.cloud.vps.v1.PowerActionRequest.Action
+	(*Droplet)(nil),                     // 1: pilab.cloud.vps.v1.Droplet
+	(*CreateDropletRequest)(nil),        // 2: pilab.cloud.vps.v1.CreateDropletRequest
+	(*CreateDropletResponse)(nil),       // 3: pilab.cloud.vps.v1.CreateDropletResponse
+	(*PowerActionRequest)(nil),          // 4: pilab.cloud.vps.v1.PowerActionRequest
+	(*PowerActionResponse)(nil),         // 5: pilab.cloud.vps.v1.PowerActionResponse
+	(*ResizeDropletRequest)(nil),        // 6: pilab.cloud.vps.v1.ResizeDropletRequest
+	(*ResizeDropletResponse)(nil),       // 7: pilab.cloud.vps.v1.ResizeDropletResponse
+	(*GetConsoleTicketRequest)(nil),     // 8: pilab.cloud.vps.v1.GetConsoleTicketRequest
+	(*GetConsoleTicketResponse)(nil),    // 9: pilab.cloud.vps.v1.GetConsoleTicketResponse
+	(*GetSerialPortOutputRequest)(nil),  // 10: pilab.cloud.vps.v1.GetSerialPortOutputRequest
+	(*GetSerialPortOutputResponse)(nil), // 11: pilab.cloud.vps.v1.GetSerialPortOutputResponse
+	(*Plan)(nil),                        // 12: pilab.cloud.vps.v1.Plan
+	(*Image)(nil),                       // 13: pilab.cloud.vps.v1.Image
+	(*GetDropletRequest)(nil),           // 14: pilab.cloud.vps.v1.GetDropletRequest
+	(*GetDropletResponse)(nil),          // 15: pilab.cloud.vps.v1.GetDropletResponse
+	(*ListDropletsRequest)(nil),         // 16: pilab.cloud.vps.v1.ListDropletsRequest
+	(*ListDropletsResponse)(nil),        // 17: pilab.cloud.vps.v1.ListDropletsResponse
+	(*DeleteDropletRequest)(nil),        // 18: pilab.cloud.vps.v1.DeleteDropletRequest
+	(*DeleteDropletResponse)(nil),       // 19: pilab.cloud.vps.v1.DeleteDropletResponse
+	(*RebuildDropletRequest)(nil),       // 20: pilab.cloud.vps.v1.RebuildDropletRequest
+	(*RebuildDropletResponse)(nil),      // 21: pilab.cloud.vps.v1.RebuildDropletResponse
+	(*CreateSnapshotRequest)(nil),       // 22: pilab.cloud.vps.v1.CreateSnapshotRequest
+	(*CreateSnapshotResponse)(nil),      // 23: pilab.cloud.vps.v1.CreateSnapshotResponse
+	(*RestoreSnapshotRequest)(nil),      // 24: pilab.cloud.vps.v1.RestoreSnapshotRequest
+	(*RestoreSnapshotResponse)(nil),     // 25: pilab.cloud.vps.v1.RestoreSnapshotResponse
+	(*ListPlansRequest)(nil),            // 26: pilab.cloud.vps.v1.ListPlansRequest
+	(*ListPlansResponse)(nil),           // 27: pilab.cloud.vps.v1.ListPlansResponse
+	(*GetPlanRequest)(nil),              // 28: pilab.cloud.vps.v1.GetPlanRequest
+	(*GetPlanResponse)(nil),             // 29: pilab.cloud.vps.v1.GetPlanResponse
+	(*ListImagesRequest)(nil),           // 30: pilab.cloud.vps.v1.ListImagesRequest
+	(*ListImagesResponse)(nil),          // 31: pilab.cloud.vps.v1.ListImagesResponse
+	(*timestamppb.Timestamp)(nil),       // 32: google.protobuf.Timestamp
 }
 var file_pilab_vps_v1_vps_service_proto_depIdxs = []int32{
-	30, // 0: pilab.cloud.vps.v1.Droplet.created_at:type_name -> google.protobuf.Timestamp
+	32, // 0: pilab.cloud.vps.v1.Droplet.created_at:type_name -> google.protobuf.Timestamp
 	1,  // 1: pilab.cloud.vps.v1.CreateDropletResponse.droplet:type_name -> pilab.cloud.vps.v1.Droplet
 	0,  // 2: pilab.cloud.vps.v1.PowerActionRequest.action:type_name -> pilab.cloud.vps.v1.PowerActionRequest.Action
-	30, // 3: pilab.cloud.vps.v1.GetConsoleTicketResponse.expires_at:type_name -> google.protobuf.Timestamp
+	32, // 3: pilab.cloud.vps.v1.GetConsoleTicketResponse.expires_at:type_name -> google.protobuf.Timestamp
 	1,  // 4: pilab.cloud.vps.v1.GetDropletResponse.droplet:type_name -> pilab.cloud.vps.v1.Droplet
 	1,  // 5: pilab.cloud.vps.v1.ListDropletsResponse.droplets:type_name -> pilab.cloud.vps.v1.Droplet
-	10, // 6: pilab.cloud.vps.v1.ListPlansResponse.plans:type_name -> pilab.cloud.vps.v1.Plan
-	10, // 7: pilab.cloud.vps.v1.GetPlanResponse.plan:type_name -> pilab.cloud.vps.v1.Plan
-	11, // 8: pilab.cloud.vps.v1.ListImagesResponse.images:type_name -> pilab.cloud.vps.v1.Image
+	12, // 6: pilab.cloud.vps.v1.ListPlansResponse.plans:type_name -> pilab.cloud.vps.v1.Plan
+	12, // 7: pilab.cloud.vps.v1.GetPlanResponse.plan:type_name -> pilab.cloud.vps.v1.Plan
+	13, // 8: pilab.cloud.vps.v1.ListImagesResponse.images:type_name -> pilab.cloud.vps.v1.Image
 	2,  // 9: pilab.cloud.vps.v1.DropletService.CreateDroplet:input_type -> pilab.cloud.vps.v1.CreateDropletRequest
-	12, // 10: pilab.cloud.vps.v1.DropletService.GetDroplet:input_type -> pilab.cloud.vps.v1.GetDropletRequest
-	14, // 11: pilab.cloud.vps.v1.DropletService.ListDroplets:input_type -> pilab.cloud.vps.v1.ListDropletsRequest
-	16, // 12: pilab.cloud.vps.v1.DropletService.DeleteDroplet:input_type -> pilab.cloud.vps.v1.DeleteDropletRequest
+	14, // 10: pilab.cloud.vps.v1.DropletService.GetDroplet:input_type -> pilab.cloud.vps.v1.GetDropletRequest
+	16, // 11: pilab.cloud.vps.v1.DropletService.ListDroplets:input_type -> pilab.cloud.vps.v1.ListDropletsRequest
+	18, // 12: pilab.cloud.vps.v1.DropletService.DeleteDroplet:input_type -> pilab.cloud.vps.v1.DeleteDropletRequest
 	4,  // 13: pilab.cloud.vps.v1.DropletService.PowerAction:input_type -> pilab.cloud.vps.v1.PowerActionRequest
 	6,  // 14: pilab.cloud.vps.v1.DropletService.ResizeDroplet:input_type -> pilab.cloud.vps.v1.ResizeDropletRequest
-	18, // 15: pilab.cloud.vps.v1.DropletService.RebuildDroplet:input_type -> pilab.cloud.vps.v1.RebuildDropletRequest
-	20, // 16: pilab.cloud.vps.v1.DropletService.CreateSnapshot:input_type -> pilab.cloud.vps.v1.CreateSnapshotRequest
-	22, // 17: pilab.cloud.vps.v1.DropletService.RestoreSnapshot:input_type -> pilab.cloud.vps.v1.RestoreSnapshotRequest
+	20, // 15: pilab.cloud.vps.v1.DropletService.RebuildDroplet:input_type -> pilab.cloud.vps.v1.RebuildDropletRequest
+	22, // 16: pilab.cloud.vps.v1.DropletService.CreateSnapshot:input_type -> pilab.cloud.vps.v1.CreateSnapshotRequest
+	24, // 17: pilab.cloud.vps.v1.DropletService.RestoreSnapshot:input_type -> pilab.cloud.vps.v1.RestoreSnapshotRequest
 	8,  // 18: pilab.cloud.vps.v1.DropletService.GetConsoleTicket:input_type -> pilab.cloud.vps.v1.GetConsoleTicketRequest
-	24, // 19: pilab.cloud.vps.v1.PlanService.ListPlans:input_type -> pilab.cloud.vps.v1.ListPlansRequest
-	26, // 20: pilab.cloud.vps.v1.PlanService.GetPlan:input_type -> pilab.cloud.vps.v1.GetPlanRequest
-	28, // 21: pilab.cloud.vps.v1.ImageService.ListImages:input_type -> pilab.cloud.vps.v1.ListImagesRequest
-	3,  // 22: pilab.cloud.vps.v1.DropletService.CreateDroplet:output_type -> pilab.cloud.vps.v1.CreateDropletResponse
-	13, // 23: pilab.cloud.vps.v1.DropletService.GetDroplet:output_type -> pilab.cloud.vps.v1.GetDropletResponse
-	15, // 24: pilab.cloud.vps.v1.DropletService.ListDroplets:output_type -> pilab.cloud.vps.v1.ListDropletsResponse
-	17, // 25: pilab.cloud.vps.v1.DropletService.DeleteDroplet:output_type -> pilab.cloud.vps.v1.DeleteDropletResponse
-	5,  // 26: pilab.cloud.vps.v1.DropletService.PowerAction:output_type -> pilab.cloud.vps.v1.PowerActionResponse
-	7,  // 27: pilab.cloud.vps.v1.DropletService.ResizeDroplet:output_type -> pilab.cloud.vps.v1.ResizeDropletResponse
-	19, // 28: pilab.cloud.vps.v1.DropletService.RebuildDroplet:output_type -> pilab.cloud.vps.v1.RebuildDropletResponse
-	21, // 29: pilab.cloud.vps.v1.DropletService.CreateSnapshot:output_type -> pilab.cloud.vps.v1.CreateSnapshotResponse
-	23, // 30: pilab.cloud.vps.v1.DropletService.RestoreSnapshot:output_type -> pilab.cloud.vps.v1.RestoreSnapshotResponse
-	9,  // 31: pilab.cloud.vps.v1.DropletService.GetConsoleTicket:output_type -> pilab.cloud.vps.v1.GetConsoleTicketResponse
-	25, // 32: pilab.cloud.vps.v1.PlanService.ListPlans:output_type -> pilab.cloud.vps.v1.ListPlansResponse
-	27, // 33: pilab.cloud.vps.v1.PlanService.GetPlan:output_type -> pilab.cloud.vps.v1.GetPlanResponse
-	29, // 34: pilab.cloud.vps.v1.ImageService.ListImages:output_type -> pilab.cloud.vps.v1.ListImagesResponse
-	22, // [22:35] is the sub-list for method output_type
-	9,  // [9:22] is the sub-list for method input_type
+	10, // 19: pilab.cloud.vps.v1.DropletService.GetSerialPortOutput:input_type -> pilab.cloud.vps.v1.GetSerialPortOutputRequest
+	26, // 20: pilab.cloud.vps.v1.PlanService.ListPlans:input_type -> pilab.cloud.vps.v1.ListPlansRequest
+	28, // 21: pilab.cloud.vps.v1.PlanService.GetPlan:input_type -> pilab.cloud.vps.v1.GetPlanRequest
+	30, // 22: pilab.cloud.vps.v1.ImageService.ListImages:input_type -> pilab.cloud.vps.v1.ListImagesRequest
+	3,  // 23: pilab.cloud.vps.v1.DropletService.CreateDroplet:output_type -> pilab.cloud.vps.v1.CreateDropletResponse
+	15, // 24: pilab.cloud.vps.v1.DropletService.GetDroplet:output_type -> pilab.cloud.vps.v1.GetDropletResponse
+	17, // 25: pilab.cloud.vps.v1.DropletService.ListDroplets:output_type -> pilab.cloud.vps.v1.ListDropletsResponse
+	19, // 26: pilab.cloud.vps.v1.DropletService.DeleteDroplet:output_type -> pilab.cloud.vps.v1.DeleteDropletResponse
+	5,  // 27: pilab.cloud.vps.v1.DropletService.PowerAction:output_type -> pilab.cloud.vps.v1.PowerActionResponse
+	7,  // 28: pilab.cloud.vps.v1.DropletService.ResizeDroplet:output_type -> pilab.cloud.vps.v1.ResizeDropletResponse
+	21, // 29: pilab.cloud.vps.v1.DropletService.RebuildDroplet:output_type -> pilab.cloud.vps.v1.RebuildDropletResponse
+	23, // 30: pilab.cloud.vps.v1.DropletService.CreateSnapshot:output_type -> pilab.cloud.vps.v1.CreateSnapshotResponse
+	25, // 31: pilab.cloud.vps.v1.DropletService.RestoreSnapshot:output_type -> pilab.cloud.vps.v1.RestoreSnapshotResponse
+	9,  // 32: pilab.cloud.vps.v1.DropletService.GetConsoleTicket:output_type -> pilab.cloud.vps.v1.GetConsoleTicketResponse
+	11, // 33: pilab.cloud.vps.v1.DropletService.GetSerialPortOutput:output_type -> pilab.cloud.vps.v1.GetSerialPortOutputResponse
+	27, // 34: pilab.cloud.vps.v1.PlanService.ListPlans:output_type -> pilab.cloud.vps.v1.ListPlansResponse
+	29, // 35: pilab.cloud.vps.v1.PlanService.GetPlan:output_type -> pilab.cloud.vps.v1.GetPlanResponse
+	31, // 36: pilab.cloud.vps.v1.ImageService.ListImages:output_type -> pilab.cloud.vps.v1.ListImagesResponse
+	23, // [23:37] is the sub-list for method output_type
+	9,  // [9:23] is the sub-list for method input_type
 	9,  // [9:9] is the sub-list for extension type_name
 	9,  // [9:9] is the sub-list for extension extendee
 	0,  // [0:9] is the sub-list for field type_name
@@ -2078,7 +2219,7 @@ func file_pilab_vps_v1_vps_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pilab_vps_v1_vps_service_proto_rawDesc), len(file_pilab_vps_v1_vps_service_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   29,
+			NumMessages:   31,
 			NumExtensions: 0,
 			NumServices:   3,
 		},

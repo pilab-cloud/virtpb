@@ -47,6 +47,9 @@ const (
 	NodeServiceRequestCertificateProcedure = "/pilab.director.v2.NodeService/RequestCertificate"
 	// NodeServiceSessionProcedure is the fully-qualified name of the NodeService's Session RPC.
 	NodeServiceSessionProcedure = "/pilab.director.v2.NodeService/Session"
+	// NodeServiceConsoleTunnelProcedure is the fully-qualified name of the NodeService's ConsoleTunnel
+	// RPC.
+	NodeServiceConsoleTunnelProcedure = "/pilab.director.v2.NodeService/ConsoleTunnel"
 )
 
 // NodeServiceClient is a client for the pilab.director.v2.NodeService service.
@@ -73,6 +76,13 @@ type NodeServiceClient interface {
 	// dropped, which is what makes a duplicate or restarted agent process
 	// safe.
 	Session(context.Context) *connect.BidiStreamForClient[v2.NodeEvent, v2.NodeDirective]
+	// ConsoleTunnel carries one VM console session's bytes. The node dials it
+	// (on the same connection as Session, so it reaches the same director)
+	// in answer to a ConsoleOpenDirective: the director never dials a node,
+	// so a node needs no inbound port. The first frame must be `hello` with
+	// the directive's session_id; the director accepts a session_id once,
+	// and only from the node it sent the directive to.
+	ConsoleTunnel(context.Context) *connect.BidiStreamForClient[v2.ConsoleTunnelRequest, v2.ConsoleTunnelResponse]
 }
 
 // NewNodeServiceClient constructs a client for the pilab.director.v2.NodeService service. By
@@ -104,6 +114,12 @@ func NewNodeServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(nodeServiceMethods.ByName("Session")),
 			connect.WithClientOptions(opts...),
 		),
+		consoleTunnel: connect.NewClient[v2.ConsoleTunnelRequest, v2.ConsoleTunnelResponse](
+			httpClient,
+			baseURL+NodeServiceConsoleTunnelProcedure,
+			connect.WithSchema(nodeServiceMethods.ByName("ConsoleTunnel")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -112,6 +128,7 @@ type nodeServiceClient struct {
 	register           *connect.Client[v2.RegisterNodeRequest, v2.RegisterNodeResponse]
 	requestCertificate *connect.Client[v2.RequestCertificateRequest, v2.RequestCertificateResponse]
 	session            *connect.Client[v2.NodeEvent, v2.NodeDirective]
+	consoleTunnel      *connect.Client[v2.ConsoleTunnelRequest, v2.ConsoleTunnelResponse]
 }
 
 // Register calls pilab.director.v2.NodeService.Register.
@@ -127,6 +144,11 @@ func (c *nodeServiceClient) RequestCertificate(ctx context.Context, req *connect
 // Session calls pilab.director.v2.NodeService.Session.
 func (c *nodeServiceClient) Session(ctx context.Context) *connect.BidiStreamForClient[v2.NodeEvent, v2.NodeDirective] {
 	return c.session.CallBidiStream(ctx)
+}
+
+// ConsoleTunnel calls pilab.director.v2.NodeService.ConsoleTunnel.
+func (c *nodeServiceClient) ConsoleTunnel(ctx context.Context) *connect.BidiStreamForClient[v2.ConsoleTunnelRequest, v2.ConsoleTunnelResponse] {
+	return c.consoleTunnel.CallBidiStream(ctx)
 }
 
 // NodeServiceHandler is an implementation of the pilab.director.v2.NodeService service.
@@ -153,6 +175,13 @@ type NodeServiceHandler interface {
 	// dropped, which is what makes a duplicate or restarted agent process
 	// safe.
 	Session(context.Context, *connect.BidiStream[v2.NodeEvent, v2.NodeDirective]) error
+	// ConsoleTunnel carries one VM console session's bytes. The node dials it
+	// (on the same connection as Session, so it reaches the same director)
+	// in answer to a ConsoleOpenDirective: the director never dials a node,
+	// so a node needs no inbound port. The first frame must be `hello` with
+	// the directive's session_id; the director accepts a session_id once,
+	// and only from the node it sent the directive to.
+	ConsoleTunnel(context.Context, *connect.BidiStream[v2.ConsoleTunnelRequest, v2.ConsoleTunnelResponse]) error
 }
 
 // NewNodeServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -180,6 +209,12 @@ func NewNodeServiceHandler(svc NodeServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(nodeServiceMethods.ByName("Session")),
 		connect.WithHandlerOptions(opts...),
 	)
+	nodeServiceConsoleTunnelHandler := connect.NewBidiStreamHandler(
+		NodeServiceConsoleTunnelProcedure,
+		svc.ConsoleTunnel,
+		connect.WithSchema(nodeServiceMethods.ByName("ConsoleTunnel")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/pilab.director.v2.NodeService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case NodeServiceRegisterProcedure:
@@ -188,6 +223,8 @@ func NewNodeServiceHandler(svc NodeServiceHandler, opts ...connect.HandlerOption
 			nodeServiceRequestCertificateHandler.ServeHTTP(w, r)
 		case NodeServiceSessionProcedure:
 			nodeServiceSessionHandler.ServeHTTP(w, r)
+		case NodeServiceConsoleTunnelProcedure:
+			nodeServiceConsoleTunnelHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -207,4 +244,8 @@ func (UnimplementedNodeServiceHandler) RequestCertificate(context.Context, *conn
 
 func (UnimplementedNodeServiceHandler) Session(context.Context, *connect.BidiStream[v2.NodeEvent, v2.NodeDirective]) error {
 	return connect.NewError(connect.CodeUnimplemented, errors.New("pilab.director.v2.NodeService.Session is not implemented"))
+}
+
+func (UnimplementedNodeServiceHandler) ConsoleTunnel(context.Context, *connect.BidiStream[v2.ConsoleTunnelRequest, v2.ConsoleTunnelResponse]) error {
+	return connect.NewError(connect.CodeUnimplemented, errors.New("pilab.director.v2.NodeService.ConsoleTunnel is not implemented"))
 }

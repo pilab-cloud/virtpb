@@ -65,6 +65,9 @@ const (
 	// PivirtdServiceUpdateVMCpuProcedure is the fully-qualified name of the PivirtdService's
 	// UpdateVMCpu RPC.
 	PivirtdServiceUpdateVMCpuProcedure = "/pilab.pivirtd.v1.PivirtdService/UpdateVMCpu"
+	// PivirtdServiceSetVMDisplayProcedure is the fully-qualified name of the PivirtdService's
+	// SetVMDisplay RPC.
+	PivirtdServiceSetVMDisplayProcedure = "/pilab.pivirtd.v1.PivirtdService/SetVMDisplay"
 	// PivirtdServiceExecuteQMPProcedure is the fully-qualified name of the PivirtdService's ExecuteQMP
 	// RPC.
 	PivirtdServiceExecuteQMPProcedure = "/pilab.pivirtd.v1.PivirtdService/ExecuteQMP"
@@ -248,6 +251,10 @@ type PivirtdServiceClient interface {
 	StreamVMStats(context.Context, *connect.Request[v1.StreamVMStatsRequest]) (*connect.ServerStreamForClient[v1.VMStatsBatch], error)
 	UpdateVMMemory(context.Context, *connect.Request[v1.UpdateVMMemoryRequest]) (*connect.Response[v1.VMResponse], error)
 	UpdateVMCpu(context.Context, *connect.Request[v1.UpdateVMCpuRequest]) (*connect.Response[v1.VMResponse], error)
+	// SetVMDisplay adds or removes a stopped VM's display device (a VNC
+	// display served on a node-local unix socket). FailedPrecondition while
+	// the VM runs: QEMU's device set is fixed at launch.
+	SetVMDisplay(context.Context, *connect.Request[v1.SetVMDisplayRequest]) (*connect.Response[v1.VMResponse], error)
 	// QMP Passthrough
 	ExecuteQMP(context.Context, *connect.Request[v1.ExecuteQMPRequest]) (*connect.Response[v1.ExecuteQMPResponse], error)
 	StreamQMPEvents(context.Context, *connect.Request[v1.StreamQMPRequest]) (*connect.ServerStreamForClient[v1.QMPEvent], error)
@@ -415,6 +422,12 @@ func NewPivirtdServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			httpClient,
 			baseURL+PivirtdServiceUpdateVMCpuProcedure,
 			connect.WithSchema(pivirtdServiceMethods.ByName("UpdateVMCpu")),
+			connect.WithClientOptions(opts...),
+		),
+		setVMDisplay: connect.NewClient[v1.SetVMDisplayRequest, v1.VMResponse](
+			httpClient,
+			baseURL+PivirtdServiceSetVMDisplayProcedure,
+			connect.WithSchema(pivirtdServiceMethods.ByName("SetVMDisplay")),
 			connect.WithClientOptions(opts...),
 		),
 		executeQMP: connect.NewClient[v1.ExecuteQMPRequest, v1.ExecuteQMPResponse](
@@ -766,6 +779,7 @@ type pivirtdServiceClient struct {
 	streamVMStats         *connect.Client[v1.StreamVMStatsRequest, v1.VMStatsBatch]
 	updateVMMemory        *connect.Client[v1.UpdateVMMemoryRequest, v1.VMResponse]
 	updateVMCpu           *connect.Client[v1.UpdateVMCpuRequest, v1.VMResponse]
+	setVMDisplay          *connect.Client[v1.SetVMDisplayRequest, v1.VMResponse]
 	executeQMP            *connect.Client[v1.ExecuteQMPRequest, v1.ExecuteQMPResponse]
 	streamQMPEvents       *connect.Client[v1.StreamQMPRequest, v1.QMPEvent]
 	createSnapshot        *connect.Client[v1.CreateSnapshotRequest, v1.SnapshotResponse]
@@ -893,6 +907,11 @@ func (c *pivirtdServiceClient) UpdateVMMemory(ctx context.Context, req *connect.
 // UpdateVMCpu calls pilab.pivirtd.v1.PivirtdService.UpdateVMCpu.
 func (c *pivirtdServiceClient) UpdateVMCpu(ctx context.Context, req *connect.Request[v1.UpdateVMCpuRequest]) (*connect.Response[v1.VMResponse], error) {
 	return c.updateVMCpu.CallUnary(ctx, req)
+}
+
+// SetVMDisplay calls pilab.pivirtd.v1.PivirtdService.SetVMDisplay.
+func (c *pivirtdServiceClient) SetVMDisplay(ctx context.Context, req *connect.Request[v1.SetVMDisplayRequest]) (*connect.Response[v1.VMResponse], error) {
+	return c.setVMDisplay.CallUnary(ctx, req)
 }
 
 // ExecuteQMP calls pilab.pivirtd.v1.PivirtdService.ExecuteQMP.
@@ -1189,6 +1208,10 @@ type PivirtdServiceHandler interface {
 	StreamVMStats(context.Context, *connect.Request[v1.StreamVMStatsRequest], *connect.ServerStream[v1.VMStatsBatch]) error
 	UpdateVMMemory(context.Context, *connect.Request[v1.UpdateVMMemoryRequest]) (*connect.Response[v1.VMResponse], error)
 	UpdateVMCpu(context.Context, *connect.Request[v1.UpdateVMCpuRequest]) (*connect.Response[v1.VMResponse], error)
+	// SetVMDisplay adds or removes a stopped VM's display device (a VNC
+	// display served on a node-local unix socket). FailedPrecondition while
+	// the VM runs: QEMU's device set is fixed at launch.
+	SetVMDisplay(context.Context, *connect.Request[v1.SetVMDisplayRequest]) (*connect.Response[v1.VMResponse], error)
 	// QMP Passthrough
 	ExecuteQMP(context.Context, *connect.Request[v1.ExecuteQMPRequest]) (*connect.Response[v1.ExecuteQMPResponse], error)
 	StreamQMPEvents(context.Context, *connect.Request[v1.StreamQMPRequest], *connect.ServerStream[v1.QMPEvent]) error
@@ -1352,6 +1375,12 @@ func NewPivirtdServiceHandler(svc PivirtdServiceHandler, opts ...connect.Handler
 		PivirtdServiceUpdateVMCpuProcedure,
 		svc.UpdateVMCpu,
 		connect.WithSchema(pivirtdServiceMethods.ByName("UpdateVMCpu")),
+		connect.WithHandlerOptions(opts...),
+	)
+	pivirtdServiceSetVMDisplayHandler := connect.NewUnaryHandler(
+		PivirtdServiceSetVMDisplayProcedure,
+		svc.SetVMDisplay,
+		connect.WithSchema(pivirtdServiceMethods.ByName("SetVMDisplay")),
 		connect.WithHandlerOptions(opts...),
 	)
 	pivirtdServiceExecuteQMPHandler := connect.NewUnaryHandler(
@@ -1714,6 +1743,8 @@ func NewPivirtdServiceHandler(svc PivirtdServiceHandler, opts ...connect.Handler
 			pivirtdServiceUpdateVMMemoryHandler.ServeHTTP(w, r)
 		case PivirtdServiceUpdateVMCpuProcedure:
 			pivirtdServiceUpdateVMCpuHandler.ServeHTTP(w, r)
+		case PivirtdServiceSetVMDisplayProcedure:
+			pivirtdServiceSetVMDisplayHandler.ServeHTTP(w, r)
 		case PivirtdServiceExecuteQMPProcedure:
 			pivirtdServiceExecuteQMPHandler.ServeHTTP(w, r)
 		case PivirtdServiceStreamQMPEventsProcedure:
@@ -1887,6 +1918,10 @@ func (UnimplementedPivirtdServiceHandler) UpdateVMMemory(context.Context, *conne
 
 func (UnimplementedPivirtdServiceHandler) UpdateVMCpu(context.Context, *connect.Request[v1.UpdateVMCpuRequest]) (*connect.Response[v1.VMResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.pivirtd.v1.PivirtdService.UpdateVMCpu is not implemented"))
+}
+
+func (UnimplementedPivirtdServiceHandler) SetVMDisplay(context.Context, *connect.Request[v1.SetVMDisplayRequest]) (*connect.Response[v1.VMResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.pivirtd.v1.PivirtdService.SetVMDisplay is not implemented"))
 }
 
 func (UnimplementedPivirtdServiceHandler) ExecuteQMP(context.Context, *connect.Request[v1.ExecuteQMPRequest]) (*connect.Response[v1.ExecuteQMPResponse], error) {
