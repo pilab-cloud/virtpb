@@ -33,6 +33,7 @@ const (
 	PivirtdService_StreamVMStats_FullMethodName         = "/pilab.pivirtd.v1.PivirtdService/StreamVMStats"
 	PivirtdService_UpdateVMMemory_FullMethodName        = "/pilab.pivirtd.v1.PivirtdService/UpdateVMMemory"
 	PivirtdService_UpdateVMCpu_FullMethodName           = "/pilab.pivirtd.v1.PivirtdService/UpdateVMCpu"
+	PivirtdService_SetVMDisplay_FullMethodName          = "/pilab.pivirtd.v1.PivirtdService/SetVMDisplay"
 	PivirtdService_ExecuteQMP_FullMethodName            = "/pilab.pivirtd.v1.PivirtdService/ExecuteQMP"
 	PivirtdService_StreamQMPEvents_FullMethodName       = "/pilab.pivirtd.v1.PivirtdService/StreamQMPEvents"
 	PivirtdService_CreateSnapshot_FullMethodName        = "/pilab.pivirtd.v1.PivirtdService/CreateSnapshot"
@@ -113,6 +114,10 @@ type PivirtdServiceClient interface {
 	StreamVMStats(ctx context.Context, in *StreamVMStatsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[VMStatsBatch], error)
 	UpdateVMMemory(ctx context.Context, in *UpdateVMMemoryRequest, opts ...grpc.CallOption) (*VMResponse, error)
 	UpdateVMCpu(ctx context.Context, in *UpdateVMCpuRequest, opts ...grpc.CallOption) (*VMResponse, error)
+	// SetVMDisplay adds or removes a stopped VM's display device (a VNC
+	// display served on a node-local unix socket). FailedPrecondition while
+	// the VM runs: QEMU's device set is fixed at launch.
+	SetVMDisplay(ctx context.Context, in *SetVMDisplayRequest, opts ...grpc.CallOption) (*VMResponse, error)
 	// QMP Passthrough
 	ExecuteQMP(ctx context.Context, in *ExecuteQMPRequest, opts ...grpc.CallOption) (*ExecuteQMPResponse, error)
 	StreamQMPEvents(ctx context.Context, in *StreamQMPRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[QMPEvent], error)
@@ -339,6 +344,16 @@ func (c *pivirtdServiceClient) UpdateVMCpu(ctx context.Context, in *UpdateVMCpuR
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(VMResponse)
 	err := c.cc.Invoke(ctx, PivirtdService_UpdateVMCpu_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *pivirtdServiceClient) SetVMDisplay(ctx context.Context, in *SetVMDisplayRequest, opts ...grpc.CallOption) (*VMResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VMResponse)
+	err := c.cc.Invoke(ctx, PivirtdService_SetVMDisplay_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -936,6 +951,10 @@ type PivirtdServiceServer interface {
 	StreamVMStats(*StreamVMStatsRequest, grpc.ServerStreamingServer[VMStatsBatch]) error
 	UpdateVMMemory(context.Context, *UpdateVMMemoryRequest) (*VMResponse, error)
 	UpdateVMCpu(context.Context, *UpdateVMCpuRequest) (*VMResponse, error)
+	// SetVMDisplay adds or removes a stopped VM's display device (a VNC
+	// display served on a node-local unix socket). FailedPrecondition while
+	// the VM runs: QEMU's device set is fixed at launch.
+	SetVMDisplay(context.Context, *SetVMDisplayRequest) (*VMResponse, error)
 	// QMP Passthrough
 	ExecuteQMP(context.Context, *ExecuteQMPRequest) (*ExecuteQMPResponse, error)
 	StreamQMPEvents(*StreamQMPRequest, grpc.ServerStreamingServer[QMPEvent]) error
@@ -1059,6 +1078,9 @@ func (UnimplementedPivirtdServiceServer) UpdateVMMemory(context.Context, *Update
 }
 func (UnimplementedPivirtdServiceServer) UpdateVMCpu(context.Context, *UpdateVMCpuRequest) (*VMResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateVMCpu not implemented")
+}
+func (UnimplementedPivirtdServiceServer) SetVMDisplay(context.Context, *SetVMDisplayRequest) (*VMResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetVMDisplay not implemented")
 }
 func (UnimplementedPivirtdServiceServer) ExecuteQMP(context.Context, *ExecuteQMPRequest) (*ExecuteQMPResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ExecuteQMP not implemented")
@@ -1487,6 +1509,24 @@ func _PivirtdService_UpdateVMCpu_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(PivirtdServiceServer).UpdateVMCpu(ctx, req.(*UpdateVMCpuRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PivirtdService_SetVMDisplay_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetVMDisplayRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PivirtdServiceServer).SetVMDisplay(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PivirtdService_SetVMDisplay_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PivirtdServiceServer).SetVMDisplay(ctx, req.(*SetVMDisplayRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2525,6 +2565,10 @@ var PivirtdService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateVMCpu",
 			Handler:    _PivirtdService_UpdateVMCpu_Handler,
+		},
+		{
+			MethodName: "SetVMDisplay",
+			Handler:    _PivirtdService_SetVMDisplay_Handler,
 		},
 		{
 			MethodName: "ExecuteQMP",

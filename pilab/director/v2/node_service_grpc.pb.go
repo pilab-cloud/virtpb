@@ -29,6 +29,7 @@ const (
 	NodeService_Register_FullMethodName           = "/pilab.director.v2.NodeService/Register"
 	NodeService_RequestCertificate_FullMethodName = "/pilab.director.v2.NodeService/RequestCertificate"
 	NodeService_Session_FullMethodName            = "/pilab.director.v2.NodeService/Session"
+	NodeService_ConsoleTunnel_FullMethodName      = "/pilab.director.v2.NodeService/ConsoleTunnel"
 )
 
 // NodeServiceClient is the client API for NodeService service.
@@ -57,6 +58,13 @@ type NodeServiceClient interface {
 	// dropped, which is what makes a duplicate or restarted agent process
 	// safe.
 	Session(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[NodeEvent, NodeDirective], error)
+	// ConsoleTunnel carries one VM console session's bytes. The node dials it
+	// (on the same connection as Session, so it reaches the same director)
+	// in answer to a ConsoleOpenDirective: the director never dials a node,
+	// so a node needs no inbound port. The first frame must be `hello` with
+	// the directive's session_id; the director accepts a session_id once,
+	// and only from the node it sent the directive to.
+	ConsoleTunnel(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[ConsoleTunnelRequest, ConsoleTunnelResponse], error)
 }
 
 type nodeServiceClient struct {
@@ -100,6 +108,19 @@ func (c *nodeServiceClient) Session(ctx context.Context, opts ...grpc.CallOption
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type NodeService_SessionClient = grpc.BidiStreamingClient[NodeEvent, NodeDirective]
 
+func (c *nodeServiceClient) ConsoleTunnel(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[ConsoleTunnelRequest, ConsoleTunnelResponse], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &NodeService_ServiceDesc.Streams[1], NodeService_ConsoleTunnel_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[ConsoleTunnelRequest, ConsoleTunnelResponse]{ClientStream: stream}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type NodeService_ConsoleTunnelClient = grpc.BidiStreamingClient[ConsoleTunnelRequest, ConsoleTunnelResponse]
+
 // NodeServiceServer is the server API for NodeService service.
 // All implementations must embed UnimplementedNodeServiceServer
 // for forward compatibility.
@@ -126,6 +147,13 @@ type NodeServiceServer interface {
 	// dropped, which is what makes a duplicate or restarted agent process
 	// safe.
 	Session(grpc.BidiStreamingServer[NodeEvent, NodeDirective]) error
+	// ConsoleTunnel carries one VM console session's bytes. The node dials it
+	// (on the same connection as Session, so it reaches the same director)
+	// in answer to a ConsoleOpenDirective: the director never dials a node,
+	// so a node needs no inbound port. The first frame must be `hello` with
+	// the directive's session_id; the director accepts a session_id once,
+	// and only from the node it sent the directive to.
+	ConsoleTunnel(grpc.BidiStreamingServer[ConsoleTunnelRequest, ConsoleTunnelResponse]) error
 	mustEmbedUnimplementedNodeServiceServer()
 }
 
@@ -144,6 +172,9 @@ func (UnimplementedNodeServiceServer) RequestCertificate(context.Context, *Reque
 }
 func (UnimplementedNodeServiceServer) Session(grpc.BidiStreamingServer[NodeEvent, NodeDirective]) error {
 	return status.Error(codes.Unimplemented, "method Session not implemented")
+}
+func (UnimplementedNodeServiceServer) ConsoleTunnel(grpc.BidiStreamingServer[ConsoleTunnelRequest, ConsoleTunnelResponse]) error {
+	return status.Error(codes.Unimplemented, "method ConsoleTunnel not implemented")
 }
 func (UnimplementedNodeServiceServer) mustEmbedUnimplementedNodeServiceServer() {}
 func (UnimplementedNodeServiceServer) testEmbeddedByValue()                     {}
@@ -209,6 +240,13 @@ func _NodeService_Session_Handler(srv interface{}, stream grpc.ServerStream) err
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type NodeService_SessionServer = grpc.BidiStreamingServer[NodeEvent, NodeDirective]
 
+func _NodeService_ConsoleTunnel_Handler(srv interface{}, stream grpc.ServerStream) error {
+	return srv.(NodeServiceServer).ConsoleTunnel(&grpc.GenericServerStream[ConsoleTunnelRequest, ConsoleTunnelResponse]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type NodeService_ConsoleTunnelServer = grpc.BidiStreamingServer[ConsoleTunnelRequest, ConsoleTunnelResponse]
+
 // NodeService_ServiceDesc is the grpc.ServiceDesc for NodeService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -229,6 +267,12 @@ var NodeService_ServiceDesc = grpc.ServiceDesc{
 		{
 			StreamName:    "Session",
 			Handler:       _NodeService_Session_Handler,
+			ServerStreams: true,
+			ClientStreams: true,
+		},
+		{
+			StreamName:    "ConsoleTunnel",
+			Handler:       _NodeService_ConsoleTunnel_Handler,
 			ServerStreams: true,
 			ClientStreams: true,
 		},

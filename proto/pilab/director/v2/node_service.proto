@@ -15,6 +15,7 @@ import "google/protobuf/timestamp.proto";
 import "google/protobuf/struct.proto";
 import "pilab/director/v2/task_service.proto";
 import "pilab/pivirtd/v1/host_resource.proto";
+import "pilab/pivirtd/v1/console.proto";
 import "pilab/pivirtd/v1/pivirtd.proto";
 import "pilab/common/v1/phase.proto";
 import "pilab/common/v1/vm.proto";
@@ -49,6 +50,15 @@ service NodeService {
   // dropped, which is what makes a duplicate or restarted agent process
   // safe.
   rpc Session(stream NodeEvent) returns (stream NodeDirective) {
+    option (pilab.common.v1.authz) = { authn: AUTHN_NODE_MTLS };
+  }
+  // ConsoleTunnel carries one VM console session's bytes. The node dials it
+  // (on the same connection as Session, so it reaches the same director)
+  // in answer to a ConsoleOpenDirective: the director never dials a node,
+  // so a node needs no inbound port. The first frame must be `hello` with
+  // the directive's session_id; the director accepts a session_id once,
+  // and only from the node it sent the directive to.
+  rpc ConsoleTunnel(stream ConsoleTunnelRequest) returns (stream ConsoleTunnelResponse) {
     option (pilab.common.v1.authz) = { authn: AUTHN_NODE_MTLS };
   }
 }
@@ -113,6 +123,8 @@ message NodeEvent {
     HostMetricsEvent host_metrics = 12;
     // Guest agent data (OS details, hostname, IP addresses) forwarded to the director.
     VmGuestInfoEvent vm_guest_info = 13;
+    // The node's answer to a SerialOutputDirective.
+    SerialOutputEvent serial_output = 14;
   }
 }
 
@@ -254,7 +266,90 @@ message NodeDirective {
     // (node-resource-apply.md P6, PIVIRT-172). The agent proxies each one
     // to pivirtd's resource service and answers with a ResourceResultEvent.
     ResourceDirective resources = 8;
+    // Open a VM console: the node attaches to pivirtd and dials
+    // ConsoleTunnel back with the session_id.
+    ConsoleOpenDirective console_open = 9;
+    // Read a VM's serial output history; answered with a SerialOutputEvent.
+    SerialOutputDirective serial_output = 10;
   }
+}
+
+// ConsoleOpenDirective asks the node to open one console session. The
+// director has already decided the caller may have it; the node only
+// relays. It is not queued for a disconnected node: a console is opened
+// while the user waits, or not at all.
+message ConsoleOpenDirective {
+  // Random, single-use; the node presents it in ConsoleTunnelHello.
+  string session_id = 1;
+  // vm_uuid is the hypervisor-level VM UUID, vm_name pivirtd's name for it
+  // (see VmStatusEvent).
+  string vm_uuid = 2;
+  string vm_name = 3;
+  pilab.pivirtd.v1.ConsoleKind kind = 4;
+  // Serial: attach watching only, never holding the writer lease.
+  bool read_only = 5;
+  // Serial: take the writer lease from its current holder on attach.
+  bool take_over = 6;
+  // Serial: shown to other attachers while this session holds the lease.
+  string holder_label = 7;
+  // The node closes the session (CONSOLE_CLOSE_REASON_EXPIRED) at this
+  // time, and drops the directive if it arrives after it.
+  google.protobuf.Timestamp expires_at = 8;
+}
+
+// ConsoleTunnelRequest is a node-to-director frame of ConsoleTunnel.
+message ConsoleTunnelRequest {
+  oneof frame {
+    // First frame, exactly once.
+    ConsoleTunnelHello hello = 1;
+    // Console output: serial bytes or RFB server messages.
+    bytes data = 2;
+    // Serial: the writer lease changed hands.
+    pilab.pivirtd.v1.ConsoleWriterChanged writer = 3;
+    // The console ended on the node; the tunnel closes after this frame.
+    pilab.pivirtd.v1.ConsoleClosed closed = 4;
+  }
+}
+
+message ConsoleTunnelHello {
+  string session_id = 1;
+  // Set when the node could not attach (VM stopped, no display device,
+  // ...): the session failed and the tunnel closes after the hello. Unset
+  // means the console is attached and data follows.
+  pilab.pivirtd.v1.ConsoleClosed failure = 2;
+}
+
+// ConsoleTunnelResponse is a director-to-node frame of ConsoleTunnel.
+message ConsoleTunnelResponse {
+  oneof frame {
+    // Console input: keystrokes or RFB client messages.
+    bytes data = 1;
+    // Serial: take the writer lease.
+    pilab.pivirtd.v1.ConsoleTakeOver take_over = 2;
+    // The director ended the session (user closed it, ticket or lifetime
+    // expired, access revoked).
+    pilab.pivirtd.v1.ConsoleClosed close = 3;
+  }
+}
+
+// SerialOutputDirective reads a VM's serial output history from the node
+// (pivirtd ConsoleService.GetSerialOutput). History is node-local.
+message SerialOutputDirective {
+  // Correlates the SerialOutputEvent.
+  string request_id = 1;
+  string vm_name = 2;
+  // See pivirtd GetSerialOutputRequest.start / max_bytes.
+  int64 start = 3;
+  int64 max_bytes = 4;
+}
+
+message SerialOutputEvent {
+  string request_id = 1;
+  bytes contents = 2;
+  int64 start = 3;
+  int64 next = 4;
+  // Non-empty when the read failed; the other fields are then unset.
+  string error = 5;
 }
 
 message CancelTaskDirective {

@@ -1,0 +1,140 @@
+syntax = "proto3";
+
+package pilab.pivirtd.v1;
+
+option go_package = "go.pilab.hu/cloud/virtpb/v3/pilab/pivirtd/v1;pivirtdv1";
+
+// ConsoleService exposes a VM's consoles on pivirtd's control socket. pivirtd
+// owns the bytes: the serial chardev and the VNC unix socket of every running
+// VM are reached only through here. Whether a caller may attach is decided by
+// the director; pivirtd enforces only what the VM's hardware allows (a VM
+// with no display device has no VNC).
+//
+// AttachConsole is a bidirectional stream and needs HTTP/2 on the socket (h2c).
+service ConsoleService {
+  // AttachConsole connects to one console of a running VM. The first client frame
+  // must be `open`; pivirtd answers with `attached` (or `closed` if the
+  // attach is refused) before any data flows.
+  //
+  // Serial: pivirtd holds the single chardev connection and fans its output
+  // out to every attacher, replaying recent output on attach. Input is
+  // accepted from one writer at a time -- the lease holder; see
+  // ConsoleWriterChanged.
+  //
+  // VNC: each attach is its own RFB connection to QEMU's VNC socket (QEMU's
+  // shared mode); there is no lease.
+  rpc AttachConsole(stream AttachConsoleRequest) returns (stream AttachConsoleResponse);
+
+  // GetSerialOutput reads the VM's serial output history from the node-local
+  // console log, by byte offset (the serial port output view). Works for a
+  // stopped VM as long as the log exists.
+  rpc GetSerialOutput(GetSerialOutputRequest) returns (GetSerialOutputResponse);
+}
+
+enum ConsoleKind {
+  CONSOLE_KIND_UNSPECIFIED = 0;
+  CONSOLE_KIND_SERIAL = 1;
+  CONSOLE_KIND_VNC = 2;
+}
+
+message AttachConsoleRequest {
+  oneof frame {
+    ConsoleOpen open = 1;
+    // Input bytes: keystrokes for serial, RFB client messages for VNC. On
+    // serial, input from an attacher that does not hold the writer lease is
+    // dropped and answered with a ConsoleWriterChanged.
+    bytes data = 2;
+    // Serial only: take the writer lease from its current holder.
+    ConsoleTakeOver take_over = 3;
+  }
+}
+
+message ConsoleOpen {
+  string vm_name = 1;
+  ConsoleKind kind = 2;
+  // Serial: never take the writer lease; the attacher only watches.
+  bool read_only = 3;
+  // Serial: take the writer lease even if someone holds it. Without it, the
+  // attacher gets the lease only if it is free.
+  bool take_over = 4;
+  // Serial: who this attacher is, shown to the others when it holds the
+  // lease (e.g. the user's display name). Opaque to pivirtd.
+  string holder_label = 5;
+  // Serial: do not replay recent output on attach.
+  bool skip_replay = 6;
+}
+
+message ConsoleTakeOver {}
+
+message AttachConsoleResponse {
+  oneof frame {
+    // Sent once, first, when the attach succeeded.
+    ConsoleAttached attached = 1;
+    // Output bytes: serial output or RFB server messages.
+    bytes data = 2;
+    // Serial only: the writer lease changed hands (or this attacher's input
+    // was dropped because it does not hold it).
+    ConsoleWriterChanged writer = 3;
+    // The console ended; the stream closes after this frame.
+    ConsoleClosed closed = 4;
+  }
+}
+
+message ConsoleAttached {
+  // A handle for this attachment, unique on the node, for logs.
+  string attach_id = 1;
+}
+
+message ConsoleWriterChanged {
+  // Whether the receiving attacher now holds the writer lease.
+  bool you_hold = 1;
+  // The holder's label; empty when the lease is free.
+  string holder_label = 2;
+}
+
+enum ConsoleCloseReason {
+  CONSOLE_CLOSE_REASON_UNSPECIFIED = 0;
+  // No VM by that name on this node.
+  CONSOLE_CLOSE_REASON_NOT_FOUND = 1;
+  // The VM is not running, or stopped while attached.
+  CONSOLE_CLOSE_REASON_VM_STOPPED = 2;
+  // VNC was requested but the VM has no display device.
+  CONSOLE_CLOSE_REASON_NO_DISPLAY = 3;
+  // The VM left this node (live migration completed).
+  CONSOLE_CLOSE_REASON_VM_MIGRATED = 4;
+  // pivirtd is shutting down.
+  CONSOLE_CLOSE_REASON_SHUTDOWN = 5;
+  // The client closed the console.
+  CONSOLE_CLOSE_REASON_CLIENT_CLOSED = 6;
+  // The console's upstream failed; see message.
+  CONSOLE_CLOSE_REASON_ERROR = 7;
+  // The session outlived the lifetime the director granted it.
+  CONSOLE_CLOSE_REASON_EXPIRED = 8;
+  // The caller is not allowed this console (decided by the director).
+  CONSOLE_CLOSE_REASON_DENIED = 9;
+}
+
+message ConsoleClosed {
+  ConsoleCloseReason reason = 1;
+  string message = 2;
+}
+
+message GetSerialOutputRequest {
+  string vm_name = 1;
+  // Byte offset into the VM's serial output history. Output older than what
+  // the node still keeps is gone; the response's start says where the
+  // returned contents actually begin. Negative counts back from the end
+  // (-4096 is "the last 4 KiB").
+  int64 start = 2;
+  // Upper bound on the returned bytes; 0 means the server default (64 KiB).
+  int64 max_bytes = 3;
+}
+
+message GetSerialOutputResponse {
+  bytes contents = 1;
+  // Offset of contents[0]; greater than the requested start when that
+  // output has already been rotated away.
+  int64 start = 2;
+  // Offset to pass as start to continue reading.
+  int64 next = 3;
+}

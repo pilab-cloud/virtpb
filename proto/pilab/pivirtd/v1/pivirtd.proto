@@ -32,6 +32,10 @@ service PivirtdService {
   rpc StreamVMStats(StreamVMStatsRequest) returns (stream VMStatsBatch);
   rpc UpdateVMMemory(UpdateVMMemoryRequest) returns (VMResponse);
   rpc UpdateVMCpu(UpdateVMCpuRequest) returns (VMResponse);
+  // SetVMDisplay adds or removes a stopped VM's display device (a VNC
+  // display served on a node-local unix socket). FailedPrecondition while
+  // the VM runs: QEMU's device set is fixed at launch.
+  rpc SetVMDisplay(SetVMDisplayRequest) returns (VMResponse);
   
   // QMP Passthrough
   rpc ExecuteQMP(ExecuteQMPRequest) returns (ExecuteQMPResponse);
@@ -199,6 +203,11 @@ message UpdateVMCpuRequest {
   int32 target_vcpu_count = 2;
 }
 
+message SetVMDisplayRequest {
+  string name = 1;
+  bool enabled = 2;
+}
+
 message GetVMRequest {
   string name = 1;
 }
@@ -302,6 +311,12 @@ message NetworkConfig {
   bool link_up = 7;
 }
 
+// GraphicsConfig is the VM's display device. type "vnc" gives the VM a
+// display whose VNC server listens on a unix socket in the VM's run
+// directory, reachable only through ConsoleService.AttachConsole; "none" (or no
+// GraphicsConfig) means no display device. port, listen and
+// password_protected configure TCP listeners (spice); they are ignored for
+// vnc.
 message GraphicsConfig {
   string type = 1;  // vnc, spice, none
   int32 port = 2;

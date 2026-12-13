@@ -349,6 +349,7 @@ type NodeEvent struct {
 	//	*NodeEvent_ResourceResult
 	//	*NodeEvent_HostMetrics
 	//	*NodeEvent_VmGuestInfo
+	//	*NodeEvent_SerialOutput
 	Event         isNodeEvent_Event `protobuf_oneof:"event"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -502,6 +503,15 @@ func (x *NodeEvent) GetVmGuestInfo() *VmGuestInfoEvent {
 	return nil
 }
 
+func (x *NodeEvent) GetSerialOutput() *SerialOutputEvent {
+	if x != nil {
+		if x, ok := x.Event.(*NodeEvent_SerialOutput); ok {
+			return x.SerialOutput
+		}
+	}
+	return nil
+}
+
 type isNodeEvent_Event interface {
 	isNodeEvent_Event()
 }
@@ -549,6 +559,11 @@ type NodeEvent_VmGuestInfo struct {
 	VmGuestInfo *VmGuestInfoEvent `protobuf:"bytes,13,opt,name=vm_guest_info,json=vmGuestInfo,proto3,oneof"`
 }
 
+type NodeEvent_SerialOutput struct {
+	// The node's answer to a SerialOutputDirective.
+	SerialOutput *SerialOutputEvent `protobuf:"bytes,14,opt,name=serial_output,json=serialOutput,proto3,oneof"`
+}
+
 func (*NodeEvent_Heartbeat) isNodeEvent_Event() {}
 
 func (*NodeEvent_HostReport) isNodeEvent_Event() {}
@@ -568,6 +583,8 @@ func (*NodeEvent_ResourceResult) isNodeEvent_Event() {}
 func (*NodeEvent_HostMetrics) isNodeEvent_Event() {}
 
 func (*NodeEvent_VmGuestInfo) isNodeEvent_Event() {}
+
+func (*NodeEvent_SerialOutput) isNodeEvent_Event() {}
 
 // VmGuestInfoEvent forwards guest agent data (OS details, hostname, IP addresses)
 // to the director (superseding director/v1.VmGuestInfo).
@@ -1331,6 +1348,8 @@ type NodeDirective struct {
 	//	*NodeDirective_ClusterLeave
 	//	*NodeDirective_Drain
 	//	*NodeDirective_Resources
+	//	*NodeDirective_ConsoleOpen
+	//	*NodeDirective_SerialOutput
 	Directive     isNodeDirective_Directive `protobuf_oneof:"directive"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1445,6 +1464,24 @@ func (x *NodeDirective) GetResources() *ResourceDirective {
 	return nil
 }
 
+func (x *NodeDirective) GetConsoleOpen() *ConsoleOpenDirective {
+	if x != nil {
+		if x, ok := x.Directive.(*NodeDirective_ConsoleOpen); ok {
+			return x.ConsoleOpen
+		}
+	}
+	return nil
+}
+
+func (x *NodeDirective) GetSerialOutput() *SerialOutputDirective {
+	if x != nil {
+		if x, ok := x.Directive.(*NodeDirective_SerialOutput); ok {
+			return x.SerialOutput
+		}
+	}
+	return nil
+}
+
 type isNodeDirective_Directive interface {
 	isNodeDirective_Directive()
 }
@@ -1484,6 +1521,17 @@ type NodeDirective_Resources struct {
 	Resources *ResourceDirective `protobuf:"bytes,8,opt,name=resources,proto3,oneof"`
 }
 
+type NodeDirective_ConsoleOpen struct {
+	// Open a VM console: the node attaches to pivirtd and dials
+	// ConsoleTunnel back with the session_id.
+	ConsoleOpen *ConsoleOpenDirective `protobuf:"bytes,9,opt,name=console_open,json=consoleOpen,proto3,oneof"`
+}
+
+type NodeDirective_SerialOutput struct {
+	// Read a VM's serial output history; answered with a SerialOutputEvent.
+	SerialOutput *SerialOutputDirective `protobuf:"bytes,10,opt,name=serial_output,json=serialOutput,proto3,oneof"`
+}
+
 func (*NodeDirective_Task) isNodeDirective_Directive() {}
 
 func (*NodeDirective_CancelTask) isNodeDirective_Directive() {}
@@ -1500,6 +1548,548 @@ func (*NodeDirective_Drain) isNodeDirective_Directive() {}
 
 func (*NodeDirective_Resources) isNodeDirective_Directive() {}
 
+func (*NodeDirective_ConsoleOpen) isNodeDirective_Directive() {}
+
+func (*NodeDirective_SerialOutput) isNodeDirective_Directive() {}
+
+// ConsoleOpenDirective asks the node to open one console session. The
+// director has already decided the caller may have it; the node only
+// relays. It is not queued for a disconnected node: a console is opened
+// while the user waits, or not at all.
+type ConsoleOpenDirective struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Random, single-use; the node presents it in ConsoleTunnelHello.
+	SessionId string `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	// vm_uuid is the hypervisor-level VM UUID, vm_name pivirtd's name for it
+	// (see VmStatusEvent).
+	VmUuid string         `protobuf:"bytes,2,opt,name=vm_uuid,json=vmUuid,proto3" json:"vm_uuid,omitempty"`
+	VmName string         `protobuf:"bytes,3,opt,name=vm_name,json=vmName,proto3" json:"vm_name,omitempty"`
+	Kind   v1.ConsoleKind `protobuf:"varint,4,opt,name=kind,proto3,enum=pilab.pivirtd.v1.ConsoleKind" json:"kind,omitempty"`
+	// Serial: attach watching only, never holding the writer lease.
+	ReadOnly bool `protobuf:"varint,5,opt,name=read_only,json=readOnly,proto3" json:"read_only,omitempty"`
+	// Serial: take the writer lease from its current holder on attach.
+	TakeOver bool `protobuf:"varint,6,opt,name=take_over,json=takeOver,proto3" json:"take_over,omitempty"`
+	// Serial: shown to other attachers while this session holds the lease.
+	HolderLabel string `protobuf:"bytes,7,opt,name=holder_label,json=holderLabel,proto3" json:"holder_label,omitempty"`
+	// The node closes the session (CONSOLE_CLOSE_REASON_EXPIRED) at this
+	// time, and drops the directive if it arrives after it.
+	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ConsoleOpenDirective) Reset() {
+	*x = ConsoleOpenDirective{}
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConsoleOpenDirective) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConsoleOpenDirective) ProtoMessage() {}
+
+func (x *ConsoleOpenDirective) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConsoleOpenDirective.ProtoReflect.Descriptor instead.
+func (*ConsoleOpenDirective) Descriptor() ([]byte, []int) {
+	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ConsoleOpenDirective) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *ConsoleOpenDirective) GetVmUuid() string {
+	if x != nil {
+		return x.VmUuid
+	}
+	return ""
+}
+
+func (x *ConsoleOpenDirective) GetVmName() string {
+	if x != nil {
+		return x.VmName
+	}
+	return ""
+}
+
+func (x *ConsoleOpenDirective) GetKind() v1.ConsoleKind {
+	if x != nil {
+		return x.Kind
+	}
+	return v1.ConsoleKind(0)
+}
+
+func (x *ConsoleOpenDirective) GetReadOnly() bool {
+	if x != nil {
+		return x.ReadOnly
+	}
+	return false
+}
+
+func (x *ConsoleOpenDirective) GetTakeOver() bool {
+	if x != nil {
+		return x.TakeOver
+	}
+	return false
+}
+
+func (x *ConsoleOpenDirective) GetHolderLabel() string {
+	if x != nil {
+		return x.HolderLabel
+	}
+	return ""
+}
+
+func (x *ConsoleOpenDirective) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+// ConsoleTunnelRequest is a node-to-director frame of ConsoleTunnel.
+type ConsoleTunnelRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Frame:
+	//
+	//	*ConsoleTunnelRequest_Hello
+	//	*ConsoleTunnelRequest_Data
+	//	*ConsoleTunnelRequest_Writer
+	//	*ConsoleTunnelRequest_Closed
+	Frame         isConsoleTunnelRequest_Frame `protobuf_oneof:"frame"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ConsoleTunnelRequest) Reset() {
+	*x = ConsoleTunnelRequest{}
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConsoleTunnelRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConsoleTunnelRequest) ProtoMessage() {}
+
+func (x *ConsoleTunnelRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConsoleTunnelRequest.ProtoReflect.Descriptor instead.
+func (*ConsoleTunnelRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *ConsoleTunnelRequest) GetFrame() isConsoleTunnelRequest_Frame {
+	if x != nil {
+		return x.Frame
+	}
+	return nil
+}
+
+func (x *ConsoleTunnelRequest) GetHello() *ConsoleTunnelHello {
+	if x != nil {
+		if x, ok := x.Frame.(*ConsoleTunnelRequest_Hello); ok {
+			return x.Hello
+		}
+	}
+	return nil
+}
+
+func (x *ConsoleTunnelRequest) GetData() []byte {
+	if x != nil {
+		if x, ok := x.Frame.(*ConsoleTunnelRequest_Data); ok {
+			return x.Data
+		}
+	}
+	return nil
+}
+
+func (x *ConsoleTunnelRequest) GetWriter() *v1.ConsoleWriterChanged {
+	if x != nil {
+		if x, ok := x.Frame.(*ConsoleTunnelRequest_Writer); ok {
+			return x.Writer
+		}
+	}
+	return nil
+}
+
+func (x *ConsoleTunnelRequest) GetClosed() *v1.ConsoleClosed {
+	if x != nil {
+		if x, ok := x.Frame.(*ConsoleTunnelRequest_Closed); ok {
+			return x.Closed
+		}
+	}
+	return nil
+}
+
+type isConsoleTunnelRequest_Frame interface {
+	isConsoleTunnelRequest_Frame()
+}
+
+type ConsoleTunnelRequest_Hello struct {
+	// First frame, exactly once.
+	Hello *ConsoleTunnelHello `protobuf:"bytes,1,opt,name=hello,proto3,oneof"`
+}
+
+type ConsoleTunnelRequest_Data struct {
+	// Console output: serial bytes or RFB server messages.
+	Data []byte `protobuf:"bytes,2,opt,name=data,proto3,oneof"`
+}
+
+type ConsoleTunnelRequest_Writer struct {
+	// Serial: the writer lease changed hands.
+	Writer *v1.ConsoleWriterChanged `protobuf:"bytes,3,opt,name=writer,proto3,oneof"`
+}
+
+type ConsoleTunnelRequest_Closed struct {
+	// The console ended on the node; the tunnel closes after this frame.
+	Closed *v1.ConsoleClosed `protobuf:"bytes,4,opt,name=closed,proto3,oneof"`
+}
+
+func (*ConsoleTunnelRequest_Hello) isConsoleTunnelRequest_Frame() {}
+
+func (*ConsoleTunnelRequest_Data) isConsoleTunnelRequest_Frame() {}
+
+func (*ConsoleTunnelRequest_Writer) isConsoleTunnelRequest_Frame() {}
+
+func (*ConsoleTunnelRequest_Closed) isConsoleTunnelRequest_Frame() {}
+
+type ConsoleTunnelHello struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	// Set when the node could not attach (VM stopped, no display device,
+	// ...): the session failed and the tunnel closes after the hello. Unset
+	// means the console is attached and data follows.
+	Failure       *v1.ConsoleClosed `protobuf:"bytes,2,opt,name=failure,proto3" json:"failure,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ConsoleTunnelHello) Reset() {
+	*x = ConsoleTunnelHello{}
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConsoleTunnelHello) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConsoleTunnelHello) ProtoMessage() {}
+
+func (x *ConsoleTunnelHello) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConsoleTunnelHello.ProtoReflect.Descriptor instead.
+func (*ConsoleTunnelHello) Descriptor() ([]byte, []int) {
+	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *ConsoleTunnelHello) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *ConsoleTunnelHello) GetFailure() *v1.ConsoleClosed {
+	if x != nil {
+		return x.Failure
+	}
+	return nil
+}
+
+// ConsoleTunnelResponse is a director-to-node frame of ConsoleTunnel.
+type ConsoleTunnelResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Frame:
+	//
+	//	*ConsoleTunnelResponse_Data
+	//	*ConsoleTunnelResponse_TakeOver
+	//	*ConsoleTunnelResponse_Close
+	Frame         isConsoleTunnelResponse_Frame `protobuf_oneof:"frame"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ConsoleTunnelResponse) Reset() {
+	*x = ConsoleTunnelResponse{}
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConsoleTunnelResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConsoleTunnelResponse) ProtoMessage() {}
+
+func (x *ConsoleTunnelResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConsoleTunnelResponse.ProtoReflect.Descriptor instead.
+func (*ConsoleTunnelResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *ConsoleTunnelResponse) GetFrame() isConsoleTunnelResponse_Frame {
+	if x != nil {
+		return x.Frame
+	}
+	return nil
+}
+
+func (x *ConsoleTunnelResponse) GetData() []byte {
+	if x != nil {
+		if x, ok := x.Frame.(*ConsoleTunnelResponse_Data); ok {
+			return x.Data
+		}
+	}
+	return nil
+}
+
+func (x *ConsoleTunnelResponse) GetTakeOver() *v1.ConsoleTakeOver {
+	if x != nil {
+		if x, ok := x.Frame.(*ConsoleTunnelResponse_TakeOver); ok {
+			return x.TakeOver
+		}
+	}
+	return nil
+}
+
+func (x *ConsoleTunnelResponse) GetClose() *v1.ConsoleClosed {
+	if x != nil {
+		if x, ok := x.Frame.(*ConsoleTunnelResponse_Close); ok {
+			return x.Close
+		}
+	}
+	return nil
+}
+
+type isConsoleTunnelResponse_Frame interface {
+	isConsoleTunnelResponse_Frame()
+}
+
+type ConsoleTunnelResponse_Data struct {
+	// Console input: keystrokes or RFB client messages.
+	Data []byte `protobuf:"bytes,1,opt,name=data,proto3,oneof"`
+}
+
+type ConsoleTunnelResponse_TakeOver struct {
+	// Serial: take the writer lease.
+	TakeOver *v1.ConsoleTakeOver `protobuf:"bytes,2,opt,name=take_over,json=takeOver,proto3,oneof"`
+}
+
+type ConsoleTunnelResponse_Close struct {
+	// The director ended the session (user closed it, ticket or lifetime
+	// expired, access revoked).
+	Close *v1.ConsoleClosed `protobuf:"bytes,3,opt,name=close,proto3,oneof"`
+}
+
+func (*ConsoleTunnelResponse_Data) isConsoleTunnelResponse_Frame() {}
+
+func (*ConsoleTunnelResponse_TakeOver) isConsoleTunnelResponse_Frame() {}
+
+func (*ConsoleTunnelResponse_Close) isConsoleTunnelResponse_Frame() {}
+
+// SerialOutputDirective reads a VM's serial output history from the node
+// (pivirtd ConsoleService.GetSerialOutput). History is node-local.
+type SerialOutputDirective struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Correlates the SerialOutputEvent.
+	RequestId string `protobuf:"bytes,1,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	VmName    string `protobuf:"bytes,2,opt,name=vm_name,json=vmName,proto3" json:"vm_name,omitempty"`
+	// See pivirtd GetSerialOutputRequest.start / max_bytes.
+	Start         int64 `protobuf:"varint,3,opt,name=start,proto3" json:"start,omitempty"`
+	MaxBytes      int64 `protobuf:"varint,4,opt,name=max_bytes,json=maxBytes,proto3" json:"max_bytes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SerialOutputDirective) Reset() {
+	*x = SerialOutputDirective{}
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SerialOutputDirective) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SerialOutputDirective) ProtoMessage() {}
+
+func (x *SerialOutputDirective) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SerialOutputDirective.ProtoReflect.Descriptor instead.
+func (*SerialOutputDirective) Descriptor() ([]byte, []int) {
+	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *SerialOutputDirective) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *SerialOutputDirective) GetVmName() string {
+	if x != nil {
+		return x.VmName
+	}
+	return ""
+}
+
+func (x *SerialOutputDirective) GetStart() int64 {
+	if x != nil {
+		return x.Start
+	}
+	return 0
+}
+
+func (x *SerialOutputDirective) GetMaxBytes() int64 {
+	if x != nil {
+		return x.MaxBytes
+	}
+	return 0
+}
+
+type SerialOutputEvent struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	RequestId string                 `protobuf:"bytes,1,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	Contents  []byte                 `protobuf:"bytes,2,opt,name=contents,proto3" json:"contents,omitempty"`
+	Start     int64                  `protobuf:"varint,3,opt,name=start,proto3" json:"start,omitempty"`
+	Next      int64                  `protobuf:"varint,4,opt,name=next,proto3" json:"next,omitempty"`
+	// Non-empty when the read failed; the other fields are then unset.
+	Error         string `protobuf:"bytes,5,opt,name=error,proto3" json:"error,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SerialOutputEvent) Reset() {
+	*x = SerialOutputEvent{}
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SerialOutputEvent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SerialOutputEvent) ProtoMessage() {}
+
+func (x *SerialOutputEvent) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SerialOutputEvent.ProtoReflect.Descriptor instead.
+func (*SerialOutputEvent) Descriptor() ([]byte, []int) {
+	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *SerialOutputEvent) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *SerialOutputEvent) GetContents() []byte {
+	if x != nil {
+		return x.Contents
+	}
+	return nil
+}
+
+func (x *SerialOutputEvent) GetStart() int64 {
+	if x != nil {
+		return x.Start
+	}
+	return 0
+}
+
+func (x *SerialOutputEvent) GetNext() int64 {
+	if x != nil {
+		return x.Next
+	}
+	return 0
+}
+
+func (x *SerialOutputEvent) GetError() string {
+	if x != nil {
+		return x.Error
+	}
+	return ""
+}
+
 type CancelTaskDirective struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TaskId        string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
@@ -1510,7 +2100,7 @@ type CancelTaskDirective struct {
 
 func (x *CancelTaskDirective) Reset() {
 	*x = CancelTaskDirective{}
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[17]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1522,7 +2112,7 @@ func (x *CancelTaskDirective) String() string {
 func (*CancelTaskDirective) ProtoMessage() {}
 
 func (x *CancelTaskDirective) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[17]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1535,7 +2125,7 @@ func (x *CancelTaskDirective) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelTaskDirective.ProtoReflect.Descriptor instead.
 func (*CancelTaskDirective) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{17}
+	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *CancelTaskDirective) GetTaskId() string {
@@ -1562,7 +2152,7 @@ type ResyncDirective struct {
 
 func (x *ResyncDirective) Reset() {
 	*x = ResyncDirective{}
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[18]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1574,7 +2164,7 @@ func (x *ResyncDirective) String() string {
 func (*ResyncDirective) ProtoMessage() {}
 
 func (x *ResyncDirective) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[18]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1587,7 +2177,7 @@ func (x *ResyncDirective) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResyncDirective.ProtoReflect.Descriptor instead.
 func (*ResyncDirective) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{18}
+	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{24}
 }
 
 // ConfigDirective pushes opaque configuration to the node. Transport
@@ -1601,7 +2191,7 @@ type ConfigDirective struct {
 
 func (x *ConfigDirective) Reset() {
 	*x = ConfigDirective{}
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[19]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1613,7 +2203,7 @@ func (x *ConfigDirective) String() string {
 func (*ConfigDirective) ProtoMessage() {}
 
 func (x *ConfigDirective) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[19]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1626,7 +2216,7 @@ func (x *ConfigDirective) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfigDirective.ProtoReflect.Descriptor instead.
 func (*ConfigDirective) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{19}
+	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ConfigDirective) GetConfig() *structpb.Struct {
@@ -1661,7 +2251,7 @@ type ResourceDirective struct {
 
 func (x *ResourceDirective) Reset() {
 	*x = ResourceDirective{}
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[20]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1673,7 +2263,7 @@ func (x *ResourceDirective) String() string {
 func (*ResourceDirective) ProtoMessage() {}
 
 func (x *ResourceDirective) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[20]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1686,7 +2276,7 @@ func (x *ResourceDirective) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResourceDirective.ProtoReflect.Descriptor instead.
 func (*ResourceDirective) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{20}
+	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ResourceDirective) GetDirectiveId() string {
@@ -1736,7 +2326,7 @@ type ResourceQuery struct {
 
 func (x *ResourceQuery) Reset() {
 	*x = ResourceQuery{}
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[21]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1748,7 +2338,7 @@ func (x *ResourceQuery) String() string {
 func (*ResourceQuery) ProtoMessage() {}
 
 func (x *ResourceQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[21]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1761,7 +2351,7 @@ func (x *ResourceQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResourceQuery.ProtoReflect.Descriptor instead.
 func (*ResourceQuery) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{21}
+	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ResourceQuery) GetKind() string {
@@ -1789,7 +2379,7 @@ type ResourceRef struct {
 
 func (x *ResourceRef) Reset() {
 	*x = ResourceRef{}
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[22]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1801,7 +2391,7 @@ func (x *ResourceRef) String() string {
 func (*ResourceRef) ProtoMessage() {}
 
 func (x *ResourceRef) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[22]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1814,7 +2404,7 @@ func (x *ResourceRef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResourceRef.ProtoReflect.Descriptor instead.
 func (*ResourceRef) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{22}
+	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ResourceRef) GetKind() string {
@@ -1850,7 +2440,7 @@ type ClusterJoinDirective struct {
 
 func (x *ClusterJoinDirective) Reset() {
 	*x = ClusterJoinDirective{}
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[23]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1862,7 +2452,7 @@ func (x *ClusterJoinDirective) String() string {
 func (*ClusterJoinDirective) ProtoMessage() {}
 
 func (x *ClusterJoinDirective) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[23]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1875,7 +2465,7 @@ func (x *ClusterJoinDirective) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClusterJoinDirective.ProtoReflect.Descriptor instead.
 func (*ClusterJoinDirective) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{23}
+	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ClusterJoinDirective) GetClusterId() string {
@@ -1895,7 +2485,7 @@ type ClusterLeaveDirective struct {
 
 func (x *ClusterLeaveDirective) Reset() {
 	*x = ClusterLeaveDirective{}
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[24]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1907,7 +2497,7 @@ func (x *ClusterLeaveDirective) String() string {
 func (*ClusterLeaveDirective) ProtoMessage() {}
 
 func (x *ClusterLeaveDirective) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[24]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1920,7 +2510,7 @@ func (x *ClusterLeaveDirective) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClusterLeaveDirective.ProtoReflect.Descriptor instead.
 func (*ClusterLeaveDirective) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{24}
+	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ClusterLeaveDirective) GetClusterId() string {
@@ -1946,7 +2536,7 @@ type DrainDirective struct {
 
 func (x *DrainDirective) Reset() {
 	*x = DrainDirective{}
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[25]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1958,7 +2548,7 @@ func (x *DrainDirective) String() string {
 func (*DrainDirective) ProtoMessage() {}
 
 func (x *DrainDirective) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[25]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1971,7 +2561,7 @@ func (x *DrainDirective) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DrainDirective.ProtoReflect.Descriptor instead.
 func (*DrainDirective) Descriptor() ([]byte, []int) {
-	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{25}
+	return file_pilab_director_v2_node_service_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *DrainDirective) GetReason() string {
@@ -2011,7 +2601,7 @@ type FullInventoryEvent_VmEntry struct {
 
 func (x *FullInventoryEvent_VmEntry) Reset() {
 	*x = FullInventoryEvent_VmEntry{}
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[26]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2023,7 +2613,7 @@ func (x *FullInventoryEvent_VmEntry) String() string {
 func (*FullInventoryEvent_VmEntry) ProtoMessage() {}
 
 func (x *FullInventoryEvent_VmEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_director_v2_node_service_proto_msgTypes[26]
+	mi := &file_pilab_director_v2_node_service_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2099,7 +2689,7 @@ var File_pilab_director_v2_node_service_proto protoreflect.FileDescriptor
 
 const file_pilab_director_v2_node_service_proto_rawDesc = "" +
 	"\n" +
-	"$pilab/director/v2/node_service.proto\x12\x11pilab.director.v2\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a$pilab/director/v2/task_service.proto\x1a$pilab/pivirtd/v1/host_resource.proto\x1a\x1epilab/pivirtd/v1/pivirtd.proto\x1a\x1bpilab/common/v1/phase.proto\x1a\x18pilab/common/v1/vm.proto\x1a pilab/resource/v1/resource.proto\x1a\x1bpilab/common/v1/authz.proto\"\x89\x03\n" +
+	"$pilab/director/v2/node_service.proto\x12\x11pilab.director.v2\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a$pilab/director/v2/task_service.proto\x1a$pilab/pivirtd/v1/host_resource.proto\x1a\x1epilab/pivirtd/v1/console.proto\x1a\x1epilab/pivirtd/v1/pivirtd.proto\x1a\x1bpilab/common/v1/phase.proto\x1a\x18pilab/common/v1/vm.proto\x1a pilab/resource/v1/resource.proto\x1a\x1bpilab/common/v1/authz.proto\"\x89\x03\n" +
 	"\x13RegisterNodeRequest\x12\x1b\n" +
 	"\tnode_uuid\x18\x01 \x01(\tR\bnodeUuid\x12'\n" +
 	"\x0fbootstrap_token\x18\x02 \x01(\tR\x0ebootstrapToken\x12\x1a\n" +
@@ -2126,7 +2716,7 @@ const file_pilab_director_v2_node_service_proto_rawDesc = "" +
 	"\x1aRequestCertificateResponse\x12'\n" +
 	"\x0fcertificate_pem\x18\x01 \x01(\tR\x0ecertificatePem\x12 \n" +
 	"\fca_chain_pem\x18\x02 \x01(\tR\n" +
-	"caChainPem\"\xc1\x06\n" +
+	"caChainPem\"\x8e\a\n" +
 	"\tNodeEvent\x12\x1b\n" +
 	"\tnode_uuid\x18\x01 \x01(\tR\bnodeUuid\x12\x1f\n" +
 	"\vlease_epoch\x18\x02 \x01(\x03R\n" +
@@ -2145,7 +2735,8 @@ const file_pilab_director_v2_node_service_proto_rawDesc = "" +
 	" \x01(\v2%.pilab.director.v2.FullInventoryEventH\x00R\rfullInventory\x12Q\n" +
 	"\x0fresource_result\x18\v \x01(\v2&.pilab.director.v2.ResourceResultEventH\x00R\x0eresourceResult\x12H\n" +
 	"\fhost_metrics\x18\f \x01(\v2#.pilab.director.v2.HostMetricsEventH\x00R\vhostMetrics\x12I\n" +
-	"\rvm_guest_info\x18\r \x01(\v2#.pilab.director.v2.VmGuestInfoEventH\x00R\vvmGuestInfoB\a\n" +
+	"\rvm_guest_info\x18\r \x01(\v2#.pilab.director.v2.VmGuestInfoEventH\x00R\vvmGuestInfo\x12K\n" +
+	"\rserial_output\x18\x0e \x01(\v2$.pilab.director.v2.SerialOutputEventH\x00R\fserialOutputB\a\n" +
 	"\x05event\"\x93\x01\n" +
 	"\x10VmGuestInfoEvent\x12\x10\n" +
 	"\x03uid\x18\x01 \x01(\tR\x03uid\x12\x17\n" +
@@ -2219,7 +2810,7 @@ const file_pilab_director_v2_node_service_proto_rawDesc = "" +
 	"\x03uid\x18\a \x01(\tR\x03uid\x12\x1e\n" +
 	"\n" +
 	"definition\x18\b \x01(\tR\n" +
-	"definition\"\xb2\x04\n" +
+	"definition\"\xd1\x05\n" +
 	"\rNodeDirective\x12-\n" +
 	"\x04task\x18\x01 \x01(\v2\x17.pilab.director.v2.TaskH\x00R\x04task\x12I\n" +
 	"\vcancel_task\x18\x02 \x01(\v2&.pilab.director.v2.CancelTaskDirectiveH\x00R\n" +
@@ -2229,8 +2820,50 @@ const file_pilab_director_v2_node_service_proto_rawDesc = "" +
 	"\fcluster_join\x18\x05 \x01(\v2'.pilab.director.v2.ClusterJoinDirectiveH\x00R\vclusterJoin\x12O\n" +
 	"\rcluster_leave\x18\x06 \x01(\v2(.pilab.director.v2.ClusterLeaveDirectiveH\x00R\fclusterLeave\x129\n" +
 	"\x05drain\x18\a \x01(\v2!.pilab.director.v2.DrainDirectiveH\x00R\x05drain\x12D\n" +
-	"\tresources\x18\b \x01(\v2$.pilab.director.v2.ResourceDirectiveH\x00R\tresourcesB\v\n" +
-	"\tdirective\"F\n" +
+	"\tresources\x18\b \x01(\v2$.pilab.director.v2.ResourceDirectiveH\x00R\tresources\x12L\n" +
+	"\fconsole_open\x18\t \x01(\v2'.pilab.director.v2.ConsoleOpenDirectiveH\x00R\vconsoleOpen\x12O\n" +
+	"\rserial_output\x18\n" +
+	" \x01(\v2(.pilab.director.v2.SerialOutputDirectiveH\x00R\fserialOutputB\v\n" +
+	"\tdirective\"\xb2\x02\n" +
+	"\x14ConsoleOpenDirective\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
+	"\avm_uuid\x18\x02 \x01(\tR\x06vmUuid\x12\x17\n" +
+	"\avm_name\x18\x03 \x01(\tR\x06vmName\x121\n" +
+	"\x04kind\x18\x04 \x01(\x0e2\x1d.pilab.pivirtd.v1.ConsoleKindR\x04kind\x12\x1b\n" +
+	"\tread_only\x18\x05 \x01(\bR\breadOnly\x12\x1b\n" +
+	"\ttake_over\x18\x06 \x01(\bR\btakeOver\x12!\n" +
+	"\fholder_label\x18\a \x01(\tR\vholderLabel\x129\n" +
+	"\n" +
+	"expires_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\xf1\x01\n" +
+	"\x14ConsoleTunnelRequest\x12=\n" +
+	"\x05hello\x18\x01 \x01(\v2%.pilab.director.v2.ConsoleTunnelHelloH\x00R\x05hello\x12\x14\n" +
+	"\x04data\x18\x02 \x01(\fH\x00R\x04data\x12@\n" +
+	"\x06writer\x18\x03 \x01(\v2&.pilab.pivirtd.v1.ConsoleWriterChangedH\x00R\x06writer\x129\n" +
+	"\x06closed\x18\x04 \x01(\v2\x1f.pilab.pivirtd.v1.ConsoleClosedH\x00R\x06closedB\a\n" +
+	"\x05frame\"n\n" +
+	"\x12ConsoleTunnelHello\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x129\n" +
+	"\afailure\x18\x02 \x01(\v2\x1f.pilab.pivirtd.v1.ConsoleClosedR\afailure\"\xb1\x01\n" +
+	"\x15ConsoleTunnelResponse\x12\x14\n" +
+	"\x04data\x18\x01 \x01(\fH\x00R\x04data\x12@\n" +
+	"\ttake_over\x18\x02 \x01(\v2!.pilab.pivirtd.v1.ConsoleTakeOverH\x00R\btakeOver\x127\n" +
+	"\x05close\x18\x03 \x01(\v2\x1f.pilab.pivirtd.v1.ConsoleClosedH\x00R\x05closeB\a\n" +
+	"\x05frame\"\x82\x01\n" +
+	"\x15SerialOutputDirective\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x01 \x01(\tR\trequestId\x12\x17\n" +
+	"\avm_name\x18\x02 \x01(\tR\x06vmName\x12\x14\n" +
+	"\x05start\x18\x03 \x01(\x03R\x05start\x12\x1b\n" +
+	"\tmax_bytes\x18\x04 \x01(\x03R\bmaxBytes\"\x8e\x01\n" +
+	"\x11SerialOutputEvent\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x01 \x01(\tR\trequestId\x12\x1a\n" +
+	"\bcontents\x18\x02 \x01(\fR\bcontents\x12\x14\n" +
+	"\x05start\x18\x03 \x01(\x03R\x05start\x12\x12\n" +
+	"\x04next\x18\x04 \x01(\x03R\x04next\x12\x14\n" +
+	"\x05error\x18\x05 \x01(\tR\x05error\"F\n" +
 	"\x13CancelTaskDirective\x12\x17\n" +
 	"\atask_id\x18\x01 \x01(\tR\x06taskId\x12\x16\n" +
 	"\x06reason\x18\x02 \x01(\tR\x06reason\"\x11\n" +
@@ -2258,11 +2891,12 @@ const file_pilab_director_v2_node_service_proto_rawDesc = "" +
 	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12\x14\n" +
 	"\x05force\x18\x02 \x01(\bR\x05force\"(\n" +
 	"\x0eDrainDirective\x12\x16\n" +
-	"\x06reason\x18\x01 \x01(\tR\x06reason2\xc4\x02\n" +
+	"\x06reason\x18\x01 \x01(\tR\x06reason2\xb4\x03\n" +
 	"\vNodeService\x12c\n" +
 	"\bRegister\x12&.pilab.director.v2.RegisterNodeRequest\x1a'.pilab.director.v2.RegisterNodeResponse\"\x06\xa2\xd4\x18\x02\x18\x04\x12y\n" +
 	"\x12RequestCertificate\x12,.pilab.director.v2.RequestCertificateRequest\x1a-.pilab.director.v2.RequestCertificateResponse\"\x06\xa2\xd4\x18\x02\x18\x04\x12U\n" +
-	"\aSession\x12\x1c.pilab.director.v2.NodeEvent\x1a .pilab.director.v2.NodeDirective\"\x06\xa2\xd4\x18\x02\x18\x03(\x010\x01B:Z8go.pilab.hu/cloud/virtpb/v3/pilab/director/v2;directorv2b\x06proto3"
+	"\aSession\x12\x1c.pilab.director.v2.NodeEvent\x1a .pilab.director.v2.NodeDirective\"\x06\xa2\xd4\x18\x02\x18\x03(\x010\x01\x12n\n" +
+	"\rConsoleTunnel\x12'.pilab.director.v2.ConsoleTunnelRequest\x1a(.pilab.director.v2.ConsoleTunnelResponse\"\x06\xa2\xd4\x18\x02\x18\x03(\x010\x01B:Z8go.pilab.hu/cloud/virtpb/v3/pilab/director/v2;directorv2b\x06proto3"
 
 var (
 	file_pilab_director_v2_node_service_proto_rawDescOnce sync.Once
@@ -2276,7 +2910,7 @@ func file_pilab_director_v2_node_service_proto_rawDescGZIP() []byte {
 	return file_pilab_director_v2_node_service_proto_rawDescData
 }
 
-var file_pilab_director_v2_node_service_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
+var file_pilab_director_v2_node_service_proto_msgTypes = make([]protoimpl.MessageInfo, 33)
 var file_pilab_director_v2_node_service_proto_goTypes = []any{
 	(*RegisterNodeRequest)(nil),        // 0: pilab.director.v2.RegisterNodeRequest
 	(*RegisterNodeResponse)(nil),       // 1: pilab.director.v2.RegisterNodeResponse
@@ -2295,31 +2929,41 @@ var file_pilab_director_v2_node_service_proto_goTypes = []any{
 	(*TaskResultEvent)(nil),            // 14: pilab.director.v2.TaskResultEvent
 	(*FullInventoryEvent)(nil),         // 15: pilab.director.v2.FullInventoryEvent
 	(*NodeDirective)(nil),              // 16: pilab.director.v2.NodeDirective
-	(*CancelTaskDirective)(nil),        // 17: pilab.director.v2.CancelTaskDirective
-	(*ResyncDirective)(nil),            // 18: pilab.director.v2.ResyncDirective
-	(*ConfigDirective)(nil),            // 19: pilab.director.v2.ConfigDirective
-	(*ResourceDirective)(nil),          // 20: pilab.director.v2.ResourceDirective
-	(*ResourceQuery)(nil),              // 21: pilab.director.v2.ResourceQuery
-	(*ResourceRef)(nil),                // 22: pilab.director.v2.ResourceRef
-	(*ClusterJoinDirective)(nil),       // 23: pilab.director.v2.ClusterJoinDirective
-	(*ClusterLeaveDirective)(nil),      // 24: pilab.director.v2.ClusterLeaveDirective
-	(*DrainDirective)(nil),             // 25: pilab.director.v2.DrainDirective
-	(*FullInventoryEvent_VmEntry)(nil), // 26: pilab.director.v2.FullInventoryEvent.VmEntry
-	(*v1.HostResourceReport)(nil),      // 27: pilab.pivirtd.v1.HostResourceReport
-	(*v11.VmGuestInfo)(nil),            // 28: pilab.common.v1.VmGuestInfo
-	(*timestamppb.Timestamp)(nil),      // 29: google.protobuf.Timestamp
-	(*v1.DiskStats)(nil),               // 30: pilab.pivirtd.v1.DiskStats
-	(*v1.NetworkStats)(nil),            // 31: pilab.pivirtd.v1.NetworkStats
-	(*v1.HostStats)(nil),               // 32: pilab.pivirtd.v1.HostStats
-	(*v12.Resource)(nil),               // 33: pilab.resource.v1.Resource
-	(v11.Phase)(0),                     // 34: pilab.common.v1.Phase
-	(*structpb.Struct)(nil),            // 35: google.protobuf.Struct
-	(TaskStatus)(0),                    // 36: pilab.director.v2.TaskStatus
-	(*Task)(nil),                       // 37: pilab.director.v2.Task
+	(*ConsoleOpenDirective)(nil),       // 17: pilab.director.v2.ConsoleOpenDirective
+	(*ConsoleTunnelRequest)(nil),       // 18: pilab.director.v2.ConsoleTunnelRequest
+	(*ConsoleTunnelHello)(nil),         // 19: pilab.director.v2.ConsoleTunnelHello
+	(*ConsoleTunnelResponse)(nil),      // 20: pilab.director.v2.ConsoleTunnelResponse
+	(*SerialOutputDirective)(nil),      // 21: pilab.director.v2.SerialOutputDirective
+	(*SerialOutputEvent)(nil),          // 22: pilab.director.v2.SerialOutputEvent
+	(*CancelTaskDirective)(nil),        // 23: pilab.director.v2.CancelTaskDirective
+	(*ResyncDirective)(nil),            // 24: pilab.director.v2.ResyncDirective
+	(*ConfigDirective)(nil),            // 25: pilab.director.v2.ConfigDirective
+	(*ResourceDirective)(nil),          // 26: pilab.director.v2.ResourceDirective
+	(*ResourceQuery)(nil),              // 27: pilab.director.v2.ResourceQuery
+	(*ResourceRef)(nil),                // 28: pilab.director.v2.ResourceRef
+	(*ClusterJoinDirective)(nil),       // 29: pilab.director.v2.ClusterJoinDirective
+	(*ClusterLeaveDirective)(nil),      // 30: pilab.director.v2.ClusterLeaveDirective
+	(*DrainDirective)(nil),             // 31: pilab.director.v2.DrainDirective
+	(*FullInventoryEvent_VmEntry)(nil), // 32: pilab.director.v2.FullInventoryEvent.VmEntry
+	(*v1.HostResourceReport)(nil),      // 33: pilab.pivirtd.v1.HostResourceReport
+	(*v11.VmGuestInfo)(nil),            // 34: pilab.common.v1.VmGuestInfo
+	(*timestamppb.Timestamp)(nil),      // 35: google.protobuf.Timestamp
+	(*v1.DiskStats)(nil),               // 36: pilab.pivirtd.v1.DiskStats
+	(*v1.NetworkStats)(nil),            // 37: pilab.pivirtd.v1.NetworkStats
+	(*v1.HostStats)(nil),               // 38: pilab.pivirtd.v1.HostStats
+	(*v12.Resource)(nil),               // 39: pilab.resource.v1.Resource
+	(v11.Phase)(0),                     // 40: pilab.common.v1.Phase
+	(*structpb.Struct)(nil),            // 41: google.protobuf.Struct
+	(TaskStatus)(0),                    // 42: pilab.director.v2.TaskStatus
+	(*Task)(nil),                       // 43: pilab.director.v2.Task
+	(v1.ConsoleKind)(0),                // 44: pilab.pivirtd.v1.ConsoleKind
+	(*v1.ConsoleWriterChanged)(nil),    // 45: pilab.pivirtd.v1.ConsoleWriterChanged
+	(*v1.ConsoleClosed)(nil),           // 46: pilab.pivirtd.v1.ConsoleClosed
+	(*v1.ConsoleTakeOver)(nil),         // 47: pilab.pivirtd.v1.ConsoleTakeOver
 }
 var file_pilab_director_v2_node_service_proto_depIdxs = []int32{
 	11, // 0: pilab.director.v2.NodeEvent.heartbeat:type_name -> pilab.director.v2.HeartbeatEvent
-	27, // 1: pilab.director.v2.NodeEvent.host_report:type_name -> pilab.pivirtd.v1.HostResourceReport
+	33, // 1: pilab.director.v2.NodeEvent.host_report:type_name -> pilab.pivirtd.v1.HostResourceReport
 	12, // 2: pilab.director.v2.NodeEvent.vm_status:type_name -> pilab.director.v2.VmStatusEvent
 	6,  // 3: pilab.director.v2.NodeEvent.vm_metrics:type_name -> pilab.director.v2.VmMetricsBatch
 	13, // 4: pilab.director.v2.NodeEvent.task_progress:type_name -> pilab.director.v2.TaskProgressEvent
@@ -2328,43 +2972,56 @@ var file_pilab_director_v2_node_service_proto_depIdxs = []int32{
 	9,  // 7: pilab.director.v2.NodeEvent.resource_result:type_name -> pilab.director.v2.ResourceResultEvent
 	8,  // 8: pilab.director.v2.NodeEvent.host_metrics:type_name -> pilab.director.v2.HostMetricsEvent
 	5,  // 9: pilab.director.v2.NodeEvent.vm_guest_info:type_name -> pilab.director.v2.VmGuestInfoEvent
-	28, // 10: pilab.director.v2.VmGuestInfoEvent.guest_info:type_name -> pilab.common.v1.VmGuestInfo
-	29, // 11: pilab.director.v2.VmMetricsBatch.at:type_name -> google.protobuf.Timestamp
-	7,  // 12: pilab.director.v2.VmMetricsBatch.samples:type_name -> pilab.director.v2.VmMetricsSample
-	30, // 13: pilab.director.v2.VmMetricsSample.disks:type_name -> pilab.pivirtd.v1.DiskStats
-	31, // 14: pilab.director.v2.VmMetricsSample.nics:type_name -> pilab.pivirtd.v1.NetworkStats
-	32, // 15: pilab.director.v2.HostMetricsEvent.stats:type_name -> pilab.pivirtd.v1.HostStats
-	10, // 16: pilab.director.v2.ResourceResultEvent.outcomes:type_name -> pilab.director.v2.ResourceOutcome
-	33, // 17: pilab.director.v2.ResourceResultEvent.resources:type_name -> pilab.resource.v1.Resource
-	29, // 18: pilab.director.v2.HeartbeatEvent.timestamp:type_name -> google.protobuf.Timestamp
-	34, // 19: pilab.director.v2.VmStatusEvent.phase:type_name -> pilab.common.v1.Phase
-	35, // 20: pilab.director.v2.TaskProgressEvent.progress:type_name -> google.protobuf.Struct
-	36, // 21: pilab.director.v2.TaskResultEvent.status:type_name -> pilab.director.v2.TaskStatus
-	26, // 22: pilab.director.v2.FullInventoryEvent.vms:type_name -> pilab.director.v2.FullInventoryEvent.VmEntry
-	37, // 23: pilab.director.v2.NodeDirective.task:type_name -> pilab.director.v2.Task
-	17, // 24: pilab.director.v2.NodeDirective.cancel_task:type_name -> pilab.director.v2.CancelTaskDirective
-	18, // 25: pilab.director.v2.NodeDirective.resync:type_name -> pilab.director.v2.ResyncDirective
-	19, // 26: pilab.director.v2.NodeDirective.config:type_name -> pilab.director.v2.ConfigDirective
-	23, // 27: pilab.director.v2.NodeDirective.cluster_join:type_name -> pilab.director.v2.ClusterJoinDirective
-	24, // 28: pilab.director.v2.NodeDirective.cluster_leave:type_name -> pilab.director.v2.ClusterLeaveDirective
-	25, // 29: pilab.director.v2.NodeDirective.drain:type_name -> pilab.director.v2.DrainDirective
-	20, // 30: pilab.director.v2.NodeDirective.resources:type_name -> pilab.director.v2.ResourceDirective
-	35, // 31: pilab.director.v2.ConfigDirective.config:type_name -> google.protobuf.Struct
-	33, // 32: pilab.director.v2.ResourceDirective.apply:type_name -> pilab.resource.v1.Resource
-	22, // 33: pilab.director.v2.ResourceDirective.delete:type_name -> pilab.director.v2.ResourceRef
-	21, // 34: pilab.director.v2.ResourceDirective.list:type_name -> pilab.director.v2.ResourceQuery
-	34, // 35: pilab.director.v2.FullInventoryEvent.VmEntry.phase:type_name -> pilab.common.v1.Phase
-	0,  // 36: pilab.director.v2.NodeService.Register:input_type -> pilab.director.v2.RegisterNodeRequest
-	2,  // 37: pilab.director.v2.NodeService.RequestCertificate:input_type -> pilab.director.v2.RequestCertificateRequest
-	4,  // 38: pilab.director.v2.NodeService.Session:input_type -> pilab.director.v2.NodeEvent
-	1,  // 39: pilab.director.v2.NodeService.Register:output_type -> pilab.director.v2.RegisterNodeResponse
-	3,  // 40: pilab.director.v2.NodeService.RequestCertificate:output_type -> pilab.director.v2.RequestCertificateResponse
-	16, // 41: pilab.director.v2.NodeService.Session:output_type -> pilab.director.v2.NodeDirective
-	39, // [39:42] is the sub-list for method output_type
-	36, // [36:39] is the sub-list for method input_type
-	36, // [36:36] is the sub-list for extension type_name
-	36, // [36:36] is the sub-list for extension extendee
-	0,  // [0:36] is the sub-list for field type_name
+	22, // 10: pilab.director.v2.NodeEvent.serial_output:type_name -> pilab.director.v2.SerialOutputEvent
+	34, // 11: pilab.director.v2.VmGuestInfoEvent.guest_info:type_name -> pilab.common.v1.VmGuestInfo
+	35, // 12: pilab.director.v2.VmMetricsBatch.at:type_name -> google.protobuf.Timestamp
+	7,  // 13: pilab.director.v2.VmMetricsBatch.samples:type_name -> pilab.director.v2.VmMetricsSample
+	36, // 14: pilab.director.v2.VmMetricsSample.disks:type_name -> pilab.pivirtd.v1.DiskStats
+	37, // 15: pilab.director.v2.VmMetricsSample.nics:type_name -> pilab.pivirtd.v1.NetworkStats
+	38, // 16: pilab.director.v2.HostMetricsEvent.stats:type_name -> pilab.pivirtd.v1.HostStats
+	10, // 17: pilab.director.v2.ResourceResultEvent.outcomes:type_name -> pilab.director.v2.ResourceOutcome
+	39, // 18: pilab.director.v2.ResourceResultEvent.resources:type_name -> pilab.resource.v1.Resource
+	35, // 19: pilab.director.v2.HeartbeatEvent.timestamp:type_name -> google.protobuf.Timestamp
+	40, // 20: pilab.director.v2.VmStatusEvent.phase:type_name -> pilab.common.v1.Phase
+	41, // 21: pilab.director.v2.TaskProgressEvent.progress:type_name -> google.protobuf.Struct
+	42, // 22: pilab.director.v2.TaskResultEvent.status:type_name -> pilab.director.v2.TaskStatus
+	32, // 23: pilab.director.v2.FullInventoryEvent.vms:type_name -> pilab.director.v2.FullInventoryEvent.VmEntry
+	43, // 24: pilab.director.v2.NodeDirective.task:type_name -> pilab.director.v2.Task
+	23, // 25: pilab.director.v2.NodeDirective.cancel_task:type_name -> pilab.director.v2.CancelTaskDirective
+	24, // 26: pilab.director.v2.NodeDirective.resync:type_name -> pilab.director.v2.ResyncDirective
+	25, // 27: pilab.director.v2.NodeDirective.config:type_name -> pilab.director.v2.ConfigDirective
+	29, // 28: pilab.director.v2.NodeDirective.cluster_join:type_name -> pilab.director.v2.ClusterJoinDirective
+	30, // 29: pilab.director.v2.NodeDirective.cluster_leave:type_name -> pilab.director.v2.ClusterLeaveDirective
+	31, // 30: pilab.director.v2.NodeDirective.drain:type_name -> pilab.director.v2.DrainDirective
+	26, // 31: pilab.director.v2.NodeDirective.resources:type_name -> pilab.director.v2.ResourceDirective
+	17, // 32: pilab.director.v2.NodeDirective.console_open:type_name -> pilab.director.v2.ConsoleOpenDirective
+	21, // 33: pilab.director.v2.NodeDirective.serial_output:type_name -> pilab.director.v2.SerialOutputDirective
+	44, // 34: pilab.director.v2.ConsoleOpenDirective.kind:type_name -> pilab.pivirtd.v1.ConsoleKind
+	35, // 35: pilab.director.v2.ConsoleOpenDirective.expires_at:type_name -> google.protobuf.Timestamp
+	19, // 36: pilab.director.v2.ConsoleTunnelRequest.hello:type_name -> pilab.director.v2.ConsoleTunnelHello
+	45, // 37: pilab.director.v2.ConsoleTunnelRequest.writer:type_name -> pilab.pivirtd.v1.ConsoleWriterChanged
+	46, // 38: pilab.director.v2.ConsoleTunnelRequest.closed:type_name -> pilab.pivirtd.v1.ConsoleClosed
+	46, // 39: pilab.director.v2.ConsoleTunnelHello.failure:type_name -> pilab.pivirtd.v1.ConsoleClosed
+	47, // 40: pilab.director.v2.ConsoleTunnelResponse.take_over:type_name -> pilab.pivirtd.v1.ConsoleTakeOver
+	46, // 41: pilab.director.v2.ConsoleTunnelResponse.close:type_name -> pilab.pivirtd.v1.ConsoleClosed
+	41, // 42: pilab.director.v2.ConfigDirective.config:type_name -> google.protobuf.Struct
+	39, // 43: pilab.director.v2.ResourceDirective.apply:type_name -> pilab.resource.v1.Resource
+	28, // 44: pilab.director.v2.ResourceDirective.delete:type_name -> pilab.director.v2.ResourceRef
+	27, // 45: pilab.director.v2.ResourceDirective.list:type_name -> pilab.director.v2.ResourceQuery
+	40, // 46: pilab.director.v2.FullInventoryEvent.VmEntry.phase:type_name -> pilab.common.v1.Phase
+	0,  // 47: pilab.director.v2.NodeService.Register:input_type -> pilab.director.v2.RegisterNodeRequest
+	2,  // 48: pilab.director.v2.NodeService.RequestCertificate:input_type -> pilab.director.v2.RequestCertificateRequest
+	4,  // 49: pilab.director.v2.NodeService.Session:input_type -> pilab.director.v2.NodeEvent
+	18, // 50: pilab.director.v2.NodeService.ConsoleTunnel:input_type -> pilab.director.v2.ConsoleTunnelRequest
+	1,  // 51: pilab.director.v2.NodeService.Register:output_type -> pilab.director.v2.RegisterNodeResponse
+	3,  // 52: pilab.director.v2.NodeService.RequestCertificate:output_type -> pilab.director.v2.RequestCertificateResponse
+	16, // 53: pilab.director.v2.NodeService.Session:output_type -> pilab.director.v2.NodeDirective
+	20, // 54: pilab.director.v2.NodeService.ConsoleTunnel:output_type -> pilab.director.v2.ConsoleTunnelResponse
+	51, // [51:55] is the sub-list for method output_type
+	47, // [47:51] is the sub-list for method input_type
+	47, // [47:47] is the sub-list for extension type_name
+	47, // [47:47] is the sub-list for extension extendee
+	0,  // [0:47] is the sub-list for field type_name
 }
 
 func init() { file_pilab_director_v2_node_service_proto_init() }
@@ -2384,6 +3041,7 @@ func file_pilab_director_v2_node_service_proto_init() {
 		(*NodeEvent_ResourceResult)(nil),
 		(*NodeEvent_HostMetrics)(nil),
 		(*NodeEvent_VmGuestInfo)(nil),
+		(*NodeEvent_SerialOutput)(nil),
 	}
 	file_pilab_director_v2_node_service_proto_msgTypes[16].OneofWrappers = []any{
 		(*NodeDirective_Task)(nil),
@@ -2394,6 +3052,19 @@ func file_pilab_director_v2_node_service_proto_init() {
 		(*NodeDirective_ClusterLeave)(nil),
 		(*NodeDirective_Drain)(nil),
 		(*NodeDirective_Resources)(nil),
+		(*NodeDirective_ConsoleOpen)(nil),
+		(*NodeDirective_SerialOutput)(nil),
+	}
+	file_pilab_director_v2_node_service_proto_msgTypes[18].OneofWrappers = []any{
+		(*ConsoleTunnelRequest_Hello)(nil),
+		(*ConsoleTunnelRequest_Data)(nil),
+		(*ConsoleTunnelRequest_Writer)(nil),
+		(*ConsoleTunnelRequest_Closed)(nil),
+	}
+	file_pilab_director_v2_node_service_proto_msgTypes[20].OneofWrappers = []any{
+		(*ConsoleTunnelResponse_Data)(nil),
+		(*ConsoleTunnelResponse_TakeOver)(nil),
+		(*ConsoleTunnelResponse_Close)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -2401,7 +3072,7 @@ func file_pilab_director_v2_node_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pilab_director_v2_node_service_proto_rawDesc), len(file_pilab_director_v2_node_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   27,
+			NumMessages:   33,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
