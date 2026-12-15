@@ -2237,7 +2237,8 @@ type GetHostHardwareResponse struct {
 	PciDevices      []*v12.HostPCIDeviceInfo  `protobuf:"bytes,4,rep,name=pci_devices,json=pciDevices,proto3" json:"pci_devices,omitempty"`
 	// reported_at is when the agent last sent this inventory; unset when the
 	// host has never reported hardware.
-	ReportedAt    *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=reported_at,json=reportedAt,proto3" json:"reported_at,omitempty"`
+	ReportedAt    *timestamppb.Timestamp   `protobuf:"bytes,5,opt,name=reported_at,json=reportedAt,proto3" json:"reported_at,omitempty"`
+	UsbDevices    []*v12.HostUSBDeviceInfo `protobuf:"bytes,6,rep,name=usb_devices,json=usbDevices,proto3" json:"usb_devices,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2303,6 +2304,13 @@ func (x *GetHostHardwareResponse) GetPciDevices() []*v12.HostPCIDeviceInfo {
 func (x *GetHostHardwareResponse) GetReportedAt() *timestamppb.Timestamp {
 	if x != nil {
 		return x.ReportedAt
+	}
+	return nil
+}
+
+func (x *GetHostHardwareResponse) GetUsbDevices() []*v12.HostUSBDeviceInfo {
+	if x != nil {
+		return x.UsbDevices
 	}
 	return nil
 }
@@ -3764,7 +3772,7 @@ const file_pilab_director_v2_host_service_proto_rawDesc = "" +
 	"\ahost_id\x18\x01 \x01(\tR\x06hostId\x121\n" +
 	"\x05stats\x18\x02 \x01(\v2\x1b.pilab.pivirtd.v1.HostStatsR\x05stats\"(\n" +
 	"\x16GetHostHardwareRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"\xb8\x02\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"\xfe\x02\n" +
 	"\x17GetHostHardwareResponse\x12\x17\n" +
 	"\ahost_id\x18\x01 \x01(\tR\x06hostId\x120\n" +
 	"\x05disks\x18\x02 \x03(\v2\x1a.pilab.pivirtd.v1.HostDiskR\x05disks\x12O\n" +
@@ -3772,7 +3780,9 @@ const file_pilab_director_v2_host_service_proto_rawDesc = "" +
 	"\vpci_devices\x18\x04 \x03(\v2#.pilab.pivirtd.v1.HostPCIDeviceInfoR\n" +
 	"pciDevices\x12;\n" +
 	"\vreported_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"reportedAt\"\xed\x01\n" +
+	"reportedAt\x12D\n" +
+	"\vusb_devices\x18\x06 \x03(\v2#.pilab.pivirtd.v1.HostUSBDeviceInfoR\n" +
+	"usbDevices\"\xed\x01\n" +
 	"\x0fInventoryVolume\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
@@ -4025,9 +4035,10 @@ var file_pilab_director_v2_host_service_proto_goTypes = []any{
 	(*v12.HostNetworkAdapter)(nil),            // 63: pilab.pivirtd.v1.HostNetworkAdapter
 	(*v12.HostPCIDeviceInfo)(nil),             // 64: pilab.pivirtd.v1.HostPCIDeviceInfo
 	(*timestamppb.Timestamp)(nil),             // 65: google.protobuf.Timestamp
-	(TaskStatus)(0),                           // 66: pilab.director.v2.TaskStatus
-	(TaskType)(0),                             // 67: pilab.director.v2.TaskType
-	(*Task)(nil),                              // 68: pilab.director.v2.Task
+	(*v12.HostUSBDeviceInfo)(nil),             // 66: pilab.pivirtd.v1.HostUSBDeviceInfo
+	(TaskStatus)(0),                           // 67: pilab.director.v2.TaskStatus
+	(TaskType)(0),                             // 68: pilab.director.v2.TaskType
+	(*Task)(nil),                              // 69: pilab.director.v2.Task
 }
 var file_pilab_director_v2_host_service_proto_depIdxs = []int32{
 	0,  // 0: pilab.director.v2.Host.power_state:type_name -> pilab.director.v2.HostPowerState
@@ -4056,75 +4067,76 @@ var file_pilab_director_v2_host_service_proto_depIdxs = []int32{
 	63, // 23: pilab.director.v2.GetHostHardwareResponse.network_adapters:type_name -> pilab.pivirtd.v1.HostNetworkAdapter
 	64, // 24: pilab.director.v2.GetHostHardwareResponse.pci_devices:type_name -> pilab.pivirtd.v1.HostPCIDeviceInfo
 	65, // 25: pilab.director.v2.GetHostHardwareResponse.reported_at:type_name -> google.protobuf.Timestamp
-	37, // 26: pilab.director.v2.ListInventoryVolumesResponse.volumes:type_name -> pilab.director.v2.InventoryVolume
-	66, // 27: pilab.director.v2.ListDirectorTasksRequest.statuses:type_name -> pilab.director.v2.TaskStatus
-	67, // 28: pilab.director.v2.ListDirectorTasksRequest.types:type_name -> pilab.director.v2.TaskType
-	65, // 29: pilab.director.v2.ListDirectorTasksRequest.created_since:type_name -> google.protobuf.Timestamp
-	65, // 30: pilab.director.v2.ListDirectorTasksRequest.created_until:type_name -> google.protobuf.Timestamp
-	68, // 31: pilab.director.v2.ListDirectorTasksResponse.tasks:type_name -> pilab.director.v2.Task
-	2,  // 32: pilab.director.v2.EnterMaintenanceModeResponse.host:type_name -> pilab.director.v2.Host
-	2,  // 33: pilab.director.v2.ExitMaintenanceModeResponse.host:type_name -> pilab.director.v2.Host
-	65, // 34: pilab.director.v2.HostPowerManagement.updated_at:type_name -> google.protobuf.Timestamp
-	47, // 35: pilab.director.v2.HostPowerManagement.last_check:type_name -> pilab.director.v2.HostPowerManagementCheck
-	65, // 36: pilab.director.v2.HostPowerManagementCheck.checked_at:type_name -> google.protobuf.Timestamp
-	46, // 37: pilab.director.v2.GetHostPowerManagementResponse.power_management:type_name -> pilab.director.v2.HostPowerManagement
-	46, // 38: pilab.director.v2.UpdateHostPowerManagementRequest.power_management:type_name -> pilab.director.v2.HostPowerManagement
-	46, // 39: pilab.director.v2.UpdateHostPowerManagementResponse.power_management:type_name -> pilab.director.v2.HostPowerManagement
-	2,  // 40: pilab.director.v2.EnterStandbyModeResponse.host:type_name -> pilab.director.v2.Host
-	2,  // 41: pilab.director.v2.PowerOnHostResponse.host:type_name -> pilab.director.v2.Host
-	3,  // 42: pilab.director.v2.HostAdminService.ListHosts:input_type -> pilab.director.v2.ListHostsRequest
-	5,  // 43: pilab.director.v2.HostAdminService.GetHost:input_type -> pilab.director.v2.GetHostRequest
-	8,  // 44: pilab.director.v2.HostAdminService.SetMaintenance:input_type -> pilab.director.v2.SetMaintenanceRequest
-	10, // 45: pilab.director.v2.HostAdminService.MigrateVM:input_type -> pilab.director.v2.MigrateVMRequest
-	12, // 46: pilab.director.v2.HostAdminService.ApplyHostResources:input_type -> pilab.director.v2.ApplyHostResourcesRequest
-	14, // 47: pilab.director.v2.HostAdminService.ListHostResources:input_type -> pilab.director.v2.ListHostResourcesRequest
-	16, // 48: pilab.director.v2.HostAdminService.CreateDisk:input_type -> pilab.director.v2.CreateDiskRequest
-	18, // 49: pilab.director.v2.HostAdminService.DeleteDisk:input_type -> pilab.director.v2.DeleteDiskRequest
-	20, // 50: pilab.director.v2.HostAdminService.ResizeDisk:input_type -> pilab.director.v2.ResizeDiskRequest
-	23, // 51: pilab.director.v2.HostAdminService.SetDiskQoS:input_type -> pilab.director.v2.SetDiskQoSRequest
-	25, // 52: pilab.director.v2.HostAdminService.GetDiskQoS:input_type -> pilab.director.v2.GetDiskQoSRequest
-	27, // 53: pilab.director.v2.HostAdminService.RebootHost:input_type -> pilab.director.v2.RebootHostRequest
-	29, // 54: pilab.director.v2.HostAdminService.PowerOffHost:input_type -> pilab.director.v2.PowerOffHostRequest
-	31, // 55: pilab.director.v2.HostAdminService.DeleteHost:input_type -> pilab.director.v2.DeleteHostRequest
-	33, // 56: pilab.director.v2.HostAdminService.GetHostStats:input_type -> pilab.director.v2.GetHostStatsRequest
-	35, // 57: pilab.director.v2.HostAdminService.GetHostHardware:input_type -> pilab.director.v2.GetHostHardwareRequest
-	38, // 58: pilab.director.v2.HostAdminService.ListInventoryVolumes:input_type -> pilab.director.v2.ListInventoryVolumesRequest
-	40, // 59: pilab.director.v2.HostAdminService.ListDirectorTasks:input_type -> pilab.director.v2.ListDirectorTasksRequest
-	42, // 60: pilab.director.v2.HostAdminService.EnterMaintenanceMode:input_type -> pilab.director.v2.EnterMaintenanceModeRequest
-	44, // 61: pilab.director.v2.HostAdminService.ExitMaintenanceMode:input_type -> pilab.director.v2.ExitMaintenanceModeRequest
-	48, // 62: pilab.director.v2.HostAdminService.GetHostPowerManagement:input_type -> pilab.director.v2.GetHostPowerManagementRequest
-	50, // 63: pilab.director.v2.HostAdminService.UpdateHostPowerManagement:input_type -> pilab.director.v2.UpdateHostPowerManagementRequest
-	52, // 64: pilab.director.v2.HostAdminService.EnterStandbyMode:input_type -> pilab.director.v2.EnterStandbyModeRequest
-	54, // 65: pilab.director.v2.HostAdminService.PowerOnHost:input_type -> pilab.director.v2.PowerOnHostRequest
-	4,  // 66: pilab.director.v2.HostAdminService.ListHosts:output_type -> pilab.director.v2.ListHostsResponse
-	6,  // 67: pilab.director.v2.HostAdminService.GetHost:output_type -> pilab.director.v2.GetHostResponse
-	7,  // 68: pilab.director.v2.HostAdminService.SetMaintenance:output_type -> pilab.director.v2.SetMaintenanceResponse
-	11, // 69: pilab.director.v2.HostAdminService.MigrateVM:output_type -> pilab.director.v2.MigrateVMResponse
-	13, // 70: pilab.director.v2.HostAdminService.ApplyHostResources:output_type -> pilab.director.v2.ApplyHostResourcesResponse
-	15, // 71: pilab.director.v2.HostAdminService.ListHostResources:output_type -> pilab.director.v2.ListHostResourcesResponse
-	17, // 72: pilab.director.v2.HostAdminService.CreateDisk:output_type -> pilab.director.v2.CreateDiskResponse
-	19, // 73: pilab.director.v2.HostAdminService.DeleteDisk:output_type -> pilab.director.v2.DeleteDiskResponse
-	21, // 74: pilab.director.v2.HostAdminService.ResizeDisk:output_type -> pilab.director.v2.ResizeDiskResponse
-	24, // 75: pilab.director.v2.HostAdminService.SetDiskQoS:output_type -> pilab.director.v2.SetDiskQoSResponse
-	26, // 76: pilab.director.v2.HostAdminService.GetDiskQoS:output_type -> pilab.director.v2.GetDiskQoSResponse
-	28, // 77: pilab.director.v2.HostAdminService.RebootHost:output_type -> pilab.director.v2.RebootHostResponse
-	30, // 78: pilab.director.v2.HostAdminService.PowerOffHost:output_type -> pilab.director.v2.PowerOffHostResponse
-	32, // 79: pilab.director.v2.HostAdminService.DeleteHost:output_type -> pilab.director.v2.DeleteHostResponse
-	34, // 80: pilab.director.v2.HostAdminService.GetHostStats:output_type -> pilab.director.v2.GetHostStatsResponse
-	36, // 81: pilab.director.v2.HostAdminService.GetHostHardware:output_type -> pilab.director.v2.GetHostHardwareResponse
-	39, // 82: pilab.director.v2.HostAdminService.ListInventoryVolumes:output_type -> pilab.director.v2.ListInventoryVolumesResponse
-	41, // 83: pilab.director.v2.HostAdminService.ListDirectorTasks:output_type -> pilab.director.v2.ListDirectorTasksResponse
-	43, // 84: pilab.director.v2.HostAdminService.EnterMaintenanceMode:output_type -> pilab.director.v2.EnterMaintenanceModeResponse
-	45, // 85: pilab.director.v2.HostAdminService.ExitMaintenanceMode:output_type -> pilab.director.v2.ExitMaintenanceModeResponse
-	49, // 86: pilab.director.v2.HostAdminService.GetHostPowerManagement:output_type -> pilab.director.v2.GetHostPowerManagementResponse
-	51, // 87: pilab.director.v2.HostAdminService.UpdateHostPowerManagement:output_type -> pilab.director.v2.UpdateHostPowerManagementResponse
-	53, // 88: pilab.director.v2.HostAdminService.EnterStandbyMode:output_type -> pilab.director.v2.EnterStandbyModeResponse
-	55, // 89: pilab.director.v2.HostAdminService.PowerOnHost:output_type -> pilab.director.v2.PowerOnHostResponse
-	66, // [66:90] is the sub-list for method output_type
-	42, // [42:66] is the sub-list for method input_type
-	42, // [42:42] is the sub-list for extension type_name
-	42, // [42:42] is the sub-list for extension extendee
-	0,  // [0:42] is the sub-list for field type_name
+	66, // 26: pilab.director.v2.GetHostHardwareResponse.usb_devices:type_name -> pilab.pivirtd.v1.HostUSBDeviceInfo
+	37, // 27: pilab.director.v2.ListInventoryVolumesResponse.volumes:type_name -> pilab.director.v2.InventoryVolume
+	67, // 28: pilab.director.v2.ListDirectorTasksRequest.statuses:type_name -> pilab.director.v2.TaskStatus
+	68, // 29: pilab.director.v2.ListDirectorTasksRequest.types:type_name -> pilab.director.v2.TaskType
+	65, // 30: pilab.director.v2.ListDirectorTasksRequest.created_since:type_name -> google.protobuf.Timestamp
+	65, // 31: pilab.director.v2.ListDirectorTasksRequest.created_until:type_name -> google.protobuf.Timestamp
+	69, // 32: pilab.director.v2.ListDirectorTasksResponse.tasks:type_name -> pilab.director.v2.Task
+	2,  // 33: pilab.director.v2.EnterMaintenanceModeResponse.host:type_name -> pilab.director.v2.Host
+	2,  // 34: pilab.director.v2.ExitMaintenanceModeResponse.host:type_name -> pilab.director.v2.Host
+	65, // 35: pilab.director.v2.HostPowerManagement.updated_at:type_name -> google.protobuf.Timestamp
+	47, // 36: pilab.director.v2.HostPowerManagement.last_check:type_name -> pilab.director.v2.HostPowerManagementCheck
+	65, // 37: pilab.director.v2.HostPowerManagementCheck.checked_at:type_name -> google.protobuf.Timestamp
+	46, // 38: pilab.director.v2.GetHostPowerManagementResponse.power_management:type_name -> pilab.director.v2.HostPowerManagement
+	46, // 39: pilab.director.v2.UpdateHostPowerManagementRequest.power_management:type_name -> pilab.director.v2.HostPowerManagement
+	46, // 40: pilab.director.v2.UpdateHostPowerManagementResponse.power_management:type_name -> pilab.director.v2.HostPowerManagement
+	2,  // 41: pilab.director.v2.EnterStandbyModeResponse.host:type_name -> pilab.director.v2.Host
+	2,  // 42: pilab.director.v2.PowerOnHostResponse.host:type_name -> pilab.director.v2.Host
+	3,  // 43: pilab.director.v2.HostAdminService.ListHosts:input_type -> pilab.director.v2.ListHostsRequest
+	5,  // 44: pilab.director.v2.HostAdminService.GetHost:input_type -> pilab.director.v2.GetHostRequest
+	8,  // 45: pilab.director.v2.HostAdminService.SetMaintenance:input_type -> pilab.director.v2.SetMaintenanceRequest
+	10, // 46: pilab.director.v2.HostAdminService.MigrateVM:input_type -> pilab.director.v2.MigrateVMRequest
+	12, // 47: pilab.director.v2.HostAdminService.ApplyHostResources:input_type -> pilab.director.v2.ApplyHostResourcesRequest
+	14, // 48: pilab.director.v2.HostAdminService.ListHostResources:input_type -> pilab.director.v2.ListHostResourcesRequest
+	16, // 49: pilab.director.v2.HostAdminService.CreateDisk:input_type -> pilab.director.v2.CreateDiskRequest
+	18, // 50: pilab.director.v2.HostAdminService.DeleteDisk:input_type -> pilab.director.v2.DeleteDiskRequest
+	20, // 51: pilab.director.v2.HostAdminService.ResizeDisk:input_type -> pilab.director.v2.ResizeDiskRequest
+	23, // 52: pilab.director.v2.HostAdminService.SetDiskQoS:input_type -> pilab.director.v2.SetDiskQoSRequest
+	25, // 53: pilab.director.v2.HostAdminService.GetDiskQoS:input_type -> pilab.director.v2.GetDiskQoSRequest
+	27, // 54: pilab.director.v2.HostAdminService.RebootHost:input_type -> pilab.director.v2.RebootHostRequest
+	29, // 55: pilab.director.v2.HostAdminService.PowerOffHost:input_type -> pilab.director.v2.PowerOffHostRequest
+	31, // 56: pilab.director.v2.HostAdminService.DeleteHost:input_type -> pilab.director.v2.DeleteHostRequest
+	33, // 57: pilab.director.v2.HostAdminService.GetHostStats:input_type -> pilab.director.v2.GetHostStatsRequest
+	35, // 58: pilab.director.v2.HostAdminService.GetHostHardware:input_type -> pilab.director.v2.GetHostHardwareRequest
+	38, // 59: pilab.director.v2.HostAdminService.ListInventoryVolumes:input_type -> pilab.director.v2.ListInventoryVolumesRequest
+	40, // 60: pilab.director.v2.HostAdminService.ListDirectorTasks:input_type -> pilab.director.v2.ListDirectorTasksRequest
+	42, // 61: pilab.director.v2.HostAdminService.EnterMaintenanceMode:input_type -> pilab.director.v2.EnterMaintenanceModeRequest
+	44, // 62: pilab.director.v2.HostAdminService.ExitMaintenanceMode:input_type -> pilab.director.v2.ExitMaintenanceModeRequest
+	48, // 63: pilab.director.v2.HostAdminService.GetHostPowerManagement:input_type -> pilab.director.v2.GetHostPowerManagementRequest
+	50, // 64: pilab.director.v2.HostAdminService.UpdateHostPowerManagement:input_type -> pilab.director.v2.UpdateHostPowerManagementRequest
+	52, // 65: pilab.director.v2.HostAdminService.EnterStandbyMode:input_type -> pilab.director.v2.EnterStandbyModeRequest
+	54, // 66: pilab.director.v2.HostAdminService.PowerOnHost:input_type -> pilab.director.v2.PowerOnHostRequest
+	4,  // 67: pilab.director.v2.HostAdminService.ListHosts:output_type -> pilab.director.v2.ListHostsResponse
+	6,  // 68: pilab.director.v2.HostAdminService.GetHost:output_type -> pilab.director.v2.GetHostResponse
+	7,  // 69: pilab.director.v2.HostAdminService.SetMaintenance:output_type -> pilab.director.v2.SetMaintenanceResponse
+	11, // 70: pilab.director.v2.HostAdminService.MigrateVM:output_type -> pilab.director.v2.MigrateVMResponse
+	13, // 71: pilab.director.v2.HostAdminService.ApplyHostResources:output_type -> pilab.director.v2.ApplyHostResourcesResponse
+	15, // 72: pilab.director.v2.HostAdminService.ListHostResources:output_type -> pilab.director.v2.ListHostResourcesResponse
+	17, // 73: pilab.director.v2.HostAdminService.CreateDisk:output_type -> pilab.director.v2.CreateDiskResponse
+	19, // 74: pilab.director.v2.HostAdminService.DeleteDisk:output_type -> pilab.director.v2.DeleteDiskResponse
+	21, // 75: pilab.director.v2.HostAdminService.ResizeDisk:output_type -> pilab.director.v2.ResizeDiskResponse
+	24, // 76: pilab.director.v2.HostAdminService.SetDiskQoS:output_type -> pilab.director.v2.SetDiskQoSResponse
+	26, // 77: pilab.director.v2.HostAdminService.GetDiskQoS:output_type -> pilab.director.v2.GetDiskQoSResponse
+	28, // 78: pilab.director.v2.HostAdminService.RebootHost:output_type -> pilab.director.v2.RebootHostResponse
+	30, // 79: pilab.director.v2.HostAdminService.PowerOffHost:output_type -> pilab.director.v2.PowerOffHostResponse
+	32, // 80: pilab.director.v2.HostAdminService.DeleteHost:output_type -> pilab.director.v2.DeleteHostResponse
+	34, // 81: pilab.director.v2.HostAdminService.GetHostStats:output_type -> pilab.director.v2.GetHostStatsResponse
+	36, // 82: pilab.director.v2.HostAdminService.GetHostHardware:output_type -> pilab.director.v2.GetHostHardwareResponse
+	39, // 83: pilab.director.v2.HostAdminService.ListInventoryVolumes:output_type -> pilab.director.v2.ListInventoryVolumesResponse
+	41, // 84: pilab.director.v2.HostAdminService.ListDirectorTasks:output_type -> pilab.director.v2.ListDirectorTasksResponse
+	43, // 85: pilab.director.v2.HostAdminService.EnterMaintenanceMode:output_type -> pilab.director.v2.EnterMaintenanceModeResponse
+	45, // 86: pilab.director.v2.HostAdminService.ExitMaintenanceMode:output_type -> pilab.director.v2.ExitMaintenanceModeResponse
+	49, // 87: pilab.director.v2.HostAdminService.GetHostPowerManagement:output_type -> pilab.director.v2.GetHostPowerManagementResponse
+	51, // 88: pilab.director.v2.HostAdminService.UpdateHostPowerManagement:output_type -> pilab.director.v2.UpdateHostPowerManagementResponse
+	53, // 89: pilab.director.v2.HostAdminService.EnterStandbyMode:output_type -> pilab.director.v2.EnterStandbyModeResponse
+	55, // 90: pilab.director.v2.HostAdminService.PowerOnHost:output_type -> pilab.director.v2.PowerOnHostResponse
+	67, // [67:91] is the sub-list for method output_type
+	43, // [43:67] is the sub-list for method input_type
+	43, // [43:43] is the sub-list for extension type_name
+	43, // [43:43] is the sub-list for extension extendee
+	0,  // [0:43] is the sub-list for field type_name
 }
 
 func init() { file_pilab_director_v2_host_service_proto_init() }

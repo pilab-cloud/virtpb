@@ -185,7 +185,10 @@ type HostResourceReport struct {
 	// e.g. "vm.create.hades-definition/v1". A pivirtd that predates the field
 	// reports none, which is how the agent knows to refuse instead of sending
 	// a request field the daemon would silently ignore.
-	Capabilities  []string `protobuf:"bytes,25,rep,name=capabilities,proto3" json:"capabilities,omitempty"`
+	Capabilities []string `protobuf:"bytes,25,rep,name=capabilities,proto3" json:"capabilities,omitempty"`
+	// usb_devices are the USB devices plugged into the host. Hubs are left out:
+	// they are never passthrough targets.
+	UsbDevices    []*HostUSBDeviceInfo `protobuf:"bytes,26,rep,name=usb_devices,json=usbDevices,proto3" json:"usb_devices,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -391,6 +394,13 @@ func (x *HostResourceReport) GetPciDevices() []*HostPCIDeviceInfo {
 func (x *HostResourceReport) GetCapabilities() []string {
 	if x != nil {
 		return x.Capabilities
+	}
+	return nil
+}
+
+func (x *HostResourceReport) GetUsbDevices() []*HostUSBDeviceInfo {
+	if x != nil {
+		return x.UsbDevices
 	}
 	return nil
 }
@@ -677,8 +687,24 @@ type HostPCIDeviceInfo struct {
 	Multifunction     bool   `protobuf:"varint,9,opt,name=multifunction,proto3" json:"multifunction,omitempty"`
 	// network_interface names the netdev this device backs, when it is a NIC.
 	NetworkInterface string `protobuf:"bytes,10,opt,name=network_interface,json=networkInterface,proto3" json:"network_interface,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// iommu_group is the device's IOMMU group number; empty when the host runs
+	// without an IOMMU, in which case nothing can be passed through.
+	IommuGroup string `protobuf:"bytes,11,opt,name=iommu_group,json=iommuGroup,proto3" json:"iommu_group,omitempty"`
+	// iommu_group_devices are the BDFs of every device in the same IOMMU group,
+	// this one included. VFIO passes a group through as a whole.
+	IommuGroupDevices []string `protobuf:"bytes,12,rep,name=iommu_group_devices,json=iommuGroupDevices,proto3" json:"iommu_group_devices,omitempty"`
+	// gpu is set for display controllers (class 03xx).
+	Gpu bool `protobuf:"varint,13,opt,name=gpu,proto3" json:"gpu,omitempty"`
+	// assigned_vm_id / assigned_vm_name name the VM whose definition passes
+	// this device through. The director fills them; agents leave them empty.
+	AssignedVmId   string `protobuf:"bytes,14,opt,name=assigned_vm_id,json=assignedVmId,proto3" json:"assigned_vm_id,omitempty"`
+	AssignedVmName string `protobuf:"bytes,15,opt,name=assigned_vm_name,json=assignedVmName,proto3" json:"assigned_vm_name,omitempty"`
+	// passthrough_blocker says why the device cannot be given to a VM, e.g.
+	// "no IOMMU group" or "IOMMU group 1 also holds 0000:00:1f.3
+	// (snd_hda_intel)"; empty when it can. Filled by the director.
+	PassthroughBlocker string `protobuf:"bytes,16,opt,name=passthrough_blocker,json=passthroughBlocker,proto3" json:"passthrough_blocker,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *HostPCIDeviceInfo) Reset() {
@@ -781,6 +807,190 @@ func (x *HostPCIDeviceInfo) GetNetworkInterface() string {
 	return ""
 }
 
+func (x *HostPCIDeviceInfo) GetIommuGroup() string {
+	if x != nil {
+		return x.IommuGroup
+	}
+	return ""
+}
+
+func (x *HostPCIDeviceInfo) GetIommuGroupDevices() []string {
+	if x != nil {
+		return x.IommuGroupDevices
+	}
+	return nil
+}
+
+func (x *HostPCIDeviceInfo) GetGpu() bool {
+	if x != nil {
+		return x.Gpu
+	}
+	return false
+}
+
+func (x *HostPCIDeviceInfo) GetAssignedVmId() string {
+	if x != nil {
+		return x.AssignedVmId
+	}
+	return ""
+}
+
+func (x *HostPCIDeviceInfo) GetAssignedVmName() string {
+	if x != nil {
+		return x.AssignedVmName
+	}
+	return ""
+}
+
+func (x *HostPCIDeviceInfo) GetPassthroughBlocker() string {
+	if x != nil {
+		return x.PassthroughBlocker
+	}
+	return ""
+}
+
+// HostUSBDeviceInfo is one USB device on the host.
+type HostUSBDeviceInfo struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// port is the sysfs port path "<bus>-<port>[.<port>...]", e.g. "1-4.2";
+	// it is what a port-pinned UsbDeviceMatch selects.
+	Port    string `protobuf:"bytes,1,opt,name=port,proto3" json:"port,omitempty"`
+	Bus     int32  `protobuf:"varint,2,opt,name=bus,proto3" json:"bus,omitempty"`
+	Address int32  `protobuf:"varint,3,opt,name=address,proto3" json:"address,omitempty"`
+	// vendor_id / product_id are 4-digit lower-case hex ids, e.g. "0781".
+	VendorId     string `protobuf:"bytes,4,opt,name=vendor_id,json=vendorId,proto3" json:"vendor_id,omitempty"`
+	ProductId    string `protobuf:"bytes,5,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	Serial       string `protobuf:"bytes,6,opt,name=serial,proto3" json:"serial,omitempty"`
+	Manufacturer string `protobuf:"bytes,7,opt,name=manufacturer,proto3" json:"manufacturer,omitempty"`
+	Product      string `protobuf:"bytes,8,opt,name=product,proto3" json:"product,omitempty"`
+	// device_class is bDeviceClass in hex, e.g. "00" (per interface), "08"
+	// (mass storage).
+	DeviceClass string `protobuf:"bytes,9,opt,name=device_class,json=deviceClass,proto3" json:"device_class,omitempty"`
+	// speed is the negotiated speed in Mbit/s as the kernel reports it, e.g.
+	// "480" or "1.5".
+	Speed string `protobuf:"bytes,10,opt,name=speed,proto3" json:"speed,omitempty"`
+	// assigned_vm_id / assigned_vm_name name the VM whose USB match selects
+	// this device. The director fills them; agents leave them empty.
+	AssignedVmId   string `protobuf:"bytes,11,opt,name=assigned_vm_id,json=assignedVmId,proto3" json:"assigned_vm_id,omitempty"`
+	AssignedVmName string `protobuf:"bytes,12,opt,name=assigned_vm_name,json=assignedVmName,proto3" json:"assigned_vm_name,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *HostUSBDeviceInfo) Reset() {
+	*x = HostUSBDeviceInfo{}
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HostUSBDeviceInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HostUSBDeviceInfo) ProtoMessage() {}
+
+func (x *HostUSBDeviceInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HostUSBDeviceInfo.ProtoReflect.Descriptor instead.
+func (*HostUSBDeviceInfo) Descriptor() ([]byte, []int) {
+	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *HostUSBDeviceInfo) GetPort() string {
+	if x != nil {
+		return x.Port
+	}
+	return ""
+}
+
+func (x *HostUSBDeviceInfo) GetBus() int32 {
+	if x != nil {
+		return x.Bus
+	}
+	return 0
+}
+
+func (x *HostUSBDeviceInfo) GetAddress() int32 {
+	if x != nil {
+		return x.Address
+	}
+	return 0
+}
+
+func (x *HostUSBDeviceInfo) GetVendorId() string {
+	if x != nil {
+		return x.VendorId
+	}
+	return ""
+}
+
+func (x *HostUSBDeviceInfo) GetProductId() string {
+	if x != nil {
+		return x.ProductId
+	}
+	return ""
+}
+
+func (x *HostUSBDeviceInfo) GetSerial() string {
+	if x != nil {
+		return x.Serial
+	}
+	return ""
+}
+
+func (x *HostUSBDeviceInfo) GetManufacturer() string {
+	if x != nil {
+		return x.Manufacturer
+	}
+	return ""
+}
+
+func (x *HostUSBDeviceInfo) GetProduct() string {
+	if x != nil {
+		return x.Product
+	}
+	return ""
+}
+
+func (x *HostUSBDeviceInfo) GetDeviceClass() string {
+	if x != nil {
+		return x.DeviceClass
+	}
+	return ""
+}
+
+func (x *HostUSBDeviceInfo) GetSpeed() string {
+	if x != nil {
+		return x.Speed
+	}
+	return ""
+}
+
+func (x *HostUSBDeviceInfo) GetAssignedVmId() string {
+	if x != nil {
+		return x.AssignedVmId
+	}
+	return ""
+}
+
+func (x *HostUSBDeviceInfo) GetAssignedVmName() string {
+	if x != nil {
+		return x.AssignedVmName
+	}
+	return ""
+}
+
 // NUMANode represents a single NUMA node's configuration.
 type NUMANode struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
@@ -793,7 +1003,7 @@ type NUMANode struct {
 
 func (x *NUMANode) Reset() {
 	*x = NUMANode{}
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[4]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -805,7 +1015,7 @@ func (x *NUMANode) String() string {
 func (*NUMANode) ProtoMessage() {}
 
 func (x *NUMANode) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[4]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -818,7 +1028,7 @@ func (x *NUMANode) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NUMANode.ProtoReflect.Descriptor instead.
 func (*NUMANode) Descriptor() ([]byte, []int) {
-	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{4}
+	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *NUMANode) GetNodeId() int32 {
@@ -854,7 +1064,7 @@ type StorageSummary struct {
 
 func (x *StorageSummary) Reset() {
 	*x = StorageSummary{}
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[5]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -866,7 +1076,7 @@ func (x *StorageSummary) String() string {
 func (*StorageSummary) ProtoMessage() {}
 
 func (x *StorageSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[5]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -879,7 +1089,7 @@ func (x *StorageSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageSummary.ProtoReflect.Descriptor instead.
 func (*StorageSummary) Descriptor() ([]byte, []int) {
-	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{5}
+	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *StorageSummary) GetPoolTotalBytes() int64 {
@@ -926,7 +1136,7 @@ type StoragePoolSummary struct {
 
 func (x *StoragePoolSummary) Reset() {
 	*x = StoragePoolSummary{}
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[6]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -938,7 +1148,7 @@ func (x *StoragePoolSummary) String() string {
 func (*StoragePoolSummary) ProtoMessage() {}
 
 func (x *StoragePoolSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[6]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -951,7 +1161,7 @@ func (x *StoragePoolSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoragePoolSummary.ProtoReflect.Descriptor instead.
 func (*StoragePoolSummary) Descriptor() ([]byte, []int) {
-	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{6}
+	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *StoragePoolSummary) GetId() string {
@@ -1019,7 +1229,7 @@ type SubscribeEventsRequest struct {
 
 func (x *SubscribeEventsRequest) Reset() {
 	*x = SubscribeEventsRequest{}
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[7]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1031,7 +1241,7 @@ func (x *SubscribeEventsRequest) String() string {
 func (*SubscribeEventsRequest) ProtoMessage() {}
 
 func (x *SubscribeEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[7]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1044,7 +1254,7 @@ func (x *SubscribeEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscribeEventsRequest.ProtoReflect.Descriptor instead.
 func (*SubscribeEventsRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{7}
+	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{8}
 }
 
 // HostEvent represents an event occurring on the host, with a typed payload.
@@ -1069,7 +1279,7 @@ type HostEvent struct {
 
 func (x *HostEvent) Reset() {
 	*x = HostEvent{}
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[8]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1081,7 +1291,7 @@ func (x *HostEvent) String() string {
 func (*HostEvent) ProtoMessage() {}
 
 func (x *HostEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[8]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1094,7 +1304,7 @@ func (x *HostEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HostEvent.ProtoReflect.Descriptor instead.
 func (*HostEvent) Descriptor() ([]byte, []int) {
-	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{8}
+	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *HostEvent) GetId() string {
@@ -1247,7 +1457,7 @@ type VmLifecycleEvent struct {
 
 func (x *VmLifecycleEvent) Reset() {
 	*x = VmLifecycleEvent{}
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[9]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1259,7 +1469,7 @@ func (x *VmLifecycleEvent) String() string {
 func (*VmLifecycleEvent) ProtoMessage() {}
 
 func (x *VmLifecycleEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[9]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1272,7 +1482,7 @@ func (x *VmLifecycleEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VmLifecycleEvent.ProtoReflect.Descriptor instead.
 func (*VmLifecycleEvent) Descriptor() ([]byte, []int) {
-	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{9}
+	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *VmLifecycleEvent) GetVmName() string {
@@ -1315,7 +1525,7 @@ type HostHealthEvent struct {
 
 func (x *HostHealthEvent) Reset() {
 	*x = HostHealthEvent{}
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[10]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1327,7 +1537,7 @@ func (x *HostHealthEvent) String() string {
 func (*HostHealthEvent) ProtoMessage() {}
 
 func (x *HostHealthEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[10]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1340,7 +1550,7 @@ func (x *HostHealthEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HostHealthEvent.ProtoReflect.Descriptor instead.
 func (*HostHealthEvent) Descriptor() ([]byte, []int) {
-	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{10}
+	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *HostHealthEvent) GetCheckName() string {
@@ -1377,7 +1587,7 @@ type ResourcePressureEvent struct {
 
 func (x *ResourcePressureEvent) Reset() {
 	*x = ResourcePressureEvent{}
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[11]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1389,7 +1599,7 @@ func (x *ResourcePressureEvent) String() string {
 func (*ResourcePressureEvent) ProtoMessage() {}
 
 func (x *ResourcePressureEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[11]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1402,7 +1612,7 @@ func (x *ResourcePressureEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResourcePressureEvent.ProtoReflect.Descriptor instead.
 func (*ResourcePressureEvent) Descriptor() ([]byte, []int) {
-	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{11}
+	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ResourcePressureEvent) GetResourceType() string {
@@ -1447,7 +1657,7 @@ type VmDiskMoveEvent struct {
 
 func (x *VmDiskMoveEvent) Reset() {
 	*x = VmDiskMoveEvent{}
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[12]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1459,7 +1669,7 @@ func (x *VmDiskMoveEvent) String() string {
 func (*VmDiskMoveEvent) ProtoMessage() {}
 
 func (x *VmDiskMoveEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[12]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1472,7 +1682,7 @@ func (x *VmDiskMoveEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VmDiskMoveEvent.ProtoReflect.Descriptor instead.
 func (*VmDiskMoveEvent) Descriptor() ([]byte, []int) {
-	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{12}
+	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *VmDiskMoveEvent) GetVmName() string {
@@ -1531,7 +1741,7 @@ type VmSnapshotEvent struct {
 
 func (x *VmSnapshotEvent) Reset() {
 	*x = VmSnapshotEvent{}
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[13]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1543,7 +1753,7 @@ func (x *VmSnapshotEvent) String() string {
 func (*VmSnapshotEvent) ProtoMessage() {}
 
 func (x *VmSnapshotEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[13]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1556,7 +1766,7 @@ func (x *VmSnapshotEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VmSnapshotEvent.ProtoReflect.Descriptor instead.
 func (*VmSnapshotEvent) Descriptor() ([]byte, []int) {
-	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{13}
+	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *VmSnapshotEvent) GetVmName() string {
@@ -1618,7 +1828,7 @@ type VmMigrationEvent struct {
 
 func (x *VmMigrationEvent) Reset() {
 	*x = VmMigrationEvent{}
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[14]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1630,7 +1840,7 @@ func (x *VmMigrationEvent) String() string {
 func (*VmMigrationEvent) ProtoMessage() {}
 
 func (x *VmMigrationEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[14]
+	mi := &file_pilab_pivirtd_v1_host_resource_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1643,7 +1853,7 @@ func (x *VmMigrationEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VmMigrationEvent.ProtoReflect.Descriptor instead.
 func (*VmMigrationEvent) Descriptor() ([]byte, []int) {
-	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{14}
+	return file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *VmMigrationEvent) GetVmName() string {
@@ -1713,7 +1923,7 @@ var File_pilab_pivirtd_v1_host_resource_proto protoreflect.FileDescriptor
 
 const file_pilab_pivirtd_v1_host_resource_proto_rawDesc = "" +
 	"\n" +
-	"$pilab/pivirtd/v1/host_resource.proto\x12\x10pilab.pivirtd.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a0pilab/core/v1/storage_provisioning_service.proto\"\xb4\t\n" +
+	"$pilab/pivirtd/v1/host_resource.proto\x12\x10pilab.pivirtd.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a0pilab/core/v1/storage_provisioning_service.proto\"\xfa\t\n" +
 	"\x12HostResourceReport\x12#\n" +
 	"\rphysical_cpus\x18\x01 \x01(\x05R\fphysicalCpus\x12%\n" +
 	"\x0ephysical_cores\x18\x02 \x01(\x05R\rphysicalCores\x12)\n" +
@@ -1743,7 +1953,9 @@ const file_pilab_pivirtd_v1_host_resource_proto_rawDesc = "" +
 	"\x10network_adapters\x18\x17 \x03(\v2$.pilab.pivirtd.v1.HostNetworkAdapterR\x0fnetworkAdapters\x12D\n" +
 	"\vpci_devices\x18\x18 \x03(\v2#.pilab.pivirtd.v1.HostPCIDeviceInfoR\n" +
 	"pciDevices\x12\"\n" +
-	"\fcapabilities\x18\x19 \x03(\tR\fcapabilities\"\xae\x02\n" +
+	"\fcapabilities\x18\x19 \x03(\tR\fcapabilities\x12D\n" +
+	"\vusb_devices\x18\x1a \x03(\v2#.pilab.pivirtd.v1.HostUSBDeviceInfoR\n" +
+	"usbDevices\"\xae\x02\n" +
 	"\bHostDisk\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
 	"\x04path\x18\x02 \x01(\tR\x04path\x12\x14\n" +
@@ -1777,7 +1989,7 @@ const file_pilab_pivirtd_v1_host_resource_proto_rawDesc = "" +
 	"\alink_up\x18\t \x01(\bR\x06linkUp\x12\x18\n" +
 	"\avirtual\x18\n" +
 	" \x01(\bR\avirtual\x12\x1c\n" +
-	"\taddresses\x18\v \x03(\tR\taddresses\"\xec\x02\n" +
+	"\taddresses\x18\v \x03(\tR\taddresses\"\xd0\x04\n" +
 	"\x11HostPCIDeviceInfo\x12\x18\n" +
 	"\aaddress\x18\x01 \x01(\tR\aaddress\x12\x1b\n" +
 	"\tvendor_id\x18\x02 \x01(\tR\bvendorId\x12\x1b\n" +
@@ -1790,7 +2002,29 @@ const file_pilab_pivirtd_v1_host_resource_proto_rawDesc = "" +
 	"\x13subsystem_device_id\x18\b \x01(\tR\x11subsystemDeviceId\x12$\n" +
 	"\rmultifunction\x18\t \x01(\bR\rmultifunction\x12+\n" +
 	"\x11network_interface\x18\n" +
-	" \x01(\tR\x10networkInterface\"s\n" +
+	" \x01(\tR\x10networkInterface\x12\x1f\n" +
+	"\viommu_group\x18\v \x01(\tR\n" +
+	"iommuGroup\x12.\n" +
+	"\x13iommu_group_devices\x18\f \x03(\tR\x11iommuGroupDevices\x12\x10\n" +
+	"\x03gpu\x18\r \x01(\bR\x03gpu\x12$\n" +
+	"\x0eassigned_vm_id\x18\x0e \x01(\tR\fassignedVmId\x12(\n" +
+	"\x10assigned_vm_name\x18\x0f \x01(\tR\x0eassignedVmName\x12/\n" +
+	"\x13passthrough_blocker\x18\x10 \x01(\tR\x12passthroughBlocker\"\xee\x02\n" +
+	"\x11HostUSBDeviceInfo\x12\x12\n" +
+	"\x04port\x18\x01 \x01(\tR\x04port\x12\x10\n" +
+	"\x03bus\x18\x02 \x01(\x05R\x03bus\x12\x18\n" +
+	"\aaddress\x18\x03 \x01(\x05R\aaddress\x12\x1b\n" +
+	"\tvendor_id\x18\x04 \x01(\tR\bvendorId\x12\x1d\n" +
+	"\n" +
+	"product_id\x18\x05 \x01(\tR\tproductId\x12\x16\n" +
+	"\x06serial\x18\x06 \x01(\tR\x06serial\x12\"\n" +
+	"\fmanufacturer\x18\a \x01(\tR\fmanufacturer\x12\x18\n" +
+	"\aproduct\x18\b \x01(\tR\aproduct\x12!\n" +
+	"\fdevice_class\x18\t \x01(\tR\vdeviceClass\x12\x14\n" +
+	"\x05speed\x18\n" +
+	" \x01(\tR\x05speed\x12$\n" +
+	"\x0eassigned_vm_id\x18\v \x01(\tR\fassignedVmId\x12(\n" +
+	"\x10assigned_vm_name\x18\f \x01(\tR\x0eassignedVmName\"s\n" +
 	"\bNUMANode\x12\x17\n" +
 	"\anode_id\x18\x01 \x01(\x05R\x06nodeId\x12,\n" +
 	"\x12memory_total_bytes\x18\x02 \x01(\x03R\x10memoryTotalBytes\x12 \n" +
@@ -1911,49 +2145,51 @@ func file_pilab_pivirtd_v1_host_resource_proto_rawDescGZIP() []byte {
 }
 
 var file_pilab_pivirtd_v1_host_resource_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_pilab_pivirtd_v1_host_resource_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_pilab_pivirtd_v1_host_resource_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_pilab_pivirtd_v1_host_resource_proto_goTypes = []any{
 	(HostEventType)(0),             // 0: pilab.pivirtd.v1.HostEventType
 	(*HostResourceReport)(nil),     // 1: pilab.pivirtd.v1.HostResourceReport
 	(*HostDisk)(nil),               // 2: pilab.pivirtd.v1.HostDisk
 	(*HostNetworkAdapter)(nil),     // 3: pilab.pivirtd.v1.HostNetworkAdapter
 	(*HostPCIDeviceInfo)(nil),      // 4: pilab.pivirtd.v1.HostPCIDeviceInfo
-	(*NUMANode)(nil),               // 5: pilab.pivirtd.v1.NUMANode
-	(*StorageSummary)(nil),         // 6: pilab.pivirtd.v1.StorageSummary
-	(*StoragePoolSummary)(nil),     // 7: pilab.pivirtd.v1.StoragePoolSummary
-	(*SubscribeEventsRequest)(nil), // 8: pilab.pivirtd.v1.SubscribeEventsRequest
-	(*HostEvent)(nil),              // 9: pilab.pivirtd.v1.HostEvent
-	(*VmLifecycleEvent)(nil),       // 10: pilab.pivirtd.v1.VmLifecycleEvent
-	(*HostHealthEvent)(nil),        // 11: pilab.pivirtd.v1.HostHealthEvent
-	(*ResourcePressureEvent)(nil),  // 12: pilab.pivirtd.v1.ResourcePressureEvent
-	(*VmDiskMoveEvent)(nil),        // 13: pilab.pivirtd.v1.VmDiskMoveEvent
-	(*VmSnapshotEvent)(nil),        // 14: pilab.pivirtd.v1.VmSnapshotEvent
-	(*VmMigrationEvent)(nil),       // 15: pilab.pivirtd.v1.VmMigrationEvent
-	(*v1.DiskQoSConfig)(nil),       // 16: pilab.core.v1.DiskQoSConfig
-	(*timestamppb.Timestamp)(nil),  // 17: google.protobuf.Timestamp
+	(*HostUSBDeviceInfo)(nil),      // 5: pilab.pivirtd.v1.HostUSBDeviceInfo
+	(*NUMANode)(nil),               // 6: pilab.pivirtd.v1.NUMANode
+	(*StorageSummary)(nil),         // 7: pilab.pivirtd.v1.StorageSummary
+	(*StoragePoolSummary)(nil),     // 8: pilab.pivirtd.v1.StoragePoolSummary
+	(*SubscribeEventsRequest)(nil), // 9: pilab.pivirtd.v1.SubscribeEventsRequest
+	(*HostEvent)(nil),              // 10: pilab.pivirtd.v1.HostEvent
+	(*VmLifecycleEvent)(nil),       // 11: pilab.pivirtd.v1.VmLifecycleEvent
+	(*HostHealthEvent)(nil),        // 12: pilab.pivirtd.v1.HostHealthEvent
+	(*ResourcePressureEvent)(nil),  // 13: pilab.pivirtd.v1.ResourcePressureEvent
+	(*VmDiskMoveEvent)(nil),        // 14: pilab.pivirtd.v1.VmDiskMoveEvent
+	(*VmSnapshotEvent)(nil),        // 15: pilab.pivirtd.v1.VmSnapshotEvent
+	(*VmMigrationEvent)(nil),       // 16: pilab.pivirtd.v1.VmMigrationEvent
+	(*v1.DiskQoSConfig)(nil),       // 17: pilab.core.v1.DiskQoSConfig
+	(*timestamppb.Timestamp)(nil),  // 18: google.protobuf.Timestamp
 }
 var file_pilab_pivirtd_v1_host_resource_proto_depIdxs = []int32{
-	5,  // 0: pilab.pivirtd.v1.HostResourceReport.numa_nodes:type_name -> pilab.pivirtd.v1.NUMANode
-	6,  // 1: pilab.pivirtd.v1.HostResourceReport.storage:type_name -> pilab.pivirtd.v1.StorageSummary
-	7,  // 2: pilab.pivirtd.v1.HostResourceReport.pools:type_name -> pilab.pivirtd.v1.StoragePoolSummary
+	6,  // 0: pilab.pivirtd.v1.HostResourceReport.numa_nodes:type_name -> pilab.pivirtd.v1.NUMANode
+	7,  // 1: pilab.pivirtd.v1.HostResourceReport.storage:type_name -> pilab.pivirtd.v1.StorageSummary
+	8,  // 2: pilab.pivirtd.v1.HostResourceReport.pools:type_name -> pilab.pivirtd.v1.StoragePoolSummary
 	2,  // 3: pilab.pivirtd.v1.HostResourceReport.disks:type_name -> pilab.pivirtd.v1.HostDisk
 	3,  // 4: pilab.pivirtd.v1.HostResourceReport.network_adapters:type_name -> pilab.pivirtd.v1.HostNetworkAdapter
 	4,  // 5: pilab.pivirtd.v1.HostResourceReport.pci_devices:type_name -> pilab.pivirtd.v1.HostPCIDeviceInfo
-	16, // 6: pilab.pivirtd.v1.StoragePoolSummary.qos:type_name -> pilab.core.v1.DiskQoSConfig
-	0,  // 7: pilab.pivirtd.v1.HostEvent.type:type_name -> pilab.pivirtd.v1.HostEventType
-	17, // 8: pilab.pivirtd.v1.HostEvent.timestamp:type_name -> google.protobuf.Timestamp
-	10, // 9: pilab.pivirtd.v1.HostEvent.vm_lifecycle:type_name -> pilab.pivirtd.v1.VmLifecycleEvent
-	11, // 10: pilab.pivirtd.v1.HostEvent.host_health:type_name -> pilab.pivirtd.v1.HostHealthEvent
-	12, // 11: pilab.pivirtd.v1.HostEvent.resource_pressure:type_name -> pilab.pivirtd.v1.ResourcePressureEvent
-	1,  // 12: pilab.pivirtd.v1.HostEvent.resource_report:type_name -> pilab.pivirtd.v1.HostResourceReport
-	13, // 13: pilab.pivirtd.v1.HostEvent.vm_disk_move:type_name -> pilab.pivirtd.v1.VmDiskMoveEvent
-	14, // 14: pilab.pivirtd.v1.HostEvent.vm_snapshot:type_name -> pilab.pivirtd.v1.VmSnapshotEvent
-	15, // 15: pilab.pivirtd.v1.HostEvent.vm_migration:type_name -> pilab.pivirtd.v1.VmMigrationEvent
-	16, // [16:16] is the sub-list for method output_type
-	16, // [16:16] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	5,  // 6: pilab.pivirtd.v1.HostResourceReport.usb_devices:type_name -> pilab.pivirtd.v1.HostUSBDeviceInfo
+	17, // 7: pilab.pivirtd.v1.StoragePoolSummary.qos:type_name -> pilab.core.v1.DiskQoSConfig
+	0,  // 8: pilab.pivirtd.v1.HostEvent.type:type_name -> pilab.pivirtd.v1.HostEventType
+	18, // 9: pilab.pivirtd.v1.HostEvent.timestamp:type_name -> google.protobuf.Timestamp
+	11, // 10: pilab.pivirtd.v1.HostEvent.vm_lifecycle:type_name -> pilab.pivirtd.v1.VmLifecycleEvent
+	12, // 11: pilab.pivirtd.v1.HostEvent.host_health:type_name -> pilab.pivirtd.v1.HostHealthEvent
+	13, // 12: pilab.pivirtd.v1.HostEvent.resource_pressure:type_name -> pilab.pivirtd.v1.ResourcePressureEvent
+	1,  // 13: pilab.pivirtd.v1.HostEvent.resource_report:type_name -> pilab.pivirtd.v1.HostResourceReport
+	14, // 14: pilab.pivirtd.v1.HostEvent.vm_disk_move:type_name -> pilab.pivirtd.v1.VmDiskMoveEvent
+	15, // 15: pilab.pivirtd.v1.HostEvent.vm_snapshot:type_name -> pilab.pivirtd.v1.VmSnapshotEvent
+	16, // 16: pilab.pivirtd.v1.HostEvent.vm_migration:type_name -> pilab.pivirtd.v1.VmMigrationEvent
+	17, // [17:17] is the sub-list for method output_type
+	17, // [17:17] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_pilab_pivirtd_v1_host_resource_proto_init() }
@@ -1961,7 +2197,7 @@ func file_pilab_pivirtd_v1_host_resource_proto_init() {
 	if File_pilab_pivirtd_v1_host_resource_proto != nil {
 		return
 	}
-	file_pilab_pivirtd_v1_host_resource_proto_msgTypes[8].OneofWrappers = []any{
+	file_pilab_pivirtd_v1_host_resource_proto_msgTypes[9].OneofWrappers = []any{
 		(*HostEvent_VmLifecycle)(nil),
 		(*HostEvent_HostHealth)(nil),
 		(*HostEvent_ResourcePressure)(nil),
@@ -1976,7 +2212,7 @@ func file_pilab_pivirtd_v1_host_resource_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pilab_pivirtd_v1_host_resource_proto_rawDesc), len(file_pilab_pivirtd_v1_host_resource_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   15,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

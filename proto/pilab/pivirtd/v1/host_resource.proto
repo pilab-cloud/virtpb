@@ -81,6 +81,9 @@ message HostResourceReport {
   // reports none, which is how the agent knows to refuse instead of sending
   // a request field the daemon would silently ignore.
   repeated string capabilities = 25;
+  // usb_devices are the USB devices plugged into the host. Hubs are left out:
+  // they are never passthrough targets.
+  repeated HostUSBDeviceInfo usb_devices = 26;
 }
 
 // HostDisk is one physical block device (not a partition).
@@ -137,6 +140,47 @@ message HostPCIDeviceInfo {
   bool multifunction = 9;
   // network_interface names the netdev this device backs, when it is a NIC.
   string network_interface = 10;
+  // iommu_group is the device's IOMMU group number; empty when the host runs
+  // without an IOMMU, in which case nothing can be passed through.
+  string iommu_group = 11;
+  // iommu_group_devices are the BDFs of every device in the same IOMMU group,
+  // this one included. VFIO passes a group through as a whole.
+  repeated string iommu_group_devices = 12;
+  // gpu is set for display controllers (class 03xx).
+  bool gpu = 13;
+  // assigned_vm_id / assigned_vm_name name the VM whose definition passes
+  // this device through. The director fills them; agents leave them empty.
+  string assigned_vm_id = 14;
+  string assigned_vm_name = 15;
+  // passthrough_blocker says why the device cannot be given to a VM, e.g.
+  // "no IOMMU group" or "IOMMU group 1 also holds 0000:00:1f.3
+  // (snd_hda_intel)"; empty when it can. Filled by the director.
+  string passthrough_blocker = 16;
+}
+
+// HostUSBDeviceInfo is one USB device on the host.
+message HostUSBDeviceInfo {
+  // port is the sysfs port path "<bus>-<port>[.<port>...]", e.g. "1-4.2";
+  // it is what a port-pinned UsbDeviceMatch selects.
+  string port = 1;
+  int32 bus = 2;
+  int32 address = 3;
+  // vendor_id / product_id are 4-digit lower-case hex ids, e.g. "0781".
+  string vendor_id = 4;
+  string product_id = 5;
+  string serial = 6;
+  string manufacturer = 7;
+  string product = 8;
+  // device_class is bDeviceClass in hex, e.g. "00" (per interface), "08"
+  // (mass storage).
+  string device_class = 9;
+  // speed is the negotiated speed in Mbit/s as the kernel reports it, e.g.
+  // "480" or "1.5".
+  string speed = 10;
+  // assigned_vm_id / assigned_vm_name name the VM whose USB match selects
+  // this device. The director fills them; agents leave them empty.
+  string assigned_vm_id = 11;
+  string assigned_vm_name = 12;
 }
 
 // NUMANode represents a single NUMA node's configuration.

@@ -508,6 +508,7 @@ message GetHostHardwareResponse {
   // reported_at is when the agent last sent this inventory; unset when the
   // host has never reported hardware.
   google.protobuf.Timestamp reported_at = 5;
+  repeated pilab.pivirtd.v1.HostUSBDeviceInfo usb_devices = 6;
 }
 
 message InventoryVolume {
