@@ -947,6 +947,36 @@ message GetStorageIoResponse {
   repeated string issues = 4;
 }
 
+// StorageIoHistorySample is one stored sample of a device or pool.
+message StorageIoHistorySample {
+  google.protobuf.Timestamp timestamp = 1;
+  StorageIoStats sample = 2;
+}
+
+message GetStorageIoHistoryRequest {
+  string node_id = 1;
+  // pool narrows the answer to one pool; empty means every pool and device.
+  string pool = 2;
+  // device narrows the answer to one device path (e.g. "/dev/sda").
+  string device = 3;
+  google.protobuf.Timestamp start_time = 4;
+  google.protobuf.Timestamp end_time = 5;
+  // limit caps the number of samples returned per series; 0 uses the default.
+  int32 limit = 6;
+  // source selects where history is read from: "" (auto: TSDB when it has
+  // data, otherwise the host ring buffer), "host" or "tsdb".
+  string source = 7;
+  // step_seconds is the resolution of a TSDB query; 0 defaults to 15s.
+  uint32 step_seconds = 8;
+}
+
+message GetStorageIoHistoryResponse {
+  repeated StorageIoHistorySample samples = 1;
+  // source names where the samples came from: "host_buffer" or "tsdb".
+  string source = 2;
+  repeated string issues = 3;
+}
+
 // ==========================================
 // Maintenance and Tuning
 // ==========================================
@@ -1182,6 +1212,30 @@ message StorageSnapshotPolicy {
   bool enabled = 8;
 }
 
+// StorageBackupPolicy schedules backups for one pool volume. It is stored on
+// the StoragePool host object (spec.backupPolicies) and the agent runs it; the
+// director only declares intent.
+message StorageBackupPolicy {
+  string pool = 1;
+  string volume = 2;
+  // target is the backup destination: an absolute path or host:/export.
+  string target = 3;
+  // kind is "full" or "incremental".
+  string kind = 4;
+  // interval_minutes is how often a backup is taken; 0 disables it.
+  int64 interval_minutes = 5;
+  // retain is how many backup artifacts to keep; 0 keeps every artifact.
+  int32 retain = 6;
+  bool compress = 7;
+  bool encrypt = 8;
+  // skip_if_busy skips a run while a backup or maintenance runs.
+  bool skip_if_busy = 9;
+  bool enabled = 10;
+  // prefix goes in front of the volume and timestamp in each artifact name;
+  // it also selects which artifacts retention prunes.
+  string prefix = 11;
+}
+
 // StorageBackup describes one backup run and where its data went.
 message StorageBackup {
   string id = 1;
@@ -1203,6 +1257,8 @@ message StorageBackup {
   // mechanism names the tool used: "zfs send", "rbd export-diff",
   // "qemu-img convert", "restic".
   string mechanism = 15;
+  // trigger is "manual" or "schedule".
+  string trigger = 16;
 }
 
 message StartStorageBackupRequest {
@@ -1270,6 +1326,62 @@ message ApplyRetentionResponse {
   string message = 2;
   repeated string deleted = 3;
   repeated string kept = 4;
+}
+
+message GetStorageSnapshotPolicyRequest {
+  string node_id = 1;
+  string pool = 2;
+  string volume = 3;
+}
+
+message GetStorageSnapshotPolicyResponse {
+  repeated StorageSnapshotPolicy policies = 1;
+  repeated string issues = 2;
+}
+
+message SetStorageSnapshotPolicyRequest {
+  string node_id = 1;
+  StorageSnapshotPolicy policy = 2;
+  // clear removes the policy identified by pool, volume and prefix.
+  bool clear = 3;
+  // dry_run validates and previews the next run without persisting.
+  bool dry_run = 4;
+}
+
+message SetStorageSnapshotPolicyResponse {
+  StorageSnapshotPolicy policy = 1;
+  google.protobuf.Timestamp next_run_at = 2;
+  string preview = 3;
+  repeated string issues = 4;
+}
+
+message GetStorageBackupPolicyRequest {
+  string node_id = 1;
+  string pool = 2;
+  string volume = 3;
+}
+
+message GetStorageBackupPolicyResponse {
+  StorageBackupPolicy policy = 1;
+  google.protobuf.Timestamp next_run_at = 2;
+  string preview = 3;
+  repeated string issues = 4;
+}
+
+message SetStorageBackupPolicyRequest {
+  string node_id = 1;
+  StorageBackupPolicy policy = 2;
+  // clear removes the policy identified by pool and volume.
+  bool clear = 3;
+  // dry_run validates and previews the next run without persisting.
+  bool dry_run = 4;
+}
+
+message SetStorageBackupPolicyResponse {
+  StorageBackupPolicy policy = 1;
+  google.protobuf.Timestamp next_run_at = 2;
+  string preview = 3;
+  repeated string issues = 4;
 }
 
 // ==========================================
@@ -1635,6 +1747,7 @@ service StorageProvisioningService {
 
   // Pool Performance Monitoring
   rpc GetStorageIo(GetStorageIoRequest) returns (GetStorageIoResponse);
+  rpc GetStorageIoHistory(GetStorageIoHistoryRequest) returns (GetStorageIoHistoryResponse);
 
   // Maintenance and Tuning
   rpc StartStorageMaintenance(StartStorageMaintenanceRequest) returns (StartStorageMaintenanceResponse);
@@ -1653,6 +1766,10 @@ service StorageProvisioningService {
   rpc RestoreStorageBackup(RestoreStorageBackupRequest) returns (RestoreStorageBackupResponse);
   rpc CancelStorageBackup(CancelStorageBackupRequest) returns (CancelStorageBackupResponse);
   rpc ApplyRetention(ApplyRetentionRequest) returns (ApplyRetentionResponse);
+  rpc GetStorageSnapshotPolicy(GetStorageSnapshotPolicyRequest) returns (GetStorageSnapshotPolicyResponse);
+  rpc SetStorageSnapshotPolicy(SetStorageSnapshotPolicyRequest) returns (SetStorageSnapshotPolicyResponse);
+  rpc GetStorageBackupPolicy(GetStorageBackupPolicyRequest) returns (GetStorageBackupPolicyResponse);
+  rpc SetStorageBackupPolicy(SetStorageBackupPolicyRequest) returns (SetStorageBackupPolicyResponse);
 
   // Encryption and Key Management
   rpc GetStorageEncryption(GetStorageEncryptionRequest) returns (GetStorageEncryptionResponse);
