@@ -64,6 +64,7 @@ const (
 	StorageProvisioningService_ReplaceRaidMember_FullMethodName           = "/pilab.core.v1.StorageProvisioningService/ReplaceRaidMember"
 	StorageProvisioningService_DeleteRaidSet_FullMethodName               = "/pilab.core.v1.StorageProvisioningService/DeleteRaidSet"
 	StorageProvisioningService_GetStorageIo_FullMethodName                = "/pilab.core.v1.StorageProvisioningService/GetStorageIo"
+	StorageProvisioningService_GetStorageIoHistory_FullMethodName         = "/pilab.core.v1.StorageProvisioningService/GetStorageIoHistory"
 	StorageProvisioningService_StartStorageMaintenance_FullMethodName     = "/pilab.core.v1.StorageProvisioningService/StartStorageMaintenance"
 	StorageProvisioningService_ListStorageMaintenanceTasks_FullMethodName = "/pilab.core.v1.StorageProvisioningService/ListStorageMaintenanceTasks"
 	StorageProvisioningService_CancelStorageMaintenance_FullMethodName    = "/pilab.core.v1.StorageProvisioningService/CancelStorageMaintenance"
@@ -78,6 +79,10 @@ const (
 	StorageProvisioningService_RestoreStorageBackup_FullMethodName        = "/pilab.core.v1.StorageProvisioningService/RestoreStorageBackup"
 	StorageProvisioningService_CancelStorageBackup_FullMethodName         = "/pilab.core.v1.StorageProvisioningService/CancelStorageBackup"
 	StorageProvisioningService_ApplyRetention_FullMethodName              = "/pilab.core.v1.StorageProvisioningService/ApplyRetention"
+	StorageProvisioningService_GetStorageSnapshotPolicy_FullMethodName    = "/pilab.core.v1.StorageProvisioningService/GetStorageSnapshotPolicy"
+	StorageProvisioningService_SetStorageSnapshotPolicy_FullMethodName    = "/pilab.core.v1.StorageProvisioningService/SetStorageSnapshotPolicy"
+	StorageProvisioningService_GetStorageBackupPolicy_FullMethodName      = "/pilab.core.v1.StorageProvisioningService/GetStorageBackupPolicy"
+	StorageProvisioningService_SetStorageBackupPolicy_FullMethodName      = "/pilab.core.v1.StorageProvisioningService/SetStorageBackupPolicy"
 	StorageProvisioningService_GetStorageEncryption_FullMethodName        = "/pilab.core.v1.StorageProvisioningService/GetStorageEncryption"
 	StorageProvisioningService_EnableStorageEncryption_FullMethodName     = "/pilab.core.v1.StorageProvisioningService/EnableStorageEncryption"
 	StorageProvisioningService_DisableStorageEncryption_FullMethodName    = "/pilab.core.v1.StorageProvisioningService/DisableStorageEncryption"
@@ -154,6 +159,7 @@ type StorageProvisioningServiceClient interface {
 	DeleteRaidSet(ctx context.Context, in *DeleteRaidSetRequest, opts ...grpc.CallOption) (*DeleteRaidSetResponse, error)
 	// Pool Performance Monitoring
 	GetStorageIo(ctx context.Context, in *GetStorageIoRequest, opts ...grpc.CallOption) (*GetStorageIoResponse, error)
+	GetStorageIoHistory(ctx context.Context, in *GetStorageIoHistoryRequest, opts ...grpc.CallOption) (*GetStorageIoHistoryResponse, error)
 	// Maintenance and Tuning
 	StartStorageMaintenance(ctx context.Context, in *StartStorageMaintenanceRequest, opts ...grpc.CallOption) (*StartStorageMaintenanceResponse, error)
 	ListStorageMaintenanceTasks(ctx context.Context, in *ListStorageMaintenanceTasksRequest, opts ...grpc.CallOption) (*ListStorageMaintenanceTasksResponse, error)
@@ -170,6 +176,10 @@ type StorageProvisioningServiceClient interface {
 	RestoreStorageBackup(ctx context.Context, in *RestoreStorageBackupRequest, opts ...grpc.CallOption) (*RestoreStorageBackupResponse, error)
 	CancelStorageBackup(ctx context.Context, in *CancelStorageBackupRequest, opts ...grpc.CallOption) (*CancelStorageBackupResponse, error)
 	ApplyRetention(ctx context.Context, in *ApplyRetentionRequest, opts ...grpc.CallOption) (*ApplyRetentionResponse, error)
+	GetStorageSnapshotPolicy(ctx context.Context, in *GetStorageSnapshotPolicyRequest, opts ...grpc.CallOption) (*GetStorageSnapshotPolicyResponse, error)
+	SetStorageSnapshotPolicy(ctx context.Context, in *SetStorageSnapshotPolicyRequest, opts ...grpc.CallOption) (*SetStorageSnapshotPolicyResponse, error)
+	GetStorageBackupPolicy(ctx context.Context, in *GetStorageBackupPolicyRequest, opts ...grpc.CallOption) (*GetStorageBackupPolicyResponse, error)
+	SetStorageBackupPolicy(ctx context.Context, in *SetStorageBackupPolicyRequest, opts ...grpc.CallOption) (*SetStorageBackupPolicyResponse, error)
 	// Encryption and Key Management
 	GetStorageEncryption(ctx context.Context, in *GetStorageEncryptionRequest, opts ...grpc.CallOption) (*GetStorageEncryptionResponse, error)
 	EnableStorageEncryption(ctx context.Context, in *EnableStorageEncryptionRequest, opts ...grpc.CallOption) (*EnableStorageEncryptionResponse, error)
@@ -650,6 +660,16 @@ func (c *storageProvisioningServiceClient) GetStorageIo(ctx context.Context, in 
 	return out, nil
 }
 
+func (c *storageProvisioningServiceClient) GetStorageIoHistory(ctx context.Context, in *GetStorageIoHistoryRequest, opts ...grpc.CallOption) (*GetStorageIoHistoryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetStorageIoHistoryResponse)
+	err := c.cc.Invoke(ctx, StorageProvisioningService_GetStorageIoHistory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *storageProvisioningServiceClient) StartStorageMaintenance(ctx context.Context, in *StartStorageMaintenanceRequest, opts ...grpc.CallOption) (*StartStorageMaintenanceResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(StartStorageMaintenanceResponse)
@@ -784,6 +804,46 @@ func (c *storageProvisioningServiceClient) ApplyRetention(ctx context.Context, i
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ApplyRetentionResponse)
 	err := c.cc.Invoke(ctx, StorageProvisioningService_ApplyRetention_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storageProvisioningServiceClient) GetStorageSnapshotPolicy(ctx context.Context, in *GetStorageSnapshotPolicyRequest, opts ...grpc.CallOption) (*GetStorageSnapshotPolicyResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetStorageSnapshotPolicyResponse)
+	err := c.cc.Invoke(ctx, StorageProvisioningService_GetStorageSnapshotPolicy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storageProvisioningServiceClient) SetStorageSnapshotPolicy(ctx context.Context, in *SetStorageSnapshotPolicyRequest, opts ...grpc.CallOption) (*SetStorageSnapshotPolicyResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetStorageSnapshotPolicyResponse)
+	err := c.cc.Invoke(ctx, StorageProvisioningService_SetStorageSnapshotPolicy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storageProvisioningServiceClient) GetStorageBackupPolicy(ctx context.Context, in *GetStorageBackupPolicyRequest, opts ...grpc.CallOption) (*GetStorageBackupPolicyResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetStorageBackupPolicyResponse)
+	err := c.cc.Invoke(ctx, StorageProvisioningService_GetStorageBackupPolicy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storageProvisioningServiceClient) SetStorageBackupPolicy(ctx context.Context, in *SetStorageBackupPolicyRequest, opts ...grpc.CallOption) (*SetStorageBackupPolicyResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetStorageBackupPolicyResponse)
+	err := c.cc.Invoke(ctx, StorageProvisioningService_SetStorageBackupPolicy_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1008,6 +1068,7 @@ type StorageProvisioningServiceServer interface {
 	DeleteRaidSet(context.Context, *DeleteRaidSetRequest) (*DeleteRaidSetResponse, error)
 	// Pool Performance Monitoring
 	GetStorageIo(context.Context, *GetStorageIoRequest) (*GetStorageIoResponse, error)
+	GetStorageIoHistory(context.Context, *GetStorageIoHistoryRequest) (*GetStorageIoHistoryResponse, error)
 	// Maintenance and Tuning
 	StartStorageMaintenance(context.Context, *StartStorageMaintenanceRequest) (*StartStorageMaintenanceResponse, error)
 	ListStorageMaintenanceTasks(context.Context, *ListStorageMaintenanceTasksRequest) (*ListStorageMaintenanceTasksResponse, error)
@@ -1024,6 +1085,10 @@ type StorageProvisioningServiceServer interface {
 	RestoreStorageBackup(context.Context, *RestoreStorageBackupRequest) (*RestoreStorageBackupResponse, error)
 	CancelStorageBackup(context.Context, *CancelStorageBackupRequest) (*CancelStorageBackupResponse, error)
 	ApplyRetention(context.Context, *ApplyRetentionRequest) (*ApplyRetentionResponse, error)
+	GetStorageSnapshotPolicy(context.Context, *GetStorageSnapshotPolicyRequest) (*GetStorageSnapshotPolicyResponse, error)
+	SetStorageSnapshotPolicy(context.Context, *SetStorageSnapshotPolicyRequest) (*SetStorageSnapshotPolicyResponse, error)
+	GetStorageBackupPolicy(context.Context, *GetStorageBackupPolicyRequest) (*GetStorageBackupPolicyResponse, error)
+	SetStorageBackupPolicy(context.Context, *SetStorageBackupPolicyRequest) (*SetStorageBackupPolicyResponse, error)
 	// Encryption and Key Management
 	GetStorageEncryption(context.Context, *GetStorageEncryptionRequest) (*GetStorageEncryptionResponse, error)
 	EnableStorageEncryption(context.Context, *EnableStorageEncryptionRequest) (*EnableStorageEncryptionResponse, error)
@@ -1189,6 +1254,9 @@ func (UnimplementedStorageProvisioningServiceServer) DeleteRaidSet(context.Conte
 func (UnimplementedStorageProvisioningServiceServer) GetStorageIo(context.Context, *GetStorageIoRequest) (*GetStorageIoResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetStorageIo not implemented")
 }
+func (UnimplementedStorageProvisioningServiceServer) GetStorageIoHistory(context.Context, *GetStorageIoHistoryRequest) (*GetStorageIoHistoryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetStorageIoHistory not implemented")
+}
 func (UnimplementedStorageProvisioningServiceServer) StartStorageMaintenance(context.Context, *StartStorageMaintenanceRequest) (*StartStorageMaintenanceResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method StartStorageMaintenance not implemented")
 }
@@ -1230,6 +1298,18 @@ func (UnimplementedStorageProvisioningServiceServer) CancelStorageBackup(context
 }
 func (UnimplementedStorageProvisioningServiceServer) ApplyRetention(context.Context, *ApplyRetentionRequest) (*ApplyRetentionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ApplyRetention not implemented")
+}
+func (UnimplementedStorageProvisioningServiceServer) GetStorageSnapshotPolicy(context.Context, *GetStorageSnapshotPolicyRequest) (*GetStorageSnapshotPolicyResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetStorageSnapshotPolicy not implemented")
+}
+func (UnimplementedStorageProvisioningServiceServer) SetStorageSnapshotPolicy(context.Context, *SetStorageSnapshotPolicyRequest) (*SetStorageSnapshotPolicyResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetStorageSnapshotPolicy not implemented")
+}
+func (UnimplementedStorageProvisioningServiceServer) GetStorageBackupPolicy(context.Context, *GetStorageBackupPolicyRequest) (*GetStorageBackupPolicyResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetStorageBackupPolicy not implemented")
+}
+func (UnimplementedStorageProvisioningServiceServer) SetStorageBackupPolicy(context.Context, *SetStorageBackupPolicyRequest) (*SetStorageBackupPolicyResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetStorageBackupPolicy not implemented")
 }
 func (UnimplementedStorageProvisioningServiceServer) GetStorageEncryption(context.Context, *GetStorageEncryptionRequest) (*GetStorageEncryptionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetStorageEncryption not implemented")
@@ -2111,6 +2191,24 @@ func _StorageProvisioningService_GetStorageIo_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _StorageProvisioningService_GetStorageIoHistory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetStorageIoHistoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StorageProvisioningServiceServer).GetStorageIoHistory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StorageProvisioningService_GetStorageIoHistory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StorageProvisioningServiceServer).GetStorageIoHistory(ctx, req.(*GetStorageIoHistoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _StorageProvisioningService_StartStorageMaintenance_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(StartStorageMaintenanceRequest)
 	if err := dec(in); err != nil {
@@ -2359,6 +2457,78 @@ func _StorageProvisioningService_ApplyRetention_Handler(srv interface{}, ctx con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(StorageProvisioningServiceServer).ApplyRetention(ctx, req.(*ApplyRetentionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StorageProvisioningService_GetStorageSnapshotPolicy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetStorageSnapshotPolicyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StorageProvisioningServiceServer).GetStorageSnapshotPolicy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StorageProvisioningService_GetStorageSnapshotPolicy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StorageProvisioningServiceServer).GetStorageSnapshotPolicy(ctx, req.(*GetStorageSnapshotPolicyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StorageProvisioningService_SetStorageSnapshotPolicy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetStorageSnapshotPolicyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StorageProvisioningServiceServer).SetStorageSnapshotPolicy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StorageProvisioningService_SetStorageSnapshotPolicy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StorageProvisioningServiceServer).SetStorageSnapshotPolicy(ctx, req.(*SetStorageSnapshotPolicyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StorageProvisioningService_GetStorageBackupPolicy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetStorageBackupPolicyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StorageProvisioningServiceServer).GetStorageBackupPolicy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StorageProvisioningService_GetStorageBackupPolicy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StorageProvisioningServiceServer).GetStorageBackupPolicy(ctx, req.(*GetStorageBackupPolicyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StorageProvisioningService_SetStorageBackupPolicy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetStorageBackupPolicyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StorageProvisioningServiceServer).SetStorageBackupPolicy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StorageProvisioningService_SetStorageBackupPolicy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StorageProvisioningServiceServer).SetStorageBackupPolicy(ctx, req.(*SetStorageBackupPolicyRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2839,6 +3009,10 @@ var StorageProvisioningService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _StorageProvisioningService_GetStorageIo_Handler,
 		},
 		{
+			MethodName: "GetStorageIoHistory",
+			Handler:    _StorageProvisioningService_GetStorageIoHistory_Handler,
+		},
+		{
 			MethodName: "StartStorageMaintenance",
 			Handler:    _StorageProvisioningService_StartStorageMaintenance_Handler,
 		},
@@ -2893,6 +3067,22 @@ var StorageProvisioningService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ApplyRetention",
 			Handler:    _StorageProvisioningService_ApplyRetention_Handler,
+		},
+		{
+			MethodName: "GetStorageSnapshotPolicy",
+			Handler:    _StorageProvisioningService_GetStorageSnapshotPolicy_Handler,
+		},
+		{
+			MethodName: "SetStorageSnapshotPolicy",
+			Handler:    _StorageProvisioningService_SetStorageSnapshotPolicy_Handler,
+		},
+		{
+			MethodName: "GetStorageBackupPolicy",
+			Handler:    _StorageProvisioningService_GetStorageBackupPolicy_Handler,
+		},
+		{
+			MethodName: "SetStorageBackupPolicy",
+			Handler:    _StorageProvisioningService_SetStorageBackupPolicy_Handler,
 		},
 		{
 			MethodName: "GetStorageEncryption",

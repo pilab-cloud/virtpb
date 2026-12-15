@@ -8425,6 +8425,226 @@ func (x *GetStorageIoResponse) GetIssues() []string {
 	return nil
 }
 
+// StorageIoHistorySample is one stored sample of a device or pool.
+type StorageIoHistorySample struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Timestamp     *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
+	Sample        *StorageIoStats        `protobuf:"bytes,2,opt,name=sample,proto3" json:"sample,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StorageIoHistorySample) Reset() {
+	*x = StorageIoHistorySample{}
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[111]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StorageIoHistorySample) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StorageIoHistorySample) ProtoMessage() {}
+
+func (x *StorageIoHistorySample) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[111]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StorageIoHistorySample.ProtoReflect.Descriptor instead.
+func (*StorageIoHistorySample) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{111}
+}
+
+func (x *StorageIoHistorySample) GetTimestamp() *timestamppb.Timestamp {
+	if x != nil {
+		return x.Timestamp
+	}
+	return nil
+}
+
+func (x *StorageIoHistorySample) GetSample() *StorageIoStats {
+	if x != nil {
+		return x.Sample
+	}
+	return nil
+}
+
+type GetStorageIoHistoryRequest struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	NodeId string                 `protobuf:"bytes,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	// pool narrows the answer to one pool; empty means every pool and device.
+	Pool string `protobuf:"bytes,2,opt,name=pool,proto3" json:"pool,omitempty"`
+	// device narrows the answer to one device path (e.g. "/dev/sda").
+	Device    string                 `protobuf:"bytes,3,opt,name=device,proto3" json:"device,omitempty"`
+	StartTime *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
+	EndTime   *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=end_time,json=endTime,proto3" json:"end_time,omitempty"`
+	// limit caps the number of samples returned per series; 0 uses the default.
+	Limit int32 `protobuf:"varint,6,opt,name=limit,proto3" json:"limit,omitempty"`
+	// source selects where history is read from: "" (auto: TSDB when it has
+	// data, otherwise the host ring buffer), "host" or "tsdb".
+	Source string `protobuf:"bytes,7,opt,name=source,proto3" json:"source,omitempty"`
+	// step_seconds is the resolution of a TSDB query; 0 defaults to 15s.
+	StepSeconds   uint32 `protobuf:"varint,8,opt,name=step_seconds,json=stepSeconds,proto3" json:"step_seconds,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetStorageIoHistoryRequest) Reset() {
+	*x = GetStorageIoHistoryRequest{}
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[112]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetStorageIoHistoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetStorageIoHistoryRequest) ProtoMessage() {}
+
+func (x *GetStorageIoHistoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[112]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetStorageIoHistoryRequest.ProtoReflect.Descriptor instead.
+func (*GetStorageIoHistoryRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{112}
+}
+
+func (x *GetStorageIoHistoryRequest) GetNodeId() string {
+	if x != nil {
+		return x.NodeId
+	}
+	return ""
+}
+
+func (x *GetStorageIoHistoryRequest) GetPool() string {
+	if x != nil {
+		return x.Pool
+	}
+	return ""
+}
+
+func (x *GetStorageIoHistoryRequest) GetDevice() string {
+	if x != nil {
+		return x.Device
+	}
+	return ""
+}
+
+func (x *GetStorageIoHistoryRequest) GetStartTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StartTime
+	}
+	return nil
+}
+
+func (x *GetStorageIoHistoryRequest) GetEndTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.EndTime
+	}
+	return nil
+}
+
+func (x *GetStorageIoHistoryRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *GetStorageIoHistoryRequest) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *GetStorageIoHistoryRequest) GetStepSeconds() uint32 {
+	if x != nil {
+		return x.StepSeconds
+	}
+	return 0
+}
+
+type GetStorageIoHistoryResponse struct {
+	state   protoimpl.MessageState    `protogen:"open.v1"`
+	Samples []*StorageIoHistorySample `protobuf:"bytes,1,rep,name=samples,proto3" json:"samples,omitempty"`
+	// source names where the samples came from: "host_buffer" or "tsdb".
+	Source        string   `protobuf:"bytes,2,opt,name=source,proto3" json:"source,omitempty"`
+	Issues        []string `protobuf:"bytes,3,rep,name=issues,proto3" json:"issues,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetStorageIoHistoryResponse) Reset() {
+	*x = GetStorageIoHistoryResponse{}
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[113]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetStorageIoHistoryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetStorageIoHistoryResponse) ProtoMessage() {}
+
+func (x *GetStorageIoHistoryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[113]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetStorageIoHistoryResponse.ProtoReflect.Descriptor instead.
+func (*GetStorageIoHistoryResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{113}
+}
+
+func (x *GetStorageIoHistoryResponse) GetSamples() []*StorageIoHistorySample {
+	if x != nil {
+		return x.Samples
+	}
+	return nil
+}
+
+func (x *GetStorageIoHistoryResponse) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *GetStorageIoHistoryResponse) GetIssues() []string {
+	if x != nil {
+		return x.Issues
+	}
+	return nil
+}
+
 type StorageMaintenanceTask struct {
 	state           protoimpl.MessageState  `protogen:"open.v1"`
 	Id              string                  `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -8446,7 +8666,7 @@ type StorageMaintenanceTask struct {
 
 func (x *StorageMaintenanceTask) Reset() {
 	*x = StorageMaintenanceTask{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[111]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8458,7 +8678,7 @@ func (x *StorageMaintenanceTask) String() string {
 func (*StorageMaintenanceTask) ProtoMessage() {}
 
 func (x *StorageMaintenanceTask) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[111]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8471,7 +8691,7 @@ func (x *StorageMaintenanceTask) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageMaintenanceTask.ProtoReflect.Descriptor instead.
 func (*StorageMaintenanceTask) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{111}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *StorageMaintenanceTask) GetId() string {
@@ -8575,7 +8795,7 @@ type StartStorageMaintenanceRequest struct {
 
 func (x *StartStorageMaintenanceRequest) Reset() {
 	*x = StartStorageMaintenanceRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[112]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8587,7 +8807,7 @@ func (x *StartStorageMaintenanceRequest) String() string {
 func (*StartStorageMaintenanceRequest) ProtoMessage() {}
 
 func (x *StartStorageMaintenanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[112]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8600,7 +8820,7 @@ func (x *StartStorageMaintenanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartStorageMaintenanceRequest.ProtoReflect.Descriptor instead.
 func (*StartStorageMaintenanceRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{112}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *StartStorageMaintenanceRequest) GetNodeId() string {
@@ -8647,7 +8867,7 @@ type StartStorageMaintenanceResponse struct {
 
 func (x *StartStorageMaintenanceResponse) Reset() {
 	*x = StartStorageMaintenanceResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[113]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8659,7 +8879,7 @@ func (x *StartStorageMaintenanceResponse) String() string {
 func (*StartStorageMaintenanceResponse) ProtoMessage() {}
 
 func (x *StartStorageMaintenanceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[113]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8672,7 +8892,7 @@ func (x *StartStorageMaintenanceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartStorageMaintenanceResponse.ProtoReflect.Descriptor instead.
 func (*StartStorageMaintenanceResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{113}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *StartStorageMaintenanceResponse) GetTask() *StorageMaintenanceTask {
@@ -8694,7 +8914,7 @@ type ListStorageMaintenanceTasksRequest struct {
 
 func (x *ListStorageMaintenanceTasksRequest) Reset() {
 	*x = ListStorageMaintenanceTasksRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[114]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8706,7 +8926,7 @@ func (x *ListStorageMaintenanceTasksRequest) String() string {
 func (*ListStorageMaintenanceTasksRequest) ProtoMessage() {}
 
 func (x *ListStorageMaintenanceTasksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[114]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8719,7 +8939,7 @@ func (x *ListStorageMaintenanceTasksRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListStorageMaintenanceTasksRequest.ProtoReflect.Descriptor instead.
 func (*ListStorageMaintenanceTasksRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{114}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *ListStorageMaintenanceTasksRequest) GetNodeId() string {
@@ -8752,7 +8972,7 @@ type ListStorageMaintenanceTasksResponse struct {
 
 func (x *ListStorageMaintenanceTasksResponse) Reset() {
 	*x = ListStorageMaintenanceTasksResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[115]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8764,7 +8984,7 @@ func (x *ListStorageMaintenanceTasksResponse) String() string {
 func (*ListStorageMaintenanceTasksResponse) ProtoMessage() {}
 
 func (x *ListStorageMaintenanceTasksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[115]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8777,7 +8997,7 @@ func (x *ListStorageMaintenanceTasksResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ListStorageMaintenanceTasksResponse.ProtoReflect.Descriptor instead.
 func (*ListStorageMaintenanceTasksResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{115}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *ListStorageMaintenanceTasksResponse) GetTasks() []*StorageMaintenanceTask {
@@ -8797,7 +9017,7 @@ type CancelStorageMaintenanceRequest struct {
 
 func (x *CancelStorageMaintenanceRequest) Reset() {
 	*x = CancelStorageMaintenanceRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[116]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8809,7 +9029,7 @@ func (x *CancelStorageMaintenanceRequest) String() string {
 func (*CancelStorageMaintenanceRequest) ProtoMessage() {}
 
 func (x *CancelStorageMaintenanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[116]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8822,7 +9042,7 @@ func (x *CancelStorageMaintenanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelStorageMaintenanceRequest.ProtoReflect.Descriptor instead.
 func (*CancelStorageMaintenanceRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{116}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *CancelStorageMaintenanceRequest) GetNodeId() string {
@@ -8848,7 +9068,7 @@ type CancelStorageMaintenanceResponse struct {
 
 func (x *CancelStorageMaintenanceResponse) Reset() {
 	*x = CancelStorageMaintenanceResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[117]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8860,7 +9080,7 @@ func (x *CancelStorageMaintenanceResponse) String() string {
 func (*CancelStorageMaintenanceResponse) ProtoMessage() {}
 
 func (x *CancelStorageMaintenanceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[117]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8873,7 +9093,7 @@ func (x *CancelStorageMaintenanceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelStorageMaintenanceResponse.ProtoReflect.Descriptor instead.
 func (*CancelStorageMaintenanceResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{117}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *CancelStorageMaintenanceResponse) GetTask() *StorageMaintenanceTask {
@@ -8904,7 +9124,7 @@ type StorageMaintenancePolicy struct {
 
 func (x *StorageMaintenancePolicy) Reset() {
 	*x = StorageMaintenancePolicy{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[118]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8916,7 +9136,7 @@ func (x *StorageMaintenancePolicy) String() string {
 func (*StorageMaintenancePolicy) ProtoMessage() {}
 
 func (x *StorageMaintenancePolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[118]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8929,7 +9149,7 @@ func (x *StorageMaintenancePolicy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageMaintenancePolicy.ProtoReflect.Descriptor instead.
 func (*StorageMaintenancePolicy) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{118}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *StorageMaintenancePolicy) GetScrubIntervalHours() int64 {
@@ -8989,7 +9209,7 @@ type StorageTuningKnob struct {
 
 func (x *StorageTuningKnob) Reset() {
 	*x = StorageTuningKnob{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[119]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9001,7 +9221,7 @@ func (x *StorageTuningKnob) String() string {
 func (*StorageTuningKnob) ProtoMessage() {}
 
 func (x *StorageTuningKnob) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[119]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9014,7 +9234,7 @@ func (x *StorageTuningKnob) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageTuningKnob.ProtoReflect.Descriptor instead.
 func (*StorageTuningKnob) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{119}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *StorageTuningKnob) GetKey() string {
@@ -9078,7 +9298,7 @@ type GetStorageTuningRequest struct {
 
 func (x *GetStorageTuningRequest) Reset() {
 	*x = GetStorageTuningRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[120]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9090,7 +9310,7 @@ func (x *GetStorageTuningRequest) String() string {
 func (*GetStorageTuningRequest) ProtoMessage() {}
 
 func (x *GetStorageTuningRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[120]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9103,7 +9323,7 @@ func (x *GetStorageTuningRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStorageTuningRequest.ProtoReflect.Descriptor instead.
 func (*GetStorageTuningRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{120}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *GetStorageTuningRequest) GetNodeId() string {
@@ -9137,7 +9357,7 @@ type GetStorageTuningResponse struct {
 
 func (x *GetStorageTuningResponse) Reset() {
 	*x = GetStorageTuningResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[121]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9149,7 +9369,7 @@ func (x *GetStorageTuningResponse) String() string {
 func (*GetStorageTuningResponse) ProtoMessage() {}
 
 func (x *GetStorageTuningResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[121]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9162,7 +9382,7 @@ func (x *GetStorageTuningResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStorageTuningResponse.ProtoReflect.Descriptor instead.
 func (*GetStorageTuningResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{121}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *GetStorageTuningResponse) GetKnobs() []*StorageTuningKnob {
@@ -9191,7 +9411,7 @@ type SetStorageTuningRequest struct {
 
 func (x *SetStorageTuningRequest) Reset() {
 	*x = SetStorageTuningRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[122]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9203,7 +9423,7 @@ func (x *SetStorageTuningRequest) String() string {
 func (*SetStorageTuningRequest) ProtoMessage() {}
 
 func (x *SetStorageTuningRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[122]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9216,7 +9436,7 @@ func (x *SetStorageTuningRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetStorageTuningRequest.ProtoReflect.Descriptor instead.
 func (*SetStorageTuningRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{122}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *SetStorageTuningRequest) GetNodeId() string {
@@ -9259,7 +9479,7 @@ type SetStorageTuningResponse struct {
 
 func (x *SetStorageTuningResponse) Reset() {
 	*x = SetStorageTuningResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[123]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9271,7 +9491,7 @@ func (x *SetStorageTuningResponse) String() string {
 func (*SetStorageTuningResponse) ProtoMessage() {}
 
 func (x *SetStorageTuningResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[123]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9284,7 +9504,7 @@ func (x *SetStorageTuningResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetStorageTuningResponse.ProtoReflect.Descriptor instead.
 func (*SetStorageTuningResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{123}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *SetStorageTuningResponse) GetKnobs() []*StorageTuningKnob {
@@ -9339,7 +9559,7 @@ type StorageSnapshot struct {
 
 func (x *StorageSnapshot) Reset() {
 	*x = StorageSnapshot{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[124]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9351,7 +9571,7 @@ func (x *StorageSnapshot) String() string {
 func (*StorageSnapshot) ProtoMessage() {}
 
 func (x *StorageSnapshot) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[124]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9364,7 +9584,7 @@ func (x *StorageSnapshot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageSnapshot.ProtoReflect.Descriptor instead.
 func (*StorageSnapshot) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{124}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *StorageSnapshot) GetId() string {
@@ -9462,7 +9682,7 @@ type ListStorageSnapshotsRequest struct {
 
 func (x *ListStorageSnapshotsRequest) Reset() {
 	*x = ListStorageSnapshotsRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[125]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9474,7 +9694,7 @@ func (x *ListStorageSnapshotsRequest) String() string {
 func (*ListStorageSnapshotsRequest) ProtoMessage() {}
 
 func (x *ListStorageSnapshotsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[125]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9487,7 +9707,7 @@ func (x *ListStorageSnapshotsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStorageSnapshotsRequest.ProtoReflect.Descriptor instead.
 func (*ListStorageSnapshotsRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{125}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *ListStorageSnapshotsRequest) GetNodeId() string {
@@ -9520,7 +9740,7 @@ type ListStorageSnapshotsResponse struct {
 
 func (x *ListStorageSnapshotsResponse) Reset() {
 	*x = ListStorageSnapshotsResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[126]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9532,7 +9752,7 @@ func (x *ListStorageSnapshotsResponse) String() string {
 func (*ListStorageSnapshotsResponse) ProtoMessage() {}
 
 func (x *ListStorageSnapshotsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[126]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9545,7 +9765,7 @@ func (x *ListStorageSnapshotsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStorageSnapshotsResponse.ProtoReflect.Descriptor instead.
 func (*ListStorageSnapshotsResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{126}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *ListStorageSnapshotsResponse) GetSnapshots() []*StorageSnapshot {
@@ -9573,7 +9793,7 @@ type CreateStorageSnapshotRequest struct {
 
 func (x *CreateStorageSnapshotRequest) Reset() {
 	*x = CreateStorageSnapshotRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[127]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9585,7 +9805,7 @@ func (x *CreateStorageSnapshotRequest) String() string {
 func (*CreateStorageSnapshotRequest) ProtoMessage() {}
 
 func (x *CreateStorageSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[127]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9598,7 +9818,7 @@ func (x *CreateStorageSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateStorageSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*CreateStorageSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{127}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *CreateStorageSnapshotRequest) GetNodeId() string {
@@ -9661,7 +9881,7 @@ type CreateStorageSnapshotResponse struct {
 
 func (x *CreateStorageSnapshotResponse) Reset() {
 	*x = CreateStorageSnapshotResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[128]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9673,7 +9893,7 @@ func (x *CreateStorageSnapshotResponse) String() string {
 func (*CreateStorageSnapshotResponse) ProtoMessage() {}
 
 func (x *CreateStorageSnapshotResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[128]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9686,7 +9906,7 @@ func (x *CreateStorageSnapshotResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateStorageSnapshotResponse.ProtoReflect.Descriptor instead.
 func (*CreateStorageSnapshotResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{128}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *CreateStorageSnapshotResponse) GetSuccess() bool {
@@ -9724,7 +9944,7 @@ type DeleteStorageSnapshotRequest struct {
 
 func (x *DeleteStorageSnapshotRequest) Reset() {
 	*x = DeleteStorageSnapshotRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[129]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9736,7 +9956,7 @@ func (x *DeleteStorageSnapshotRequest) String() string {
 func (*DeleteStorageSnapshotRequest) ProtoMessage() {}
 
 func (x *DeleteStorageSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[129]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9749,7 +9969,7 @@ func (x *DeleteStorageSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteStorageSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*DeleteStorageSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{129}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *DeleteStorageSnapshotRequest) GetNodeId() string {
@@ -9797,7 +10017,7 @@ type DeleteStorageSnapshotResponse struct {
 
 func (x *DeleteStorageSnapshotResponse) Reset() {
 	*x = DeleteStorageSnapshotResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[130]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9809,7 +10029,7 @@ func (x *DeleteStorageSnapshotResponse) String() string {
 func (*DeleteStorageSnapshotResponse) ProtoMessage() {}
 
 func (x *DeleteStorageSnapshotResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[130]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9822,7 +10042,7 @@ func (x *DeleteStorageSnapshotResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteStorageSnapshotResponse.ProtoReflect.Descriptor instead.
 func (*DeleteStorageSnapshotResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{130}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *DeleteStorageSnapshotResponse) GetSuccess() bool {
@@ -9853,7 +10073,7 @@ type RestoreStorageSnapshotRequest struct {
 
 func (x *RestoreStorageSnapshotRequest) Reset() {
 	*x = RestoreStorageSnapshotRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[131]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9865,7 +10085,7 @@ func (x *RestoreStorageSnapshotRequest) String() string {
 func (*RestoreStorageSnapshotRequest) ProtoMessage() {}
 
 func (x *RestoreStorageSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[131]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9878,7 +10098,7 @@ func (x *RestoreStorageSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreStorageSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*RestoreStorageSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{131}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *RestoreStorageSnapshotRequest) GetNodeId() string {
@@ -9930,7 +10150,7 @@ type RestoreStorageSnapshotResponse struct {
 
 func (x *RestoreStorageSnapshotResponse) Reset() {
 	*x = RestoreStorageSnapshotResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[132]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9942,7 +10162,7 @@ func (x *RestoreStorageSnapshotResponse) String() string {
 func (*RestoreStorageSnapshotResponse) ProtoMessage() {}
 
 func (x *RestoreStorageSnapshotResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[132]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9955,7 +10175,7 @@ func (x *RestoreStorageSnapshotResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreStorageSnapshotResponse.ProtoReflect.Descriptor instead.
 func (*RestoreStorageSnapshotResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{132}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *RestoreStorageSnapshotResponse) GetSuccess() bool {
@@ -10013,7 +10233,7 @@ type StorageSnapshotPolicy struct {
 
 func (x *StorageSnapshotPolicy) Reset() {
 	*x = StorageSnapshotPolicy{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[133]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10025,7 +10245,7 @@ func (x *StorageSnapshotPolicy) String() string {
 func (*StorageSnapshotPolicy) ProtoMessage() {}
 
 func (x *StorageSnapshotPolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[133]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10038,7 +10258,7 @@ func (x *StorageSnapshotPolicy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageSnapshotPolicy.ProtoReflect.Descriptor instead.
 func (*StorageSnapshotPolicy) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{133}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *StorageSnapshotPolicy) GetPool() string {
@@ -10097,6 +10317,140 @@ func (x *StorageSnapshotPolicy) GetEnabled() bool {
 	return false
 }
 
+// StorageBackupPolicy schedules backups for one pool volume. It is stored on
+// the StoragePool host object (spec.backupPolicies) and the agent runs it; the
+// director only declares intent.
+type StorageBackupPolicy struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	Pool   string                 `protobuf:"bytes,1,opt,name=pool,proto3" json:"pool,omitempty"`
+	Volume string                 `protobuf:"bytes,2,opt,name=volume,proto3" json:"volume,omitempty"`
+	// target is the backup destination: an absolute path or host:/export.
+	Target string `protobuf:"bytes,3,opt,name=target,proto3" json:"target,omitempty"`
+	// kind is "full" or "incremental".
+	Kind string `protobuf:"bytes,4,opt,name=kind,proto3" json:"kind,omitempty"`
+	// interval_minutes is how often a backup is taken; 0 disables it.
+	IntervalMinutes int64 `protobuf:"varint,5,opt,name=interval_minutes,json=intervalMinutes,proto3" json:"interval_minutes,omitempty"`
+	// retain is how many backup artifacts to keep; 0 keeps every artifact.
+	Retain   int32 `protobuf:"varint,6,opt,name=retain,proto3" json:"retain,omitempty"`
+	Compress bool  `protobuf:"varint,7,opt,name=compress,proto3" json:"compress,omitempty"`
+	Encrypt  bool  `protobuf:"varint,8,opt,name=encrypt,proto3" json:"encrypt,omitempty"`
+	// skip_if_busy skips a run while a backup or maintenance runs.
+	SkipIfBusy bool `protobuf:"varint,9,opt,name=skip_if_busy,json=skipIfBusy,proto3" json:"skip_if_busy,omitempty"`
+	Enabled    bool `protobuf:"varint,10,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	// prefix goes in front of the volume and timestamp in each artifact name;
+	// it also selects which artifacts retention prunes.
+	Prefix        string `protobuf:"bytes,11,opt,name=prefix,proto3" json:"prefix,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StorageBackupPolicy) Reset() {
+	*x = StorageBackupPolicy{}
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[137]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StorageBackupPolicy) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StorageBackupPolicy) ProtoMessage() {}
+
+func (x *StorageBackupPolicy) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[137]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StorageBackupPolicy.ProtoReflect.Descriptor instead.
+func (*StorageBackupPolicy) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{137}
+}
+
+func (x *StorageBackupPolicy) GetPool() string {
+	if x != nil {
+		return x.Pool
+	}
+	return ""
+}
+
+func (x *StorageBackupPolicy) GetVolume() string {
+	if x != nil {
+		return x.Volume
+	}
+	return ""
+}
+
+func (x *StorageBackupPolicy) GetTarget() string {
+	if x != nil {
+		return x.Target
+	}
+	return ""
+}
+
+func (x *StorageBackupPolicy) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *StorageBackupPolicy) GetIntervalMinutes() int64 {
+	if x != nil {
+		return x.IntervalMinutes
+	}
+	return 0
+}
+
+func (x *StorageBackupPolicy) GetRetain() int32 {
+	if x != nil {
+		return x.Retain
+	}
+	return 0
+}
+
+func (x *StorageBackupPolicy) GetCompress() bool {
+	if x != nil {
+		return x.Compress
+	}
+	return false
+}
+
+func (x *StorageBackupPolicy) GetEncrypt() bool {
+	if x != nil {
+		return x.Encrypt
+	}
+	return false
+}
+
+func (x *StorageBackupPolicy) GetSkipIfBusy() bool {
+	if x != nil {
+		return x.SkipIfBusy
+	}
+	return false
+}
+
+func (x *StorageBackupPolicy) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *StorageBackupPolicy) GetPrefix() string {
+	if x != nil {
+		return x.Prefix
+	}
+	return ""
+}
+
 // StorageBackup describes one backup run and where its data went.
 type StorageBackup struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
@@ -10118,14 +10472,16 @@ type StorageBackup struct {
 	Message          string                 `protobuf:"bytes,14,opt,name=message,proto3" json:"message,omitempty"`
 	// mechanism names the tool used: "zfs send", "rbd export-diff",
 	// "qemu-img convert", "restic".
-	Mechanism     string `protobuf:"bytes,15,opt,name=mechanism,proto3" json:"mechanism,omitempty"`
+	Mechanism string `protobuf:"bytes,15,opt,name=mechanism,proto3" json:"mechanism,omitempty"`
+	// trigger is "manual" or "schedule".
+	Trigger       string `protobuf:"bytes,16,opt,name=trigger,proto3" json:"trigger,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *StorageBackup) Reset() {
 	*x = StorageBackup{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[134]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10137,7 +10493,7 @@ func (x *StorageBackup) String() string {
 func (*StorageBackup) ProtoMessage() {}
 
 func (x *StorageBackup) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[134]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10150,7 +10506,7 @@ func (x *StorageBackup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageBackup.ProtoReflect.Descriptor instead.
 func (*StorageBackup) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{134}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *StorageBackup) GetId() string {
@@ -10258,6 +10614,13 @@ func (x *StorageBackup) GetMechanism() string {
 	return ""
 }
 
+func (x *StorageBackup) GetTrigger() string {
+	if x != nil {
+		return x.Trigger
+	}
+	return ""
+}
+
 type StartStorageBackupRequest struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
 	NodeId      string                 `protobuf:"bytes,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
@@ -10276,7 +10639,7 @@ type StartStorageBackupRequest struct {
 
 func (x *StartStorageBackupRequest) Reset() {
 	*x = StartStorageBackupRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[135]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10288,7 +10651,7 @@ func (x *StartStorageBackupRequest) String() string {
 func (*StartStorageBackupRequest) ProtoMessage() {}
 
 func (x *StartStorageBackupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[135]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10301,7 +10664,7 @@ func (x *StartStorageBackupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartStorageBackupRequest.ProtoReflect.Descriptor instead.
 func (*StartStorageBackupRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{135}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *StartStorageBackupRequest) GetNodeId() string {
@@ -10376,7 +10739,7 @@ type StartStorageBackupResponse struct {
 
 func (x *StartStorageBackupResponse) Reset() {
 	*x = StartStorageBackupResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[136]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10388,7 +10751,7 @@ func (x *StartStorageBackupResponse) String() string {
 func (*StartStorageBackupResponse) ProtoMessage() {}
 
 func (x *StartStorageBackupResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[136]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10401,7 +10764,7 @@ func (x *StartStorageBackupResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartStorageBackupResponse.ProtoReflect.Descriptor instead.
 func (*StartStorageBackupResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{136}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *StartStorageBackupResponse) GetBackup() *StorageBackup {
@@ -10422,7 +10785,7 @@ type ListStorageBackupsRequest struct {
 
 func (x *ListStorageBackupsRequest) Reset() {
 	*x = ListStorageBackupsRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[137]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10434,7 +10797,7 @@ func (x *ListStorageBackupsRequest) String() string {
 func (*ListStorageBackupsRequest) ProtoMessage() {}
 
 func (x *ListStorageBackupsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[137]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10447,7 +10810,7 @@ func (x *ListStorageBackupsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStorageBackupsRequest.ProtoReflect.Descriptor instead.
 func (*ListStorageBackupsRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{137}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *ListStorageBackupsRequest) GetNodeId() string {
@@ -10480,7 +10843,7 @@ type ListStorageBackupsResponse struct {
 
 func (x *ListStorageBackupsResponse) Reset() {
 	*x = ListStorageBackupsResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[138]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10492,7 +10855,7 @@ func (x *ListStorageBackupsResponse) String() string {
 func (*ListStorageBackupsResponse) ProtoMessage() {}
 
 func (x *ListStorageBackupsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[138]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10505,7 +10868,7 @@ func (x *ListStorageBackupsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStorageBackupsResponse.ProtoReflect.Descriptor instead.
 func (*ListStorageBackupsResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{138}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *ListStorageBackupsResponse) GetBackups() []*StorageBackup {
@@ -10527,7 +10890,7 @@ type RestoreStorageBackupRequest struct {
 
 func (x *RestoreStorageBackupRequest) Reset() {
 	*x = RestoreStorageBackupRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[139]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10539,7 +10902,7 @@ func (x *RestoreStorageBackupRequest) String() string {
 func (*RestoreStorageBackupRequest) ProtoMessage() {}
 
 func (x *RestoreStorageBackupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[139]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10552,7 +10915,7 @@ func (x *RestoreStorageBackupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreStorageBackupRequest.ProtoReflect.Descriptor instead.
 func (*RestoreStorageBackupRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{139}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *RestoreStorageBackupRequest) GetNodeId() string {
@@ -10595,7 +10958,7 @@ type RestoreStorageBackupResponse struct {
 
 func (x *RestoreStorageBackupResponse) Reset() {
 	*x = RestoreStorageBackupResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[140]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10607,7 +10970,7 @@ func (x *RestoreStorageBackupResponse) String() string {
 func (*RestoreStorageBackupResponse) ProtoMessage() {}
 
 func (x *RestoreStorageBackupResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[140]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10620,7 +10983,7 @@ func (x *RestoreStorageBackupResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreStorageBackupResponse.ProtoReflect.Descriptor instead.
 func (*RestoreStorageBackupResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{140}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *RestoreStorageBackupResponse) GetSuccess() bool {
@@ -10661,7 +11024,7 @@ type CancelStorageBackupRequest struct {
 
 func (x *CancelStorageBackupRequest) Reset() {
 	*x = CancelStorageBackupRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[141]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10673,7 +11036,7 @@ func (x *CancelStorageBackupRequest) String() string {
 func (*CancelStorageBackupRequest) ProtoMessage() {}
 
 func (x *CancelStorageBackupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[141]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10686,7 +11049,7 @@ func (x *CancelStorageBackupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelStorageBackupRequest.ProtoReflect.Descriptor instead.
 func (*CancelStorageBackupRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{141}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *CancelStorageBackupRequest) GetNodeId() string {
@@ -10712,7 +11075,7 @@ type CancelStorageBackupResponse struct {
 
 func (x *CancelStorageBackupResponse) Reset() {
 	*x = CancelStorageBackupResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[142]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10724,7 +11087,7 @@ func (x *CancelStorageBackupResponse) String() string {
 func (*CancelStorageBackupResponse) ProtoMessage() {}
 
 func (x *CancelStorageBackupResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[142]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10737,7 +11100,7 @@ func (x *CancelStorageBackupResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelStorageBackupResponse.ProtoReflect.Descriptor instead.
 func (*CancelStorageBackupResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{142}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *CancelStorageBackupResponse) GetBackup() *StorageBackup {
@@ -10762,7 +11125,7 @@ type ApplyRetentionRequest struct {
 
 func (x *ApplyRetentionRequest) Reset() {
 	*x = ApplyRetentionRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[143]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10774,7 +11137,7 @@ func (x *ApplyRetentionRequest) String() string {
 func (*ApplyRetentionRequest) ProtoMessage() {}
 
 func (x *ApplyRetentionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[143]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10787,7 +11150,7 @@ func (x *ApplyRetentionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplyRetentionRequest.ProtoReflect.Descriptor instead.
 func (*ApplyRetentionRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{143}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *ApplyRetentionRequest) GetNodeId() string {
@@ -10844,7 +11207,7 @@ type ApplyRetentionResponse struct {
 
 func (x *ApplyRetentionResponse) Reset() {
 	*x = ApplyRetentionResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[144]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10856,7 +11219,7 @@ func (x *ApplyRetentionResponse) String() string {
 func (*ApplyRetentionResponse) ProtoMessage() {}
 
 func (x *ApplyRetentionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[144]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10869,7 +11232,7 @@ func (x *ApplyRetentionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplyRetentionResponse.ProtoReflect.Descriptor instead.
 func (*ApplyRetentionResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{144}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *ApplyRetentionResponse) GetSuccess() bool {
@@ -10900,6 +11263,522 @@ func (x *ApplyRetentionResponse) GetKept() []string {
 	return nil
 }
 
+type GetStorageSnapshotPolicyRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	NodeId        string                 `protobuf:"bytes,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	Pool          string                 `protobuf:"bytes,2,opt,name=pool,proto3" json:"pool,omitempty"`
+	Volume        string                 `protobuf:"bytes,3,opt,name=volume,proto3" json:"volume,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetStorageSnapshotPolicyRequest) Reset() {
+	*x = GetStorageSnapshotPolicyRequest{}
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[149]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetStorageSnapshotPolicyRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetStorageSnapshotPolicyRequest) ProtoMessage() {}
+
+func (x *GetStorageSnapshotPolicyRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[149]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetStorageSnapshotPolicyRequest.ProtoReflect.Descriptor instead.
+func (*GetStorageSnapshotPolicyRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{149}
+}
+
+func (x *GetStorageSnapshotPolicyRequest) GetNodeId() string {
+	if x != nil {
+		return x.NodeId
+	}
+	return ""
+}
+
+func (x *GetStorageSnapshotPolicyRequest) GetPool() string {
+	if x != nil {
+		return x.Pool
+	}
+	return ""
+}
+
+func (x *GetStorageSnapshotPolicyRequest) GetVolume() string {
+	if x != nil {
+		return x.Volume
+	}
+	return ""
+}
+
+type GetStorageSnapshotPolicyResponse struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Policies      []*StorageSnapshotPolicy `protobuf:"bytes,1,rep,name=policies,proto3" json:"policies,omitempty"`
+	Issues        []string                 `protobuf:"bytes,2,rep,name=issues,proto3" json:"issues,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetStorageSnapshotPolicyResponse) Reset() {
+	*x = GetStorageSnapshotPolicyResponse{}
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[150]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetStorageSnapshotPolicyResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetStorageSnapshotPolicyResponse) ProtoMessage() {}
+
+func (x *GetStorageSnapshotPolicyResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[150]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetStorageSnapshotPolicyResponse.ProtoReflect.Descriptor instead.
+func (*GetStorageSnapshotPolicyResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{150}
+}
+
+func (x *GetStorageSnapshotPolicyResponse) GetPolicies() []*StorageSnapshotPolicy {
+	if x != nil {
+		return x.Policies
+	}
+	return nil
+}
+
+func (x *GetStorageSnapshotPolicyResponse) GetIssues() []string {
+	if x != nil {
+		return x.Issues
+	}
+	return nil
+}
+
+type SetStorageSnapshotPolicyRequest struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	NodeId string                 `protobuf:"bytes,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	Policy *StorageSnapshotPolicy `protobuf:"bytes,2,opt,name=policy,proto3" json:"policy,omitempty"`
+	// clear removes the policy identified by pool, volume and prefix.
+	Clear bool `protobuf:"varint,3,opt,name=clear,proto3" json:"clear,omitempty"`
+	// dry_run validates and previews the next run without persisting.
+	DryRun        bool `protobuf:"varint,4,opt,name=dry_run,json=dryRun,proto3" json:"dry_run,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetStorageSnapshotPolicyRequest) Reset() {
+	*x = SetStorageSnapshotPolicyRequest{}
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[151]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetStorageSnapshotPolicyRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetStorageSnapshotPolicyRequest) ProtoMessage() {}
+
+func (x *SetStorageSnapshotPolicyRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[151]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetStorageSnapshotPolicyRequest.ProtoReflect.Descriptor instead.
+func (*SetStorageSnapshotPolicyRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{151}
+}
+
+func (x *SetStorageSnapshotPolicyRequest) GetNodeId() string {
+	if x != nil {
+		return x.NodeId
+	}
+	return ""
+}
+
+func (x *SetStorageSnapshotPolicyRequest) GetPolicy() *StorageSnapshotPolicy {
+	if x != nil {
+		return x.Policy
+	}
+	return nil
+}
+
+func (x *SetStorageSnapshotPolicyRequest) GetClear() bool {
+	if x != nil {
+		return x.Clear
+	}
+	return false
+}
+
+func (x *SetStorageSnapshotPolicyRequest) GetDryRun() bool {
+	if x != nil {
+		return x.DryRun
+	}
+	return false
+}
+
+type SetStorageSnapshotPolicyResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Policy        *StorageSnapshotPolicy `protobuf:"bytes,1,opt,name=policy,proto3" json:"policy,omitempty"`
+	NextRunAt     *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=next_run_at,json=nextRunAt,proto3" json:"next_run_at,omitempty"`
+	Preview       string                 `protobuf:"bytes,3,opt,name=preview,proto3" json:"preview,omitempty"`
+	Issues        []string               `protobuf:"bytes,4,rep,name=issues,proto3" json:"issues,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetStorageSnapshotPolicyResponse) Reset() {
+	*x = SetStorageSnapshotPolicyResponse{}
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[152]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetStorageSnapshotPolicyResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetStorageSnapshotPolicyResponse) ProtoMessage() {}
+
+func (x *SetStorageSnapshotPolicyResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[152]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetStorageSnapshotPolicyResponse.ProtoReflect.Descriptor instead.
+func (*SetStorageSnapshotPolicyResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{152}
+}
+
+func (x *SetStorageSnapshotPolicyResponse) GetPolicy() *StorageSnapshotPolicy {
+	if x != nil {
+		return x.Policy
+	}
+	return nil
+}
+
+func (x *SetStorageSnapshotPolicyResponse) GetNextRunAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.NextRunAt
+	}
+	return nil
+}
+
+func (x *SetStorageSnapshotPolicyResponse) GetPreview() string {
+	if x != nil {
+		return x.Preview
+	}
+	return ""
+}
+
+func (x *SetStorageSnapshotPolicyResponse) GetIssues() []string {
+	if x != nil {
+		return x.Issues
+	}
+	return nil
+}
+
+type GetStorageBackupPolicyRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	NodeId        string                 `protobuf:"bytes,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	Pool          string                 `protobuf:"bytes,2,opt,name=pool,proto3" json:"pool,omitempty"`
+	Volume        string                 `protobuf:"bytes,3,opt,name=volume,proto3" json:"volume,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetStorageBackupPolicyRequest) Reset() {
+	*x = GetStorageBackupPolicyRequest{}
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[153]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetStorageBackupPolicyRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetStorageBackupPolicyRequest) ProtoMessage() {}
+
+func (x *GetStorageBackupPolicyRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[153]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetStorageBackupPolicyRequest.ProtoReflect.Descriptor instead.
+func (*GetStorageBackupPolicyRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{153}
+}
+
+func (x *GetStorageBackupPolicyRequest) GetNodeId() string {
+	if x != nil {
+		return x.NodeId
+	}
+	return ""
+}
+
+func (x *GetStorageBackupPolicyRequest) GetPool() string {
+	if x != nil {
+		return x.Pool
+	}
+	return ""
+}
+
+func (x *GetStorageBackupPolicyRequest) GetVolume() string {
+	if x != nil {
+		return x.Volume
+	}
+	return ""
+}
+
+type GetStorageBackupPolicyResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Policy        *StorageBackupPolicy   `protobuf:"bytes,1,opt,name=policy,proto3" json:"policy,omitempty"`
+	NextRunAt     *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=next_run_at,json=nextRunAt,proto3" json:"next_run_at,omitempty"`
+	Preview       string                 `protobuf:"bytes,3,opt,name=preview,proto3" json:"preview,omitempty"`
+	Issues        []string               `protobuf:"bytes,4,rep,name=issues,proto3" json:"issues,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetStorageBackupPolicyResponse) Reset() {
+	*x = GetStorageBackupPolicyResponse{}
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[154]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetStorageBackupPolicyResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetStorageBackupPolicyResponse) ProtoMessage() {}
+
+func (x *GetStorageBackupPolicyResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[154]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetStorageBackupPolicyResponse.ProtoReflect.Descriptor instead.
+func (*GetStorageBackupPolicyResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{154}
+}
+
+func (x *GetStorageBackupPolicyResponse) GetPolicy() *StorageBackupPolicy {
+	if x != nil {
+		return x.Policy
+	}
+	return nil
+}
+
+func (x *GetStorageBackupPolicyResponse) GetNextRunAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.NextRunAt
+	}
+	return nil
+}
+
+func (x *GetStorageBackupPolicyResponse) GetPreview() string {
+	if x != nil {
+		return x.Preview
+	}
+	return ""
+}
+
+func (x *GetStorageBackupPolicyResponse) GetIssues() []string {
+	if x != nil {
+		return x.Issues
+	}
+	return nil
+}
+
+type SetStorageBackupPolicyRequest struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	NodeId string                 `protobuf:"bytes,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	Policy *StorageBackupPolicy   `protobuf:"bytes,2,opt,name=policy,proto3" json:"policy,omitempty"`
+	// clear removes the policy identified by pool and volume.
+	Clear bool `protobuf:"varint,3,opt,name=clear,proto3" json:"clear,omitempty"`
+	// dry_run validates and previews the next run without persisting.
+	DryRun        bool `protobuf:"varint,4,opt,name=dry_run,json=dryRun,proto3" json:"dry_run,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetStorageBackupPolicyRequest) Reset() {
+	*x = SetStorageBackupPolicyRequest{}
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[155]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetStorageBackupPolicyRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetStorageBackupPolicyRequest) ProtoMessage() {}
+
+func (x *SetStorageBackupPolicyRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[155]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetStorageBackupPolicyRequest.ProtoReflect.Descriptor instead.
+func (*SetStorageBackupPolicyRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{155}
+}
+
+func (x *SetStorageBackupPolicyRequest) GetNodeId() string {
+	if x != nil {
+		return x.NodeId
+	}
+	return ""
+}
+
+func (x *SetStorageBackupPolicyRequest) GetPolicy() *StorageBackupPolicy {
+	if x != nil {
+		return x.Policy
+	}
+	return nil
+}
+
+func (x *SetStorageBackupPolicyRequest) GetClear() bool {
+	if x != nil {
+		return x.Clear
+	}
+	return false
+}
+
+func (x *SetStorageBackupPolicyRequest) GetDryRun() bool {
+	if x != nil {
+		return x.DryRun
+	}
+	return false
+}
+
+type SetStorageBackupPolicyResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Policy        *StorageBackupPolicy   `protobuf:"bytes,1,opt,name=policy,proto3" json:"policy,omitempty"`
+	NextRunAt     *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=next_run_at,json=nextRunAt,proto3" json:"next_run_at,omitempty"`
+	Preview       string                 `protobuf:"bytes,3,opt,name=preview,proto3" json:"preview,omitempty"`
+	Issues        []string               `protobuf:"bytes,4,rep,name=issues,proto3" json:"issues,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetStorageBackupPolicyResponse) Reset() {
+	*x = SetStorageBackupPolicyResponse{}
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[156]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetStorageBackupPolicyResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetStorageBackupPolicyResponse) ProtoMessage() {}
+
+func (x *SetStorageBackupPolicyResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[156]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetStorageBackupPolicyResponse.ProtoReflect.Descriptor instead.
+func (*SetStorageBackupPolicyResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{156}
+}
+
+func (x *SetStorageBackupPolicyResponse) GetPolicy() *StorageBackupPolicy {
+	if x != nil {
+		return x.Policy
+	}
+	return nil
+}
+
+func (x *SetStorageBackupPolicyResponse) GetNextRunAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.NextRunAt
+	}
+	return nil
+}
+
+func (x *SetStorageBackupPolicyResponse) GetPreview() string {
+	if x != nil {
+		return x.Preview
+	}
+	return ""
+}
+
+func (x *SetStorageBackupPolicyResponse) GetIssues() []string {
+	if x != nil {
+		return x.Issues
+	}
+	return nil
+}
+
 type StorageEncryption struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
 	Pool     string                 `protobuf:"bytes,1,opt,name=pool,proto3" json:"pool,omitempty"`
@@ -10923,7 +11802,7 @@ type StorageEncryption struct {
 
 func (x *StorageEncryption) Reset() {
 	*x = StorageEncryption{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[145]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10935,7 +11814,7 @@ func (x *StorageEncryption) String() string {
 func (*StorageEncryption) ProtoMessage() {}
 
 func (x *StorageEncryption) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[145]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10948,7 +11827,7 @@ func (x *StorageEncryption) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageEncryption.ProtoReflect.Descriptor instead.
 func (*StorageEncryption) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{145}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *StorageEncryption) GetPool() string {
@@ -11031,7 +11910,7 @@ type GetStorageEncryptionRequest struct {
 
 func (x *GetStorageEncryptionRequest) Reset() {
 	*x = GetStorageEncryptionRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[146]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11043,7 +11922,7 @@ func (x *GetStorageEncryptionRequest) String() string {
 func (*GetStorageEncryptionRequest) ProtoMessage() {}
 
 func (x *GetStorageEncryptionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[146]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11056,7 +11935,7 @@ func (x *GetStorageEncryptionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStorageEncryptionRequest.ProtoReflect.Descriptor instead.
 func (*GetStorageEncryptionRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{146}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *GetStorageEncryptionRequest) GetNodeId() string {
@@ -11082,7 +11961,7 @@ type GetStorageEncryptionResponse struct {
 
 func (x *GetStorageEncryptionResponse) Reset() {
 	*x = GetStorageEncryptionResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[147]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11094,7 +11973,7 @@ func (x *GetStorageEncryptionResponse) String() string {
 func (*GetStorageEncryptionResponse) ProtoMessage() {}
 
 func (x *GetStorageEncryptionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[147]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11107,7 +11986,7 @@ func (x *GetStorageEncryptionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStorageEncryptionResponse.ProtoReflect.Descriptor instead.
 func (*GetStorageEncryptionResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{147}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *GetStorageEncryptionResponse) GetEncryption() *StorageEncryption {
@@ -11132,7 +12011,7 @@ type EnableStorageEncryptionRequest struct {
 
 func (x *EnableStorageEncryptionRequest) Reset() {
 	*x = EnableStorageEncryptionRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[148]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11144,7 +12023,7 @@ func (x *EnableStorageEncryptionRequest) String() string {
 func (*EnableStorageEncryptionRequest) ProtoMessage() {}
 
 func (x *EnableStorageEncryptionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[148]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11157,7 +12036,7 @@ func (x *EnableStorageEncryptionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnableStorageEncryptionRequest.ProtoReflect.Descriptor instead.
 func (*EnableStorageEncryptionRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{148}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *EnableStorageEncryptionRequest) GetNodeId() string {
@@ -11206,7 +12085,7 @@ type EnableStorageEncryptionResponse struct {
 
 func (x *EnableStorageEncryptionResponse) Reset() {
 	*x = EnableStorageEncryptionResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[149]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11218,7 +12097,7 @@ func (x *EnableStorageEncryptionResponse) String() string {
 func (*EnableStorageEncryptionResponse) ProtoMessage() {}
 
 func (x *EnableStorageEncryptionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[149]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11231,7 +12110,7 @@ func (x *EnableStorageEncryptionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnableStorageEncryptionResponse.ProtoReflect.Descriptor instead.
 func (*EnableStorageEncryptionResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{149}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *EnableStorageEncryptionResponse) GetSuccess() bool {
@@ -11267,7 +12146,7 @@ type DisableStorageEncryptionRequest struct {
 
 func (x *DisableStorageEncryptionRequest) Reset() {
 	*x = DisableStorageEncryptionRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[150]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11279,7 +12158,7 @@ func (x *DisableStorageEncryptionRequest) String() string {
 func (*DisableStorageEncryptionRequest) ProtoMessage() {}
 
 func (x *DisableStorageEncryptionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[150]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11292,7 +12171,7 @@ func (x *DisableStorageEncryptionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisableStorageEncryptionRequest.ProtoReflect.Descriptor instead.
 func (*DisableStorageEncryptionRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{150}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *DisableStorageEncryptionRequest) GetNodeId() string {
@@ -11326,7 +12205,7 @@ type DisableStorageEncryptionResponse struct {
 
 func (x *DisableStorageEncryptionResponse) Reset() {
 	*x = DisableStorageEncryptionResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[151]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11338,7 +12217,7 @@ func (x *DisableStorageEncryptionResponse) String() string {
 func (*DisableStorageEncryptionResponse) ProtoMessage() {}
 
 func (x *DisableStorageEncryptionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[151]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11351,7 +12230,7 @@ func (x *DisableStorageEncryptionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisableStorageEncryptionResponse.ProtoReflect.Descriptor instead.
 func (*DisableStorageEncryptionResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{151}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *DisableStorageEncryptionResponse) GetSuccess() bool {
@@ -11379,7 +12258,7 @@ type StorageKeyRequest struct {
 
 func (x *StorageKeyRequest) Reset() {
 	*x = StorageKeyRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[152]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11391,7 +12270,7 @@ func (x *StorageKeyRequest) String() string {
 func (*StorageKeyRequest) ProtoMessage() {}
 
 func (x *StorageKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[152]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11404,7 +12283,7 @@ func (x *StorageKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageKeyRequest.ProtoReflect.Descriptor instead.
 func (*StorageKeyRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{152}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *StorageKeyRequest) GetNodeId() string {
@@ -11439,7 +12318,7 @@ type StorageKeyResponse struct {
 
 func (x *StorageKeyResponse) Reset() {
 	*x = StorageKeyResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[153]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11451,7 +12330,7 @@ func (x *StorageKeyResponse) String() string {
 func (*StorageKeyResponse) ProtoMessage() {}
 
 func (x *StorageKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[153]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11464,7 +12343,7 @@ func (x *StorageKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageKeyResponse.ProtoReflect.Descriptor instead.
 func (*StorageKeyResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{153}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *StorageKeyResponse) GetSuccess() bool {
@@ -11502,7 +12381,7 @@ type StorageKeyBackup struct {
 
 func (x *StorageKeyBackup) Reset() {
 	*x = StorageKeyBackup{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[154]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11514,7 +12393,7 @@ func (x *StorageKeyBackup) String() string {
 func (*StorageKeyBackup) ProtoMessage() {}
 
 func (x *StorageKeyBackup) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[154]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11527,7 +12406,7 @@ func (x *StorageKeyBackup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageKeyBackup.ProtoReflect.Descriptor instead.
 func (*StorageKeyBackup) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{154}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *StorageKeyBackup) GetPool() string {
@@ -11570,7 +12449,7 @@ type BackupStorageKeyRequest struct {
 
 func (x *BackupStorageKeyRequest) Reset() {
 	*x = BackupStorageKeyRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[155]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11582,7 +12461,7 @@ func (x *BackupStorageKeyRequest) String() string {
 func (*BackupStorageKeyRequest) ProtoMessage() {}
 
 func (x *BackupStorageKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[155]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11595,7 +12474,7 @@ func (x *BackupStorageKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BackupStorageKeyRequest.ProtoReflect.Descriptor instead.
 func (*BackupStorageKeyRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{155}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *BackupStorageKeyRequest) GetNodeId() string {
@@ -11630,7 +12509,7 @@ type BackupStorageKeyResponse struct {
 
 func (x *BackupStorageKeyResponse) Reset() {
 	*x = BackupStorageKeyResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[156]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11642,7 +12521,7 @@ func (x *BackupStorageKeyResponse) String() string {
 func (*BackupStorageKeyResponse) ProtoMessage() {}
 
 func (x *BackupStorageKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[156]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11655,7 +12534,7 @@ func (x *BackupStorageKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BackupStorageKeyResponse.ProtoReflect.Descriptor instead.
 func (*BackupStorageKeyResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{156}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *BackupStorageKeyResponse) GetSuccess() bool {
@@ -11691,7 +12570,7 @@ type VerifyStorageKeyRequest struct {
 
 func (x *VerifyStorageKeyRequest) Reset() {
 	*x = VerifyStorageKeyRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[157]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11703,7 +12582,7 @@ func (x *VerifyStorageKeyRequest) String() string {
 func (*VerifyStorageKeyRequest) ProtoMessage() {}
 
 func (x *VerifyStorageKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[157]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11716,7 +12595,7 @@ func (x *VerifyStorageKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyStorageKeyRequest.ProtoReflect.Descriptor instead.
 func (*VerifyStorageKeyRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{157}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *VerifyStorageKeyRequest) GetNodeId() string {
@@ -11758,7 +12637,7 @@ type VerifyStorageKeyResponse struct {
 
 func (x *VerifyStorageKeyResponse) Reset() {
 	*x = VerifyStorageKeyResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[158]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11770,7 +12649,7 @@ func (x *VerifyStorageKeyResponse) String() string {
 func (*VerifyStorageKeyResponse) ProtoMessage() {}
 
 func (x *VerifyStorageKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[158]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11783,7 +12662,7 @@ func (x *VerifyStorageKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyStorageKeyResponse.ProtoReflect.Descriptor instead.
 func (*VerifyStorageKeyResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{158}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *VerifyStorageKeyResponse) GetSuccess() bool {
@@ -11829,7 +12708,7 @@ type StorageAccessRule struct {
 
 func (x *StorageAccessRule) Reset() {
 	*x = StorageAccessRule{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[159]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11841,7 +12720,7 @@ func (x *StorageAccessRule) String() string {
 func (*StorageAccessRule) ProtoMessage() {}
 
 func (x *StorageAccessRule) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[159]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11854,7 +12733,7 @@ func (x *StorageAccessRule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageAccessRule.ProtoReflect.Descriptor instead.
 func (*StorageAccessRule) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{159}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *StorageAccessRule) GetId() string {
@@ -11944,7 +12823,7 @@ type ListStorageAccessRulesRequest struct {
 
 func (x *ListStorageAccessRulesRequest) Reset() {
 	*x = ListStorageAccessRulesRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[160]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11956,7 +12835,7 @@ func (x *ListStorageAccessRulesRequest) String() string {
 func (*ListStorageAccessRulesRequest) ProtoMessage() {}
 
 func (x *ListStorageAccessRulesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[160]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11969,7 +12848,7 @@ func (x *ListStorageAccessRulesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStorageAccessRulesRequest.ProtoReflect.Descriptor instead.
 func (*ListStorageAccessRulesRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{160}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *ListStorageAccessRulesRequest) GetNodeId() string {
@@ -11995,7 +12874,7 @@ type ListStorageAccessRulesResponse struct {
 
 func (x *ListStorageAccessRulesResponse) Reset() {
 	*x = ListStorageAccessRulesResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[161]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12007,7 +12886,7 @@ func (x *ListStorageAccessRulesResponse) String() string {
 func (*ListStorageAccessRulesResponse) ProtoMessage() {}
 
 func (x *ListStorageAccessRulesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[161]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12020,7 +12899,7 @@ func (x *ListStorageAccessRulesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStorageAccessRulesResponse.ProtoReflect.Descriptor instead.
 func (*ListStorageAccessRulesResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{161}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *ListStorageAccessRulesResponse) GetRules() []*StorageAccessRule {
@@ -12040,7 +12919,7 @@ type SetStorageAccessRuleRequest struct {
 
 func (x *SetStorageAccessRuleRequest) Reset() {
 	*x = SetStorageAccessRuleRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[162]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12052,7 +12931,7 @@ func (x *SetStorageAccessRuleRequest) String() string {
 func (*SetStorageAccessRuleRequest) ProtoMessage() {}
 
 func (x *SetStorageAccessRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[162]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12065,7 +12944,7 @@ func (x *SetStorageAccessRuleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetStorageAccessRuleRequest.ProtoReflect.Descriptor instead.
 func (*SetStorageAccessRuleRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{162}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *SetStorageAccessRuleRequest) GetNodeId() string {
@@ -12091,7 +12970,7 @@ type SetStorageAccessRuleResponse struct {
 
 func (x *SetStorageAccessRuleResponse) Reset() {
 	*x = SetStorageAccessRuleResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[163]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12103,7 +12982,7 @@ func (x *SetStorageAccessRuleResponse) String() string {
 func (*SetStorageAccessRuleResponse) ProtoMessage() {}
 
 func (x *SetStorageAccessRuleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[163]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12116,7 +12995,7 @@ func (x *SetStorageAccessRuleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetStorageAccessRuleResponse.ProtoReflect.Descriptor instead.
 func (*SetStorageAccessRuleResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{163}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{175}
 }
 
 func (x *SetStorageAccessRuleResponse) GetRule() *StorageAccessRule {
@@ -12136,7 +13015,7 @@ type DeleteStorageAccessRuleRequest struct {
 
 func (x *DeleteStorageAccessRuleRequest) Reset() {
 	*x = DeleteStorageAccessRuleRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[164]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12148,7 +13027,7 @@ func (x *DeleteStorageAccessRuleRequest) String() string {
 func (*DeleteStorageAccessRuleRequest) ProtoMessage() {}
 
 func (x *DeleteStorageAccessRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[164]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12161,7 +13040,7 @@ func (x *DeleteStorageAccessRuleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteStorageAccessRuleRequest.ProtoReflect.Descriptor instead.
 func (*DeleteStorageAccessRuleRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{164}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *DeleteStorageAccessRuleRequest) GetNodeId() string {
@@ -12188,7 +13067,7 @@ type DeleteStorageAccessRuleResponse struct {
 
 func (x *DeleteStorageAccessRuleResponse) Reset() {
 	*x = DeleteStorageAccessRuleResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[165]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12200,7 +13079,7 @@ func (x *DeleteStorageAccessRuleResponse) String() string {
 func (*DeleteStorageAccessRuleResponse) ProtoMessage() {}
 
 func (x *DeleteStorageAccessRuleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[165]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12213,7 +13092,7 @@ func (x *DeleteStorageAccessRuleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteStorageAccessRuleResponse.ProtoReflect.Descriptor instead.
 func (*DeleteStorageAccessRuleResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{165}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *DeleteStorageAccessRuleResponse) GetSuccess() bool {
@@ -12254,7 +13133,7 @@ type StorageEvent struct {
 
 func (x *StorageEvent) Reset() {
 	*x = StorageEvent{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[166]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12266,7 +13145,7 @@ func (x *StorageEvent) String() string {
 func (*StorageEvent) ProtoMessage() {}
 
 func (x *StorageEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[166]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12279,7 +13158,7 @@ func (x *StorageEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageEvent.ProtoReflect.Descriptor instead.
 func (*StorageEvent) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{166}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *StorageEvent) GetId() string {
@@ -12382,7 +13261,7 @@ type ListStorageEventsRequest struct {
 
 func (x *ListStorageEventsRequest) Reset() {
 	*x = ListStorageEventsRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[167]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12394,7 +13273,7 @@ func (x *ListStorageEventsRequest) String() string {
 func (*ListStorageEventsRequest) ProtoMessage() {}
 
 func (x *ListStorageEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[167]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12407,7 +13286,7 @@ func (x *ListStorageEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStorageEventsRequest.ProtoReflect.Descriptor instead.
 func (*ListStorageEventsRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{167}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{179}
 }
 
 func (x *ListStorageEventsRequest) GetNodeId() string {
@@ -12468,7 +13347,7 @@ type ListStorageEventsResponse struct {
 
 func (x *ListStorageEventsResponse) Reset() {
 	*x = ListStorageEventsResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[168]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12480,7 +13359,7 @@ func (x *ListStorageEventsResponse) String() string {
 func (*ListStorageEventsResponse) ProtoMessage() {}
 
 func (x *ListStorageEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[168]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12493,7 +13372,7 @@ func (x *ListStorageEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStorageEventsResponse.ProtoReflect.Descriptor instead.
 func (*ListStorageEventsResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{168}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{180}
 }
 
 func (x *ListStorageEventsResponse) GetEvents() []*StorageEvent {
@@ -12515,7 +13394,7 @@ type AcknowledgeStorageEventsRequest struct {
 
 func (x *AcknowledgeStorageEventsRequest) Reset() {
 	*x = AcknowledgeStorageEventsRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[169]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12527,7 +13406,7 @@ func (x *AcknowledgeStorageEventsRequest) String() string {
 func (*AcknowledgeStorageEventsRequest) ProtoMessage() {}
 
 func (x *AcknowledgeStorageEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[169]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12540,7 +13419,7 @@ func (x *AcknowledgeStorageEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AcknowledgeStorageEventsRequest.ProtoReflect.Descriptor instead.
 func (*AcknowledgeStorageEventsRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{169}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{181}
 }
 
 func (x *AcknowledgeStorageEventsRequest) GetNodeId() string {
@@ -12573,7 +13452,7 @@ type AcknowledgeStorageEventsResponse struct {
 
 func (x *AcknowledgeStorageEventsResponse) Reset() {
 	*x = AcknowledgeStorageEventsResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[170]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[182]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12585,7 +13464,7 @@ func (x *AcknowledgeStorageEventsResponse) String() string {
 func (*AcknowledgeStorageEventsResponse) ProtoMessage() {}
 
 func (x *AcknowledgeStorageEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[170]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[182]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12598,7 +13477,7 @@ func (x *AcknowledgeStorageEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AcknowledgeStorageEventsResponse.ProtoReflect.Descriptor instead.
 func (*AcknowledgeStorageEventsResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{170}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{182}
 }
 
 func (x *AcknowledgeStorageEventsResponse) GetAcknowledged() int32 {
@@ -12619,7 +13498,7 @@ type ClearStorageEventsRequest struct {
 
 func (x *ClearStorageEventsRequest) Reset() {
 	*x = ClearStorageEventsRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[171]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[183]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12631,7 +13510,7 @@ func (x *ClearStorageEventsRequest) String() string {
 func (*ClearStorageEventsRequest) ProtoMessage() {}
 
 func (x *ClearStorageEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[171]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[183]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12644,7 +13523,7 @@ func (x *ClearStorageEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClearStorageEventsRequest.ProtoReflect.Descriptor instead.
 func (*ClearStorageEventsRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{171}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{183}
 }
 
 func (x *ClearStorageEventsRequest) GetNodeId() string {
@@ -12677,7 +13556,7 @@ type ClearStorageEventsResponse struct {
 
 func (x *ClearStorageEventsResponse) Reset() {
 	*x = ClearStorageEventsResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[172]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[184]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12689,7 +13568,7 @@ func (x *ClearStorageEventsResponse) String() string {
 func (*ClearStorageEventsResponse) ProtoMessage() {}
 
 func (x *ClearStorageEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[172]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[184]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12702,7 +13581,7 @@ func (x *ClearStorageEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClearStorageEventsResponse.ProtoReflect.Descriptor instead.
 func (*ClearStorageEventsResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{172}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{184}
 }
 
 func (x *ClearStorageEventsResponse) GetCleared() int32 {
@@ -12737,7 +13616,7 @@ type SharedLvmHost struct {
 
 func (x *SharedLvmHost) Reset() {
 	*x = SharedLvmHost{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[173]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[185]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12749,7 +13628,7 @@ func (x *SharedLvmHost) String() string {
 func (*SharedLvmHost) ProtoMessage() {}
 
 func (x *SharedLvmHost) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[173]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[185]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12762,7 +13641,7 @@ func (x *SharedLvmHost) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SharedLvmHost.ProtoReflect.Descriptor instead.
 func (*SharedLvmHost) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{173}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{185}
 }
 
 func (x *SharedLvmHost) GetNodeId() string {
@@ -12834,7 +13713,7 @@ type LvmPhysicalVolume struct {
 
 func (x *LvmPhysicalVolume) Reset() {
 	*x = LvmPhysicalVolume{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[174]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[186]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12846,7 +13725,7 @@ func (x *LvmPhysicalVolume) String() string {
 func (*LvmPhysicalVolume) ProtoMessage() {}
 
 func (x *LvmPhysicalVolume) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[174]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[186]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12859,7 +13738,7 @@ func (x *LvmPhysicalVolume) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LvmPhysicalVolume.ProtoReflect.Descriptor instead.
 func (*LvmPhysicalVolume) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{174}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{186}
 }
 
 func (x *LvmPhysicalVolume) GetDevice() string {
@@ -12900,7 +13779,7 @@ type ScanSharedLvmRequest struct {
 
 func (x *ScanSharedLvmRequest) Reset() {
 	*x = ScanSharedLvmRequest{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[175]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[187]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12912,7 +13791,7 @@ func (x *ScanSharedLvmRequest) String() string {
 func (*ScanSharedLvmRequest) ProtoMessage() {}
 
 func (x *ScanSharedLvmRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[175]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[187]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12925,7 +13804,7 @@ func (x *ScanSharedLvmRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScanSharedLvmRequest.ProtoReflect.Descriptor instead.
 func (*ScanSharedLvmRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{175}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{187}
 }
 
 func (x *ScanSharedLvmRequest) GetNodeId() string {
@@ -12954,7 +13833,7 @@ type ScanSharedLvmResponse struct {
 
 func (x *ScanSharedLvmResponse) Reset() {
 	*x = ScanSharedLvmResponse{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[176]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[188]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12966,7 +13845,7 @@ func (x *ScanSharedLvmResponse) String() string {
 func (*ScanSharedLvmResponse) ProtoMessage() {}
 
 func (x *ScanSharedLvmResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[176]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[188]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12979,7 +13858,7 @@ func (x *ScanSharedLvmResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScanSharedLvmResponse.ProtoReflect.Descriptor instead.
 func (*ScanSharedLvmResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{176}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{188}
 }
 
 func (x *ScanSharedLvmResponse) GetHost() *SharedLvmHost {
@@ -13010,7 +13889,7 @@ type StorageFencing struct {
 
 func (x *StorageFencing) Reset() {
 	*x = StorageFencing{}
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[177]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[189]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13022,7 +13901,7 @@ func (x *StorageFencing) String() string {
 func (*StorageFencing) ProtoMessage() {}
 
 func (x *StorageFencing) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[177]
+	mi := &file_pilab_core_v1_storage_provisioning_service_proto_msgTypes[189]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13035,7 +13914,7 @@ func (x *StorageFencing) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageFencing.ProtoReflect.Descriptor instead.
 func (*StorageFencing) Descriptor() ([]byte, []int) {
-	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{177}
+	return file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP(), []int{189}
 }
 
 func (x *StorageFencing) GetToken() string {
@@ -13673,7 +14552,24 @@ const file_pilab_core_v1_storage_provisioning_service_proto_rawDesc = "" +
 	"sampled_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tsampledAt\x12\x1f\n" +
 	"\vinterval_ms\x18\x03 \x01(\x03R\n" +
 	"intervalMs\x12\x16\n" +
-	"\x06issues\x18\x04 \x03(\tR\x06issues\"\xdb\x03\n" +
+	"\x06issues\x18\x04 \x03(\tR\x06issues\"\x89\x01\n" +
+	"\x16StorageIoHistorySample\x128\n" +
+	"\ttimestamp\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\ttimestamp\x125\n" +
+	"\x06sample\x18\x02 \x01(\v2\x1d.pilab.core.v1.StorageIoStatsR\x06sample\"\xa4\x02\n" +
+	"\x1aGetStorageIoHistoryRequest\x12\x17\n" +
+	"\anode_id\x18\x01 \x01(\tR\x06nodeId\x12\x12\n" +
+	"\x04pool\x18\x02 \x01(\tR\x04pool\x12\x16\n" +
+	"\x06device\x18\x03 \x01(\tR\x06device\x129\n" +
+	"\n" +
+	"start_time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tstartTime\x125\n" +
+	"\bend_time\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\aendTime\x12\x14\n" +
+	"\x05limit\x18\x06 \x01(\x05R\x05limit\x12\x16\n" +
+	"\x06source\x18\a \x01(\tR\x06source\x12!\n" +
+	"\fstep_seconds\x18\b \x01(\rR\vstepSeconds\"\x8e\x01\n" +
+	"\x1bGetStorageIoHistoryResponse\x12?\n" +
+	"\asamples\x18\x01 \x03(\v2%.pilab.core.v1.StorageIoHistorySampleR\asamples\x12\x16\n" +
+	"\x06source\x18\x02 \x01(\tR\x06source\x12\x16\n" +
+	"\x06issues\x18\x03 \x03(\tR\x06issues\"\xdb\x03\n" +
 	"\x16StorageMaintenanceTask\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\anode_id\x18\x02 \x01(\tR\x06nodeId\x12\x12\n" +
@@ -13811,7 +14707,21 @@ const file_pilab_core_v1_storage_provisioning_service_proto_rawDesc = "" +
 	"\trecursive\x18\x06 \x01(\bR\trecursive\x12 \n" +
 	"\fskip_if_busy\x18\a \x01(\bR\n" +
 	"skipIfBusy\x12\x18\n" +
-	"\aenabled\x18\b \x01(\bR\aenabled\"\xe5\x03\n" +
+	"\aenabled\x18\b \x01(\bR\aenabled\"\xba\x02\n" +
+	"\x13StorageBackupPolicy\x12\x12\n" +
+	"\x04pool\x18\x01 \x01(\tR\x04pool\x12\x16\n" +
+	"\x06volume\x18\x02 \x01(\tR\x06volume\x12\x16\n" +
+	"\x06target\x18\x03 \x01(\tR\x06target\x12\x12\n" +
+	"\x04kind\x18\x04 \x01(\tR\x04kind\x12)\n" +
+	"\x10interval_minutes\x18\x05 \x01(\x03R\x0fintervalMinutes\x12\x16\n" +
+	"\x06retain\x18\x06 \x01(\x05R\x06retain\x12\x1a\n" +
+	"\bcompress\x18\a \x01(\bR\bcompress\x12\x18\n" +
+	"\aencrypt\x18\b \x01(\bR\aencrypt\x12 \n" +
+	"\fskip_if_busy\x18\t \x01(\bR\n" +
+	"skipIfBusy\x12\x18\n" +
+	"\aenabled\x18\n" +
+	" \x01(\bR\aenabled\x12\x16\n" +
+	"\x06prefix\x18\v \x01(\tR\x06prefix\"\xff\x03\n" +
 	"\rStorageBackup\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\anode_id\x18\x02 \x01(\tR\x06nodeId\x12\x12\n" +
@@ -13831,7 +14741,8 @@ const file_pilab_core_v1_storage_provisioning_service_proto_rawDesc = "" +
 	"finishedAt\x12\x14\n" +
 	"\x05error\x18\r \x01(\tR\x05error\x12\x18\n" +
 	"\amessage\x18\x0e \x01(\tR\amessage\x12\x1c\n" +
-	"\tmechanism\x18\x0f \x01(\tR\tmechanism\"\x86\x02\n" +
+	"\tmechanism\x18\x0f \x01(\tR\tmechanism\x12\x18\n" +
+	"\atrigger\x18\x10 \x01(\tR\atrigger\"\x86\x02\n" +
 	"\x19StartStorageBackupRequest\x12\x17\n" +
 	"\anode_id\x18\x01 \x01(\tR\x06nodeId\x12\x12\n" +
 	"\x04pool\x18\x02 \x01(\tR\x04pool\x12\x16\n" +
@@ -13876,7 +14787,43 @@ const file_pilab_core_v1_storage_provisioning_service_proto_rawDesc = "" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12\x18\n" +
 	"\adeleted\x18\x03 \x03(\tR\adeleted\x12\x12\n" +
-	"\x04kept\x18\x04 \x03(\tR\x04kept\"\x82\x04\n" +
+	"\x04kept\x18\x04 \x03(\tR\x04kept\"f\n" +
+	"\x1fGetStorageSnapshotPolicyRequest\x12\x17\n" +
+	"\anode_id\x18\x01 \x01(\tR\x06nodeId\x12\x12\n" +
+	"\x04pool\x18\x02 \x01(\tR\x04pool\x12\x16\n" +
+	"\x06volume\x18\x03 \x01(\tR\x06volume\"|\n" +
+	" GetStorageSnapshotPolicyResponse\x12@\n" +
+	"\bpolicies\x18\x01 \x03(\v2$.pilab.core.v1.StorageSnapshotPolicyR\bpolicies\x12\x16\n" +
+	"\x06issues\x18\x02 \x03(\tR\x06issues\"\xa7\x01\n" +
+	"\x1fSetStorageSnapshotPolicyRequest\x12\x17\n" +
+	"\anode_id\x18\x01 \x01(\tR\x06nodeId\x12<\n" +
+	"\x06policy\x18\x02 \x01(\v2$.pilab.core.v1.StorageSnapshotPolicyR\x06policy\x12\x14\n" +
+	"\x05clear\x18\x03 \x01(\bR\x05clear\x12\x17\n" +
+	"\adry_run\x18\x04 \x01(\bR\x06dryRun\"\xce\x01\n" +
+	" SetStorageSnapshotPolicyResponse\x12<\n" +
+	"\x06policy\x18\x01 \x01(\v2$.pilab.core.v1.StorageSnapshotPolicyR\x06policy\x12:\n" +
+	"\vnext_run_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tnextRunAt\x12\x18\n" +
+	"\apreview\x18\x03 \x01(\tR\apreview\x12\x16\n" +
+	"\x06issues\x18\x04 \x03(\tR\x06issues\"d\n" +
+	"\x1dGetStorageBackupPolicyRequest\x12\x17\n" +
+	"\anode_id\x18\x01 \x01(\tR\x06nodeId\x12\x12\n" +
+	"\x04pool\x18\x02 \x01(\tR\x04pool\x12\x16\n" +
+	"\x06volume\x18\x03 \x01(\tR\x06volume\"\xca\x01\n" +
+	"\x1eGetStorageBackupPolicyResponse\x12:\n" +
+	"\x06policy\x18\x01 \x01(\v2\".pilab.core.v1.StorageBackupPolicyR\x06policy\x12:\n" +
+	"\vnext_run_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tnextRunAt\x12\x18\n" +
+	"\apreview\x18\x03 \x01(\tR\apreview\x12\x16\n" +
+	"\x06issues\x18\x04 \x03(\tR\x06issues\"\xa3\x01\n" +
+	"\x1dSetStorageBackupPolicyRequest\x12\x17\n" +
+	"\anode_id\x18\x01 \x01(\tR\x06nodeId\x12:\n" +
+	"\x06policy\x18\x02 \x01(\v2\".pilab.core.v1.StorageBackupPolicyR\x06policy\x12\x14\n" +
+	"\x05clear\x18\x03 \x01(\bR\x05clear\x12\x17\n" +
+	"\adry_run\x18\x04 \x01(\bR\x06dryRun\"\xca\x01\n" +
+	"\x1eSetStorageBackupPolicyResponse\x12:\n" +
+	"\x06policy\x18\x01 \x01(\v2\".pilab.core.v1.StorageBackupPolicyR\x06policy\x12:\n" +
+	"\vnext_run_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tnextRunAt\x12\x18\n" +
+	"\apreview\x18\x03 \x01(\tR\apreview\x12\x16\n" +
+	"\x06issues\x18\x04 \x03(\tR\x06issues\"\x82\x04\n" +
 	"\x11StorageEncryption\x12\x12\n" +
 	"\x04pool\x18\x01 \x01(\tR\x04pool\x128\n" +
 	"\x04mode\x18\x02 \x01(\x0e2$.pilab.core.v1.StorageEncryptionModeR\x04mode\x12=\n" +
@@ -14153,7 +15100,7 @@ const file_pilab_core_v1_storage_provisioning_service_proto_rawDesc = "" +
 	"\x1bSTORAGE_PRINCIPAL_KIND_USER\x10\x01\x12 \n" +
 	"\x1cSTORAGE_PRINCIPAL_KIND_GROUP\x10\x02\x12\x1f\n" +
 	"\x1bSTORAGE_PRINCIPAL_KIND_HOST\x10\x03\x12&\n" +
-	"\"STORAGE_PRINCIPAL_KIND_APPLICATION\x10\x042\xbc:\n" +
+	"\"STORAGE_PRINCIPAL_KIND_APPLICATION\x10\x042\x92?\n" +
 	"\x1aStorageProvisioningService\x12T\n" +
 	"\vListDevices\x12!.pilab.core.v1.ListDevicesRequest\x1a\".pilab.core.v1.ListDevicesResponse\x12Z\n" +
 	"\rRescanDevices\x12#.pilab.core.v1.RescanDevicesRequest\x1a$.pilab.core.v1.RescanDevicesResponse\x12]\n" +
@@ -14201,7 +15148,8 @@ const file_pilab_core_v1_storage_provisioning_service_proto_rawDesc = "" +
 	"\x10RemoveRaidMember\x12&.pilab.core.v1.RemoveRaidMemberRequest\x1a'.pilab.core.v1.RemoveRaidMemberResponse\x12f\n" +
 	"\x11ReplaceRaidMember\x12'.pilab.core.v1.ReplaceRaidMemberRequest\x1a(.pilab.core.v1.ReplaceRaidMemberResponse\x12Z\n" +
 	"\rDeleteRaidSet\x12#.pilab.core.v1.DeleteRaidSetRequest\x1a$.pilab.core.v1.DeleteRaidSetResponse\x12W\n" +
-	"\fGetStorageIo\x12\".pilab.core.v1.GetStorageIoRequest\x1a#.pilab.core.v1.GetStorageIoResponse\x12x\n" +
+	"\fGetStorageIo\x12\".pilab.core.v1.GetStorageIoRequest\x1a#.pilab.core.v1.GetStorageIoResponse\x12l\n" +
+	"\x13GetStorageIoHistory\x12).pilab.core.v1.GetStorageIoHistoryRequest\x1a*.pilab.core.v1.GetStorageIoHistoryResponse\x12x\n" +
 	"\x17StartStorageMaintenance\x12-.pilab.core.v1.StartStorageMaintenanceRequest\x1a..pilab.core.v1.StartStorageMaintenanceResponse\x12\x84\x01\n" +
 	"\x1bListStorageMaintenanceTasks\x121.pilab.core.v1.ListStorageMaintenanceTasksRequest\x1a2.pilab.core.v1.ListStorageMaintenanceTasksResponse\x12{\n" +
 	"\x18CancelStorageMaintenance\x12..pilab.core.v1.CancelStorageMaintenanceRequest\x1a/.pilab.core.v1.CancelStorageMaintenanceResponse\x12c\n" +
@@ -14215,7 +15163,11 @@ const file_pilab_core_v1_storage_provisioning_service_proto_rawDesc = "" +
 	"\x12ListStorageBackups\x12(.pilab.core.v1.ListStorageBackupsRequest\x1a).pilab.core.v1.ListStorageBackupsResponse\x12o\n" +
 	"\x14RestoreStorageBackup\x12*.pilab.core.v1.RestoreStorageBackupRequest\x1a+.pilab.core.v1.RestoreStorageBackupResponse\x12l\n" +
 	"\x13CancelStorageBackup\x12).pilab.core.v1.CancelStorageBackupRequest\x1a*.pilab.core.v1.CancelStorageBackupResponse\x12]\n" +
-	"\x0eApplyRetention\x12$.pilab.core.v1.ApplyRetentionRequest\x1a%.pilab.core.v1.ApplyRetentionResponse\x12o\n" +
+	"\x0eApplyRetention\x12$.pilab.core.v1.ApplyRetentionRequest\x1a%.pilab.core.v1.ApplyRetentionResponse\x12{\n" +
+	"\x18GetStorageSnapshotPolicy\x12..pilab.core.v1.GetStorageSnapshotPolicyRequest\x1a/.pilab.core.v1.GetStorageSnapshotPolicyResponse\x12{\n" +
+	"\x18SetStorageSnapshotPolicy\x12..pilab.core.v1.SetStorageSnapshotPolicyRequest\x1a/.pilab.core.v1.SetStorageSnapshotPolicyResponse\x12u\n" +
+	"\x16GetStorageBackupPolicy\x12,.pilab.core.v1.GetStorageBackupPolicyRequest\x1a-.pilab.core.v1.GetStorageBackupPolicyResponse\x12u\n" +
+	"\x16SetStorageBackupPolicy\x12,.pilab.core.v1.SetStorageBackupPolicyRequest\x1a-.pilab.core.v1.SetStorageBackupPolicyResponse\x12o\n" +
 	"\x14GetStorageEncryption\x12*.pilab.core.v1.GetStorageEncryptionRequest\x1a+.pilab.core.v1.GetStorageEncryptionResponse\x12x\n" +
 	"\x17EnableStorageEncryption\x12-.pilab.core.v1.EnableStorageEncryptionRequest\x1a..pilab.core.v1.EnableStorageEncryptionResponse\x12{\n" +
 	"\x18DisableStorageEncryption\x12..pilab.core.v1.DisableStorageEncryptionRequest\x1a/.pilab.core.v1.DisableStorageEncryptionResponse\x12V\n" +
@@ -14246,7 +15198,7 @@ func file_pilab_core_v1_storage_provisioning_service_proto_rawDescGZIP() []byte 
 }
 
 var file_pilab_core_v1_storage_provisioning_service_proto_enumTypes = make([]protoimpl.EnumInfo, 15)
-var file_pilab_core_v1_storage_provisioning_service_proto_msgTypes = make([]protoimpl.MessageInfo, 182)
+var file_pilab_core_v1_storage_provisioning_service_proto_msgTypes = make([]protoimpl.MessageInfo, 194)
 var file_pilab_core_v1_storage_provisioning_service_proto_goTypes = []any{
 	(PartitionTableType)(0),                     // 0: pilab.core.v1.PartitionTableType
 	(PartitionType)(0),                          // 1: pilab.core.v1.PartitionType
@@ -14374,78 +15326,90 @@ var file_pilab_core_v1_storage_provisioning_service_proto_goTypes = []any{
 	(*StorageIoStats)(nil),                      // 123: pilab.core.v1.StorageIoStats
 	(*GetStorageIoRequest)(nil),                 // 124: pilab.core.v1.GetStorageIoRequest
 	(*GetStorageIoResponse)(nil),                // 125: pilab.core.v1.GetStorageIoResponse
-	(*StorageMaintenanceTask)(nil),              // 126: pilab.core.v1.StorageMaintenanceTask
-	(*StartStorageMaintenanceRequest)(nil),      // 127: pilab.core.v1.StartStorageMaintenanceRequest
-	(*StartStorageMaintenanceResponse)(nil),     // 128: pilab.core.v1.StartStorageMaintenanceResponse
-	(*ListStorageMaintenanceTasksRequest)(nil),  // 129: pilab.core.v1.ListStorageMaintenanceTasksRequest
-	(*ListStorageMaintenanceTasksResponse)(nil), // 130: pilab.core.v1.ListStorageMaintenanceTasksResponse
-	(*CancelStorageMaintenanceRequest)(nil),     // 131: pilab.core.v1.CancelStorageMaintenanceRequest
-	(*CancelStorageMaintenanceResponse)(nil),    // 132: pilab.core.v1.CancelStorageMaintenanceResponse
-	(*StorageMaintenancePolicy)(nil),            // 133: pilab.core.v1.StorageMaintenancePolicy
-	(*StorageTuningKnob)(nil),                   // 134: pilab.core.v1.StorageTuningKnob
-	(*GetStorageTuningRequest)(nil),             // 135: pilab.core.v1.GetStorageTuningRequest
-	(*GetStorageTuningResponse)(nil),            // 136: pilab.core.v1.GetStorageTuningResponse
-	(*SetStorageTuningRequest)(nil),             // 137: pilab.core.v1.SetStorageTuningRequest
-	(*SetStorageTuningResponse)(nil),            // 138: pilab.core.v1.SetStorageTuningResponse
-	(*StorageSnapshot)(nil),                     // 139: pilab.core.v1.StorageSnapshot
-	(*ListStorageSnapshotsRequest)(nil),         // 140: pilab.core.v1.ListStorageSnapshotsRequest
-	(*ListStorageSnapshotsResponse)(nil),        // 141: pilab.core.v1.ListStorageSnapshotsResponse
-	(*CreateStorageSnapshotRequest)(nil),        // 142: pilab.core.v1.CreateStorageSnapshotRequest
-	(*CreateStorageSnapshotResponse)(nil),       // 143: pilab.core.v1.CreateStorageSnapshotResponse
-	(*DeleteStorageSnapshotRequest)(nil),        // 144: pilab.core.v1.DeleteStorageSnapshotRequest
-	(*DeleteStorageSnapshotResponse)(nil),       // 145: pilab.core.v1.DeleteStorageSnapshotResponse
-	(*RestoreStorageSnapshotRequest)(nil),       // 146: pilab.core.v1.RestoreStorageSnapshotRequest
-	(*RestoreStorageSnapshotResponse)(nil),      // 147: pilab.core.v1.RestoreStorageSnapshotResponse
-	(*StorageSnapshotPolicy)(nil),               // 148: pilab.core.v1.StorageSnapshotPolicy
-	(*StorageBackup)(nil),                       // 149: pilab.core.v1.StorageBackup
-	(*StartStorageBackupRequest)(nil),           // 150: pilab.core.v1.StartStorageBackupRequest
-	(*StartStorageBackupResponse)(nil),          // 151: pilab.core.v1.StartStorageBackupResponse
-	(*ListStorageBackupsRequest)(nil),           // 152: pilab.core.v1.ListStorageBackupsRequest
-	(*ListStorageBackupsResponse)(nil),          // 153: pilab.core.v1.ListStorageBackupsResponse
-	(*RestoreStorageBackupRequest)(nil),         // 154: pilab.core.v1.RestoreStorageBackupRequest
-	(*RestoreStorageBackupResponse)(nil),        // 155: pilab.core.v1.RestoreStorageBackupResponse
-	(*CancelStorageBackupRequest)(nil),          // 156: pilab.core.v1.CancelStorageBackupRequest
-	(*CancelStorageBackupResponse)(nil),         // 157: pilab.core.v1.CancelStorageBackupResponse
-	(*ApplyRetentionRequest)(nil),               // 158: pilab.core.v1.ApplyRetentionRequest
-	(*ApplyRetentionResponse)(nil),              // 159: pilab.core.v1.ApplyRetentionResponse
-	(*StorageEncryption)(nil),                   // 160: pilab.core.v1.StorageEncryption
-	(*GetStorageEncryptionRequest)(nil),         // 161: pilab.core.v1.GetStorageEncryptionRequest
-	(*GetStorageEncryptionResponse)(nil),        // 162: pilab.core.v1.GetStorageEncryptionResponse
-	(*EnableStorageEncryptionRequest)(nil),      // 163: pilab.core.v1.EnableStorageEncryptionRequest
-	(*EnableStorageEncryptionResponse)(nil),     // 164: pilab.core.v1.EnableStorageEncryptionResponse
-	(*DisableStorageEncryptionRequest)(nil),     // 165: pilab.core.v1.DisableStorageEncryptionRequest
-	(*DisableStorageEncryptionResponse)(nil),    // 166: pilab.core.v1.DisableStorageEncryptionResponse
-	(*StorageKeyRequest)(nil),                   // 167: pilab.core.v1.StorageKeyRequest
-	(*StorageKeyResponse)(nil),                  // 168: pilab.core.v1.StorageKeyResponse
-	(*StorageKeyBackup)(nil),                    // 169: pilab.core.v1.StorageKeyBackup
-	(*BackupStorageKeyRequest)(nil),             // 170: pilab.core.v1.BackupStorageKeyRequest
-	(*BackupStorageKeyResponse)(nil),            // 171: pilab.core.v1.BackupStorageKeyResponse
-	(*VerifyStorageKeyRequest)(nil),             // 172: pilab.core.v1.VerifyStorageKeyRequest
-	(*VerifyStorageKeyResponse)(nil),            // 173: pilab.core.v1.VerifyStorageKeyResponse
-	(*StorageAccessRule)(nil),                   // 174: pilab.core.v1.StorageAccessRule
-	(*ListStorageAccessRulesRequest)(nil),       // 175: pilab.core.v1.ListStorageAccessRulesRequest
-	(*ListStorageAccessRulesResponse)(nil),      // 176: pilab.core.v1.ListStorageAccessRulesResponse
-	(*SetStorageAccessRuleRequest)(nil),         // 177: pilab.core.v1.SetStorageAccessRuleRequest
-	(*SetStorageAccessRuleResponse)(nil),        // 178: pilab.core.v1.SetStorageAccessRuleResponse
-	(*DeleteStorageAccessRuleRequest)(nil),      // 179: pilab.core.v1.DeleteStorageAccessRuleRequest
-	(*DeleteStorageAccessRuleResponse)(nil),     // 180: pilab.core.v1.DeleteStorageAccessRuleResponse
-	(*StorageEvent)(nil),                        // 181: pilab.core.v1.StorageEvent
-	(*ListStorageEventsRequest)(nil),            // 182: pilab.core.v1.ListStorageEventsRequest
-	(*ListStorageEventsResponse)(nil),           // 183: pilab.core.v1.ListStorageEventsResponse
-	(*AcknowledgeStorageEventsRequest)(nil),     // 184: pilab.core.v1.AcknowledgeStorageEventsRequest
-	(*AcknowledgeStorageEventsResponse)(nil),    // 185: pilab.core.v1.AcknowledgeStorageEventsResponse
-	(*ClearStorageEventsRequest)(nil),           // 186: pilab.core.v1.ClearStorageEventsRequest
-	(*ClearStorageEventsResponse)(nil),          // 187: pilab.core.v1.ClearStorageEventsResponse
-	(*SharedLvmHost)(nil),                       // 188: pilab.core.v1.SharedLvmHost
-	(*LvmPhysicalVolume)(nil),                   // 189: pilab.core.v1.LvmPhysicalVolume
-	(*ScanSharedLvmRequest)(nil),                // 190: pilab.core.v1.ScanSharedLvmRequest
-	(*ScanSharedLvmResponse)(nil),               // 191: pilab.core.v1.ScanSharedLvmResponse
-	(*StorageFencing)(nil),                      // 192: pilab.core.v1.StorageFencing
-	nil,                                         // 193: pilab.core.v1.CreateZpoolRequest.PropertiesEntry
-	nil,                                         // 194: pilab.core.v1.CreateZfsDatasetRequest.PropertiesEntry
-	nil,                                         // 195: pilab.core.v1.SetStorageTuningRequest.ValuesEntry
-	nil,                                         // 196: pilab.core.v1.StorageEvent.FieldsEntry
-	(*timestamppb.Timestamp)(nil),               // 197: google.protobuf.Timestamp
+	(*StorageIoHistorySample)(nil),              // 126: pilab.core.v1.StorageIoHistorySample
+	(*GetStorageIoHistoryRequest)(nil),          // 127: pilab.core.v1.GetStorageIoHistoryRequest
+	(*GetStorageIoHistoryResponse)(nil),         // 128: pilab.core.v1.GetStorageIoHistoryResponse
+	(*StorageMaintenanceTask)(nil),              // 129: pilab.core.v1.StorageMaintenanceTask
+	(*StartStorageMaintenanceRequest)(nil),      // 130: pilab.core.v1.StartStorageMaintenanceRequest
+	(*StartStorageMaintenanceResponse)(nil),     // 131: pilab.core.v1.StartStorageMaintenanceResponse
+	(*ListStorageMaintenanceTasksRequest)(nil),  // 132: pilab.core.v1.ListStorageMaintenanceTasksRequest
+	(*ListStorageMaintenanceTasksResponse)(nil), // 133: pilab.core.v1.ListStorageMaintenanceTasksResponse
+	(*CancelStorageMaintenanceRequest)(nil),     // 134: pilab.core.v1.CancelStorageMaintenanceRequest
+	(*CancelStorageMaintenanceResponse)(nil),    // 135: pilab.core.v1.CancelStorageMaintenanceResponse
+	(*StorageMaintenancePolicy)(nil),            // 136: pilab.core.v1.StorageMaintenancePolicy
+	(*StorageTuningKnob)(nil),                   // 137: pilab.core.v1.StorageTuningKnob
+	(*GetStorageTuningRequest)(nil),             // 138: pilab.core.v1.GetStorageTuningRequest
+	(*GetStorageTuningResponse)(nil),            // 139: pilab.core.v1.GetStorageTuningResponse
+	(*SetStorageTuningRequest)(nil),             // 140: pilab.core.v1.SetStorageTuningRequest
+	(*SetStorageTuningResponse)(nil),            // 141: pilab.core.v1.SetStorageTuningResponse
+	(*StorageSnapshot)(nil),                     // 142: pilab.core.v1.StorageSnapshot
+	(*ListStorageSnapshotsRequest)(nil),         // 143: pilab.core.v1.ListStorageSnapshotsRequest
+	(*ListStorageSnapshotsResponse)(nil),        // 144: pilab.core.v1.ListStorageSnapshotsResponse
+	(*CreateStorageSnapshotRequest)(nil),        // 145: pilab.core.v1.CreateStorageSnapshotRequest
+	(*CreateStorageSnapshotResponse)(nil),       // 146: pilab.core.v1.CreateStorageSnapshotResponse
+	(*DeleteStorageSnapshotRequest)(nil),        // 147: pilab.core.v1.DeleteStorageSnapshotRequest
+	(*DeleteStorageSnapshotResponse)(nil),       // 148: pilab.core.v1.DeleteStorageSnapshotResponse
+	(*RestoreStorageSnapshotRequest)(nil),       // 149: pilab.core.v1.RestoreStorageSnapshotRequest
+	(*RestoreStorageSnapshotResponse)(nil),      // 150: pilab.core.v1.RestoreStorageSnapshotResponse
+	(*StorageSnapshotPolicy)(nil),               // 151: pilab.core.v1.StorageSnapshotPolicy
+	(*StorageBackupPolicy)(nil),                 // 152: pilab.core.v1.StorageBackupPolicy
+	(*StorageBackup)(nil),                       // 153: pilab.core.v1.StorageBackup
+	(*StartStorageBackupRequest)(nil),           // 154: pilab.core.v1.StartStorageBackupRequest
+	(*StartStorageBackupResponse)(nil),          // 155: pilab.core.v1.StartStorageBackupResponse
+	(*ListStorageBackupsRequest)(nil),           // 156: pilab.core.v1.ListStorageBackupsRequest
+	(*ListStorageBackupsResponse)(nil),          // 157: pilab.core.v1.ListStorageBackupsResponse
+	(*RestoreStorageBackupRequest)(nil),         // 158: pilab.core.v1.RestoreStorageBackupRequest
+	(*RestoreStorageBackupResponse)(nil),        // 159: pilab.core.v1.RestoreStorageBackupResponse
+	(*CancelStorageBackupRequest)(nil),          // 160: pilab.core.v1.CancelStorageBackupRequest
+	(*CancelStorageBackupResponse)(nil),         // 161: pilab.core.v1.CancelStorageBackupResponse
+	(*ApplyRetentionRequest)(nil),               // 162: pilab.core.v1.ApplyRetentionRequest
+	(*ApplyRetentionResponse)(nil),              // 163: pilab.core.v1.ApplyRetentionResponse
+	(*GetStorageSnapshotPolicyRequest)(nil),     // 164: pilab.core.v1.GetStorageSnapshotPolicyRequest
+	(*GetStorageSnapshotPolicyResponse)(nil),    // 165: pilab.core.v1.GetStorageSnapshotPolicyResponse
+	(*SetStorageSnapshotPolicyRequest)(nil),     // 166: pilab.core.v1.SetStorageSnapshotPolicyRequest
+	(*SetStorageSnapshotPolicyResponse)(nil),    // 167: pilab.core.v1.SetStorageSnapshotPolicyResponse
+	(*GetStorageBackupPolicyRequest)(nil),       // 168: pilab.core.v1.GetStorageBackupPolicyRequest
+	(*GetStorageBackupPolicyResponse)(nil),      // 169: pilab.core.v1.GetStorageBackupPolicyResponse
+	(*SetStorageBackupPolicyRequest)(nil),       // 170: pilab.core.v1.SetStorageBackupPolicyRequest
+	(*SetStorageBackupPolicyResponse)(nil),      // 171: pilab.core.v1.SetStorageBackupPolicyResponse
+	(*StorageEncryption)(nil),                   // 172: pilab.core.v1.StorageEncryption
+	(*GetStorageEncryptionRequest)(nil),         // 173: pilab.core.v1.GetStorageEncryptionRequest
+	(*GetStorageEncryptionResponse)(nil),        // 174: pilab.core.v1.GetStorageEncryptionResponse
+	(*EnableStorageEncryptionRequest)(nil),      // 175: pilab.core.v1.EnableStorageEncryptionRequest
+	(*EnableStorageEncryptionResponse)(nil),     // 176: pilab.core.v1.EnableStorageEncryptionResponse
+	(*DisableStorageEncryptionRequest)(nil),     // 177: pilab.core.v1.DisableStorageEncryptionRequest
+	(*DisableStorageEncryptionResponse)(nil),    // 178: pilab.core.v1.DisableStorageEncryptionResponse
+	(*StorageKeyRequest)(nil),                   // 179: pilab.core.v1.StorageKeyRequest
+	(*StorageKeyResponse)(nil),                  // 180: pilab.core.v1.StorageKeyResponse
+	(*StorageKeyBackup)(nil),                    // 181: pilab.core.v1.StorageKeyBackup
+	(*BackupStorageKeyRequest)(nil),             // 182: pilab.core.v1.BackupStorageKeyRequest
+	(*BackupStorageKeyResponse)(nil),            // 183: pilab.core.v1.BackupStorageKeyResponse
+	(*VerifyStorageKeyRequest)(nil),             // 184: pilab.core.v1.VerifyStorageKeyRequest
+	(*VerifyStorageKeyResponse)(nil),            // 185: pilab.core.v1.VerifyStorageKeyResponse
+	(*StorageAccessRule)(nil),                   // 186: pilab.core.v1.StorageAccessRule
+	(*ListStorageAccessRulesRequest)(nil),       // 187: pilab.core.v1.ListStorageAccessRulesRequest
+	(*ListStorageAccessRulesResponse)(nil),      // 188: pilab.core.v1.ListStorageAccessRulesResponse
+	(*SetStorageAccessRuleRequest)(nil),         // 189: pilab.core.v1.SetStorageAccessRuleRequest
+	(*SetStorageAccessRuleResponse)(nil),        // 190: pilab.core.v1.SetStorageAccessRuleResponse
+	(*DeleteStorageAccessRuleRequest)(nil),      // 191: pilab.core.v1.DeleteStorageAccessRuleRequest
+	(*DeleteStorageAccessRuleResponse)(nil),     // 192: pilab.core.v1.DeleteStorageAccessRuleResponse
+	(*StorageEvent)(nil),                        // 193: pilab.core.v1.StorageEvent
+	(*ListStorageEventsRequest)(nil),            // 194: pilab.core.v1.ListStorageEventsRequest
+	(*ListStorageEventsResponse)(nil),           // 195: pilab.core.v1.ListStorageEventsResponse
+	(*AcknowledgeStorageEventsRequest)(nil),     // 196: pilab.core.v1.AcknowledgeStorageEventsRequest
+	(*AcknowledgeStorageEventsResponse)(nil),    // 197: pilab.core.v1.AcknowledgeStorageEventsResponse
+	(*ClearStorageEventsRequest)(nil),           // 198: pilab.core.v1.ClearStorageEventsRequest
+	(*ClearStorageEventsResponse)(nil),          // 199: pilab.core.v1.ClearStorageEventsResponse
+	(*SharedLvmHost)(nil),                       // 200: pilab.core.v1.SharedLvmHost
+	(*LvmPhysicalVolume)(nil),                   // 201: pilab.core.v1.LvmPhysicalVolume
+	(*ScanSharedLvmRequest)(nil),                // 202: pilab.core.v1.ScanSharedLvmRequest
+	(*ScanSharedLvmResponse)(nil),               // 203: pilab.core.v1.ScanSharedLvmResponse
+	(*StorageFencing)(nil),                      // 204: pilab.core.v1.StorageFencing
+	nil,                                         // 205: pilab.core.v1.CreateZpoolRequest.PropertiesEntry
+	nil,                                         // 206: pilab.core.v1.CreateZfsDatasetRequest.PropertiesEntry
+	nil,                                         // 207: pilab.core.v1.SetStorageTuningRequest.ValuesEntry
+	nil,                                         // 208: pilab.core.v1.StorageEvent.FieldsEntry
+	(*timestamppb.Timestamp)(nil),               // 209: google.protobuf.Timestamp
 }
 var file_pilab_core_v1_storage_provisioning_service_proto_depIdxs = []int32{
 	15,  // 0: pilab.core.v1.BlockDevice.children:type_name -> pilab.core.v1.BlockDevice
@@ -14461,8 +15425,8 @@ var file_pilab_core_v1_storage_provisioning_service_proto_depIdxs = []int32{
 	58,  // 10: pilab.core.v1.ListZfsResponse.pools:type_name -> pilab.core.v1.ZfsPool
 	59,  // 11: pilab.core.v1.ListZfsResponse.datasets:type_name -> pilab.core.v1.ZfsDataset
 	3,   // 12: pilab.core.v1.CreateZpoolRequest.raid_type:type_name -> pilab.core.v1.ZfsRaidType
-	193, // 13: pilab.core.v1.CreateZpoolRequest.properties:type_name -> pilab.core.v1.CreateZpoolRequest.PropertiesEntry
-	194, // 14: pilab.core.v1.CreateZfsDatasetRequest.properties:type_name -> pilab.core.v1.CreateZfsDatasetRequest.PropertiesEntry
+	205, // 13: pilab.core.v1.CreateZpoolRequest.properties:type_name -> pilab.core.v1.CreateZpoolRequest.PropertiesEntry
+	206, // 14: pilab.core.v1.CreateZfsDatasetRequest.properties:type_name -> pilab.core.v1.CreateZfsDatasetRequest.PropertiesEntry
 	4,   // 15: pilab.core.v1.StoragePoolDescriptor.scope:type_name -> pilab.core.v1.StoragePoolScope
 	5,   // 16: pilab.core.v1.StoragePoolDescriptor.driver:type_name -> pilab.core.v1.StoragePoolDriver
 	72,  // 17: pilab.core.v1.StoragePoolDescriptor.default_qos:type_name -> pilab.core.v1.DiskQoSConfig
@@ -14479,12 +15443,12 @@ var file_pilab_core_v1_storage_provisioning_service_proto_depIdxs = []int32{
 	78,  // 28: pilab.core.v1.UpdateStoragePoolResponse.pool:type_name -> pilab.core.v1.StoragePoolDescriptor
 	5,   // 29: pilab.core.v1.StorageVolume.driver:type_name -> pilab.core.v1.StoragePoolDriver
 	72,  // 30: pilab.core.v1.StorageVolume.qos:type_name -> pilab.core.v1.DiskQoSConfig
-	197, // 31: pilab.core.v1.StorageVolume.created_at:type_name -> google.protobuf.Timestamp
+	209, // 31: pilab.core.v1.StorageVolume.created_at:type_name -> google.protobuf.Timestamp
 	72,  // 32: pilab.core.v1.CreateVolumeRequest.qos:type_name -> pilab.core.v1.DiskQoSConfig
-	192, // 33: pilab.core.v1.CreateVolumeRequest.fencing:type_name -> pilab.core.v1.StorageFencing
+	204, // 33: pilab.core.v1.CreateVolumeRequest.fencing:type_name -> pilab.core.v1.StorageFencing
 	89,  // 34: pilab.core.v1.CreateVolumeResponse.volume:type_name -> pilab.core.v1.StorageVolume
-	192, // 35: pilab.core.v1.DeleteVolumeRequest.fencing:type_name -> pilab.core.v1.StorageFencing
-	192, // 36: pilab.core.v1.ResizeVolumeRequest.fencing:type_name -> pilab.core.v1.StorageFencing
+	204, // 35: pilab.core.v1.DeleteVolumeRequest.fencing:type_name -> pilab.core.v1.StorageFencing
+	204, // 36: pilab.core.v1.ResizeVolumeRequest.fencing:type_name -> pilab.core.v1.StorageFencing
 	89,  // 37: pilab.core.v1.ResizeVolumeResponse.volume:type_name -> pilab.core.v1.StorageVolume
 	89,  // 38: pilab.core.v1.ListVolumesResponse.volumes:type_name -> pilab.core.v1.StorageVolume
 	72,  // 39: pilab.core.v1.SetDiskQoSRequest.qos:type_name -> pilab.core.v1.DiskQoSConfig
@@ -14496,7 +15460,7 @@ var file_pilab_core_v1_storage_provisioning_service_proto_depIdxs = []int32{
 	7,   // 45: pilab.core.v1.RaidSet.level:type_name -> pilab.core.v1.RaidLevel
 	8,   // 46: pilab.core.v1.RaidSet.state:type_name -> pilab.core.v1.RaidState
 	105, // 47: pilab.core.v1.RaidSet.members:type_name -> pilab.core.v1.RaidMember
-	197, // 48: pilab.core.v1.RaidSet.created_at:type_name -> google.protobuf.Timestamp
+	209, // 48: pilab.core.v1.RaidSet.created_at:type_name -> google.protobuf.Timestamp
 	106, // 49: pilab.core.v1.ListRaidSetsResponse.sets:type_name -> pilab.core.v1.RaidSet
 	7,   // 50: pilab.core.v1.CreateRaidSetRequest.level:type_name -> pilab.core.v1.RaidLevel
 	106, // 51: pilab.core.v1.CreateRaidSetResponse.set:type_name -> pilab.core.v1.RaidSet
@@ -14505,213 +15469,237 @@ var file_pilab_core_v1_storage_provisioning_service_proto_depIdxs = []int32{
 	106, // 54: pilab.core.v1.FailRaidMemberResponse.set:type_name -> pilab.core.v1.RaidSet
 	106, // 55: pilab.core.v1.RemoveRaidMemberResponse.set:type_name -> pilab.core.v1.RaidSet
 	106, // 56: pilab.core.v1.ReplaceRaidMemberResponse.set:type_name -> pilab.core.v1.RaidSet
-	197, // 57: pilab.core.v1.StorageIoStats.sampled_at:type_name -> google.protobuf.Timestamp
+	209, // 57: pilab.core.v1.StorageIoStats.sampled_at:type_name -> google.protobuf.Timestamp
 	123, // 58: pilab.core.v1.GetStorageIoResponse.samples:type_name -> pilab.core.v1.StorageIoStats
-	197, // 59: pilab.core.v1.GetStorageIoResponse.sampled_at:type_name -> google.protobuf.Timestamp
-	9,   // 60: pilab.core.v1.StorageMaintenanceTask.kind:type_name -> pilab.core.v1.StorageMaintenanceKind
-	10,  // 61: pilab.core.v1.StorageMaintenanceTask.state:type_name -> pilab.core.v1.StorageMaintenanceState
-	197, // 62: pilab.core.v1.StorageMaintenanceTask.started_at:type_name -> google.protobuf.Timestamp
-	197, // 63: pilab.core.v1.StorageMaintenanceTask.finished_at:type_name -> google.protobuf.Timestamp
-	9,   // 64: pilab.core.v1.StartStorageMaintenanceRequest.kind:type_name -> pilab.core.v1.StorageMaintenanceKind
-	126, // 65: pilab.core.v1.StartStorageMaintenanceResponse.task:type_name -> pilab.core.v1.StorageMaintenanceTask
-	126, // 66: pilab.core.v1.ListStorageMaintenanceTasksResponse.tasks:type_name -> pilab.core.v1.StorageMaintenanceTask
-	126, // 67: pilab.core.v1.CancelStorageMaintenanceResponse.task:type_name -> pilab.core.v1.StorageMaintenanceTask
-	134, // 68: pilab.core.v1.GetStorageTuningResponse.knobs:type_name -> pilab.core.v1.StorageTuningKnob
-	195, // 69: pilab.core.v1.SetStorageTuningRequest.values:type_name -> pilab.core.v1.SetStorageTuningRequest.ValuesEntry
-	134, // 70: pilab.core.v1.SetStorageTuningResponse.knobs:type_name -> pilab.core.v1.StorageTuningKnob
-	197, // 71: pilab.core.v1.StorageSnapshot.created_at:type_name -> google.protobuf.Timestamp
-	139, // 72: pilab.core.v1.ListStorageSnapshotsResponse.snapshots:type_name -> pilab.core.v1.StorageSnapshot
-	139, // 73: pilab.core.v1.CreateStorageSnapshotResponse.snapshot:type_name -> pilab.core.v1.StorageSnapshot
-	197, // 74: pilab.core.v1.StorageBackup.started_at:type_name -> google.protobuf.Timestamp
-	197, // 75: pilab.core.v1.StorageBackup.finished_at:type_name -> google.protobuf.Timestamp
-	149, // 76: pilab.core.v1.StartStorageBackupResponse.backup:type_name -> pilab.core.v1.StorageBackup
-	149, // 77: pilab.core.v1.ListStorageBackupsResponse.backups:type_name -> pilab.core.v1.StorageBackup
-	149, // 78: pilab.core.v1.CancelStorageBackupResponse.backup:type_name -> pilab.core.v1.StorageBackup
-	11,  // 79: pilab.core.v1.StorageEncryption.mode:type_name -> pilab.core.v1.StorageEncryptionMode
-	12,  // 80: pilab.core.v1.StorageEncryption.provider:type_name -> pilab.core.v1.StorageKeyProvider
-	197, // 81: pilab.core.v1.StorageEncryption.created_at:type_name -> google.protobuf.Timestamp
-	197, // 82: pilab.core.v1.StorageEncryption.rotated_at:type_name -> google.protobuf.Timestamp
-	11,  // 83: pilab.core.v1.StorageEncryption.supported_modes:type_name -> pilab.core.v1.StorageEncryptionMode
-	12,  // 84: pilab.core.v1.StorageEncryption.supported_providers:type_name -> pilab.core.v1.StorageKeyProvider
-	160, // 85: pilab.core.v1.GetStorageEncryptionResponse.encryption:type_name -> pilab.core.v1.StorageEncryption
-	11,  // 86: pilab.core.v1.EnableStorageEncryptionRequest.mode:type_name -> pilab.core.v1.StorageEncryptionMode
-	12,  // 87: pilab.core.v1.EnableStorageEncryptionRequest.provider:type_name -> pilab.core.v1.StorageKeyProvider
-	160, // 88: pilab.core.v1.EnableStorageEncryptionResponse.encryption:type_name -> pilab.core.v1.StorageEncryption
-	160, // 89: pilab.core.v1.StorageKeyResponse.encryption:type_name -> pilab.core.v1.StorageEncryption
-	197, // 90: pilab.core.v1.StorageKeyBackup.created_at:type_name -> google.protobuf.Timestamp
-	169, // 91: pilab.core.v1.BackupStorageKeyResponse.backup:type_name -> pilab.core.v1.StorageKeyBackup
-	169, // 92: pilab.core.v1.VerifyStorageKeyRequest.backup:type_name -> pilab.core.v1.StorageKeyBackup
-	14,  // 93: pilab.core.v1.StorageAccessRule.principal_kind:type_name -> pilab.core.v1.StoragePrincipalKind
-	13,  // 94: pilab.core.v1.StorageAccessRule.level:type_name -> pilab.core.v1.StorageAccessLevel
-	197, // 95: pilab.core.v1.StorageAccessRule.expires_at:type_name -> google.protobuf.Timestamp
-	197, // 96: pilab.core.v1.StorageAccessRule.created_at:type_name -> google.protobuf.Timestamp
-	174, // 97: pilab.core.v1.ListStorageAccessRulesResponse.rules:type_name -> pilab.core.v1.StorageAccessRule
-	174, // 98: pilab.core.v1.SetStorageAccessRuleRequest.rule:type_name -> pilab.core.v1.StorageAccessRule
-	174, // 99: pilab.core.v1.SetStorageAccessRuleResponse.rule:type_name -> pilab.core.v1.StorageAccessRule
-	197, // 100: pilab.core.v1.StorageEvent.at:type_name -> google.protobuf.Timestamp
-	197, // 101: pilab.core.v1.StorageEvent.acknowledged_at:type_name -> google.protobuf.Timestamp
-	196, // 102: pilab.core.v1.StorageEvent.fields:type_name -> pilab.core.v1.StorageEvent.FieldsEntry
-	197, // 103: pilab.core.v1.ListStorageEventsRequest.since:type_name -> google.protobuf.Timestamp
-	181, // 104: pilab.core.v1.ListStorageEventsResponse.events:type_name -> pilab.core.v1.StorageEvent
-	197, // 105: pilab.core.v1.AcknowledgeStorageEventsRequest.acknowledge_all_older_than:type_name -> google.protobuf.Timestamp
-	197, // 106: pilab.core.v1.ClearStorageEventsRequest.clear_all_older_than:type_name -> google.protobuf.Timestamp
-	189, // 107: pilab.core.v1.SharedLvmHost.devices:type_name -> pilab.core.v1.LvmPhysicalVolume
-	188, // 108: pilab.core.v1.ScanSharedLvmResponse.host:type_name -> pilab.core.v1.SharedLvmHost
-	16,  // 109: pilab.core.v1.StorageProvisioningService.ListDevices:input_type -> pilab.core.v1.ListDevicesRequest
-	22,  // 110: pilab.core.v1.StorageProvisioningService.RescanDevices:input_type -> pilab.core.v1.RescanDevicesRequest
-	18,  // 111: pilab.core.v1.StorageProvisioningService.InitializeDisk:input_type -> pilab.core.v1.InitializeDiskRequest
-	20,  // 112: pilab.core.v1.StorageProvisioningService.WipeDisk:input_type -> pilab.core.v1.WipeDiskRequest
-	25,  // 113: pilab.core.v1.StorageProvisioningService.GetDiskHealth:input_type -> pilab.core.v1.GetDiskHealthRequest
-	27,  // 114: pilab.core.v1.StorageProvisioningService.CreatePartition:input_type -> pilab.core.v1.CreatePartitionRequest
-	29,  // 115: pilab.core.v1.StorageProvisioningService.DeletePartition:input_type -> pilab.core.v1.DeletePartitionRequest
-	31,  // 116: pilab.core.v1.StorageProvisioningService.FormatPartition:input_type -> pilab.core.v1.FormatPartitionRequest
-	37,  // 117: pilab.core.v1.StorageProvisioningService.ResizePartition:input_type -> pilab.core.v1.ResizePartitionRequest
-	33,  // 118: pilab.core.v1.StorageProvisioningService.MountFilesystem:input_type -> pilab.core.v1.MountFilesystemRequest
-	35,  // 119: pilab.core.v1.StorageProvisioningService.UnmountFilesystem:input_type -> pilab.core.v1.UnmountFilesystemRequest
-	42,  // 120: pilab.core.v1.StorageProvisioningService.ListLvm:input_type -> pilab.core.v1.ListLvmRequest
-	44,  // 121: pilab.core.v1.StorageProvisioningService.CreateLvmPv:input_type -> pilab.core.v1.CreateLvmPvRequest
-	46,  // 122: pilab.core.v1.StorageProvisioningService.RemoveLvmPv:input_type -> pilab.core.v1.RemoveLvmPvRequest
-	48,  // 123: pilab.core.v1.StorageProvisioningService.CreateLvmVg:input_type -> pilab.core.v1.CreateLvmVgRequest
-	50,  // 124: pilab.core.v1.StorageProvisioningService.RemoveLvmVg:input_type -> pilab.core.v1.RemoveLvmVgRequest
-	52,  // 125: pilab.core.v1.StorageProvisioningService.CreateLvmLv:input_type -> pilab.core.v1.CreateLvmLvRequest
-	54,  // 126: pilab.core.v1.StorageProvisioningService.RemoveLvmLv:input_type -> pilab.core.v1.RemoveLvmLvRequest
-	56,  // 127: pilab.core.v1.StorageProvisioningService.CreateLvmThinPool:input_type -> pilab.core.v1.CreateLvmThinPoolRequest
-	60,  // 128: pilab.core.v1.StorageProvisioningService.ListZfs:input_type -> pilab.core.v1.ListZfsRequest
-	62,  // 129: pilab.core.v1.StorageProvisioningService.CreateZpool:input_type -> pilab.core.v1.CreateZpoolRequest
-	64,  // 130: pilab.core.v1.StorageProvisioningService.DestroyZpool:input_type -> pilab.core.v1.DestroyZpoolRequest
-	66,  // 131: pilab.core.v1.StorageProvisioningService.CreateZfsDataset:input_type -> pilab.core.v1.CreateZfsDatasetRequest
-	68,  // 132: pilab.core.v1.StorageProvisioningService.DestroyZfsDataset:input_type -> pilab.core.v1.DestroyZfsDatasetRequest
-	70,  // 133: pilab.core.v1.StorageProvisioningService.CreateZfsZvol:input_type -> pilab.core.v1.CreateZfsZvolRequest
-	79,  // 134: pilab.core.v1.StorageProvisioningService.ListStoragePools:input_type -> pilab.core.v1.ListStoragePoolsRequest
-	81,  // 135: pilab.core.v1.StorageProvisioningService.GetStoragePool:input_type -> pilab.core.v1.GetStoragePoolRequest
-	83,  // 136: pilab.core.v1.StorageProvisioningService.CreateStoragePool:input_type -> pilab.core.v1.CreateStoragePoolRequest
-	85,  // 137: pilab.core.v1.StorageProvisioningService.UpdateStoragePool:input_type -> pilab.core.v1.UpdateStoragePoolRequest
-	87,  // 138: pilab.core.v1.StorageProvisioningService.DeleteStoragePool:input_type -> pilab.core.v1.DeleteStoragePoolRequest
-	90,  // 139: pilab.core.v1.StorageProvisioningService.CreateVolume:input_type -> pilab.core.v1.CreateVolumeRequest
-	92,  // 140: pilab.core.v1.StorageProvisioningService.DeleteVolume:input_type -> pilab.core.v1.DeleteVolumeRequest
-	94,  // 141: pilab.core.v1.StorageProvisioningService.ResizeVolume:input_type -> pilab.core.v1.ResizeVolumeRequest
-	96,  // 142: pilab.core.v1.StorageProvisioningService.ListVolumes:input_type -> pilab.core.v1.ListVolumesRequest
-	98,  // 143: pilab.core.v1.StorageProvisioningService.SetDiskQoS:input_type -> pilab.core.v1.SetDiskQoSRequest
-	100, // 144: pilab.core.v1.StorageProvisioningService.GetDiskQoS:input_type -> pilab.core.v1.GetDiskQoSRequest
-	107, // 145: pilab.core.v1.StorageProvisioningService.ListRaidSets:input_type -> pilab.core.v1.ListRaidSetsRequest
-	109, // 146: pilab.core.v1.StorageProvisioningService.CreateRaidSet:input_type -> pilab.core.v1.CreateRaidSetRequest
-	111, // 147: pilab.core.v1.StorageProvisioningService.AssembleRaidSet:input_type -> pilab.core.v1.AssembleRaidSetRequest
-	113, // 148: pilab.core.v1.StorageProvisioningService.GrowRaidSet:input_type -> pilab.core.v1.GrowRaidSetRequest
-	115, // 149: pilab.core.v1.StorageProvisioningService.FailRaidMember:input_type -> pilab.core.v1.FailRaidMemberRequest
-	117, // 150: pilab.core.v1.StorageProvisioningService.RemoveRaidMember:input_type -> pilab.core.v1.RemoveRaidMemberRequest
-	119, // 151: pilab.core.v1.StorageProvisioningService.ReplaceRaidMember:input_type -> pilab.core.v1.ReplaceRaidMemberRequest
-	121, // 152: pilab.core.v1.StorageProvisioningService.DeleteRaidSet:input_type -> pilab.core.v1.DeleteRaidSetRequest
-	124, // 153: pilab.core.v1.StorageProvisioningService.GetStorageIo:input_type -> pilab.core.v1.GetStorageIoRequest
-	127, // 154: pilab.core.v1.StorageProvisioningService.StartStorageMaintenance:input_type -> pilab.core.v1.StartStorageMaintenanceRequest
-	129, // 155: pilab.core.v1.StorageProvisioningService.ListStorageMaintenanceTasks:input_type -> pilab.core.v1.ListStorageMaintenanceTasksRequest
-	131, // 156: pilab.core.v1.StorageProvisioningService.CancelStorageMaintenance:input_type -> pilab.core.v1.CancelStorageMaintenanceRequest
-	135, // 157: pilab.core.v1.StorageProvisioningService.GetStorageTuning:input_type -> pilab.core.v1.GetStorageTuningRequest
-	137, // 158: pilab.core.v1.StorageProvisioningService.SetStorageTuning:input_type -> pilab.core.v1.SetStorageTuningRequest
-	140, // 159: pilab.core.v1.StorageProvisioningService.ListStorageSnapshots:input_type -> pilab.core.v1.ListStorageSnapshotsRequest
-	142, // 160: pilab.core.v1.StorageProvisioningService.CreateStorageSnapshot:input_type -> pilab.core.v1.CreateStorageSnapshotRequest
-	144, // 161: pilab.core.v1.StorageProvisioningService.DeleteStorageSnapshot:input_type -> pilab.core.v1.DeleteStorageSnapshotRequest
-	146, // 162: pilab.core.v1.StorageProvisioningService.RestoreStorageSnapshot:input_type -> pilab.core.v1.RestoreStorageSnapshotRequest
-	150, // 163: pilab.core.v1.StorageProvisioningService.StartStorageBackup:input_type -> pilab.core.v1.StartStorageBackupRequest
-	152, // 164: pilab.core.v1.StorageProvisioningService.ListStorageBackups:input_type -> pilab.core.v1.ListStorageBackupsRequest
-	154, // 165: pilab.core.v1.StorageProvisioningService.RestoreStorageBackup:input_type -> pilab.core.v1.RestoreStorageBackupRequest
-	156, // 166: pilab.core.v1.StorageProvisioningService.CancelStorageBackup:input_type -> pilab.core.v1.CancelStorageBackupRequest
-	158, // 167: pilab.core.v1.StorageProvisioningService.ApplyRetention:input_type -> pilab.core.v1.ApplyRetentionRequest
-	161, // 168: pilab.core.v1.StorageProvisioningService.GetStorageEncryption:input_type -> pilab.core.v1.GetStorageEncryptionRequest
-	163, // 169: pilab.core.v1.StorageProvisioningService.EnableStorageEncryption:input_type -> pilab.core.v1.EnableStorageEncryptionRequest
-	165, // 170: pilab.core.v1.StorageProvisioningService.DisableStorageEncryption:input_type -> pilab.core.v1.DisableStorageEncryptionRequest
-	167, // 171: pilab.core.v1.StorageProvisioningService.LockStoragePool:input_type -> pilab.core.v1.StorageKeyRequest
-	167, // 172: pilab.core.v1.StorageProvisioningService.UnlockStoragePool:input_type -> pilab.core.v1.StorageKeyRequest
-	167, // 173: pilab.core.v1.StorageProvisioningService.RotateStorageKey:input_type -> pilab.core.v1.StorageKeyRequest
-	170, // 174: pilab.core.v1.StorageProvisioningService.BackupStorageKey:input_type -> pilab.core.v1.BackupStorageKeyRequest
-	172, // 175: pilab.core.v1.StorageProvisioningService.VerifyStorageKey:input_type -> pilab.core.v1.VerifyStorageKeyRequest
-	175, // 176: pilab.core.v1.StorageProvisioningService.ListStorageAccessRules:input_type -> pilab.core.v1.ListStorageAccessRulesRequest
-	177, // 177: pilab.core.v1.StorageProvisioningService.SetStorageAccessRule:input_type -> pilab.core.v1.SetStorageAccessRuleRequest
-	179, // 178: pilab.core.v1.StorageProvisioningService.DeleteStorageAccessRule:input_type -> pilab.core.v1.DeleteStorageAccessRuleRequest
-	182, // 179: pilab.core.v1.StorageProvisioningService.ListStorageEvents:input_type -> pilab.core.v1.ListStorageEventsRequest
-	184, // 180: pilab.core.v1.StorageProvisioningService.AcknowledgeStorageEvents:input_type -> pilab.core.v1.AcknowledgeStorageEventsRequest
-	186, // 181: pilab.core.v1.StorageProvisioningService.ClearStorageEvents:input_type -> pilab.core.v1.ClearStorageEventsRequest
-	190, // 182: pilab.core.v1.StorageProvisioningService.ScanSharedLvm:input_type -> pilab.core.v1.ScanSharedLvmRequest
-	103, // 183: pilab.core.v1.StorageProvisioningService.CheckMigrationStorage:input_type -> pilab.core.v1.CheckMigrationStorageRequest
-	17,  // 184: pilab.core.v1.StorageProvisioningService.ListDevices:output_type -> pilab.core.v1.ListDevicesResponse
-	23,  // 185: pilab.core.v1.StorageProvisioningService.RescanDevices:output_type -> pilab.core.v1.RescanDevicesResponse
-	19,  // 186: pilab.core.v1.StorageProvisioningService.InitializeDisk:output_type -> pilab.core.v1.InitializeDiskResponse
-	21,  // 187: pilab.core.v1.StorageProvisioningService.WipeDisk:output_type -> pilab.core.v1.WipeDiskResponse
-	26,  // 188: pilab.core.v1.StorageProvisioningService.GetDiskHealth:output_type -> pilab.core.v1.GetDiskHealthResponse
-	28,  // 189: pilab.core.v1.StorageProvisioningService.CreatePartition:output_type -> pilab.core.v1.CreatePartitionResponse
-	30,  // 190: pilab.core.v1.StorageProvisioningService.DeletePartition:output_type -> pilab.core.v1.DeletePartitionResponse
-	32,  // 191: pilab.core.v1.StorageProvisioningService.FormatPartition:output_type -> pilab.core.v1.FormatPartitionResponse
-	38,  // 192: pilab.core.v1.StorageProvisioningService.ResizePartition:output_type -> pilab.core.v1.ResizePartitionResponse
-	34,  // 193: pilab.core.v1.StorageProvisioningService.MountFilesystem:output_type -> pilab.core.v1.MountFilesystemResponse
-	36,  // 194: pilab.core.v1.StorageProvisioningService.UnmountFilesystem:output_type -> pilab.core.v1.UnmountFilesystemResponse
-	43,  // 195: pilab.core.v1.StorageProvisioningService.ListLvm:output_type -> pilab.core.v1.ListLvmResponse
-	45,  // 196: pilab.core.v1.StorageProvisioningService.CreateLvmPv:output_type -> pilab.core.v1.CreateLvmPvResponse
-	47,  // 197: pilab.core.v1.StorageProvisioningService.RemoveLvmPv:output_type -> pilab.core.v1.RemoveLvmPvResponse
-	49,  // 198: pilab.core.v1.StorageProvisioningService.CreateLvmVg:output_type -> pilab.core.v1.CreateLvmVgResponse
-	51,  // 199: pilab.core.v1.StorageProvisioningService.RemoveLvmVg:output_type -> pilab.core.v1.RemoveLvmVgResponse
-	53,  // 200: pilab.core.v1.StorageProvisioningService.CreateLvmLv:output_type -> pilab.core.v1.CreateLvmLvResponse
-	55,  // 201: pilab.core.v1.StorageProvisioningService.RemoveLvmLv:output_type -> pilab.core.v1.RemoveLvmLvResponse
-	57,  // 202: pilab.core.v1.StorageProvisioningService.CreateLvmThinPool:output_type -> pilab.core.v1.CreateLvmThinPoolResponse
-	61,  // 203: pilab.core.v1.StorageProvisioningService.ListZfs:output_type -> pilab.core.v1.ListZfsResponse
-	63,  // 204: pilab.core.v1.StorageProvisioningService.CreateZpool:output_type -> pilab.core.v1.CreateZpoolResponse
-	65,  // 205: pilab.core.v1.StorageProvisioningService.DestroyZpool:output_type -> pilab.core.v1.DestroyZpoolResponse
-	67,  // 206: pilab.core.v1.StorageProvisioningService.CreateZfsDataset:output_type -> pilab.core.v1.CreateZfsDatasetResponse
-	69,  // 207: pilab.core.v1.StorageProvisioningService.DestroyZfsDataset:output_type -> pilab.core.v1.DestroyZfsDatasetResponse
-	71,  // 208: pilab.core.v1.StorageProvisioningService.CreateZfsZvol:output_type -> pilab.core.v1.CreateZfsZvolResponse
-	80,  // 209: pilab.core.v1.StorageProvisioningService.ListStoragePools:output_type -> pilab.core.v1.ListStoragePoolsResponse
-	82,  // 210: pilab.core.v1.StorageProvisioningService.GetStoragePool:output_type -> pilab.core.v1.GetStoragePoolResponse
-	84,  // 211: pilab.core.v1.StorageProvisioningService.CreateStoragePool:output_type -> pilab.core.v1.CreateStoragePoolResponse
-	86,  // 212: pilab.core.v1.StorageProvisioningService.UpdateStoragePool:output_type -> pilab.core.v1.UpdateStoragePoolResponse
-	88,  // 213: pilab.core.v1.StorageProvisioningService.DeleteStoragePool:output_type -> pilab.core.v1.DeleteStoragePoolResponse
-	91,  // 214: pilab.core.v1.StorageProvisioningService.CreateVolume:output_type -> pilab.core.v1.CreateVolumeResponse
-	93,  // 215: pilab.core.v1.StorageProvisioningService.DeleteVolume:output_type -> pilab.core.v1.DeleteVolumeResponse
-	95,  // 216: pilab.core.v1.StorageProvisioningService.ResizeVolume:output_type -> pilab.core.v1.ResizeVolumeResponse
-	97,  // 217: pilab.core.v1.StorageProvisioningService.ListVolumes:output_type -> pilab.core.v1.ListVolumesResponse
-	99,  // 218: pilab.core.v1.StorageProvisioningService.SetDiskQoS:output_type -> pilab.core.v1.SetDiskQoSResponse
-	101, // 219: pilab.core.v1.StorageProvisioningService.GetDiskQoS:output_type -> pilab.core.v1.GetDiskQoSResponse
-	108, // 220: pilab.core.v1.StorageProvisioningService.ListRaidSets:output_type -> pilab.core.v1.ListRaidSetsResponse
-	110, // 221: pilab.core.v1.StorageProvisioningService.CreateRaidSet:output_type -> pilab.core.v1.CreateRaidSetResponse
-	112, // 222: pilab.core.v1.StorageProvisioningService.AssembleRaidSet:output_type -> pilab.core.v1.AssembleRaidSetResponse
-	114, // 223: pilab.core.v1.StorageProvisioningService.GrowRaidSet:output_type -> pilab.core.v1.GrowRaidSetResponse
-	116, // 224: pilab.core.v1.StorageProvisioningService.FailRaidMember:output_type -> pilab.core.v1.FailRaidMemberResponse
-	118, // 225: pilab.core.v1.StorageProvisioningService.RemoveRaidMember:output_type -> pilab.core.v1.RemoveRaidMemberResponse
-	120, // 226: pilab.core.v1.StorageProvisioningService.ReplaceRaidMember:output_type -> pilab.core.v1.ReplaceRaidMemberResponse
-	122, // 227: pilab.core.v1.StorageProvisioningService.DeleteRaidSet:output_type -> pilab.core.v1.DeleteRaidSetResponse
-	125, // 228: pilab.core.v1.StorageProvisioningService.GetStorageIo:output_type -> pilab.core.v1.GetStorageIoResponse
-	128, // 229: pilab.core.v1.StorageProvisioningService.StartStorageMaintenance:output_type -> pilab.core.v1.StartStorageMaintenanceResponse
-	130, // 230: pilab.core.v1.StorageProvisioningService.ListStorageMaintenanceTasks:output_type -> pilab.core.v1.ListStorageMaintenanceTasksResponse
-	132, // 231: pilab.core.v1.StorageProvisioningService.CancelStorageMaintenance:output_type -> pilab.core.v1.CancelStorageMaintenanceResponse
-	136, // 232: pilab.core.v1.StorageProvisioningService.GetStorageTuning:output_type -> pilab.core.v1.GetStorageTuningResponse
-	138, // 233: pilab.core.v1.StorageProvisioningService.SetStorageTuning:output_type -> pilab.core.v1.SetStorageTuningResponse
-	141, // 234: pilab.core.v1.StorageProvisioningService.ListStorageSnapshots:output_type -> pilab.core.v1.ListStorageSnapshotsResponse
-	143, // 235: pilab.core.v1.StorageProvisioningService.CreateStorageSnapshot:output_type -> pilab.core.v1.CreateStorageSnapshotResponse
-	145, // 236: pilab.core.v1.StorageProvisioningService.DeleteStorageSnapshot:output_type -> pilab.core.v1.DeleteStorageSnapshotResponse
-	147, // 237: pilab.core.v1.StorageProvisioningService.RestoreStorageSnapshot:output_type -> pilab.core.v1.RestoreStorageSnapshotResponse
-	151, // 238: pilab.core.v1.StorageProvisioningService.StartStorageBackup:output_type -> pilab.core.v1.StartStorageBackupResponse
-	153, // 239: pilab.core.v1.StorageProvisioningService.ListStorageBackups:output_type -> pilab.core.v1.ListStorageBackupsResponse
-	155, // 240: pilab.core.v1.StorageProvisioningService.RestoreStorageBackup:output_type -> pilab.core.v1.RestoreStorageBackupResponse
-	157, // 241: pilab.core.v1.StorageProvisioningService.CancelStorageBackup:output_type -> pilab.core.v1.CancelStorageBackupResponse
-	159, // 242: pilab.core.v1.StorageProvisioningService.ApplyRetention:output_type -> pilab.core.v1.ApplyRetentionResponse
-	162, // 243: pilab.core.v1.StorageProvisioningService.GetStorageEncryption:output_type -> pilab.core.v1.GetStorageEncryptionResponse
-	164, // 244: pilab.core.v1.StorageProvisioningService.EnableStorageEncryption:output_type -> pilab.core.v1.EnableStorageEncryptionResponse
-	166, // 245: pilab.core.v1.StorageProvisioningService.DisableStorageEncryption:output_type -> pilab.core.v1.DisableStorageEncryptionResponse
-	168, // 246: pilab.core.v1.StorageProvisioningService.LockStoragePool:output_type -> pilab.core.v1.StorageKeyResponse
-	168, // 247: pilab.core.v1.StorageProvisioningService.UnlockStoragePool:output_type -> pilab.core.v1.StorageKeyResponse
-	168, // 248: pilab.core.v1.StorageProvisioningService.RotateStorageKey:output_type -> pilab.core.v1.StorageKeyResponse
-	171, // 249: pilab.core.v1.StorageProvisioningService.BackupStorageKey:output_type -> pilab.core.v1.BackupStorageKeyResponse
-	173, // 250: pilab.core.v1.StorageProvisioningService.VerifyStorageKey:output_type -> pilab.core.v1.VerifyStorageKeyResponse
-	176, // 251: pilab.core.v1.StorageProvisioningService.ListStorageAccessRules:output_type -> pilab.core.v1.ListStorageAccessRulesResponse
-	178, // 252: pilab.core.v1.StorageProvisioningService.SetStorageAccessRule:output_type -> pilab.core.v1.SetStorageAccessRuleResponse
-	180, // 253: pilab.core.v1.StorageProvisioningService.DeleteStorageAccessRule:output_type -> pilab.core.v1.DeleteStorageAccessRuleResponse
-	183, // 254: pilab.core.v1.StorageProvisioningService.ListStorageEvents:output_type -> pilab.core.v1.ListStorageEventsResponse
-	185, // 255: pilab.core.v1.StorageProvisioningService.AcknowledgeStorageEvents:output_type -> pilab.core.v1.AcknowledgeStorageEventsResponse
-	187, // 256: pilab.core.v1.StorageProvisioningService.ClearStorageEvents:output_type -> pilab.core.v1.ClearStorageEventsResponse
-	191, // 257: pilab.core.v1.StorageProvisioningService.ScanSharedLvm:output_type -> pilab.core.v1.ScanSharedLvmResponse
-	104, // 258: pilab.core.v1.StorageProvisioningService.CheckMigrationStorage:output_type -> pilab.core.v1.CheckMigrationStorageResponse
-	184, // [184:259] is the sub-list for method output_type
-	109, // [109:184] is the sub-list for method input_type
-	109, // [109:109] is the sub-list for extension type_name
-	109, // [109:109] is the sub-list for extension extendee
-	0,   // [0:109] is the sub-list for field type_name
+	209, // 59: pilab.core.v1.GetStorageIoResponse.sampled_at:type_name -> google.protobuf.Timestamp
+	209, // 60: pilab.core.v1.StorageIoHistorySample.timestamp:type_name -> google.protobuf.Timestamp
+	123, // 61: pilab.core.v1.StorageIoHistorySample.sample:type_name -> pilab.core.v1.StorageIoStats
+	209, // 62: pilab.core.v1.GetStorageIoHistoryRequest.start_time:type_name -> google.protobuf.Timestamp
+	209, // 63: pilab.core.v1.GetStorageIoHistoryRequest.end_time:type_name -> google.protobuf.Timestamp
+	126, // 64: pilab.core.v1.GetStorageIoHistoryResponse.samples:type_name -> pilab.core.v1.StorageIoHistorySample
+	9,   // 65: pilab.core.v1.StorageMaintenanceTask.kind:type_name -> pilab.core.v1.StorageMaintenanceKind
+	10,  // 66: pilab.core.v1.StorageMaintenanceTask.state:type_name -> pilab.core.v1.StorageMaintenanceState
+	209, // 67: pilab.core.v1.StorageMaintenanceTask.started_at:type_name -> google.protobuf.Timestamp
+	209, // 68: pilab.core.v1.StorageMaintenanceTask.finished_at:type_name -> google.protobuf.Timestamp
+	9,   // 69: pilab.core.v1.StartStorageMaintenanceRequest.kind:type_name -> pilab.core.v1.StorageMaintenanceKind
+	129, // 70: pilab.core.v1.StartStorageMaintenanceResponse.task:type_name -> pilab.core.v1.StorageMaintenanceTask
+	129, // 71: pilab.core.v1.ListStorageMaintenanceTasksResponse.tasks:type_name -> pilab.core.v1.StorageMaintenanceTask
+	129, // 72: pilab.core.v1.CancelStorageMaintenanceResponse.task:type_name -> pilab.core.v1.StorageMaintenanceTask
+	137, // 73: pilab.core.v1.GetStorageTuningResponse.knobs:type_name -> pilab.core.v1.StorageTuningKnob
+	207, // 74: pilab.core.v1.SetStorageTuningRequest.values:type_name -> pilab.core.v1.SetStorageTuningRequest.ValuesEntry
+	137, // 75: pilab.core.v1.SetStorageTuningResponse.knobs:type_name -> pilab.core.v1.StorageTuningKnob
+	209, // 76: pilab.core.v1.StorageSnapshot.created_at:type_name -> google.protobuf.Timestamp
+	142, // 77: pilab.core.v1.ListStorageSnapshotsResponse.snapshots:type_name -> pilab.core.v1.StorageSnapshot
+	142, // 78: pilab.core.v1.CreateStorageSnapshotResponse.snapshot:type_name -> pilab.core.v1.StorageSnapshot
+	209, // 79: pilab.core.v1.StorageBackup.started_at:type_name -> google.protobuf.Timestamp
+	209, // 80: pilab.core.v1.StorageBackup.finished_at:type_name -> google.protobuf.Timestamp
+	153, // 81: pilab.core.v1.StartStorageBackupResponse.backup:type_name -> pilab.core.v1.StorageBackup
+	153, // 82: pilab.core.v1.ListStorageBackupsResponse.backups:type_name -> pilab.core.v1.StorageBackup
+	153, // 83: pilab.core.v1.CancelStorageBackupResponse.backup:type_name -> pilab.core.v1.StorageBackup
+	151, // 84: pilab.core.v1.GetStorageSnapshotPolicyResponse.policies:type_name -> pilab.core.v1.StorageSnapshotPolicy
+	151, // 85: pilab.core.v1.SetStorageSnapshotPolicyRequest.policy:type_name -> pilab.core.v1.StorageSnapshotPolicy
+	151, // 86: pilab.core.v1.SetStorageSnapshotPolicyResponse.policy:type_name -> pilab.core.v1.StorageSnapshotPolicy
+	209, // 87: pilab.core.v1.SetStorageSnapshotPolicyResponse.next_run_at:type_name -> google.protobuf.Timestamp
+	152, // 88: pilab.core.v1.GetStorageBackupPolicyResponse.policy:type_name -> pilab.core.v1.StorageBackupPolicy
+	209, // 89: pilab.core.v1.GetStorageBackupPolicyResponse.next_run_at:type_name -> google.protobuf.Timestamp
+	152, // 90: pilab.core.v1.SetStorageBackupPolicyRequest.policy:type_name -> pilab.core.v1.StorageBackupPolicy
+	152, // 91: pilab.core.v1.SetStorageBackupPolicyResponse.policy:type_name -> pilab.core.v1.StorageBackupPolicy
+	209, // 92: pilab.core.v1.SetStorageBackupPolicyResponse.next_run_at:type_name -> google.protobuf.Timestamp
+	11,  // 93: pilab.core.v1.StorageEncryption.mode:type_name -> pilab.core.v1.StorageEncryptionMode
+	12,  // 94: pilab.core.v1.StorageEncryption.provider:type_name -> pilab.core.v1.StorageKeyProvider
+	209, // 95: pilab.core.v1.StorageEncryption.created_at:type_name -> google.protobuf.Timestamp
+	209, // 96: pilab.core.v1.StorageEncryption.rotated_at:type_name -> google.protobuf.Timestamp
+	11,  // 97: pilab.core.v1.StorageEncryption.supported_modes:type_name -> pilab.core.v1.StorageEncryptionMode
+	12,  // 98: pilab.core.v1.StorageEncryption.supported_providers:type_name -> pilab.core.v1.StorageKeyProvider
+	172, // 99: pilab.core.v1.GetStorageEncryptionResponse.encryption:type_name -> pilab.core.v1.StorageEncryption
+	11,  // 100: pilab.core.v1.EnableStorageEncryptionRequest.mode:type_name -> pilab.core.v1.StorageEncryptionMode
+	12,  // 101: pilab.core.v1.EnableStorageEncryptionRequest.provider:type_name -> pilab.core.v1.StorageKeyProvider
+	172, // 102: pilab.core.v1.EnableStorageEncryptionResponse.encryption:type_name -> pilab.core.v1.StorageEncryption
+	172, // 103: pilab.core.v1.StorageKeyResponse.encryption:type_name -> pilab.core.v1.StorageEncryption
+	209, // 104: pilab.core.v1.StorageKeyBackup.created_at:type_name -> google.protobuf.Timestamp
+	181, // 105: pilab.core.v1.BackupStorageKeyResponse.backup:type_name -> pilab.core.v1.StorageKeyBackup
+	181, // 106: pilab.core.v1.VerifyStorageKeyRequest.backup:type_name -> pilab.core.v1.StorageKeyBackup
+	14,  // 107: pilab.core.v1.StorageAccessRule.principal_kind:type_name -> pilab.core.v1.StoragePrincipalKind
+	13,  // 108: pilab.core.v1.StorageAccessRule.level:type_name -> pilab.core.v1.StorageAccessLevel
+	209, // 109: pilab.core.v1.StorageAccessRule.expires_at:type_name -> google.protobuf.Timestamp
+	209, // 110: pilab.core.v1.StorageAccessRule.created_at:type_name -> google.protobuf.Timestamp
+	186, // 111: pilab.core.v1.ListStorageAccessRulesResponse.rules:type_name -> pilab.core.v1.StorageAccessRule
+	186, // 112: pilab.core.v1.SetStorageAccessRuleRequest.rule:type_name -> pilab.core.v1.StorageAccessRule
+	186, // 113: pilab.core.v1.SetStorageAccessRuleResponse.rule:type_name -> pilab.core.v1.StorageAccessRule
+	209, // 114: pilab.core.v1.StorageEvent.at:type_name -> google.protobuf.Timestamp
+	209, // 115: pilab.core.v1.StorageEvent.acknowledged_at:type_name -> google.protobuf.Timestamp
+	208, // 116: pilab.core.v1.StorageEvent.fields:type_name -> pilab.core.v1.StorageEvent.FieldsEntry
+	209, // 117: pilab.core.v1.ListStorageEventsRequest.since:type_name -> google.protobuf.Timestamp
+	193, // 118: pilab.core.v1.ListStorageEventsResponse.events:type_name -> pilab.core.v1.StorageEvent
+	209, // 119: pilab.core.v1.AcknowledgeStorageEventsRequest.acknowledge_all_older_than:type_name -> google.protobuf.Timestamp
+	209, // 120: pilab.core.v1.ClearStorageEventsRequest.clear_all_older_than:type_name -> google.protobuf.Timestamp
+	201, // 121: pilab.core.v1.SharedLvmHost.devices:type_name -> pilab.core.v1.LvmPhysicalVolume
+	200, // 122: pilab.core.v1.ScanSharedLvmResponse.host:type_name -> pilab.core.v1.SharedLvmHost
+	16,  // 123: pilab.core.v1.StorageProvisioningService.ListDevices:input_type -> pilab.core.v1.ListDevicesRequest
+	22,  // 124: pilab.core.v1.StorageProvisioningService.RescanDevices:input_type -> pilab.core.v1.RescanDevicesRequest
+	18,  // 125: pilab.core.v1.StorageProvisioningService.InitializeDisk:input_type -> pilab.core.v1.InitializeDiskRequest
+	20,  // 126: pilab.core.v1.StorageProvisioningService.WipeDisk:input_type -> pilab.core.v1.WipeDiskRequest
+	25,  // 127: pilab.core.v1.StorageProvisioningService.GetDiskHealth:input_type -> pilab.core.v1.GetDiskHealthRequest
+	27,  // 128: pilab.core.v1.StorageProvisioningService.CreatePartition:input_type -> pilab.core.v1.CreatePartitionRequest
+	29,  // 129: pilab.core.v1.StorageProvisioningService.DeletePartition:input_type -> pilab.core.v1.DeletePartitionRequest
+	31,  // 130: pilab.core.v1.StorageProvisioningService.FormatPartition:input_type -> pilab.core.v1.FormatPartitionRequest
+	37,  // 131: pilab.core.v1.StorageProvisioningService.ResizePartition:input_type -> pilab.core.v1.ResizePartitionRequest
+	33,  // 132: pilab.core.v1.StorageProvisioningService.MountFilesystem:input_type -> pilab.core.v1.MountFilesystemRequest
+	35,  // 133: pilab.core.v1.StorageProvisioningService.UnmountFilesystem:input_type -> pilab.core.v1.UnmountFilesystemRequest
+	42,  // 134: pilab.core.v1.StorageProvisioningService.ListLvm:input_type -> pilab.core.v1.ListLvmRequest
+	44,  // 135: pilab.core.v1.StorageProvisioningService.CreateLvmPv:input_type -> pilab.core.v1.CreateLvmPvRequest
+	46,  // 136: pilab.core.v1.StorageProvisioningService.RemoveLvmPv:input_type -> pilab.core.v1.RemoveLvmPvRequest
+	48,  // 137: pilab.core.v1.StorageProvisioningService.CreateLvmVg:input_type -> pilab.core.v1.CreateLvmVgRequest
+	50,  // 138: pilab.core.v1.StorageProvisioningService.RemoveLvmVg:input_type -> pilab.core.v1.RemoveLvmVgRequest
+	52,  // 139: pilab.core.v1.StorageProvisioningService.CreateLvmLv:input_type -> pilab.core.v1.CreateLvmLvRequest
+	54,  // 140: pilab.core.v1.StorageProvisioningService.RemoveLvmLv:input_type -> pilab.core.v1.RemoveLvmLvRequest
+	56,  // 141: pilab.core.v1.StorageProvisioningService.CreateLvmThinPool:input_type -> pilab.core.v1.CreateLvmThinPoolRequest
+	60,  // 142: pilab.core.v1.StorageProvisioningService.ListZfs:input_type -> pilab.core.v1.ListZfsRequest
+	62,  // 143: pilab.core.v1.StorageProvisioningService.CreateZpool:input_type -> pilab.core.v1.CreateZpoolRequest
+	64,  // 144: pilab.core.v1.StorageProvisioningService.DestroyZpool:input_type -> pilab.core.v1.DestroyZpoolRequest
+	66,  // 145: pilab.core.v1.StorageProvisioningService.CreateZfsDataset:input_type -> pilab.core.v1.CreateZfsDatasetRequest
+	68,  // 146: pilab.core.v1.StorageProvisioningService.DestroyZfsDataset:input_type -> pilab.core.v1.DestroyZfsDatasetRequest
+	70,  // 147: pilab.core.v1.StorageProvisioningService.CreateZfsZvol:input_type -> pilab.core.v1.CreateZfsZvolRequest
+	79,  // 148: pilab.core.v1.StorageProvisioningService.ListStoragePools:input_type -> pilab.core.v1.ListStoragePoolsRequest
+	81,  // 149: pilab.core.v1.StorageProvisioningService.GetStoragePool:input_type -> pilab.core.v1.GetStoragePoolRequest
+	83,  // 150: pilab.core.v1.StorageProvisioningService.CreateStoragePool:input_type -> pilab.core.v1.CreateStoragePoolRequest
+	85,  // 151: pilab.core.v1.StorageProvisioningService.UpdateStoragePool:input_type -> pilab.core.v1.UpdateStoragePoolRequest
+	87,  // 152: pilab.core.v1.StorageProvisioningService.DeleteStoragePool:input_type -> pilab.core.v1.DeleteStoragePoolRequest
+	90,  // 153: pilab.core.v1.StorageProvisioningService.CreateVolume:input_type -> pilab.core.v1.CreateVolumeRequest
+	92,  // 154: pilab.core.v1.StorageProvisioningService.DeleteVolume:input_type -> pilab.core.v1.DeleteVolumeRequest
+	94,  // 155: pilab.core.v1.StorageProvisioningService.ResizeVolume:input_type -> pilab.core.v1.ResizeVolumeRequest
+	96,  // 156: pilab.core.v1.StorageProvisioningService.ListVolumes:input_type -> pilab.core.v1.ListVolumesRequest
+	98,  // 157: pilab.core.v1.StorageProvisioningService.SetDiskQoS:input_type -> pilab.core.v1.SetDiskQoSRequest
+	100, // 158: pilab.core.v1.StorageProvisioningService.GetDiskQoS:input_type -> pilab.core.v1.GetDiskQoSRequest
+	107, // 159: pilab.core.v1.StorageProvisioningService.ListRaidSets:input_type -> pilab.core.v1.ListRaidSetsRequest
+	109, // 160: pilab.core.v1.StorageProvisioningService.CreateRaidSet:input_type -> pilab.core.v1.CreateRaidSetRequest
+	111, // 161: pilab.core.v1.StorageProvisioningService.AssembleRaidSet:input_type -> pilab.core.v1.AssembleRaidSetRequest
+	113, // 162: pilab.core.v1.StorageProvisioningService.GrowRaidSet:input_type -> pilab.core.v1.GrowRaidSetRequest
+	115, // 163: pilab.core.v1.StorageProvisioningService.FailRaidMember:input_type -> pilab.core.v1.FailRaidMemberRequest
+	117, // 164: pilab.core.v1.StorageProvisioningService.RemoveRaidMember:input_type -> pilab.core.v1.RemoveRaidMemberRequest
+	119, // 165: pilab.core.v1.StorageProvisioningService.ReplaceRaidMember:input_type -> pilab.core.v1.ReplaceRaidMemberRequest
+	121, // 166: pilab.core.v1.StorageProvisioningService.DeleteRaidSet:input_type -> pilab.core.v1.DeleteRaidSetRequest
+	124, // 167: pilab.core.v1.StorageProvisioningService.GetStorageIo:input_type -> pilab.core.v1.GetStorageIoRequest
+	127, // 168: pilab.core.v1.StorageProvisioningService.GetStorageIoHistory:input_type -> pilab.core.v1.GetStorageIoHistoryRequest
+	130, // 169: pilab.core.v1.StorageProvisioningService.StartStorageMaintenance:input_type -> pilab.core.v1.StartStorageMaintenanceRequest
+	132, // 170: pilab.core.v1.StorageProvisioningService.ListStorageMaintenanceTasks:input_type -> pilab.core.v1.ListStorageMaintenanceTasksRequest
+	134, // 171: pilab.core.v1.StorageProvisioningService.CancelStorageMaintenance:input_type -> pilab.core.v1.CancelStorageMaintenanceRequest
+	138, // 172: pilab.core.v1.StorageProvisioningService.GetStorageTuning:input_type -> pilab.core.v1.GetStorageTuningRequest
+	140, // 173: pilab.core.v1.StorageProvisioningService.SetStorageTuning:input_type -> pilab.core.v1.SetStorageTuningRequest
+	143, // 174: pilab.core.v1.StorageProvisioningService.ListStorageSnapshots:input_type -> pilab.core.v1.ListStorageSnapshotsRequest
+	145, // 175: pilab.core.v1.StorageProvisioningService.CreateStorageSnapshot:input_type -> pilab.core.v1.CreateStorageSnapshotRequest
+	147, // 176: pilab.core.v1.StorageProvisioningService.DeleteStorageSnapshot:input_type -> pilab.core.v1.DeleteStorageSnapshotRequest
+	149, // 177: pilab.core.v1.StorageProvisioningService.RestoreStorageSnapshot:input_type -> pilab.core.v1.RestoreStorageSnapshotRequest
+	154, // 178: pilab.core.v1.StorageProvisioningService.StartStorageBackup:input_type -> pilab.core.v1.StartStorageBackupRequest
+	156, // 179: pilab.core.v1.StorageProvisioningService.ListStorageBackups:input_type -> pilab.core.v1.ListStorageBackupsRequest
+	158, // 180: pilab.core.v1.StorageProvisioningService.RestoreStorageBackup:input_type -> pilab.core.v1.RestoreStorageBackupRequest
+	160, // 181: pilab.core.v1.StorageProvisioningService.CancelStorageBackup:input_type -> pilab.core.v1.CancelStorageBackupRequest
+	162, // 182: pilab.core.v1.StorageProvisioningService.ApplyRetention:input_type -> pilab.core.v1.ApplyRetentionRequest
+	164, // 183: pilab.core.v1.StorageProvisioningService.GetStorageSnapshotPolicy:input_type -> pilab.core.v1.GetStorageSnapshotPolicyRequest
+	166, // 184: pilab.core.v1.StorageProvisioningService.SetStorageSnapshotPolicy:input_type -> pilab.core.v1.SetStorageSnapshotPolicyRequest
+	168, // 185: pilab.core.v1.StorageProvisioningService.GetStorageBackupPolicy:input_type -> pilab.core.v1.GetStorageBackupPolicyRequest
+	170, // 186: pilab.core.v1.StorageProvisioningService.SetStorageBackupPolicy:input_type -> pilab.core.v1.SetStorageBackupPolicyRequest
+	173, // 187: pilab.core.v1.StorageProvisioningService.GetStorageEncryption:input_type -> pilab.core.v1.GetStorageEncryptionRequest
+	175, // 188: pilab.core.v1.StorageProvisioningService.EnableStorageEncryption:input_type -> pilab.core.v1.EnableStorageEncryptionRequest
+	177, // 189: pilab.core.v1.StorageProvisioningService.DisableStorageEncryption:input_type -> pilab.core.v1.DisableStorageEncryptionRequest
+	179, // 190: pilab.core.v1.StorageProvisioningService.LockStoragePool:input_type -> pilab.core.v1.StorageKeyRequest
+	179, // 191: pilab.core.v1.StorageProvisioningService.UnlockStoragePool:input_type -> pilab.core.v1.StorageKeyRequest
+	179, // 192: pilab.core.v1.StorageProvisioningService.RotateStorageKey:input_type -> pilab.core.v1.StorageKeyRequest
+	182, // 193: pilab.core.v1.StorageProvisioningService.BackupStorageKey:input_type -> pilab.core.v1.BackupStorageKeyRequest
+	184, // 194: pilab.core.v1.StorageProvisioningService.VerifyStorageKey:input_type -> pilab.core.v1.VerifyStorageKeyRequest
+	187, // 195: pilab.core.v1.StorageProvisioningService.ListStorageAccessRules:input_type -> pilab.core.v1.ListStorageAccessRulesRequest
+	189, // 196: pilab.core.v1.StorageProvisioningService.SetStorageAccessRule:input_type -> pilab.core.v1.SetStorageAccessRuleRequest
+	191, // 197: pilab.core.v1.StorageProvisioningService.DeleteStorageAccessRule:input_type -> pilab.core.v1.DeleteStorageAccessRuleRequest
+	194, // 198: pilab.core.v1.StorageProvisioningService.ListStorageEvents:input_type -> pilab.core.v1.ListStorageEventsRequest
+	196, // 199: pilab.core.v1.StorageProvisioningService.AcknowledgeStorageEvents:input_type -> pilab.core.v1.AcknowledgeStorageEventsRequest
+	198, // 200: pilab.core.v1.StorageProvisioningService.ClearStorageEvents:input_type -> pilab.core.v1.ClearStorageEventsRequest
+	202, // 201: pilab.core.v1.StorageProvisioningService.ScanSharedLvm:input_type -> pilab.core.v1.ScanSharedLvmRequest
+	103, // 202: pilab.core.v1.StorageProvisioningService.CheckMigrationStorage:input_type -> pilab.core.v1.CheckMigrationStorageRequest
+	17,  // 203: pilab.core.v1.StorageProvisioningService.ListDevices:output_type -> pilab.core.v1.ListDevicesResponse
+	23,  // 204: pilab.core.v1.StorageProvisioningService.RescanDevices:output_type -> pilab.core.v1.RescanDevicesResponse
+	19,  // 205: pilab.core.v1.StorageProvisioningService.InitializeDisk:output_type -> pilab.core.v1.InitializeDiskResponse
+	21,  // 206: pilab.core.v1.StorageProvisioningService.WipeDisk:output_type -> pilab.core.v1.WipeDiskResponse
+	26,  // 207: pilab.core.v1.StorageProvisioningService.GetDiskHealth:output_type -> pilab.core.v1.GetDiskHealthResponse
+	28,  // 208: pilab.core.v1.StorageProvisioningService.CreatePartition:output_type -> pilab.core.v1.CreatePartitionResponse
+	30,  // 209: pilab.core.v1.StorageProvisioningService.DeletePartition:output_type -> pilab.core.v1.DeletePartitionResponse
+	32,  // 210: pilab.core.v1.StorageProvisioningService.FormatPartition:output_type -> pilab.core.v1.FormatPartitionResponse
+	38,  // 211: pilab.core.v1.StorageProvisioningService.ResizePartition:output_type -> pilab.core.v1.ResizePartitionResponse
+	34,  // 212: pilab.core.v1.StorageProvisioningService.MountFilesystem:output_type -> pilab.core.v1.MountFilesystemResponse
+	36,  // 213: pilab.core.v1.StorageProvisioningService.UnmountFilesystem:output_type -> pilab.core.v1.UnmountFilesystemResponse
+	43,  // 214: pilab.core.v1.StorageProvisioningService.ListLvm:output_type -> pilab.core.v1.ListLvmResponse
+	45,  // 215: pilab.core.v1.StorageProvisioningService.CreateLvmPv:output_type -> pilab.core.v1.CreateLvmPvResponse
+	47,  // 216: pilab.core.v1.StorageProvisioningService.RemoveLvmPv:output_type -> pilab.core.v1.RemoveLvmPvResponse
+	49,  // 217: pilab.core.v1.StorageProvisioningService.CreateLvmVg:output_type -> pilab.core.v1.CreateLvmVgResponse
+	51,  // 218: pilab.core.v1.StorageProvisioningService.RemoveLvmVg:output_type -> pilab.core.v1.RemoveLvmVgResponse
+	53,  // 219: pilab.core.v1.StorageProvisioningService.CreateLvmLv:output_type -> pilab.core.v1.CreateLvmLvResponse
+	55,  // 220: pilab.core.v1.StorageProvisioningService.RemoveLvmLv:output_type -> pilab.core.v1.RemoveLvmLvResponse
+	57,  // 221: pilab.core.v1.StorageProvisioningService.CreateLvmThinPool:output_type -> pilab.core.v1.CreateLvmThinPoolResponse
+	61,  // 222: pilab.core.v1.StorageProvisioningService.ListZfs:output_type -> pilab.core.v1.ListZfsResponse
+	63,  // 223: pilab.core.v1.StorageProvisioningService.CreateZpool:output_type -> pilab.core.v1.CreateZpoolResponse
+	65,  // 224: pilab.core.v1.StorageProvisioningService.DestroyZpool:output_type -> pilab.core.v1.DestroyZpoolResponse
+	67,  // 225: pilab.core.v1.StorageProvisioningService.CreateZfsDataset:output_type -> pilab.core.v1.CreateZfsDatasetResponse
+	69,  // 226: pilab.core.v1.StorageProvisioningService.DestroyZfsDataset:output_type -> pilab.core.v1.DestroyZfsDatasetResponse
+	71,  // 227: pilab.core.v1.StorageProvisioningService.CreateZfsZvol:output_type -> pilab.core.v1.CreateZfsZvolResponse
+	80,  // 228: pilab.core.v1.StorageProvisioningService.ListStoragePools:output_type -> pilab.core.v1.ListStoragePoolsResponse
+	82,  // 229: pilab.core.v1.StorageProvisioningService.GetStoragePool:output_type -> pilab.core.v1.GetStoragePoolResponse
+	84,  // 230: pilab.core.v1.StorageProvisioningService.CreateStoragePool:output_type -> pilab.core.v1.CreateStoragePoolResponse
+	86,  // 231: pilab.core.v1.StorageProvisioningService.UpdateStoragePool:output_type -> pilab.core.v1.UpdateStoragePoolResponse
+	88,  // 232: pilab.core.v1.StorageProvisioningService.DeleteStoragePool:output_type -> pilab.core.v1.DeleteStoragePoolResponse
+	91,  // 233: pilab.core.v1.StorageProvisioningService.CreateVolume:output_type -> pilab.core.v1.CreateVolumeResponse
+	93,  // 234: pilab.core.v1.StorageProvisioningService.DeleteVolume:output_type -> pilab.core.v1.DeleteVolumeResponse
+	95,  // 235: pilab.core.v1.StorageProvisioningService.ResizeVolume:output_type -> pilab.core.v1.ResizeVolumeResponse
+	97,  // 236: pilab.core.v1.StorageProvisioningService.ListVolumes:output_type -> pilab.core.v1.ListVolumesResponse
+	99,  // 237: pilab.core.v1.StorageProvisioningService.SetDiskQoS:output_type -> pilab.core.v1.SetDiskQoSResponse
+	101, // 238: pilab.core.v1.StorageProvisioningService.GetDiskQoS:output_type -> pilab.core.v1.GetDiskQoSResponse
+	108, // 239: pilab.core.v1.StorageProvisioningService.ListRaidSets:output_type -> pilab.core.v1.ListRaidSetsResponse
+	110, // 240: pilab.core.v1.StorageProvisioningService.CreateRaidSet:output_type -> pilab.core.v1.CreateRaidSetResponse
+	112, // 241: pilab.core.v1.StorageProvisioningService.AssembleRaidSet:output_type -> pilab.core.v1.AssembleRaidSetResponse
+	114, // 242: pilab.core.v1.StorageProvisioningService.GrowRaidSet:output_type -> pilab.core.v1.GrowRaidSetResponse
+	116, // 243: pilab.core.v1.StorageProvisioningService.FailRaidMember:output_type -> pilab.core.v1.FailRaidMemberResponse
+	118, // 244: pilab.core.v1.StorageProvisioningService.RemoveRaidMember:output_type -> pilab.core.v1.RemoveRaidMemberResponse
+	120, // 245: pilab.core.v1.StorageProvisioningService.ReplaceRaidMember:output_type -> pilab.core.v1.ReplaceRaidMemberResponse
+	122, // 246: pilab.core.v1.StorageProvisioningService.DeleteRaidSet:output_type -> pilab.core.v1.DeleteRaidSetResponse
+	125, // 247: pilab.core.v1.StorageProvisioningService.GetStorageIo:output_type -> pilab.core.v1.GetStorageIoResponse
+	128, // 248: pilab.core.v1.StorageProvisioningService.GetStorageIoHistory:output_type -> pilab.core.v1.GetStorageIoHistoryResponse
+	131, // 249: pilab.core.v1.StorageProvisioningService.StartStorageMaintenance:output_type -> pilab.core.v1.StartStorageMaintenanceResponse
+	133, // 250: pilab.core.v1.StorageProvisioningService.ListStorageMaintenanceTasks:output_type -> pilab.core.v1.ListStorageMaintenanceTasksResponse
+	135, // 251: pilab.core.v1.StorageProvisioningService.CancelStorageMaintenance:output_type -> pilab.core.v1.CancelStorageMaintenanceResponse
+	139, // 252: pilab.core.v1.StorageProvisioningService.GetStorageTuning:output_type -> pilab.core.v1.GetStorageTuningResponse
+	141, // 253: pilab.core.v1.StorageProvisioningService.SetStorageTuning:output_type -> pilab.core.v1.SetStorageTuningResponse
+	144, // 254: pilab.core.v1.StorageProvisioningService.ListStorageSnapshots:output_type -> pilab.core.v1.ListStorageSnapshotsResponse
+	146, // 255: pilab.core.v1.StorageProvisioningService.CreateStorageSnapshot:output_type -> pilab.core.v1.CreateStorageSnapshotResponse
+	148, // 256: pilab.core.v1.StorageProvisioningService.DeleteStorageSnapshot:output_type -> pilab.core.v1.DeleteStorageSnapshotResponse
+	150, // 257: pilab.core.v1.StorageProvisioningService.RestoreStorageSnapshot:output_type -> pilab.core.v1.RestoreStorageSnapshotResponse
+	155, // 258: pilab.core.v1.StorageProvisioningService.StartStorageBackup:output_type -> pilab.core.v1.StartStorageBackupResponse
+	157, // 259: pilab.core.v1.StorageProvisioningService.ListStorageBackups:output_type -> pilab.core.v1.ListStorageBackupsResponse
+	159, // 260: pilab.core.v1.StorageProvisioningService.RestoreStorageBackup:output_type -> pilab.core.v1.RestoreStorageBackupResponse
+	161, // 261: pilab.core.v1.StorageProvisioningService.CancelStorageBackup:output_type -> pilab.core.v1.CancelStorageBackupResponse
+	163, // 262: pilab.core.v1.StorageProvisioningService.ApplyRetention:output_type -> pilab.core.v1.ApplyRetentionResponse
+	165, // 263: pilab.core.v1.StorageProvisioningService.GetStorageSnapshotPolicy:output_type -> pilab.core.v1.GetStorageSnapshotPolicyResponse
+	167, // 264: pilab.core.v1.StorageProvisioningService.SetStorageSnapshotPolicy:output_type -> pilab.core.v1.SetStorageSnapshotPolicyResponse
+	169, // 265: pilab.core.v1.StorageProvisioningService.GetStorageBackupPolicy:output_type -> pilab.core.v1.GetStorageBackupPolicyResponse
+	171, // 266: pilab.core.v1.StorageProvisioningService.SetStorageBackupPolicy:output_type -> pilab.core.v1.SetStorageBackupPolicyResponse
+	174, // 267: pilab.core.v1.StorageProvisioningService.GetStorageEncryption:output_type -> pilab.core.v1.GetStorageEncryptionResponse
+	176, // 268: pilab.core.v1.StorageProvisioningService.EnableStorageEncryption:output_type -> pilab.core.v1.EnableStorageEncryptionResponse
+	178, // 269: pilab.core.v1.StorageProvisioningService.DisableStorageEncryption:output_type -> pilab.core.v1.DisableStorageEncryptionResponse
+	180, // 270: pilab.core.v1.StorageProvisioningService.LockStoragePool:output_type -> pilab.core.v1.StorageKeyResponse
+	180, // 271: pilab.core.v1.StorageProvisioningService.UnlockStoragePool:output_type -> pilab.core.v1.StorageKeyResponse
+	180, // 272: pilab.core.v1.StorageProvisioningService.RotateStorageKey:output_type -> pilab.core.v1.StorageKeyResponse
+	183, // 273: pilab.core.v1.StorageProvisioningService.BackupStorageKey:output_type -> pilab.core.v1.BackupStorageKeyResponse
+	185, // 274: pilab.core.v1.StorageProvisioningService.VerifyStorageKey:output_type -> pilab.core.v1.VerifyStorageKeyResponse
+	188, // 275: pilab.core.v1.StorageProvisioningService.ListStorageAccessRules:output_type -> pilab.core.v1.ListStorageAccessRulesResponse
+	190, // 276: pilab.core.v1.StorageProvisioningService.SetStorageAccessRule:output_type -> pilab.core.v1.SetStorageAccessRuleResponse
+	192, // 277: pilab.core.v1.StorageProvisioningService.DeleteStorageAccessRule:output_type -> pilab.core.v1.DeleteStorageAccessRuleResponse
+	195, // 278: pilab.core.v1.StorageProvisioningService.ListStorageEvents:output_type -> pilab.core.v1.ListStorageEventsResponse
+	197, // 279: pilab.core.v1.StorageProvisioningService.AcknowledgeStorageEvents:output_type -> pilab.core.v1.AcknowledgeStorageEventsResponse
+	199, // 280: pilab.core.v1.StorageProvisioningService.ClearStorageEvents:output_type -> pilab.core.v1.ClearStorageEventsResponse
+	203, // 281: pilab.core.v1.StorageProvisioningService.ScanSharedLvm:output_type -> pilab.core.v1.ScanSharedLvmResponse
+	104, // 282: pilab.core.v1.StorageProvisioningService.CheckMigrationStorage:output_type -> pilab.core.v1.CheckMigrationStorageResponse
+	203, // [203:283] is the sub-list for method output_type
+	123, // [123:203] is the sub-list for method input_type
+	123, // [123:123] is the sub-list for extension type_name
+	123, // [123:123] is the sub-list for extension extendee
+	0,   // [0:123] is the sub-list for field type_name
 }
 
 func init() { file_pilab_core_v1_storage_provisioning_service_proto_init() }
@@ -14732,7 +15720,7 @@ func file_pilab_core_v1_storage_provisioning_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pilab_core_v1_storage_provisioning_service_proto_rawDesc), len(file_pilab_core_v1_storage_provisioning_service_proto_rawDesc)),
 			NumEnums:      15,
-			NumMessages:   182,
+			NumMessages:   194,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

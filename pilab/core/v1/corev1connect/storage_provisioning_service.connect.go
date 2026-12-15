@@ -169,6 +169,9 @@ const (
 	// StorageProvisioningServiceGetStorageIoProcedure is the fully-qualified name of the
 	// StorageProvisioningService's GetStorageIo RPC.
 	StorageProvisioningServiceGetStorageIoProcedure = "/pilab.core.v1.StorageProvisioningService/GetStorageIo"
+	// StorageProvisioningServiceGetStorageIoHistoryProcedure is the fully-qualified name of the
+	// StorageProvisioningService's GetStorageIoHistory RPC.
+	StorageProvisioningServiceGetStorageIoHistoryProcedure = "/pilab.core.v1.StorageProvisioningService/GetStorageIoHistory"
 	// StorageProvisioningServiceStartStorageMaintenanceProcedure is the fully-qualified name of the
 	// StorageProvisioningService's StartStorageMaintenance RPC.
 	StorageProvisioningServiceStartStorageMaintenanceProcedure = "/pilab.core.v1.StorageProvisioningService/StartStorageMaintenance"
@@ -211,6 +214,18 @@ const (
 	// StorageProvisioningServiceApplyRetentionProcedure is the fully-qualified name of the
 	// StorageProvisioningService's ApplyRetention RPC.
 	StorageProvisioningServiceApplyRetentionProcedure = "/pilab.core.v1.StorageProvisioningService/ApplyRetention"
+	// StorageProvisioningServiceGetStorageSnapshotPolicyProcedure is the fully-qualified name of the
+	// StorageProvisioningService's GetStorageSnapshotPolicy RPC.
+	StorageProvisioningServiceGetStorageSnapshotPolicyProcedure = "/pilab.core.v1.StorageProvisioningService/GetStorageSnapshotPolicy"
+	// StorageProvisioningServiceSetStorageSnapshotPolicyProcedure is the fully-qualified name of the
+	// StorageProvisioningService's SetStorageSnapshotPolicy RPC.
+	StorageProvisioningServiceSetStorageSnapshotPolicyProcedure = "/pilab.core.v1.StorageProvisioningService/SetStorageSnapshotPolicy"
+	// StorageProvisioningServiceGetStorageBackupPolicyProcedure is the fully-qualified name of the
+	// StorageProvisioningService's GetStorageBackupPolicy RPC.
+	StorageProvisioningServiceGetStorageBackupPolicyProcedure = "/pilab.core.v1.StorageProvisioningService/GetStorageBackupPolicy"
+	// StorageProvisioningServiceSetStorageBackupPolicyProcedure is the fully-qualified name of the
+	// StorageProvisioningService's SetStorageBackupPolicy RPC.
+	StorageProvisioningServiceSetStorageBackupPolicyProcedure = "/pilab.core.v1.StorageProvisioningService/SetStorageBackupPolicy"
 	// StorageProvisioningServiceGetStorageEncryptionProcedure is the fully-qualified name of the
 	// StorageProvisioningService's GetStorageEncryption RPC.
 	StorageProvisioningServiceGetStorageEncryptionProcedure = "/pilab.core.v1.StorageProvisioningService/GetStorageEncryption"
@@ -318,6 +333,7 @@ type StorageProvisioningServiceClient interface {
 	DeleteRaidSet(context.Context, *connect.Request[v1.DeleteRaidSetRequest]) (*connect.Response[v1.DeleteRaidSetResponse], error)
 	// Pool Performance Monitoring
 	GetStorageIo(context.Context, *connect.Request[v1.GetStorageIoRequest]) (*connect.Response[v1.GetStorageIoResponse], error)
+	GetStorageIoHistory(context.Context, *connect.Request[v1.GetStorageIoHistoryRequest]) (*connect.Response[v1.GetStorageIoHistoryResponse], error)
 	// Maintenance and Tuning
 	StartStorageMaintenance(context.Context, *connect.Request[v1.StartStorageMaintenanceRequest]) (*connect.Response[v1.StartStorageMaintenanceResponse], error)
 	ListStorageMaintenanceTasks(context.Context, *connect.Request[v1.ListStorageMaintenanceTasksRequest]) (*connect.Response[v1.ListStorageMaintenanceTasksResponse], error)
@@ -334,6 +350,10 @@ type StorageProvisioningServiceClient interface {
 	RestoreStorageBackup(context.Context, *connect.Request[v1.RestoreStorageBackupRequest]) (*connect.Response[v1.RestoreStorageBackupResponse], error)
 	CancelStorageBackup(context.Context, *connect.Request[v1.CancelStorageBackupRequest]) (*connect.Response[v1.CancelStorageBackupResponse], error)
 	ApplyRetention(context.Context, *connect.Request[v1.ApplyRetentionRequest]) (*connect.Response[v1.ApplyRetentionResponse], error)
+	GetStorageSnapshotPolicy(context.Context, *connect.Request[v1.GetStorageSnapshotPolicyRequest]) (*connect.Response[v1.GetStorageSnapshotPolicyResponse], error)
+	SetStorageSnapshotPolicy(context.Context, *connect.Request[v1.SetStorageSnapshotPolicyRequest]) (*connect.Response[v1.SetStorageSnapshotPolicyResponse], error)
+	GetStorageBackupPolicy(context.Context, *connect.Request[v1.GetStorageBackupPolicyRequest]) (*connect.Response[v1.GetStorageBackupPolicyResponse], error)
+	SetStorageBackupPolicy(context.Context, *connect.Request[v1.SetStorageBackupPolicyRequest]) (*connect.Response[v1.SetStorageBackupPolicyResponse], error)
 	// Encryption and Key Management
 	GetStorageEncryption(context.Context, *connect.Request[v1.GetStorageEncryptionRequest]) (*connect.Response[v1.GetStorageEncryptionResponse], error)
 	EnableStorageEncryption(context.Context, *connect.Request[v1.EnableStorageEncryptionRequest]) (*connect.Response[v1.EnableStorageEncryptionResponse], error)
@@ -637,6 +657,12 @@ func NewStorageProvisioningServiceClient(httpClient connect.HTTPClient, baseURL 
 			connect.WithSchema(storageProvisioningServiceMethods.ByName("GetStorageIo")),
 			connect.WithClientOptions(opts...),
 		),
+		getStorageIoHistory: connect.NewClient[v1.GetStorageIoHistoryRequest, v1.GetStorageIoHistoryResponse](
+			httpClient,
+			baseURL+StorageProvisioningServiceGetStorageIoHistoryProcedure,
+			connect.WithSchema(storageProvisioningServiceMethods.ByName("GetStorageIoHistory")),
+			connect.WithClientOptions(opts...),
+		),
 		startStorageMaintenance: connect.NewClient[v1.StartStorageMaintenanceRequest, v1.StartStorageMaintenanceResponse](
 			httpClient,
 			baseURL+StorageProvisioningServiceStartStorageMaintenanceProcedure,
@@ -719,6 +745,30 @@ func NewStorageProvisioningServiceClient(httpClient connect.HTTPClient, baseURL 
 			httpClient,
 			baseURL+StorageProvisioningServiceApplyRetentionProcedure,
 			connect.WithSchema(storageProvisioningServiceMethods.ByName("ApplyRetention")),
+			connect.WithClientOptions(opts...),
+		),
+		getStorageSnapshotPolicy: connect.NewClient[v1.GetStorageSnapshotPolicyRequest, v1.GetStorageSnapshotPolicyResponse](
+			httpClient,
+			baseURL+StorageProvisioningServiceGetStorageSnapshotPolicyProcedure,
+			connect.WithSchema(storageProvisioningServiceMethods.ByName("GetStorageSnapshotPolicy")),
+			connect.WithClientOptions(opts...),
+		),
+		setStorageSnapshotPolicy: connect.NewClient[v1.SetStorageSnapshotPolicyRequest, v1.SetStorageSnapshotPolicyResponse](
+			httpClient,
+			baseURL+StorageProvisioningServiceSetStorageSnapshotPolicyProcedure,
+			connect.WithSchema(storageProvisioningServiceMethods.ByName("SetStorageSnapshotPolicy")),
+			connect.WithClientOptions(opts...),
+		),
+		getStorageBackupPolicy: connect.NewClient[v1.GetStorageBackupPolicyRequest, v1.GetStorageBackupPolicyResponse](
+			httpClient,
+			baseURL+StorageProvisioningServiceGetStorageBackupPolicyProcedure,
+			connect.WithSchema(storageProvisioningServiceMethods.ByName("GetStorageBackupPolicy")),
+			connect.WithClientOptions(opts...),
+		),
+		setStorageBackupPolicy: connect.NewClient[v1.SetStorageBackupPolicyRequest, v1.SetStorageBackupPolicyResponse](
+			httpClient,
+			baseURL+StorageProvisioningServiceSetStorageBackupPolicyProcedure,
+			connect.WithSchema(storageProvisioningServiceMethods.ByName("SetStorageBackupPolicy")),
 			connect.WithClientOptions(opts...),
 		),
 		getStorageEncryption: connect.NewClient[v1.GetStorageEncryptionRequest, v1.GetStorageEncryptionResponse](
@@ -867,6 +917,7 @@ type storageProvisioningServiceClient struct {
 	replaceRaidMember           *connect.Client[v1.ReplaceRaidMemberRequest, v1.ReplaceRaidMemberResponse]
 	deleteRaidSet               *connect.Client[v1.DeleteRaidSetRequest, v1.DeleteRaidSetResponse]
 	getStorageIo                *connect.Client[v1.GetStorageIoRequest, v1.GetStorageIoResponse]
+	getStorageIoHistory         *connect.Client[v1.GetStorageIoHistoryRequest, v1.GetStorageIoHistoryResponse]
 	startStorageMaintenance     *connect.Client[v1.StartStorageMaintenanceRequest, v1.StartStorageMaintenanceResponse]
 	listStorageMaintenanceTasks *connect.Client[v1.ListStorageMaintenanceTasksRequest, v1.ListStorageMaintenanceTasksResponse]
 	cancelStorageMaintenance    *connect.Client[v1.CancelStorageMaintenanceRequest, v1.CancelStorageMaintenanceResponse]
@@ -881,6 +932,10 @@ type storageProvisioningServiceClient struct {
 	restoreStorageBackup        *connect.Client[v1.RestoreStorageBackupRequest, v1.RestoreStorageBackupResponse]
 	cancelStorageBackup         *connect.Client[v1.CancelStorageBackupRequest, v1.CancelStorageBackupResponse]
 	applyRetention              *connect.Client[v1.ApplyRetentionRequest, v1.ApplyRetentionResponse]
+	getStorageSnapshotPolicy    *connect.Client[v1.GetStorageSnapshotPolicyRequest, v1.GetStorageSnapshotPolicyResponse]
+	setStorageSnapshotPolicy    *connect.Client[v1.SetStorageSnapshotPolicyRequest, v1.SetStorageSnapshotPolicyResponse]
+	getStorageBackupPolicy      *connect.Client[v1.GetStorageBackupPolicyRequest, v1.GetStorageBackupPolicyResponse]
+	setStorageBackupPolicy      *connect.Client[v1.SetStorageBackupPolicyRequest, v1.SetStorageBackupPolicyResponse]
 	getStorageEncryption        *connect.Client[v1.GetStorageEncryptionRequest, v1.GetStorageEncryptionResponse]
 	enableStorageEncryption     *connect.Client[v1.EnableStorageEncryptionRequest, v1.EnableStorageEncryptionResponse]
 	disableStorageEncryption    *connect.Client[v1.DisableStorageEncryptionRequest, v1.DisableStorageEncryptionResponse]
@@ -1124,6 +1179,11 @@ func (c *storageProvisioningServiceClient) GetStorageIo(ctx context.Context, req
 	return c.getStorageIo.CallUnary(ctx, req)
 }
 
+// GetStorageIoHistory calls pilab.core.v1.StorageProvisioningService.GetStorageIoHistory.
+func (c *storageProvisioningServiceClient) GetStorageIoHistory(ctx context.Context, req *connect.Request[v1.GetStorageIoHistoryRequest]) (*connect.Response[v1.GetStorageIoHistoryResponse], error) {
+	return c.getStorageIoHistory.CallUnary(ctx, req)
+}
+
 // StartStorageMaintenance calls pilab.core.v1.StorageProvisioningService.StartStorageMaintenance.
 func (c *storageProvisioningServiceClient) StartStorageMaintenance(ctx context.Context, req *connect.Request[v1.StartStorageMaintenanceRequest]) (*connect.Response[v1.StartStorageMaintenanceResponse], error) {
 	return c.startStorageMaintenance.CallUnary(ctx, req)
@@ -1193,6 +1253,26 @@ func (c *storageProvisioningServiceClient) CancelStorageBackup(ctx context.Conte
 // ApplyRetention calls pilab.core.v1.StorageProvisioningService.ApplyRetention.
 func (c *storageProvisioningServiceClient) ApplyRetention(ctx context.Context, req *connect.Request[v1.ApplyRetentionRequest]) (*connect.Response[v1.ApplyRetentionResponse], error) {
 	return c.applyRetention.CallUnary(ctx, req)
+}
+
+// GetStorageSnapshotPolicy calls pilab.core.v1.StorageProvisioningService.GetStorageSnapshotPolicy.
+func (c *storageProvisioningServiceClient) GetStorageSnapshotPolicy(ctx context.Context, req *connect.Request[v1.GetStorageSnapshotPolicyRequest]) (*connect.Response[v1.GetStorageSnapshotPolicyResponse], error) {
+	return c.getStorageSnapshotPolicy.CallUnary(ctx, req)
+}
+
+// SetStorageSnapshotPolicy calls pilab.core.v1.StorageProvisioningService.SetStorageSnapshotPolicy.
+func (c *storageProvisioningServiceClient) SetStorageSnapshotPolicy(ctx context.Context, req *connect.Request[v1.SetStorageSnapshotPolicyRequest]) (*connect.Response[v1.SetStorageSnapshotPolicyResponse], error) {
+	return c.setStorageSnapshotPolicy.CallUnary(ctx, req)
+}
+
+// GetStorageBackupPolicy calls pilab.core.v1.StorageProvisioningService.GetStorageBackupPolicy.
+func (c *storageProvisioningServiceClient) GetStorageBackupPolicy(ctx context.Context, req *connect.Request[v1.GetStorageBackupPolicyRequest]) (*connect.Response[v1.GetStorageBackupPolicyResponse], error) {
+	return c.getStorageBackupPolicy.CallUnary(ctx, req)
+}
+
+// SetStorageBackupPolicy calls pilab.core.v1.StorageProvisioningService.SetStorageBackupPolicy.
+func (c *storageProvisioningServiceClient) SetStorageBackupPolicy(ctx context.Context, req *connect.Request[v1.SetStorageBackupPolicyRequest]) (*connect.Response[v1.SetStorageBackupPolicyResponse], error) {
+	return c.setStorageBackupPolicy.CallUnary(ctx, req)
 }
 
 // GetStorageEncryption calls pilab.core.v1.StorageProvisioningService.GetStorageEncryption.
@@ -1332,6 +1412,7 @@ type StorageProvisioningServiceHandler interface {
 	DeleteRaidSet(context.Context, *connect.Request[v1.DeleteRaidSetRequest]) (*connect.Response[v1.DeleteRaidSetResponse], error)
 	// Pool Performance Monitoring
 	GetStorageIo(context.Context, *connect.Request[v1.GetStorageIoRequest]) (*connect.Response[v1.GetStorageIoResponse], error)
+	GetStorageIoHistory(context.Context, *connect.Request[v1.GetStorageIoHistoryRequest]) (*connect.Response[v1.GetStorageIoHistoryResponse], error)
 	// Maintenance and Tuning
 	StartStorageMaintenance(context.Context, *connect.Request[v1.StartStorageMaintenanceRequest]) (*connect.Response[v1.StartStorageMaintenanceResponse], error)
 	ListStorageMaintenanceTasks(context.Context, *connect.Request[v1.ListStorageMaintenanceTasksRequest]) (*connect.Response[v1.ListStorageMaintenanceTasksResponse], error)
@@ -1348,6 +1429,10 @@ type StorageProvisioningServiceHandler interface {
 	RestoreStorageBackup(context.Context, *connect.Request[v1.RestoreStorageBackupRequest]) (*connect.Response[v1.RestoreStorageBackupResponse], error)
 	CancelStorageBackup(context.Context, *connect.Request[v1.CancelStorageBackupRequest]) (*connect.Response[v1.CancelStorageBackupResponse], error)
 	ApplyRetention(context.Context, *connect.Request[v1.ApplyRetentionRequest]) (*connect.Response[v1.ApplyRetentionResponse], error)
+	GetStorageSnapshotPolicy(context.Context, *connect.Request[v1.GetStorageSnapshotPolicyRequest]) (*connect.Response[v1.GetStorageSnapshotPolicyResponse], error)
+	SetStorageSnapshotPolicy(context.Context, *connect.Request[v1.SetStorageSnapshotPolicyRequest]) (*connect.Response[v1.SetStorageSnapshotPolicyResponse], error)
+	GetStorageBackupPolicy(context.Context, *connect.Request[v1.GetStorageBackupPolicyRequest]) (*connect.Response[v1.GetStorageBackupPolicyResponse], error)
+	SetStorageBackupPolicy(context.Context, *connect.Request[v1.SetStorageBackupPolicyRequest]) (*connect.Response[v1.SetStorageBackupPolicyResponse], error)
 	// Encryption and Key Management
 	GetStorageEncryption(context.Context, *connect.Request[v1.GetStorageEncryptionRequest]) (*connect.Response[v1.GetStorageEncryptionResponse], error)
 	EnableStorageEncryption(context.Context, *connect.Request[v1.EnableStorageEncryptionRequest]) (*connect.Response[v1.EnableStorageEncryptionResponse], error)
@@ -1647,6 +1732,12 @@ func NewStorageProvisioningServiceHandler(svc StorageProvisioningServiceHandler,
 		connect.WithSchema(storageProvisioningServiceMethods.ByName("GetStorageIo")),
 		connect.WithHandlerOptions(opts...),
 	)
+	storageProvisioningServiceGetStorageIoHistoryHandler := connect.NewUnaryHandler(
+		StorageProvisioningServiceGetStorageIoHistoryProcedure,
+		svc.GetStorageIoHistory,
+		connect.WithSchema(storageProvisioningServiceMethods.ByName("GetStorageIoHistory")),
+		connect.WithHandlerOptions(opts...),
+	)
 	storageProvisioningServiceStartStorageMaintenanceHandler := connect.NewUnaryHandler(
 		StorageProvisioningServiceStartStorageMaintenanceProcedure,
 		svc.StartStorageMaintenance,
@@ -1729,6 +1820,30 @@ func NewStorageProvisioningServiceHandler(svc StorageProvisioningServiceHandler,
 		StorageProvisioningServiceApplyRetentionProcedure,
 		svc.ApplyRetention,
 		connect.WithSchema(storageProvisioningServiceMethods.ByName("ApplyRetention")),
+		connect.WithHandlerOptions(opts...),
+	)
+	storageProvisioningServiceGetStorageSnapshotPolicyHandler := connect.NewUnaryHandler(
+		StorageProvisioningServiceGetStorageSnapshotPolicyProcedure,
+		svc.GetStorageSnapshotPolicy,
+		connect.WithSchema(storageProvisioningServiceMethods.ByName("GetStorageSnapshotPolicy")),
+		connect.WithHandlerOptions(opts...),
+	)
+	storageProvisioningServiceSetStorageSnapshotPolicyHandler := connect.NewUnaryHandler(
+		StorageProvisioningServiceSetStorageSnapshotPolicyProcedure,
+		svc.SetStorageSnapshotPolicy,
+		connect.WithSchema(storageProvisioningServiceMethods.ByName("SetStorageSnapshotPolicy")),
+		connect.WithHandlerOptions(opts...),
+	)
+	storageProvisioningServiceGetStorageBackupPolicyHandler := connect.NewUnaryHandler(
+		StorageProvisioningServiceGetStorageBackupPolicyProcedure,
+		svc.GetStorageBackupPolicy,
+		connect.WithSchema(storageProvisioningServiceMethods.ByName("GetStorageBackupPolicy")),
+		connect.WithHandlerOptions(opts...),
+	)
+	storageProvisioningServiceSetStorageBackupPolicyHandler := connect.NewUnaryHandler(
+		StorageProvisioningServiceSetStorageBackupPolicyProcedure,
+		svc.SetStorageBackupPolicy,
+		connect.WithSchema(storageProvisioningServiceMethods.ByName("SetStorageBackupPolicy")),
 		connect.WithHandlerOptions(opts...),
 	)
 	storageProvisioningServiceGetStorageEncryptionHandler := connect.NewUnaryHandler(
@@ -1919,6 +2034,8 @@ func NewStorageProvisioningServiceHandler(svc StorageProvisioningServiceHandler,
 			storageProvisioningServiceDeleteRaidSetHandler.ServeHTTP(w, r)
 		case StorageProvisioningServiceGetStorageIoProcedure:
 			storageProvisioningServiceGetStorageIoHandler.ServeHTTP(w, r)
+		case StorageProvisioningServiceGetStorageIoHistoryProcedure:
+			storageProvisioningServiceGetStorageIoHistoryHandler.ServeHTTP(w, r)
 		case StorageProvisioningServiceStartStorageMaintenanceProcedure:
 			storageProvisioningServiceStartStorageMaintenanceHandler.ServeHTTP(w, r)
 		case StorageProvisioningServiceListStorageMaintenanceTasksProcedure:
@@ -1947,6 +2064,14 @@ func NewStorageProvisioningServiceHandler(svc StorageProvisioningServiceHandler,
 			storageProvisioningServiceCancelStorageBackupHandler.ServeHTTP(w, r)
 		case StorageProvisioningServiceApplyRetentionProcedure:
 			storageProvisioningServiceApplyRetentionHandler.ServeHTTP(w, r)
+		case StorageProvisioningServiceGetStorageSnapshotPolicyProcedure:
+			storageProvisioningServiceGetStorageSnapshotPolicyHandler.ServeHTTP(w, r)
+		case StorageProvisioningServiceSetStorageSnapshotPolicyProcedure:
+			storageProvisioningServiceSetStorageSnapshotPolicyHandler.ServeHTTP(w, r)
+		case StorageProvisioningServiceGetStorageBackupPolicyProcedure:
+			storageProvisioningServiceGetStorageBackupPolicyHandler.ServeHTTP(w, r)
+		case StorageProvisioningServiceSetStorageBackupPolicyProcedure:
+			storageProvisioningServiceSetStorageBackupPolicyHandler.ServeHTTP(w, r)
 		case StorageProvisioningServiceGetStorageEncryptionProcedure:
 			storageProvisioningServiceGetStorageEncryptionHandler.ServeHTTP(w, r)
 		case StorageProvisioningServiceEnableStorageEncryptionProcedure:
@@ -2168,6 +2293,10 @@ func (UnimplementedStorageProvisioningServiceHandler) GetStorageIo(context.Conte
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.core.v1.StorageProvisioningService.GetStorageIo is not implemented"))
 }
 
+func (UnimplementedStorageProvisioningServiceHandler) GetStorageIoHistory(context.Context, *connect.Request[v1.GetStorageIoHistoryRequest]) (*connect.Response[v1.GetStorageIoHistoryResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.core.v1.StorageProvisioningService.GetStorageIoHistory is not implemented"))
+}
+
 func (UnimplementedStorageProvisioningServiceHandler) StartStorageMaintenance(context.Context, *connect.Request[v1.StartStorageMaintenanceRequest]) (*connect.Response[v1.StartStorageMaintenanceResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.core.v1.StorageProvisioningService.StartStorageMaintenance is not implemented"))
 }
@@ -2222,6 +2351,22 @@ func (UnimplementedStorageProvisioningServiceHandler) CancelStorageBackup(contex
 
 func (UnimplementedStorageProvisioningServiceHandler) ApplyRetention(context.Context, *connect.Request[v1.ApplyRetentionRequest]) (*connect.Response[v1.ApplyRetentionResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.core.v1.StorageProvisioningService.ApplyRetention is not implemented"))
+}
+
+func (UnimplementedStorageProvisioningServiceHandler) GetStorageSnapshotPolicy(context.Context, *connect.Request[v1.GetStorageSnapshotPolicyRequest]) (*connect.Response[v1.GetStorageSnapshotPolicyResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.core.v1.StorageProvisioningService.GetStorageSnapshotPolicy is not implemented"))
+}
+
+func (UnimplementedStorageProvisioningServiceHandler) SetStorageSnapshotPolicy(context.Context, *connect.Request[v1.SetStorageSnapshotPolicyRequest]) (*connect.Response[v1.SetStorageSnapshotPolicyResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.core.v1.StorageProvisioningService.SetStorageSnapshotPolicy is not implemented"))
+}
+
+func (UnimplementedStorageProvisioningServiceHandler) GetStorageBackupPolicy(context.Context, *connect.Request[v1.GetStorageBackupPolicyRequest]) (*connect.Response[v1.GetStorageBackupPolicyResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.core.v1.StorageProvisioningService.GetStorageBackupPolicy is not implemented"))
+}
+
+func (UnimplementedStorageProvisioningServiceHandler) SetStorageBackupPolicy(context.Context, *connect.Request[v1.SetStorageBackupPolicyRequest]) (*connect.Response[v1.SetStorageBackupPolicyResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.core.v1.StorageProvisioningService.SetStorageBackupPolicy is not implemented"))
 }
 
 func (UnimplementedStorageProvisioningServiceHandler) GetStorageEncryption(context.Context, *connect.Request[v1.GetStorageEncryptionRequest]) (*connect.Response[v1.GetStorageEncryptionResponse], error) {
