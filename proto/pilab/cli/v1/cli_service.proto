@@ -11,6 +11,7 @@ import "google/protobuf/timestamp.proto";
 import "google/protobuf/wrappers.proto";
 import "pilab/cli/v1/cli_common.proto";
 import "pilab/common/v1/vm.proto";
+import "pilab/hades/v1/virtual_machine.proto";
 
 import "pilab/common/v1/authz.proto";
 option go_package = "go.pilab.hu/cloud/virtpb/v3/pilab/cli/v1;cliv1";
@@ -84,6 +85,17 @@ service VMService {
   }
   rpc GetVMResources(GetVMResourcesRequest) returns (GetVMResourcesResponse) {
     option (pilab.common.v1.authz) = { kind: "VirtualMachine", verb: "get", authn: AUTHN_USER };
+  }
+  // GetVMHostDevices lists a VM's PCI/GPU/USB passthrough devices.
+  // Operator only: host devices are never exposed to tenants.
+  rpc GetVMHostDevices(GetVMHostDevicesRequest) returns (GetVMHostDevicesResponse) {
+    option (pilab.common.v1.authz) = { kind: "VirtualMachine", verb: "get", authn: AUTHN_USER };
+  }
+  // SetVMHostDevices replaces a VM's passthrough devices. Operator only.
+  // PCI devices (GPUs included) change only while the VM is stopped; USB
+  // devices are hot-plugged into a running VM.
+  rpc SetVMHostDevices(SetVMHostDevicesRequest) returns (SetVMHostDevicesResponse) {
+    option (pilab.common.v1.authz) = { kind: "VirtualMachine", verb: "admin", authn: AUTHN_USER };
   }
   // AdoptVM takes a quarantined VM (one a node reported that the director did
   // not create) under management and places it in a tenancy namespace.
@@ -589,6 +601,32 @@ message UpdateVMResourcesRequest {
 message UpdateVMResourcesResponse {
   bool success = 1;
   pilab.common.v1.VM vm = 2;
+  string message = 3;
+}
+
+message GetVMHostDevicesRequest {
+  string vm_name = 1;
+}
+
+message GetVMHostDevicesResponse {
+  string vm_name = 1;
+  // HostId is the node the VM is placed on; its inventory
+  // (HostAdminService.GetHostHardware) lists the devices that can be added.
+  string host_id = 2;
+  repeated pilab.hades.v1.HostDevice devices = 3;
+  // Running reports whether PCI changes are currently refused.
+  bool running = 4;
+}
+
+message SetVMHostDevicesRequest {
+  string vm_name = 1;
+  // Devices is the complete new list; an empty list removes every device.
+  repeated pilab.hades.v1.HostDevice devices = 2;
+}
+
+message SetVMHostDevicesResponse {
+  pilab.common.v1.VM vm = 1;
+  repeated pilab.hades.v1.HostDevice devices = 2;
   string message = 3;
 }
 

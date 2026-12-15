@@ -11,6 +11,7 @@ package cliv1
 
 import (
 	v1 "go.pilab.hu/cloud/virtpb/v3/pilab/common/v1"
+	v11 "go.pilab.hu/cloud/virtpb/v3/pilab/hades/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	durationpb "google.golang.org/protobuf/types/known/durationpb"
@@ -2033,6 +2034,234 @@ func (x *UpdateVMResourcesResponse) GetMessage() string {
 	return ""
 }
 
+type GetVMHostDevicesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	VmName        string                 `protobuf:"bytes,1,opt,name=vm_name,json=vmName,proto3" json:"vm_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetVMHostDevicesRequest) Reset() {
+	*x = GetVMHostDevicesRequest{}
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetVMHostDevicesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetVMHostDevicesRequest) ProtoMessage() {}
+
+func (x *GetVMHostDevicesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetVMHostDevicesRequest.ProtoReflect.Descriptor instead.
+func (*GetVMHostDevicesRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *GetVMHostDevicesRequest) GetVmName() string {
+	if x != nil {
+		return x.VmName
+	}
+	return ""
+}
+
+type GetVMHostDevicesResponse struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	VmName string                 `protobuf:"bytes,1,opt,name=vm_name,json=vmName,proto3" json:"vm_name,omitempty"`
+	// HostId is the node the VM is placed on; its inventory
+	// (HostAdminService.GetHostHardware) lists the devices that can be added.
+	HostId  string            `protobuf:"bytes,2,opt,name=host_id,json=hostId,proto3" json:"host_id,omitempty"`
+	Devices []*v11.HostDevice `protobuf:"bytes,3,rep,name=devices,proto3" json:"devices,omitempty"`
+	// Running reports whether PCI changes are currently refused.
+	Running       bool `protobuf:"varint,4,opt,name=running,proto3" json:"running,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetVMHostDevicesResponse) Reset() {
+	*x = GetVMHostDevicesResponse{}
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetVMHostDevicesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetVMHostDevicesResponse) ProtoMessage() {}
+
+func (x *GetVMHostDevicesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetVMHostDevicesResponse.ProtoReflect.Descriptor instead.
+func (*GetVMHostDevicesResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *GetVMHostDevicesResponse) GetVmName() string {
+	if x != nil {
+		return x.VmName
+	}
+	return ""
+}
+
+func (x *GetVMHostDevicesResponse) GetHostId() string {
+	if x != nil {
+		return x.HostId
+	}
+	return ""
+}
+
+func (x *GetVMHostDevicesResponse) GetDevices() []*v11.HostDevice {
+	if x != nil {
+		return x.Devices
+	}
+	return nil
+}
+
+func (x *GetVMHostDevicesResponse) GetRunning() bool {
+	if x != nil {
+		return x.Running
+	}
+	return false
+}
+
+type SetVMHostDevicesRequest struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	VmName string                 `protobuf:"bytes,1,opt,name=vm_name,json=vmName,proto3" json:"vm_name,omitempty"`
+	// Devices is the complete new list; an empty list removes every device.
+	Devices       []*v11.HostDevice `protobuf:"bytes,2,rep,name=devices,proto3" json:"devices,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetVMHostDevicesRequest) Reset() {
+	*x = SetVMHostDevicesRequest{}
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetVMHostDevicesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetVMHostDevicesRequest) ProtoMessage() {}
+
+func (x *SetVMHostDevicesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetVMHostDevicesRequest.ProtoReflect.Descriptor instead.
+func (*SetVMHostDevicesRequest) Descriptor() ([]byte, []int) {
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *SetVMHostDevicesRequest) GetVmName() string {
+	if x != nil {
+		return x.VmName
+	}
+	return ""
+}
+
+func (x *SetVMHostDevicesRequest) GetDevices() []*v11.HostDevice {
+	if x != nil {
+		return x.Devices
+	}
+	return nil
+}
+
+type SetVMHostDevicesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Vm            *v1.VM                 `protobuf:"bytes,1,opt,name=vm,proto3" json:"vm,omitempty"`
+	Devices       []*v11.HostDevice      `protobuf:"bytes,2,rep,name=devices,proto3" json:"devices,omitempty"`
+	Message       string                 `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetVMHostDevicesResponse) Reset() {
+	*x = SetVMHostDevicesResponse{}
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetVMHostDevicesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetVMHostDevicesResponse) ProtoMessage() {}
+
+func (x *SetVMHostDevicesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetVMHostDevicesResponse.ProtoReflect.Descriptor instead.
+func (*SetVMHostDevicesResponse) Descriptor() ([]byte, []int) {
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *SetVMHostDevicesResponse) GetVm() *v1.VM {
+	if x != nil {
+		return x.Vm
+	}
+	return nil
+}
+
+func (x *SetVMHostDevicesResponse) GetDevices() []*v11.HostDevice {
+	if x != nil {
+		return x.Devices
+	}
+	return nil
+}
+
+func (x *SetVMHostDevicesResponse) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
 type GetVMResourcesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	VmName        string                 `protobuf:"bytes,1,opt,name=vm_name,json=vmName,proto3" json:"vm_name,omitempty"`
@@ -2042,7 +2271,7 @@ type GetVMResourcesRequest struct {
 
 func (x *GetVMResourcesRequest) Reset() {
 	*x = GetVMResourcesRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[28]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2054,7 +2283,7 @@ func (x *GetVMResourcesRequest) String() string {
 func (*GetVMResourcesRequest) ProtoMessage() {}
 
 func (x *GetVMResourcesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[28]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2067,7 +2296,7 @@ func (x *GetVMResourcesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVMResourcesRequest.ProtoReflect.Descriptor instead.
 func (*GetVMResourcesRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{28}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *GetVMResourcesRequest) GetVmName() string {
@@ -2092,7 +2321,7 @@ type GetVMResourcesResponse struct {
 
 func (x *GetVMResourcesResponse) Reset() {
 	*x = GetVMResourcesResponse{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[29]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2104,7 +2333,7 @@ func (x *GetVMResourcesResponse) String() string {
 func (*GetVMResourcesResponse) ProtoMessage() {}
 
 func (x *GetVMResourcesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[29]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2117,7 +2346,7 @@ func (x *GetVMResourcesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVMResourcesResponse.ProtoReflect.Descriptor instead.
 func (*GetVMResourcesResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{29}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *GetVMResourcesResponse) GetVmName() string {
@@ -2187,7 +2416,7 @@ type CreateDiskRequest struct {
 
 func (x *CreateDiskRequest) Reset() {
 	*x = CreateDiskRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[30]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2199,7 +2428,7 @@ func (x *CreateDiskRequest) String() string {
 func (*CreateDiskRequest) ProtoMessage() {}
 
 func (x *CreateDiskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[30]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2212,7 +2441,7 @@ func (x *CreateDiskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateDiskRequest.ProtoReflect.Descriptor instead.
 func (*CreateDiskRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{30}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *CreateDiskRequest) GetName() string {
@@ -2294,7 +2523,7 @@ type GetDiskRequest struct {
 
 func (x *GetDiskRequest) Reset() {
 	*x = GetDiskRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[31]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2306,7 +2535,7 @@ func (x *GetDiskRequest) String() string {
 func (*GetDiskRequest) ProtoMessage() {}
 
 func (x *GetDiskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[31]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2319,7 +2548,7 @@ func (x *GetDiskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDiskRequest.ProtoReflect.Descriptor instead.
 func (*GetDiskRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{31}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *GetDiskRequest) GetName() string {
@@ -2343,7 +2572,7 @@ type ListDisksRequest struct {
 
 func (x *ListDisksRequest) Reset() {
 	*x = ListDisksRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[32]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2355,7 +2584,7 @@ func (x *ListDisksRequest) String() string {
 func (*ListDisksRequest) ProtoMessage() {}
 
 func (x *ListDisksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[32]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2368,7 +2597,7 @@ func (x *ListDisksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDisksRequest.ProtoReflect.Descriptor instead.
 func (*ListDisksRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{32}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ListDisksRequest) GetVmName() string {
@@ -2424,7 +2653,7 @@ type ListDisksResponse struct {
 
 func (x *ListDisksResponse) Reset() {
 	*x = ListDisksResponse{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[33]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2436,7 +2665,7 @@ func (x *ListDisksResponse) String() string {
 func (*ListDisksResponse) ProtoMessage() {}
 
 func (x *ListDisksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[33]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2449,7 +2678,7 @@ func (x *ListDisksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDisksResponse.ProtoReflect.Descriptor instead.
 func (*ListDisksResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{33}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ListDisksResponse) GetDisks() []*v1.Disk {
@@ -2487,7 +2716,7 @@ type UpdateDiskRequest struct {
 
 func (x *UpdateDiskRequest) Reset() {
 	*x = UpdateDiskRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[34]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2499,7 +2728,7 @@ func (x *UpdateDiskRequest) String() string {
 func (*UpdateDiskRequest) ProtoMessage() {}
 
 func (x *UpdateDiskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[34]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2512,7 +2741,7 @@ func (x *UpdateDiskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateDiskRequest.ProtoReflect.Descriptor instead.
 func (*UpdateDiskRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{34}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *UpdateDiskRequest) GetName() string {
@@ -2567,7 +2796,7 @@ type DeleteDiskRequest struct {
 
 func (x *DeleteDiskRequest) Reset() {
 	*x = DeleteDiskRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[35]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2579,7 +2808,7 @@ func (x *DeleteDiskRequest) String() string {
 func (*DeleteDiskRequest) ProtoMessage() {}
 
 func (x *DeleteDiskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[35]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2592,7 +2821,7 @@ func (x *DeleteDiskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDiskRequest.ProtoReflect.Descriptor instead.
 func (*DeleteDiskRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{35}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *DeleteDiskRequest) GetName() string {
@@ -2622,7 +2851,7 @@ type ExtendDiskRequest struct {
 
 func (x *ExtendDiskRequest) Reset() {
 	*x = ExtendDiskRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[36]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2634,7 +2863,7 @@ func (x *ExtendDiskRequest) String() string {
 func (*ExtendDiskRequest) ProtoMessage() {}
 
 func (x *ExtendDiskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[36]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2647,7 +2876,7 @@ func (x *ExtendDiskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExtendDiskRequest.ProtoReflect.Descriptor instead.
 func (*ExtendDiskRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{36}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *ExtendDiskRequest) GetName() string {
@@ -2698,7 +2927,7 @@ type AttachDiskRequest struct {
 
 func (x *AttachDiskRequest) Reset() {
 	*x = AttachDiskRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[37]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2710,7 +2939,7 @@ func (x *AttachDiskRequest) String() string {
 func (*AttachDiskRequest) ProtoMessage() {}
 
 func (x *AttachDiskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[37]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2723,7 +2952,7 @@ func (x *AttachDiskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttachDiskRequest.ProtoReflect.Descriptor instead.
 func (*AttachDiskRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{37}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *AttachDiskRequest) GetDiskName() string {
@@ -2772,7 +3001,7 @@ type DetachDiskRequest struct {
 
 func (x *DetachDiskRequest) Reset() {
 	*x = DetachDiskRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[38]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2784,7 +3013,7 @@ func (x *DetachDiskRequest) String() string {
 func (*DetachDiskRequest) ProtoMessage() {}
 
 func (x *DetachDiskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[38]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2797,7 +3026,7 @@ func (x *DetachDiskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DetachDiskRequest.ProtoReflect.Descriptor instead.
 func (*DetachDiskRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{38}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *DetachDiskRequest) GetDiskName() string {
@@ -2830,7 +3059,7 @@ type GetImageRequest struct {
 
 func (x *GetImageRequest) Reset() {
 	*x = GetImageRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[39]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2842,7 +3071,7 @@ func (x *GetImageRequest) String() string {
 func (*GetImageRequest) ProtoMessage() {}
 
 func (x *GetImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[39]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2855,7 +3084,7 @@ func (x *GetImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetImageRequest.ProtoReflect.Descriptor instead.
 func (*GetImageRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{39}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *GetImageRequest) GetName() string {
@@ -2880,7 +3109,7 @@ type ListImagesRequest struct {
 
 func (x *ListImagesRequest) Reset() {
 	*x = ListImagesRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[40]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2892,7 +3121,7 @@ func (x *ListImagesRequest) String() string {
 func (*ListImagesRequest) ProtoMessage() {}
 
 func (x *ListImagesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[40]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2905,7 +3134,7 @@ func (x *ListImagesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListImagesRequest.ProtoReflect.Descriptor instead.
 func (*ListImagesRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{40}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ListImagesRequest) GetPublicOnly() bool {
@@ -2968,7 +3197,7 @@ type ListImagesResponse struct {
 
 func (x *ListImagesResponse) Reset() {
 	*x = ListImagesResponse{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[41]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2980,7 +3209,7 @@ func (x *ListImagesResponse) String() string {
 func (*ListImagesResponse) ProtoMessage() {}
 
 func (x *ListImagesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[41]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2993,7 +3222,7 @@ func (x *ListImagesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListImagesResponse.ProtoReflect.Descriptor instead.
 func (*ListImagesResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{41}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ListImagesResponse) GetImages() []*Image {
@@ -3034,7 +3263,7 @@ type CreateImageRequest struct {
 
 func (x *CreateImageRequest) Reset() {
 	*x = CreateImageRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[42]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3046,7 +3275,7 @@ func (x *CreateImageRequest) String() string {
 func (*CreateImageRequest) ProtoMessage() {}
 
 func (x *CreateImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[42]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3059,7 +3288,7 @@ func (x *CreateImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateImageRequest.ProtoReflect.Descriptor instead.
 func (*CreateImageRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{42}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *CreateImageRequest) GetName() string {
@@ -3140,7 +3369,7 @@ type UploadImageRequest struct {
 
 func (x *UploadImageRequest) Reset() {
 	*x = UploadImageRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[43]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3152,7 +3381,7 @@ func (x *UploadImageRequest) String() string {
 func (*UploadImageRequest) ProtoMessage() {}
 
 func (x *UploadImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[43]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3165,7 +3394,7 @@ func (x *UploadImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadImageRequest.ProtoReflect.Descriptor instead.
 func (*UploadImageRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{43}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *UploadImageRequest) GetName() string {
@@ -3230,7 +3459,7 @@ type UploadImageStreamRequest struct {
 
 func (x *UploadImageStreamRequest) Reset() {
 	*x = UploadImageStreamRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[44]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3242,7 +3471,7 @@ func (x *UploadImageStreamRequest) String() string {
 func (*UploadImageStreamRequest) ProtoMessage() {}
 
 func (x *UploadImageStreamRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[44]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3255,7 +3484,7 @@ func (x *UploadImageStreamRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadImageStreamRequest.ProtoReflect.Descriptor instead.
 func (*UploadImageStreamRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{44}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *UploadImageStreamRequest) GetPayload() isUploadImageStreamRequest_Payload {
@@ -3321,7 +3550,7 @@ type ImageUploadMetadata struct {
 
 func (x *ImageUploadMetadata) Reset() {
 	*x = ImageUploadMetadata{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[45]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3333,7 +3562,7 @@ func (x *ImageUploadMetadata) String() string {
 func (*ImageUploadMetadata) ProtoMessage() {}
 
 func (x *ImageUploadMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[45]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3346,7 +3575,7 @@ func (x *ImageUploadMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImageUploadMetadata.ProtoReflect.Descriptor instead.
 func (*ImageUploadMetadata) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{45}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ImageUploadMetadata) GetName() string {
@@ -3428,7 +3657,7 @@ type DownloadImageRequest struct {
 
 func (x *DownloadImageRequest) Reset() {
 	*x = DownloadImageRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[46]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3440,7 +3669,7 @@ func (x *DownloadImageRequest) String() string {
 func (*DownloadImageRequest) ProtoMessage() {}
 
 func (x *DownloadImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[46]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3453,7 +3682,7 @@ func (x *DownloadImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DownloadImageRequest.ProtoReflect.Descriptor instead.
 func (*DownloadImageRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{46}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *DownloadImageRequest) GetName() string {
@@ -3478,7 +3707,7 @@ type DownloadImageResponse struct {
 
 func (x *DownloadImageResponse) Reset() {
 	*x = DownloadImageResponse{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[47]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3490,7 +3719,7 @@ func (x *DownloadImageResponse) String() string {
 func (*DownloadImageResponse) ProtoMessage() {}
 
 func (x *DownloadImageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[47]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3503,7 +3732,7 @@ func (x *DownloadImageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DownloadImageResponse.ProtoReflect.Descriptor instead.
 func (*DownloadImageResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{47}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *DownloadImageResponse) GetPayload() isDownloadImageResponse_Payload {
@@ -3563,7 +3792,7 @@ type DeleteImageRequest struct {
 
 func (x *DeleteImageRequest) Reset() {
 	*x = DeleteImageRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[48]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3575,7 +3804,7 @@ func (x *DeleteImageRequest) String() string {
 func (*DeleteImageRequest) ProtoMessage() {}
 
 func (x *DeleteImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[48]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3588,7 +3817,7 @@ func (x *DeleteImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteImageRequest.ProtoReflect.Descriptor instead.
 func (*DeleteImageRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{48}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *DeleteImageRequest) GetName() string {
@@ -3607,7 +3836,7 @@ type GetSnapshotRequest struct {
 
 func (x *GetSnapshotRequest) Reset() {
 	*x = GetSnapshotRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[49]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3619,7 +3848,7 @@ func (x *GetSnapshotRequest) String() string {
 func (*GetSnapshotRequest) ProtoMessage() {}
 
 func (x *GetSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[49]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3632,7 +3861,7 @@ func (x *GetSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*GetSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{49}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *GetSnapshotRequest) GetName() string {
@@ -3656,7 +3885,7 @@ type ListSnapshotsRequest struct {
 
 func (x *ListSnapshotsRequest) Reset() {
 	*x = ListSnapshotsRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[50]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3668,7 +3897,7 @@ func (x *ListSnapshotsRequest) String() string {
 func (*ListSnapshotsRequest) ProtoMessage() {}
 
 func (x *ListSnapshotsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[50]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3681,7 +3910,7 @@ func (x *ListSnapshotsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSnapshotsRequest.ProtoReflect.Descriptor instead.
 func (*ListSnapshotsRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{50}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *ListSnapshotsRequest) GetVmName() string {
@@ -3737,7 +3966,7 @@ type ListSnapshotsResponse struct {
 
 func (x *ListSnapshotsResponse) Reset() {
 	*x = ListSnapshotsResponse{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[51]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3749,7 +3978,7 @@ func (x *ListSnapshotsResponse) String() string {
 func (*ListSnapshotsResponse) ProtoMessage() {}
 
 func (x *ListSnapshotsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[51]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3762,7 +3991,7 @@ func (x *ListSnapshotsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSnapshotsResponse.ProtoReflect.Descriptor instead.
 func (*ListSnapshotsResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{51}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ListSnapshotsResponse) GetSnapshots() []*v1.Snapshot {
@@ -3802,7 +4031,7 @@ type CreateSnapshotRequest struct {
 
 func (x *CreateSnapshotRequest) Reset() {
 	*x = CreateSnapshotRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[52]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3814,7 +4043,7 @@ func (x *CreateSnapshotRequest) String() string {
 func (*CreateSnapshotRequest) ProtoMessage() {}
 
 func (x *CreateSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[52]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3827,7 +4056,7 @@ func (x *CreateSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*CreateSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{52}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *CreateSnapshotRequest) GetName() string {
@@ -3900,7 +4129,7 @@ type RestoreSnapshotRequest struct {
 
 func (x *RestoreSnapshotRequest) Reset() {
 	*x = RestoreSnapshotRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[53]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3912,7 +4141,7 @@ func (x *RestoreSnapshotRequest) String() string {
 func (*RestoreSnapshotRequest) ProtoMessage() {}
 
 func (x *RestoreSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[53]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3925,7 +4154,7 @@ func (x *RestoreSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*RestoreSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{53}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *RestoreSnapshotRequest) GetSnapshotName() string {
@@ -3979,7 +4208,7 @@ type DeleteSnapshotRequest struct {
 
 func (x *DeleteSnapshotRequest) Reset() {
 	*x = DeleteSnapshotRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[54]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3991,7 +4220,7 @@ func (x *DeleteSnapshotRequest) String() string {
 func (*DeleteSnapshotRequest) ProtoMessage() {}
 
 func (x *DeleteSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[54]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4004,7 +4233,7 @@ func (x *DeleteSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*DeleteSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{54}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *DeleteSnapshotRequest) GetName() string {
@@ -4024,7 +4253,7 @@ type SnapshotConsolidateRequest struct {
 
 func (x *SnapshotConsolidateRequest) Reset() {
 	*x = SnapshotConsolidateRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[55]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4036,7 +4265,7 @@ func (x *SnapshotConsolidateRequest) String() string {
 func (*SnapshotConsolidateRequest) ProtoMessage() {}
 
 func (x *SnapshotConsolidateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[55]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4049,7 +4278,7 @@ func (x *SnapshotConsolidateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SnapshotConsolidateRequest.ProtoReflect.Descriptor instead.
 func (*SnapshotConsolidateRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{55}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *SnapshotConsolidateRequest) GetVmName() string {
@@ -4075,7 +4304,7 @@ type GetNetworkRequest struct {
 
 func (x *GetNetworkRequest) Reset() {
 	*x = GetNetworkRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[56]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4087,7 +4316,7 @@ func (x *GetNetworkRequest) String() string {
 func (*GetNetworkRequest) ProtoMessage() {}
 
 func (x *GetNetworkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[56]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4100,7 +4329,7 @@ func (x *GetNetworkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNetworkRequest.ProtoReflect.Descriptor instead.
 func (*GetNetworkRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{56}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *GetNetworkRequest) GetName() string {
@@ -4122,7 +4351,7 @@ type ListNetworksRequest struct {
 
 func (x *ListNetworksRequest) Reset() {
 	*x = ListNetworksRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[57]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4134,7 +4363,7 @@ func (x *ListNetworksRequest) String() string {
 func (*ListNetworksRequest) ProtoMessage() {}
 
 func (x *ListNetworksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[57]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4147,7 +4376,7 @@ func (x *ListNetworksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNetworksRequest.ProtoReflect.Descriptor instead.
 func (*ListNetworksRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{57}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *ListNetworksRequest) GetScope() string {
@@ -4189,7 +4418,7 @@ type ListNetworksResponse struct {
 
 func (x *ListNetworksResponse) Reset() {
 	*x = ListNetworksResponse{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[58]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4201,7 +4430,7 @@ func (x *ListNetworksResponse) String() string {
 func (*ListNetworksResponse) ProtoMessage() {}
 
 func (x *ListNetworksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[58]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4214,7 +4443,7 @@ func (x *ListNetworksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNetworksResponse.ProtoReflect.Descriptor instead.
 func (*ListNetworksResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{58}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *ListNetworksResponse) GetNetworks() []*Network {
@@ -4252,7 +4481,7 @@ type UpdateNetworkRequest struct {
 
 func (x *UpdateNetworkRequest) Reset() {
 	*x = UpdateNetworkRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[59]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4264,7 +4493,7 @@ func (x *UpdateNetworkRequest) String() string {
 func (*UpdateNetworkRequest) ProtoMessage() {}
 
 func (x *UpdateNetworkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[59]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4277,7 +4506,7 @@ func (x *UpdateNetworkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateNetworkRequest.ProtoReflect.Descriptor instead.
 func (*UpdateNetworkRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{59}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *UpdateNetworkRequest) GetName() string {
@@ -4331,7 +4560,7 @@ type DeleteNetworkRequest struct {
 
 func (x *DeleteNetworkRequest) Reset() {
 	*x = DeleteNetworkRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[60]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4343,7 +4572,7 @@ func (x *DeleteNetworkRequest) String() string {
 func (*DeleteNetworkRequest) ProtoMessage() {}
 
 func (x *DeleteNetworkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[60]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4356,7 +4585,7 @@ func (x *DeleteNetworkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteNetworkRequest.ProtoReflect.Descriptor instead.
 func (*DeleteNetworkRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{60}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *DeleteNetworkRequest) GetName() string {
@@ -4379,7 +4608,7 @@ type CreateNetworkRequest struct {
 
 func (x *CreateNetworkRequest) Reset() {
 	*x = CreateNetworkRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[61]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4391,7 +4620,7 @@ func (x *CreateNetworkRequest) String() string {
 func (*CreateNetworkRequest) ProtoMessage() {}
 
 func (x *CreateNetworkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[61]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4404,7 +4633,7 @@ func (x *CreateNetworkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateNetworkRequest.ProtoReflect.Descriptor instead.
 func (*CreateNetworkRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{61}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *CreateNetworkRequest) GetName() string {
@@ -4451,7 +4680,7 @@ type GetNetworkInterfaceRequest struct {
 
 func (x *GetNetworkInterfaceRequest) Reset() {
 	*x = GetNetworkInterfaceRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[62]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4463,7 +4692,7 @@ func (x *GetNetworkInterfaceRequest) String() string {
 func (*GetNetworkInterfaceRequest) ProtoMessage() {}
 
 func (x *GetNetworkInterfaceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[62]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4476,7 +4705,7 @@ func (x *GetNetworkInterfaceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNetworkInterfaceRequest.ProtoReflect.Descriptor instead.
 func (*GetNetworkInterfaceRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{62}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *GetNetworkInterfaceRequest) GetVmName() string {
@@ -4497,7 +4726,7 @@ type ListNetworkInterfacesRequest struct {
 
 func (x *ListNetworkInterfacesRequest) Reset() {
 	*x = ListNetworkInterfacesRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[63]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4509,7 +4738,7 @@ func (x *ListNetworkInterfacesRequest) String() string {
 func (*ListNetworkInterfacesRequest) ProtoMessage() {}
 
 func (x *ListNetworkInterfacesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[63]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4522,7 +4751,7 @@ func (x *ListNetworkInterfacesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNetworkInterfacesRequest.ProtoReflect.Descriptor instead.
 func (*ListNetworkInterfacesRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{63}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *ListNetworkInterfacesRequest) GetVmName() string {
@@ -4557,7 +4786,7 @@ type ListNetworkInterfacesResponse struct {
 
 func (x *ListNetworkInterfacesResponse) Reset() {
 	*x = ListNetworkInterfacesResponse{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[64]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4569,7 +4798,7 @@ func (x *ListNetworkInterfacesResponse) String() string {
 func (*ListNetworkInterfacesResponse) ProtoMessage() {}
 
 func (x *ListNetworkInterfacesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[64]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4582,7 +4811,7 @@ func (x *ListNetworkInterfacesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNetworkInterfacesResponse.ProtoReflect.Descriptor instead.
 func (*ListNetworkInterfacesResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{64}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *ListNetworkInterfacesResponse) GetNetworkInterfaces() []*v1.NetworkInterface {
@@ -4619,7 +4848,7 @@ type AddNetworkInterfaceRequest struct {
 
 func (x *AddNetworkInterfaceRequest) Reset() {
 	*x = AddNetworkInterfaceRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[65]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4631,7 +4860,7 @@ func (x *AddNetworkInterfaceRequest) String() string {
 func (*AddNetworkInterfaceRequest) ProtoMessage() {}
 
 func (x *AddNetworkInterfaceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[65]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4644,7 +4873,7 @@ func (x *AddNetworkInterfaceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddNetworkInterfaceRequest.ProtoReflect.Descriptor instead.
 func (*AddNetworkInterfaceRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{65}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *AddNetworkInterfaceRequest) GetVmName() string {
@@ -4693,7 +4922,7 @@ type RemoveNetworkInterfaceRequest struct {
 
 func (x *RemoveNetworkInterfaceRequest) Reset() {
 	*x = RemoveNetworkInterfaceRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[66]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4705,7 +4934,7 @@ func (x *RemoveNetworkInterfaceRequest) String() string {
 func (*RemoveNetworkInterfaceRequest) ProtoMessage() {}
 
 func (x *RemoveNetworkInterfaceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[66]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4718,7 +4947,7 @@ func (x *RemoveNetworkInterfaceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveNetworkInterfaceRequest.ProtoReflect.Descriptor instead.
 func (*RemoveNetworkInterfaceRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{66}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *RemoveNetworkInterfaceRequest) GetVmName() string {
@@ -4754,7 +4983,7 @@ type CreateVSwitchRequest struct {
 
 func (x *CreateVSwitchRequest) Reset() {
 	*x = CreateVSwitchRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[67]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4766,7 +4995,7 @@ func (x *CreateVSwitchRequest) String() string {
 func (*CreateVSwitchRequest) ProtoMessage() {}
 
 func (x *CreateVSwitchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[67]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4779,7 +5008,7 @@ func (x *CreateVSwitchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateVSwitchRequest.ProtoReflect.Descriptor instead.
 func (*CreateVSwitchRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{67}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *CreateVSwitchRequest) GetName() string {
@@ -4819,7 +5048,7 @@ type GetVSwitchRequest struct {
 
 func (x *GetVSwitchRequest) Reset() {
 	*x = GetVSwitchRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[68]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4831,7 +5060,7 @@ func (x *GetVSwitchRequest) String() string {
 func (*GetVSwitchRequest) ProtoMessage() {}
 
 func (x *GetVSwitchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[68]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4844,7 +5073,7 @@ func (x *GetVSwitchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVSwitchRequest.ProtoReflect.Descriptor instead.
 func (*GetVSwitchRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{68}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *GetVSwitchRequest) GetName() string {
@@ -4864,7 +5093,7 @@ type ListVSwitchesRequest struct {
 
 func (x *ListVSwitchesRequest) Reset() {
 	*x = ListVSwitchesRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[69]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4876,7 +5105,7 @@ func (x *ListVSwitchesRequest) String() string {
 func (*ListVSwitchesRequest) ProtoMessage() {}
 
 func (x *ListVSwitchesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[69]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4889,7 +5118,7 @@ func (x *ListVSwitchesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVSwitchesRequest.ProtoReflect.Descriptor instead.
 func (*ListVSwitchesRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{69}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *ListVSwitchesRequest) GetPageSize() int32 {
@@ -4917,7 +5146,7 @@ type ListVSwitchesResponse struct {
 
 func (x *ListVSwitchesResponse) Reset() {
 	*x = ListVSwitchesResponse{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[70]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4929,7 +5158,7 @@ func (x *ListVSwitchesResponse) String() string {
 func (*ListVSwitchesResponse) ProtoMessage() {}
 
 func (x *ListVSwitchesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[70]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4942,7 +5171,7 @@ func (x *ListVSwitchesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVSwitchesResponse.ProtoReflect.Descriptor instead.
 func (*ListVSwitchesResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{70}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *ListVSwitchesResponse) GetVswitches() []*VSwitch {
@@ -4976,7 +5205,7 @@ type DeleteVSwitchRequest struct {
 
 func (x *DeleteVSwitchRequest) Reset() {
 	*x = DeleteVSwitchRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[71]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4988,7 +5217,7 @@ func (x *DeleteVSwitchRequest) String() string {
 func (*DeleteVSwitchRequest) ProtoMessage() {}
 
 func (x *DeleteVSwitchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[71]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5001,7 +5230,7 @@ func (x *DeleteVSwitchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteVSwitchRequest.ProtoReflect.Descriptor instead.
 func (*DeleteVSwitchRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{71}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *DeleteVSwitchRequest) GetName() string {
@@ -5033,7 +5262,7 @@ type CreatePortGroupRequest struct {
 
 func (x *CreatePortGroupRequest) Reset() {
 	*x = CreatePortGroupRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[72]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5045,7 +5274,7 @@ func (x *CreatePortGroupRequest) String() string {
 func (*CreatePortGroupRequest) ProtoMessage() {}
 
 func (x *CreatePortGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[72]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5058,7 +5287,7 @@ func (x *CreatePortGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePortGroupRequest.ProtoReflect.Descriptor instead.
 func (*CreatePortGroupRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{72}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *CreatePortGroupRequest) GetName() string {
@@ -5119,7 +5348,7 @@ type GetPortGroupRequest struct {
 
 func (x *GetPortGroupRequest) Reset() {
 	*x = GetPortGroupRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[73]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5131,7 +5360,7 @@ func (x *GetPortGroupRequest) String() string {
 func (*GetPortGroupRequest) ProtoMessage() {}
 
 func (x *GetPortGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[73]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5144,7 +5373,7 @@ func (x *GetPortGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPortGroupRequest.ProtoReflect.Descriptor instead.
 func (*GetPortGroupRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{73}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *GetPortGroupRequest) GetName() string {
@@ -5165,7 +5394,7 @@ type ListPortGroupsRequest struct {
 
 func (x *ListPortGroupsRequest) Reset() {
 	*x = ListPortGroupsRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[74]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5177,7 +5406,7 @@ func (x *ListPortGroupsRequest) String() string {
 func (*ListPortGroupsRequest) ProtoMessage() {}
 
 func (x *ListPortGroupsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[74]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5190,7 +5419,7 @@ func (x *ListPortGroupsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPortGroupsRequest.ProtoReflect.Descriptor instead.
 func (*ListPortGroupsRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{74}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *ListPortGroupsRequest) GetVswitchName() string {
@@ -5225,7 +5454,7 @@ type ListPortGroupsResponse struct {
 
 func (x *ListPortGroupsResponse) Reset() {
 	*x = ListPortGroupsResponse{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[75]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5237,7 +5466,7 @@ func (x *ListPortGroupsResponse) String() string {
 func (*ListPortGroupsResponse) ProtoMessage() {}
 
 func (x *ListPortGroupsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[75]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5250,7 +5479,7 @@ func (x *ListPortGroupsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPortGroupsResponse.ProtoReflect.Descriptor instead.
 func (*ListPortGroupsResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{75}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *ListPortGroupsResponse) GetPortGroups() []*PortGroup {
@@ -5283,7 +5512,7 @@ type DeletePortGroupRequest struct {
 
 func (x *DeletePortGroupRequest) Reset() {
 	*x = DeletePortGroupRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[76]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5295,7 +5524,7 @@ func (x *DeletePortGroupRequest) String() string {
 func (*DeletePortGroupRequest) ProtoMessage() {}
 
 func (x *DeletePortGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[76]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5308,7 +5537,7 @@ func (x *DeletePortGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePortGroupRequest.ProtoReflect.Descriptor instead.
 func (*DeletePortGroupRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{76}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *DeletePortGroupRequest) GetName() string {
@@ -5327,7 +5556,7 @@ type GetPublicIPRequest struct {
 
 func (x *GetPublicIPRequest) Reset() {
 	*x = GetPublicIPRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[77]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5339,7 +5568,7 @@ func (x *GetPublicIPRequest) String() string {
 func (*GetPublicIPRequest) ProtoMessage() {}
 
 func (x *GetPublicIPRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[77]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5352,7 +5581,7 @@ func (x *GetPublicIPRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPublicIPRequest.ProtoReflect.Descriptor instead.
 func (*GetPublicIPRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{77}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *GetPublicIPRequest) GetIdentifier() string {
@@ -5375,7 +5604,7 @@ type ListPublicIPsRequest struct {
 
 func (x *ListPublicIPsRequest) Reset() {
 	*x = ListPublicIPsRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[78]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5387,7 +5616,7 @@ func (x *ListPublicIPsRequest) String() string {
 func (*ListPublicIPsRequest) ProtoMessage() {}
 
 func (x *ListPublicIPsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[78]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5400,7 +5629,7 @@ func (x *ListPublicIPsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPublicIPsRequest.ProtoReflect.Descriptor instead.
 func (*ListPublicIPsRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{78}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *ListPublicIPsRequest) GetAssignedToVm() string {
@@ -5449,7 +5678,7 @@ type ListPublicIPsResponse struct {
 
 func (x *ListPublicIPsResponse) Reset() {
 	*x = ListPublicIPsResponse{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[79]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5461,7 +5690,7 @@ func (x *ListPublicIPsResponse) String() string {
 func (*ListPublicIPsResponse) ProtoMessage() {}
 
 func (x *ListPublicIPsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[79]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5474,7 +5703,7 @@ func (x *ListPublicIPsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPublicIPsResponse.ProtoReflect.Descriptor instead.
 func (*ListPublicIPsResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{79}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *ListPublicIPsResponse) GetPublicIps() []*PublicIP {
@@ -5512,7 +5741,7 @@ type UpdatePublicIPRequest struct {
 
 func (x *UpdatePublicIPRequest) Reset() {
 	*x = UpdatePublicIPRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[80]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5524,7 +5753,7 @@ func (x *UpdatePublicIPRequest) String() string {
 func (*UpdatePublicIPRequest) ProtoMessage() {}
 
 func (x *UpdatePublicIPRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[80]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5537,7 +5766,7 @@ func (x *UpdatePublicIPRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePublicIPRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePublicIPRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{80}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *UpdatePublicIPRequest) GetIdentifier() string {
@@ -5594,7 +5823,7 @@ type AssignPublicIPRequest struct {
 
 func (x *AssignPublicIPRequest) Reset() {
 	*x = AssignPublicIPRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[81]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5606,7 +5835,7 @@ func (x *AssignPublicIPRequest) String() string {
 func (*AssignPublicIPRequest) ProtoMessage() {}
 
 func (x *AssignPublicIPRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[81]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5619,7 +5848,7 @@ func (x *AssignPublicIPRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignPublicIPRequest.ProtoReflect.Descriptor instead.
 func (*AssignPublicIPRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{81}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *AssignPublicIPRequest) GetIdentifier() string {
@@ -5661,7 +5890,7 @@ type UnassignPublicIPRequest struct {
 
 func (x *UnassignPublicIPRequest) Reset() {
 	*x = UnassignPublicIPRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[82]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5673,7 +5902,7 @@ func (x *UnassignPublicIPRequest) String() string {
 func (*UnassignPublicIPRequest) ProtoMessage() {}
 
 func (x *UnassignPublicIPRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[82]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5686,7 +5915,7 @@ func (x *UnassignPublicIPRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnassignPublicIPRequest.ProtoReflect.Descriptor instead.
 func (*UnassignPublicIPRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{82}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *UnassignPublicIPRequest) GetIdentifier() string {
@@ -5722,7 +5951,7 @@ type CreatePublicIPRequest struct {
 
 func (x *CreatePublicIPRequest) Reset() {
 	*x = CreatePublicIPRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[83]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5734,7 +5963,7 @@ func (x *CreatePublicIPRequest) String() string {
 func (*CreatePublicIPRequest) ProtoMessage() {}
 
 func (x *CreatePublicIPRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[83]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5747,7 +5976,7 @@ func (x *CreatePublicIPRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePublicIPRequest.ProtoReflect.Descriptor instead.
 func (*CreatePublicIPRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{83}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *CreatePublicIPRequest) GetName() string {
@@ -5788,7 +6017,7 @@ type DeletePublicIPRequest struct {
 
 func (x *DeletePublicIPRequest) Reset() {
 	*x = DeletePublicIPRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[84]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5800,7 +6029,7 @@ func (x *DeletePublicIPRequest) String() string {
 func (*DeletePublicIPRequest) ProtoMessage() {}
 
 func (x *DeletePublicIPRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[84]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5813,7 +6042,7 @@ func (x *DeletePublicIPRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePublicIPRequest.ProtoReflect.Descriptor instead.
 func (*DeletePublicIPRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{84}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *DeletePublicIPRequest) GetIdentifier() string {
@@ -5842,7 +6071,7 @@ type CreateSecurityGroupRequest struct {
 
 func (x *CreateSecurityGroupRequest) Reset() {
 	*x = CreateSecurityGroupRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[85]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5854,7 +6083,7 @@ func (x *CreateSecurityGroupRequest) String() string {
 func (*CreateSecurityGroupRequest) ProtoMessage() {}
 
 func (x *CreateSecurityGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[85]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5867,7 +6096,7 @@ func (x *CreateSecurityGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSecurityGroupRequest.ProtoReflect.Descriptor instead.
 func (*CreateSecurityGroupRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{85}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *CreateSecurityGroupRequest) GetName() string {
@@ -5907,7 +6136,7 @@ type GetSecurityGroupRequest struct {
 
 func (x *GetSecurityGroupRequest) Reset() {
 	*x = GetSecurityGroupRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[86]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5919,7 +6148,7 @@ func (x *GetSecurityGroupRequest) String() string {
 func (*GetSecurityGroupRequest) ProtoMessage() {}
 
 func (x *GetSecurityGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[86]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5932,7 +6161,7 @@ func (x *GetSecurityGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSecurityGroupRequest.ProtoReflect.Descriptor instead.
 func (*GetSecurityGroupRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{86}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *GetSecurityGroupRequest) GetName() string {
@@ -5952,7 +6181,7 @@ type ListSecurityGroupsRequest struct {
 
 func (x *ListSecurityGroupsRequest) Reset() {
 	*x = ListSecurityGroupsRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[87]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5964,7 +6193,7 @@ func (x *ListSecurityGroupsRequest) String() string {
 func (*ListSecurityGroupsRequest) ProtoMessage() {}
 
 func (x *ListSecurityGroupsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[87]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5977,7 +6206,7 @@ func (x *ListSecurityGroupsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSecurityGroupsRequest.ProtoReflect.Descriptor instead.
 func (*ListSecurityGroupsRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{87}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *ListSecurityGroupsRequest) GetPageSize() int32 {
@@ -6005,7 +6234,7 @@ type ListSecurityGroupsResponse struct {
 
 func (x *ListSecurityGroupsResponse) Reset() {
 	*x = ListSecurityGroupsResponse{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[88]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6017,7 +6246,7 @@ func (x *ListSecurityGroupsResponse) String() string {
 func (*ListSecurityGroupsResponse) ProtoMessage() {}
 
 func (x *ListSecurityGroupsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[88]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6030,7 +6259,7 @@ func (x *ListSecurityGroupsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSecurityGroupsResponse.ProtoReflect.Descriptor instead.
 func (*ListSecurityGroupsResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{88}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *ListSecurityGroupsResponse) GetSecurityGroups() []*SecurityGroup {
@@ -6068,7 +6297,7 @@ type UpdateSecurityGroupRequest struct {
 
 func (x *UpdateSecurityGroupRequest) Reset() {
 	*x = UpdateSecurityGroupRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[89]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6080,7 +6309,7 @@ func (x *UpdateSecurityGroupRequest) String() string {
 func (*UpdateSecurityGroupRequest) ProtoMessage() {}
 
 func (x *UpdateSecurityGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[89]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6093,7 +6322,7 @@ func (x *UpdateSecurityGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateSecurityGroupRequest.ProtoReflect.Descriptor instead.
 func (*UpdateSecurityGroupRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{89}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *UpdateSecurityGroupRequest) GetName() string {
@@ -6147,7 +6376,7 @@ type DeleteSecurityGroupRequest struct {
 
 func (x *DeleteSecurityGroupRequest) Reset() {
 	*x = DeleteSecurityGroupRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[90]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6159,7 +6388,7 @@ func (x *DeleteSecurityGroupRequest) String() string {
 func (*DeleteSecurityGroupRequest) ProtoMessage() {}
 
 func (x *DeleteSecurityGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[90]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6172,7 +6401,7 @@ func (x *DeleteSecurityGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSecurityGroupRequest.ProtoReflect.Descriptor instead.
 func (*DeleteSecurityGroupRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{90}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *DeleteSecurityGroupRequest) GetName() string {
@@ -6200,7 +6429,7 @@ type AddSecurityRuleRequest struct {
 
 func (x *AddSecurityRuleRequest) Reset() {
 	*x = AddSecurityRuleRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[91]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6212,7 +6441,7 @@ func (x *AddSecurityRuleRequest) String() string {
 func (*AddSecurityRuleRequest) ProtoMessage() {}
 
 func (x *AddSecurityRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[91]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6225,7 +6454,7 @@ func (x *AddSecurityRuleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddSecurityRuleRequest.ProtoReflect.Descriptor instead.
 func (*AddSecurityRuleRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{91}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *AddSecurityRuleRequest) GetGroupName() string {
@@ -6308,7 +6537,7 @@ type RemoveSecurityRuleRequest struct {
 
 func (x *RemoveSecurityRuleRequest) Reset() {
 	*x = RemoveSecurityRuleRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[92]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6320,7 +6549,7 @@ func (x *RemoveSecurityRuleRequest) String() string {
 func (*RemoveSecurityRuleRequest) ProtoMessage() {}
 
 func (x *RemoveSecurityRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[92]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6333,7 +6562,7 @@ func (x *RemoveSecurityRuleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveSecurityRuleRequest.ProtoReflect.Descriptor instead.
 func (*RemoveSecurityRuleRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{92}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *RemoveSecurityRuleRequest) GetGroupName() string {
@@ -6376,7 +6605,7 @@ type CreateTemplateRequest struct {
 
 func (x *CreateTemplateRequest) Reset() {
 	*x = CreateTemplateRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[93]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6388,7 +6617,7 @@ func (x *CreateTemplateRequest) String() string {
 func (*CreateTemplateRequest) ProtoMessage() {}
 
 func (x *CreateTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[93]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6401,7 +6630,7 @@ func (x *CreateTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTemplateRequest.ProtoReflect.Descriptor instead.
 func (*CreateTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{93}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *CreateTemplateRequest) GetName() string {
@@ -6539,7 +6768,7 @@ type GetTemplateRequest struct {
 
 func (x *GetTemplateRequest) Reset() {
 	*x = GetTemplateRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[94]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6551,7 +6780,7 @@ func (x *GetTemplateRequest) String() string {
 func (*GetTemplateRequest) ProtoMessage() {}
 
 func (x *GetTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[94]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6564,7 +6793,7 @@ func (x *GetTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTemplateRequest.ProtoReflect.Descriptor instead.
 func (*GetTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{94}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *GetTemplateRequest) GetName() string {
@@ -6584,7 +6813,7 @@ type ListTemplatesRequest struct {
 
 func (x *ListTemplatesRequest) Reset() {
 	*x = ListTemplatesRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[95]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6596,7 +6825,7 @@ func (x *ListTemplatesRequest) String() string {
 func (*ListTemplatesRequest) ProtoMessage() {}
 
 func (x *ListTemplatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[95]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6609,7 +6838,7 @@ func (x *ListTemplatesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTemplatesRequest.ProtoReflect.Descriptor instead.
 func (*ListTemplatesRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{95}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *ListTemplatesRequest) GetPageSize() int32 {
@@ -6637,7 +6866,7 @@ type ListTemplatesResponse struct {
 
 func (x *ListTemplatesResponse) Reset() {
 	*x = ListTemplatesResponse{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[96]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6649,7 +6878,7 @@ func (x *ListTemplatesResponse) String() string {
 func (*ListTemplatesResponse) ProtoMessage() {}
 
 func (x *ListTemplatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[96]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6662,7 +6891,7 @@ func (x *ListTemplatesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTemplatesResponse.ProtoReflect.Descriptor instead.
 func (*ListTemplatesResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{96}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *ListTemplatesResponse) GetTemplates() []*Template {
@@ -6695,7 +6924,7 @@ type DeleteTemplateRequest struct {
 
 func (x *DeleteTemplateRequest) Reset() {
 	*x = DeleteTemplateRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[97]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6707,7 +6936,7 @@ func (x *DeleteTemplateRequest) String() string {
 func (*DeleteTemplateRequest) ProtoMessage() {}
 
 func (x *DeleteTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[97]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6720,7 +6949,7 @@ func (x *DeleteTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteTemplateRequest.ProtoReflect.Descriptor instead.
 func (*DeleteTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{97}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *DeleteTemplateRequest) GetName() string {
@@ -6744,7 +6973,7 @@ type ListOSTemplatesRequest struct {
 
 func (x *ListOSTemplatesRequest) Reset() {
 	*x = ListOSTemplatesRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[98]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6756,7 +6985,7 @@ func (x *ListOSTemplatesRequest) String() string {
 func (*ListOSTemplatesRequest) ProtoMessage() {}
 
 func (x *ListOSTemplatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[98]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6769,7 +6998,7 @@ func (x *ListOSTemplatesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOSTemplatesRequest.ProtoReflect.Descriptor instead.
 func (*ListOSTemplatesRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{98}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *ListOSTemplatesRequest) GetFamily() string {
@@ -6825,7 +7054,7 @@ type ListOSTemplatesResponse struct {
 
 func (x *ListOSTemplatesResponse) Reset() {
 	*x = ListOSTemplatesResponse{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[99]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6837,7 +7066,7 @@ func (x *ListOSTemplatesResponse) String() string {
 func (*ListOSTemplatesResponse) ProtoMessage() {}
 
 func (x *ListOSTemplatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[99]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6850,7 +7079,7 @@ func (x *ListOSTemplatesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOSTemplatesResponse.ProtoReflect.Descriptor instead.
 func (*ListOSTemplatesResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{99}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *ListOSTemplatesResponse) GetTemplates() []*OSTemplate {
@@ -6883,7 +7112,7 @@ type GetOSTemplateRequest struct {
 
 func (x *GetOSTemplateRequest) Reset() {
 	*x = GetOSTemplateRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[100]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6895,7 +7124,7 @@ func (x *GetOSTemplateRequest) String() string {
 func (*GetOSTemplateRequest) ProtoMessage() {}
 
 func (x *GetOSTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[100]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6908,7 +7137,7 @@ func (x *GetOSTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetOSTemplateRequest.ProtoReflect.Descriptor instead.
 func (*GetOSTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{100}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *GetOSTemplateRequest) GetOsId() string {
@@ -6927,7 +7156,7 @@ type SyncOSTemplatesRequest struct {
 
 func (x *SyncOSTemplatesRequest) Reset() {
 	*x = SyncOSTemplatesRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[101]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6939,7 +7168,7 @@ func (x *SyncOSTemplatesRequest) String() string {
 func (*SyncOSTemplatesRequest) ProtoMessage() {}
 
 func (x *SyncOSTemplatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[101]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6952,7 +7181,7 @@ func (x *SyncOSTemplatesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncOSTemplatesRequest.ProtoReflect.Descriptor instead.
 func (*SyncOSTemplatesRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{101}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *SyncOSTemplatesRequest) GetForce() bool {
@@ -6972,7 +7201,7 @@ type SyncOSTemplatesResponse struct {
 
 func (x *SyncOSTemplatesResponse) Reset() {
 	*x = SyncOSTemplatesResponse{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[102]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6984,7 +7213,7 @@ func (x *SyncOSTemplatesResponse) String() string {
 func (*SyncOSTemplatesResponse) ProtoMessage() {}
 
 func (x *SyncOSTemplatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[102]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6997,7 +7226,7 @@ func (x *SyncOSTemplatesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncOSTemplatesResponse.ProtoReflect.Descriptor instead.
 func (*SyncOSTemplatesResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{102}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *SyncOSTemplatesResponse) GetImportedCount() int32 {
@@ -7042,7 +7271,7 @@ type CreateVMFromOSTemplateRequest struct {
 
 func (x *CreateVMFromOSTemplateRequest) Reset() {
 	*x = CreateVMFromOSTemplateRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[103]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7054,7 +7283,7 @@ func (x *CreateVMFromOSTemplateRequest) String() string {
 func (*CreateVMFromOSTemplateRequest) ProtoMessage() {}
 
 func (x *CreateVMFromOSTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[103]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7067,7 +7296,7 @@ func (x *CreateVMFromOSTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateVMFromOSTemplateRequest.ProtoReflect.Descriptor instead.
 func (*CreateVMFromOSTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{103}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *CreateVMFromOSTemplateRequest) GetName() string {
@@ -7226,7 +7455,7 @@ type CreateOrganizationRequest struct {
 
 func (x *CreateOrganizationRequest) Reset() {
 	*x = CreateOrganizationRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[104]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7238,7 +7467,7 @@ func (x *CreateOrganizationRequest) String() string {
 func (*CreateOrganizationRequest) ProtoMessage() {}
 
 func (x *CreateOrganizationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[104]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7251,7 +7480,7 @@ func (x *CreateOrganizationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateOrganizationRequest.ProtoReflect.Descriptor instead.
 func (*CreateOrganizationRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{104}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *CreateOrganizationRequest) GetName() string {
@@ -7320,7 +7549,7 @@ type GetOrganizationRequest struct {
 
 func (x *GetOrganizationRequest) Reset() {
 	*x = GetOrganizationRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[105]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7332,7 +7561,7 @@ func (x *GetOrganizationRequest) String() string {
 func (*GetOrganizationRequest) ProtoMessage() {}
 
 func (x *GetOrganizationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[105]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7345,7 +7574,7 @@ func (x *GetOrganizationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetOrganizationRequest.ProtoReflect.Descriptor instead.
 func (*GetOrganizationRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{105}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *GetOrganizationRequest) GetName() string {
@@ -7372,7 +7601,7 @@ type ListOrganizationsRequest struct {
 
 func (x *ListOrganizationsRequest) Reset() {
 	*x = ListOrganizationsRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[106]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7384,7 +7613,7 @@ func (x *ListOrganizationsRequest) String() string {
 func (*ListOrganizationsRequest) ProtoMessage() {}
 
 func (x *ListOrganizationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[106]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7397,7 +7626,7 @@ func (x *ListOrganizationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOrganizationsRequest.ProtoReflect.Descriptor instead.
 func (*ListOrganizationsRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{106}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *ListOrganizationsRequest) GetPageSize() int32 {
@@ -7425,7 +7654,7 @@ type ListOrganizationsResponse struct {
 
 func (x *ListOrganizationsResponse) Reset() {
 	*x = ListOrganizationsResponse{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[107]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7437,7 +7666,7 @@ func (x *ListOrganizationsResponse) String() string {
 func (*ListOrganizationsResponse) ProtoMessage() {}
 
 func (x *ListOrganizationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[107]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7450,7 +7679,7 @@ func (x *ListOrganizationsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOrganizationsResponse.ProtoReflect.Descriptor instead.
 func (*ListOrganizationsResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{107}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *ListOrganizationsResponse) GetOrganizations() []*Organization {
@@ -7490,7 +7719,7 @@ type UpdateOrganizationRequest struct {
 
 func (x *UpdateOrganizationRequest) Reset() {
 	*x = UpdateOrganizationRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[108]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7502,7 +7731,7 @@ func (x *UpdateOrganizationRequest) String() string {
 func (*UpdateOrganizationRequest) ProtoMessage() {}
 
 func (x *UpdateOrganizationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[108]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7515,7 +7744,7 @@ func (x *UpdateOrganizationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateOrganizationRequest.ProtoReflect.Descriptor instead.
 func (*UpdateOrganizationRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{108}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *UpdateOrganizationRequest) GetName() string {
@@ -7584,7 +7813,7 @@ type DeleteOrganizationRequest struct {
 
 func (x *DeleteOrganizationRequest) Reset() {
 	*x = DeleteOrganizationRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[109]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7596,7 +7825,7 @@ func (x *DeleteOrganizationRequest) String() string {
 func (*DeleteOrganizationRequest) ProtoMessage() {}
 
 func (x *DeleteOrganizationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[109]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7609,7 +7838,7 @@ func (x *DeleteOrganizationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteOrganizationRequest.ProtoReflect.Descriptor instead.
 func (*DeleteOrganizationRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{109}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *DeleteOrganizationRequest) GetName() string {
@@ -7641,7 +7870,7 @@ type CreateUserRequest struct {
 
 func (x *CreateUserRequest) Reset() {
 	*x = CreateUserRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[110]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7653,7 +7882,7 @@ func (x *CreateUserRequest) String() string {
 func (*CreateUserRequest) ProtoMessage() {}
 
 func (x *CreateUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[110]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7666,7 +7895,7 @@ func (x *CreateUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateUserRequest.ProtoReflect.Descriptor instead.
 func (*CreateUserRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{110}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *CreateUserRequest) GetUsername() string {
@@ -7727,7 +7956,7 @@ type GetUserRequest struct {
 
 func (x *GetUserRequest) Reset() {
 	*x = GetUserRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[111]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7739,7 +7968,7 @@ func (x *GetUserRequest) String() string {
 func (*GetUserRequest) ProtoMessage() {}
 
 func (x *GetUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[111]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7752,7 +7981,7 @@ func (x *GetUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserRequest.ProtoReflect.Descriptor instead.
 func (*GetUserRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{111}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *GetUserRequest) GetUsername() string {
@@ -7774,7 +8003,7 @@ type ListUsersRequest struct {
 
 func (x *ListUsersRequest) Reset() {
 	*x = ListUsersRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[112]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7786,7 +8015,7 @@ func (x *ListUsersRequest) String() string {
 func (*ListUsersRequest) ProtoMessage() {}
 
 func (x *ListUsersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[112]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7799,7 +8028,7 @@ func (x *ListUsersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListUsersRequest.ProtoReflect.Descriptor instead.
 func (*ListUsersRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{112}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *ListUsersRequest) GetAllOrganizations() bool {
@@ -7841,7 +8070,7 @@ type ListUsersResponse struct {
 
 func (x *ListUsersResponse) Reset() {
 	*x = ListUsersResponse{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[113]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7853,7 +8082,7 @@ func (x *ListUsersResponse) String() string {
 func (*ListUsersResponse) ProtoMessage() {}
 
 func (x *ListUsersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[113]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7866,7 +8095,7 @@ func (x *ListUsersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListUsersResponse.ProtoReflect.Descriptor instead.
 func (*ListUsersResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{113}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *ListUsersResponse) GetUsers() []*User {
@@ -7906,7 +8135,7 @@ type UpdateUserRequest struct {
 
 func (x *UpdateUserRequest) Reset() {
 	*x = UpdateUserRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[114]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7918,7 +8147,7 @@ func (x *UpdateUserRequest) String() string {
 func (*UpdateUserRequest) ProtoMessage() {}
 
 func (x *UpdateUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[114]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7931,7 +8160,7 @@ func (x *UpdateUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateUserRequest.ProtoReflect.Descriptor instead.
 func (*UpdateUserRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{114}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *UpdateUserRequest) GetUsername() string {
@@ -7999,7 +8228,7 @@ type DeleteUserRequest struct {
 
 func (x *DeleteUserRequest) Reset() {
 	*x = DeleteUserRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[115]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8011,7 +8240,7 @@ func (x *DeleteUserRequest) String() string {
 func (*DeleteUserRequest) ProtoMessage() {}
 
 func (x *DeleteUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[115]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8024,7 +8253,7 @@ func (x *DeleteUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteUserRequest.ProtoReflect.Descriptor instead.
 func (*DeleteUserRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{115}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *DeleteUserRequest) GetUsername() string {
@@ -8046,7 +8275,7 @@ type CreateDatastoreRequest struct {
 
 func (x *CreateDatastoreRequest) Reset() {
 	*x = CreateDatastoreRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[116]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8058,7 +8287,7 @@ func (x *CreateDatastoreRequest) String() string {
 func (*CreateDatastoreRequest) ProtoMessage() {}
 
 func (x *CreateDatastoreRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[116]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8071,7 +8300,7 @@ func (x *CreateDatastoreRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateDatastoreRequest.ProtoReflect.Descriptor instead.
 func (*CreateDatastoreRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{116}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *CreateDatastoreRequest) GetName() string {
@@ -8111,7 +8340,7 @@ type GetDatastoreRequest struct {
 
 func (x *GetDatastoreRequest) Reset() {
 	*x = GetDatastoreRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[117]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8123,7 +8352,7 @@ func (x *GetDatastoreRequest) String() string {
 func (*GetDatastoreRequest) ProtoMessage() {}
 
 func (x *GetDatastoreRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[117]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8136,7 +8365,7 @@ func (x *GetDatastoreRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDatastoreRequest.ProtoReflect.Descriptor instead.
 func (*GetDatastoreRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{117}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *GetDatastoreRequest) GetId() string {
@@ -8158,7 +8387,7 @@ type ListDatastoresRequest struct {
 
 func (x *ListDatastoresRequest) Reset() {
 	*x = ListDatastoresRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[118]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8170,7 +8399,7 @@ func (x *ListDatastoresRequest) String() string {
 func (*ListDatastoresRequest) ProtoMessage() {}
 
 func (x *ListDatastoresRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[118]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8183,7 +8412,7 @@ func (x *ListDatastoresRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDatastoresRequest.ProtoReflect.Descriptor instead.
 func (*ListDatastoresRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{118}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *ListDatastoresRequest) GetType() DatastoreType {
@@ -8225,7 +8454,7 @@ type ListDatastoresResponse struct {
 
 func (x *ListDatastoresResponse) Reset() {
 	*x = ListDatastoresResponse{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[119]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8237,7 +8466,7 @@ func (x *ListDatastoresResponse) String() string {
 func (*ListDatastoresResponse) ProtoMessage() {}
 
 func (x *ListDatastoresResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[119]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8250,7 +8479,7 @@ func (x *ListDatastoresResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDatastoresResponse.ProtoReflect.Descriptor instead.
 func (*ListDatastoresResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{119}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *ListDatastoresResponse) GetDatastores() []*Datastore {
@@ -8284,7 +8513,7 @@ type DeleteDatastoreRequest struct {
 
 func (x *DeleteDatastoreRequest) Reset() {
 	*x = DeleteDatastoreRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[120]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8296,7 +8525,7 @@ func (x *DeleteDatastoreRequest) String() string {
 func (*DeleteDatastoreRequest) ProtoMessage() {}
 
 func (x *DeleteDatastoreRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[120]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8309,7 +8538,7 @@ func (x *DeleteDatastoreRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDatastoreRequest.ProtoReflect.Descriptor instead.
 func (*DeleteDatastoreRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{120}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *DeleteDatastoreRequest) GetId() string {
@@ -8335,7 +8564,7 @@ type MountDatastoreRequest struct {
 
 func (x *MountDatastoreRequest) Reset() {
 	*x = MountDatastoreRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[121]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8347,7 +8576,7 @@ func (x *MountDatastoreRequest) String() string {
 func (*MountDatastoreRequest) ProtoMessage() {}
 
 func (x *MountDatastoreRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[121]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8360,7 +8589,7 @@ func (x *MountDatastoreRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MountDatastoreRequest.ProtoReflect.Descriptor instead.
 func (*MountDatastoreRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{121}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *MountDatastoreRequest) GetId() string {
@@ -8380,7 +8609,7 @@ type UnmountDatastoreRequest struct {
 
 func (x *UnmountDatastoreRequest) Reset() {
 	*x = UnmountDatastoreRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[122]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8392,7 +8621,7 @@ func (x *UnmountDatastoreRequest) String() string {
 func (*UnmountDatastoreRequest) ProtoMessage() {}
 
 func (x *UnmountDatastoreRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[122]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8405,7 +8634,7 @@ func (x *UnmountDatastoreRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnmountDatastoreRequest.ProtoReflect.Descriptor instead.
 func (*UnmountDatastoreRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{122}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *UnmountDatastoreRequest) GetId() string {
@@ -8437,7 +8666,7 @@ type ConfigureNetworkRequest struct {
 
 func (x *ConfigureNetworkRequest) Reset() {
 	*x = ConfigureNetworkRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[123]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8449,7 +8678,7 @@ func (x *ConfigureNetworkRequest) String() string {
 func (*ConfigureNetworkRequest) ProtoMessage() {}
 
 func (x *ConfigureNetworkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[123]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8462,7 +8691,7 @@ func (x *ConfigureNetworkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfigureNetworkRequest.ProtoReflect.Descriptor instead.
 func (*ConfigureNetworkRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{123}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *ConfigureNetworkRequest) GetInterfaceName() string {
@@ -8526,7 +8755,7 @@ type GetMetricsRequest struct {
 
 func (x *GetMetricsRequest) Reset() {
 	*x = GetMetricsRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[124]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8538,7 +8767,7 @@ func (x *GetMetricsRequest) String() string {
 func (*GetMetricsRequest) ProtoMessage() {}
 
 func (x *GetMetricsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[124]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8551,7 +8780,7 @@ func (x *GetMetricsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMetricsRequest.ProtoReflect.Descriptor instead.
 func (*GetMetricsRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{124}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *GetMetricsRequest) GetMetricName() string {
@@ -8594,7 +8823,7 @@ type GetActivityRequest struct {
 
 func (x *GetActivityRequest) Reset() {
 	*x = GetActivityRequest{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[125]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8606,7 +8835,7 @@ func (x *GetActivityRequest) String() string {
 func (*GetActivityRequest) ProtoMessage() {}
 
 func (x *GetActivityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[125]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8619,7 +8848,7 @@ func (x *GetActivityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetActivityRequest.ProtoReflect.Descriptor instead.
 func (*GetActivityRequest) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{125}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *GetActivityRequest) GetLimit() int32 {
@@ -8660,7 +8889,7 @@ type GetActivityResponse struct {
 
 func (x *GetActivityResponse) Reset() {
 	*x = GetActivityResponse{}
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[126]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8672,7 +8901,7 @@ func (x *GetActivityResponse) String() string {
 func (*GetActivityResponse) ProtoMessage() {}
 
 func (x *GetActivityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[126]
+	mi := &file_pilab_cli_v1_cli_service_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8685,7 +8914,7 @@ func (x *GetActivityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetActivityResponse.ProtoReflect.Descriptor instead.
 func (*GetActivityResponse) Descriptor() ([]byte, []int) {
-	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{126}
+	return file_pilab_cli_v1_cli_service_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *GetActivityResponse) GetEntries() []*ActivityLog {
@@ -8706,7 +8935,7 @@ var File_pilab_cli_v1_cli_service_proto protoreflect.FileDescriptor
 
 const file_pilab_cli_v1_cli_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1epilab/cli/v1/cli_service.proto\x12\fpilab.cli.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/wrappers.proto\x1a\x1dpilab/cli/v1/cli_common.proto\x1a\x18pilab/common/v1/vm.proto\x1a\x1bpilab/common/v1/authz.proto\"\x89\x01\n" +
+	"\x1epilab/cli/v1/cli_service.proto\x12\fpilab.cli.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/wrappers.proto\x1a\x1dpilab/cli/v1/cli_common.proto\x1a\x18pilab/common/v1/vm.proto\x1a$pilab/hades/v1/virtual_machine.proto\x1a\x1bpilab/common/v1/authz.proto\"\x89\x01\n" +
 	"\fLoginRequest\x12\x1a\n" +
 	"\busername\x18\x01 \x01(\tR\busername\x12\x1a\n" +
 	"\bpassword\x18\x02 \x01(\tR\bpassword\x12\"\n" +
@@ -8903,6 +9132,20 @@ const file_pilab_cli_v1_cli_service_proto_rawDesc = "" +
 	"\x19UpdateVMResourcesResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12#\n" +
 	"\x02vm\x18\x02 \x01(\v2\x13.pilab.common.v1.VMR\x02vm\x12\x18\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage\"2\n" +
+	"\x17GetVMHostDevicesRequest\x12\x17\n" +
+	"\avm_name\x18\x01 \x01(\tR\x06vmName\"\x9c\x01\n" +
+	"\x18GetVMHostDevicesResponse\x12\x17\n" +
+	"\avm_name\x18\x01 \x01(\tR\x06vmName\x12\x17\n" +
+	"\ahost_id\x18\x02 \x01(\tR\x06hostId\x124\n" +
+	"\adevices\x18\x03 \x03(\v2\x1a.pilab.hades.v1.HostDeviceR\adevices\x12\x18\n" +
+	"\arunning\x18\x04 \x01(\bR\arunning\"h\n" +
+	"\x17SetVMHostDevicesRequest\x12\x17\n" +
+	"\avm_name\x18\x01 \x01(\tR\x06vmName\x124\n" +
+	"\adevices\x18\x02 \x03(\v2\x1a.pilab.hades.v1.HostDeviceR\adevices\"\x8f\x01\n" +
+	"\x18SetVMHostDevicesResponse\x12#\n" +
+	"\x02vm\x18\x01 \x01(\v2\x13.pilab.common.v1.VMR\x02vm\x124\n" +
+	"\adevices\x18\x02 \x03(\v2\x1a.pilab.hades.v1.HostDeviceR\adevices\x12\x18\n" +
 	"\amessage\x18\x03 \x01(\tR\amessage\"0\n" +
 	"\x15GetVMResourcesRequest\x12\x17\n" +
 	"\avm_name\x18\x01 \x01(\tR\x06vmName\"\xb5\x02\n" +
@@ -9537,7 +9780,7 @@ const file_pilab_cli_v1_cli_service_proto_rawDesc = "" +
 	"\x06Logout\x12\x1b.pilab.cli.v1.LogoutRequest\x1a\x16.google.protobuf.Empty\"\x14\xa2\xd4\x18\x10\n" +
 	"\x04User\x12\x06update\x18\x01\x12O\n" +
 	"\x0eGetCurrentUser\x12\x16.google.protobuf.Empty\x1a\x12.pilab.cli.v1.User\"\x11\xa2\xd4\x18\r\n" +
-	"\x04User\x12\x03get\x18\x012\xb7\x0e\n" +
+	"\x04User\x12\x03get\x18\x012\xba\x10\n" +
 	"\tVMService\x12^\n" +
 	"\bCreateVM\x12\x1d.pilab.cli.v1.CreateVMRequest\x1a\x13.pilab.common.v1.VM\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06create\x18\x01\x12U\n" +
@@ -9572,7 +9815,11 @@ const file_pilab_cli_v1_cli_service_proto_rawDesc = "" +
 	"\x11UpdateVMResources\x12&.pilab.cli.v1.UpdateVMResourcesRequest\x1a'.pilab.cli.v1.UpdateVMResourcesResponse\"\x1e\xa2\xd4\x18\x1a\n" +
 	"\x0eVirtualMachine\x12\x06update\x18\x01\x12x\n" +
 	"\x0eGetVMResources\x12#.pilab.cli.v1.GetVMResourcesRequest\x1a$.pilab.cli.v1.GetVMResourcesResponse\"\x1b\xa2\xd4\x18\x17\n" +
-	"\x0eVirtualMachine\x12\x03get\x18\x01\x12[\n" +
+	"\x0eVirtualMachine\x12\x03get\x18\x01\x12~\n" +
+	"\x10GetVMHostDevices\x12%.pilab.cli.v1.GetVMHostDevicesRequest\x1a&.pilab.cli.v1.GetVMHostDevicesResponse\"\x1b\xa2\xd4\x18\x17\n" +
+	"\x0eVirtualMachine\x12\x03get\x18\x01\x12\x80\x01\n" +
+	"\x10SetVMHostDevices\x12%.pilab.cli.v1.SetVMHostDevicesRequest\x1a&.pilab.cli.v1.SetVMHostDevicesResponse\"\x1d\xa2\xd4\x18\x19\n" +
+	"\x0eVirtualMachine\x12\x05admin\x18\x01\x12[\n" +
 	"\aAdoptVM\x12\x1c.pilab.cli.v1.AdoptVMRequest\x1a\x13.pilab.common.v1.VM\"\x1d\xa2\xd4\x18\x19\n" +
 	"\x0eVirtualMachine\x12\x05admin\x18\x012\xab\x06\n" +
 	"\vDiskService\x12a\n" +
@@ -9779,7 +10026,7 @@ func file_pilab_cli_v1_cli_service_proto_rawDescGZIP() []byte {
 	return file_pilab_cli_v1_cli_service_proto_rawDescData
 }
 
-var file_pilab_cli_v1_cli_service_proto_msgTypes = make([]protoimpl.MessageInfo, 151)
+var file_pilab_cli_v1_cli_service_proto_msgTypes = make([]protoimpl.MessageInfo, 155)
 var file_pilab_cli_v1_cli_service_proto_goTypes = []any{
 	(*LoginRequest)(nil),                  // 0: pilab.cli.v1.LoginRequest
 	(*LoginResponse)(nil),                 // 1: pilab.cli.v1.LoginResponse
@@ -9809,434 +10056,447 @@ var file_pilab_cli_v1_cli_service_proto_goTypes = []any{
 	(*GetVMConsoleResponse)(nil),          // 25: pilab.cli.v1.GetVMConsoleResponse
 	(*UpdateVMResourcesRequest)(nil),      // 26: pilab.cli.v1.UpdateVMResourcesRequest
 	(*UpdateVMResourcesResponse)(nil),     // 27: pilab.cli.v1.UpdateVMResourcesResponse
-	(*GetVMResourcesRequest)(nil),         // 28: pilab.cli.v1.GetVMResourcesRequest
-	(*GetVMResourcesResponse)(nil),        // 29: pilab.cli.v1.GetVMResourcesResponse
-	(*CreateDiskRequest)(nil),             // 30: pilab.cli.v1.CreateDiskRequest
-	(*GetDiskRequest)(nil),                // 31: pilab.cli.v1.GetDiskRequest
-	(*ListDisksRequest)(nil),              // 32: pilab.cli.v1.ListDisksRequest
-	(*ListDisksResponse)(nil),             // 33: pilab.cli.v1.ListDisksResponse
-	(*UpdateDiskRequest)(nil),             // 34: pilab.cli.v1.UpdateDiskRequest
-	(*DeleteDiskRequest)(nil),             // 35: pilab.cli.v1.DeleteDiskRequest
-	(*ExtendDiskRequest)(nil),             // 36: pilab.cli.v1.ExtendDiskRequest
-	(*AttachDiskRequest)(nil),             // 37: pilab.cli.v1.AttachDiskRequest
-	(*DetachDiskRequest)(nil),             // 38: pilab.cli.v1.DetachDiskRequest
-	(*GetImageRequest)(nil),               // 39: pilab.cli.v1.GetImageRequest
-	(*ListImagesRequest)(nil),             // 40: pilab.cli.v1.ListImagesRequest
-	(*ListImagesResponse)(nil),            // 41: pilab.cli.v1.ListImagesResponse
-	(*CreateImageRequest)(nil),            // 42: pilab.cli.v1.CreateImageRequest
-	(*UploadImageRequest)(nil),            // 43: pilab.cli.v1.UploadImageRequest
-	(*UploadImageStreamRequest)(nil),      // 44: pilab.cli.v1.UploadImageStreamRequest
-	(*ImageUploadMetadata)(nil),           // 45: pilab.cli.v1.ImageUploadMetadata
-	(*DownloadImageRequest)(nil),          // 46: pilab.cli.v1.DownloadImageRequest
-	(*DownloadImageResponse)(nil),         // 47: pilab.cli.v1.DownloadImageResponse
-	(*DeleteImageRequest)(nil),            // 48: pilab.cli.v1.DeleteImageRequest
-	(*GetSnapshotRequest)(nil),            // 49: pilab.cli.v1.GetSnapshotRequest
-	(*ListSnapshotsRequest)(nil),          // 50: pilab.cli.v1.ListSnapshotsRequest
-	(*ListSnapshotsResponse)(nil),         // 51: pilab.cli.v1.ListSnapshotsResponse
-	(*CreateSnapshotRequest)(nil),         // 52: pilab.cli.v1.CreateSnapshotRequest
-	(*RestoreSnapshotRequest)(nil),        // 53: pilab.cli.v1.RestoreSnapshotRequest
-	(*DeleteSnapshotRequest)(nil),         // 54: pilab.cli.v1.DeleteSnapshotRequest
-	(*SnapshotConsolidateRequest)(nil),    // 55: pilab.cli.v1.SnapshotConsolidateRequest
-	(*GetNetworkRequest)(nil),             // 56: pilab.cli.v1.GetNetworkRequest
-	(*ListNetworksRequest)(nil),           // 57: pilab.cli.v1.ListNetworksRequest
-	(*ListNetworksResponse)(nil),          // 58: pilab.cli.v1.ListNetworksResponse
-	(*UpdateNetworkRequest)(nil),          // 59: pilab.cli.v1.UpdateNetworkRequest
-	(*DeleteNetworkRequest)(nil),          // 60: pilab.cli.v1.DeleteNetworkRequest
-	(*CreateNetworkRequest)(nil),          // 61: pilab.cli.v1.CreateNetworkRequest
-	(*GetNetworkInterfaceRequest)(nil),    // 62: pilab.cli.v1.GetNetworkInterfaceRequest
-	(*ListNetworkInterfacesRequest)(nil),  // 63: pilab.cli.v1.ListNetworkInterfacesRequest
-	(*ListNetworkInterfacesResponse)(nil), // 64: pilab.cli.v1.ListNetworkInterfacesResponse
-	(*AddNetworkInterfaceRequest)(nil),    // 65: pilab.cli.v1.AddNetworkInterfaceRequest
-	(*RemoveNetworkInterfaceRequest)(nil), // 66: pilab.cli.v1.RemoveNetworkInterfaceRequest
-	(*CreateVSwitchRequest)(nil),          // 67: pilab.cli.v1.CreateVSwitchRequest
-	(*GetVSwitchRequest)(nil),             // 68: pilab.cli.v1.GetVSwitchRequest
-	(*ListVSwitchesRequest)(nil),          // 69: pilab.cli.v1.ListVSwitchesRequest
-	(*ListVSwitchesResponse)(nil),         // 70: pilab.cli.v1.ListVSwitchesResponse
-	(*DeleteVSwitchRequest)(nil),          // 71: pilab.cli.v1.DeleteVSwitchRequest
-	(*CreatePortGroupRequest)(nil),        // 72: pilab.cli.v1.CreatePortGroupRequest
-	(*GetPortGroupRequest)(nil),           // 73: pilab.cli.v1.GetPortGroupRequest
-	(*ListPortGroupsRequest)(nil),         // 74: pilab.cli.v1.ListPortGroupsRequest
-	(*ListPortGroupsResponse)(nil),        // 75: pilab.cli.v1.ListPortGroupsResponse
-	(*DeletePortGroupRequest)(nil),        // 76: pilab.cli.v1.DeletePortGroupRequest
-	(*GetPublicIPRequest)(nil),            // 77: pilab.cli.v1.GetPublicIPRequest
-	(*ListPublicIPsRequest)(nil),          // 78: pilab.cli.v1.ListPublicIPsRequest
-	(*ListPublicIPsResponse)(nil),         // 79: pilab.cli.v1.ListPublicIPsResponse
-	(*UpdatePublicIPRequest)(nil),         // 80: pilab.cli.v1.UpdatePublicIPRequest
-	(*AssignPublicIPRequest)(nil),         // 81: pilab.cli.v1.AssignPublicIPRequest
-	(*UnassignPublicIPRequest)(nil),       // 82: pilab.cli.v1.UnassignPublicIPRequest
-	(*CreatePublicIPRequest)(nil),         // 83: pilab.cli.v1.CreatePublicIPRequest
-	(*DeletePublicIPRequest)(nil),         // 84: pilab.cli.v1.DeletePublicIPRequest
-	(*CreateSecurityGroupRequest)(nil),    // 85: pilab.cli.v1.CreateSecurityGroupRequest
-	(*GetSecurityGroupRequest)(nil),       // 86: pilab.cli.v1.GetSecurityGroupRequest
-	(*ListSecurityGroupsRequest)(nil),     // 87: pilab.cli.v1.ListSecurityGroupsRequest
-	(*ListSecurityGroupsResponse)(nil),    // 88: pilab.cli.v1.ListSecurityGroupsResponse
-	(*UpdateSecurityGroupRequest)(nil),    // 89: pilab.cli.v1.UpdateSecurityGroupRequest
-	(*DeleteSecurityGroupRequest)(nil),    // 90: pilab.cli.v1.DeleteSecurityGroupRequest
-	(*AddSecurityRuleRequest)(nil),        // 91: pilab.cli.v1.AddSecurityRuleRequest
-	(*RemoveSecurityRuleRequest)(nil),     // 92: pilab.cli.v1.RemoveSecurityRuleRequest
-	(*CreateTemplateRequest)(nil),         // 93: pilab.cli.v1.CreateTemplateRequest
-	(*GetTemplateRequest)(nil),            // 94: pilab.cli.v1.GetTemplateRequest
-	(*ListTemplatesRequest)(nil),          // 95: pilab.cli.v1.ListTemplatesRequest
-	(*ListTemplatesResponse)(nil),         // 96: pilab.cli.v1.ListTemplatesResponse
-	(*DeleteTemplateRequest)(nil),         // 97: pilab.cli.v1.DeleteTemplateRequest
-	(*ListOSTemplatesRequest)(nil),        // 98: pilab.cli.v1.ListOSTemplatesRequest
-	(*ListOSTemplatesResponse)(nil),       // 99: pilab.cli.v1.ListOSTemplatesResponse
-	(*GetOSTemplateRequest)(nil),          // 100: pilab.cli.v1.GetOSTemplateRequest
-	(*SyncOSTemplatesRequest)(nil),        // 101: pilab.cli.v1.SyncOSTemplatesRequest
-	(*SyncOSTemplatesResponse)(nil),       // 102: pilab.cli.v1.SyncOSTemplatesResponse
-	(*CreateVMFromOSTemplateRequest)(nil), // 103: pilab.cli.v1.CreateVMFromOSTemplateRequest
-	(*CreateOrganizationRequest)(nil),     // 104: pilab.cli.v1.CreateOrganizationRequest
-	(*GetOrganizationRequest)(nil),        // 105: pilab.cli.v1.GetOrganizationRequest
-	(*ListOrganizationsRequest)(nil),      // 106: pilab.cli.v1.ListOrganizationsRequest
-	(*ListOrganizationsResponse)(nil),     // 107: pilab.cli.v1.ListOrganizationsResponse
-	(*UpdateOrganizationRequest)(nil),     // 108: pilab.cli.v1.UpdateOrganizationRequest
-	(*DeleteOrganizationRequest)(nil),     // 109: pilab.cli.v1.DeleteOrganizationRequest
-	(*CreateUserRequest)(nil),             // 110: pilab.cli.v1.CreateUserRequest
-	(*GetUserRequest)(nil),                // 111: pilab.cli.v1.GetUserRequest
-	(*ListUsersRequest)(nil),              // 112: pilab.cli.v1.ListUsersRequest
-	(*ListUsersResponse)(nil),             // 113: pilab.cli.v1.ListUsersResponse
-	(*UpdateUserRequest)(nil),             // 114: pilab.cli.v1.UpdateUserRequest
-	(*DeleteUserRequest)(nil),             // 115: pilab.cli.v1.DeleteUserRequest
-	(*CreateDatastoreRequest)(nil),        // 116: pilab.cli.v1.CreateDatastoreRequest
-	(*GetDatastoreRequest)(nil),           // 117: pilab.cli.v1.GetDatastoreRequest
-	(*ListDatastoresRequest)(nil),         // 118: pilab.cli.v1.ListDatastoresRequest
-	(*ListDatastoresResponse)(nil),        // 119: pilab.cli.v1.ListDatastoresResponse
-	(*DeleteDatastoreRequest)(nil),        // 120: pilab.cli.v1.DeleteDatastoreRequest
-	(*MountDatastoreRequest)(nil),         // 121: pilab.cli.v1.MountDatastoreRequest
-	(*UnmountDatastoreRequest)(nil),       // 122: pilab.cli.v1.UnmountDatastoreRequest
-	(*ConfigureNetworkRequest)(nil),       // 123: pilab.cli.v1.ConfigureNetworkRequest
-	(*GetMetricsRequest)(nil),             // 124: pilab.cli.v1.GetMetricsRequest
-	(*GetActivityRequest)(nil),            // 125: pilab.cli.v1.GetActivityRequest
-	(*GetActivityResponse)(nil),           // 126: pilab.cli.v1.GetActivityResponse
-	nil,                                   // 127: pilab.cli.v1.CreateVMRequest.LabelsEntry
-	nil,                                   // 128: pilab.cli.v1.CreateVMRequest.MetadataEntry
-	nil,                                   // 129: pilab.cli.v1.ListVMsRequest.LabelSelectorEntry
-	nil,                                   // 130: pilab.cli.v1.ListVMsRequest.FieldSelectorEntry
-	nil,                                   // 131: pilab.cli.v1.UpdateVMRequest.LabelsEntry
-	nil,                                   // 132: pilab.cli.v1.UpdateVMRequest.MetadataEntry
-	nil,                                   // 133: pilab.cli.v1.CreateDiskRequest.LabelsEntry
-	nil,                                   // 134: pilab.cli.v1.UpdateDiskRequest.LabelsEntry
-	nil,                                   // 135: pilab.cli.v1.CreateImageRequest.LabelsEntry
-	nil,                                   // 136: pilab.cli.v1.UploadImageRequest.LabelsEntry
-	nil,                                   // 137: pilab.cli.v1.ListSnapshotsRequest.LabelsEntry
-	nil,                                   // 138: pilab.cli.v1.CreateSnapshotRequest.LabelsEntry
-	nil,                                   // 139: pilab.cli.v1.UpdateNetworkRequest.LabelsEntry
-	nil,                                   // 140: pilab.cli.v1.CreateNetworkRequest.LabelsEntry
-	nil,                                   // 141: pilab.cli.v1.CreateVSwitchRequest.ConfigEntry
-	nil,                                   // 142: pilab.cli.v1.UpdatePublicIPRequest.LabelsEntry
-	nil,                                   // 143: pilab.cli.v1.CreatePublicIPRequest.LabelsEntry
-	nil,                                   // 144: pilab.cli.v1.CreateSecurityGroupRequest.LabelsEntry
-	nil,                                   // 145: pilab.cli.v1.UpdateSecurityGroupRequest.LabelsEntry
-	nil,                                   // 146: pilab.cli.v1.CreateTemplateRequest.LabelsEntry
-	nil,                                   // 147: pilab.cli.v1.CreateTemplateRequest.MetadataEntry
-	nil,                                   // 148: pilab.cli.v1.CreateVMFromOSTemplateRequest.LabelsEntry
-	nil,                                   // 149: pilab.cli.v1.CreateVMFromOSTemplateRequest.MetadataEntry
-	nil,                                   // 150: pilab.cli.v1.CreateDatastoreRequest.ConnectionInfoEntry
-	(*User)(nil),                          // 151: pilab.cli.v1.User
-	(*Organization)(nil),                  // 152: pilab.cli.v1.Organization
-	(*timestamppb.Timestamp)(nil),         // 153: google.protobuf.Timestamp
-	(*v1.VM)(nil),                         // 154: pilab.common.v1.VM
-	(*v1.Disk)(nil),                       // 155: pilab.common.v1.Disk
-	(*Image)(nil),                         // 156: pilab.cli.v1.Image
-	(*durationpb.Duration)(nil),           // 157: google.protobuf.Duration
-	(*v1.Snapshot)(nil),                   // 158: pilab.common.v1.Snapshot
-	(*Network)(nil),                       // 159: pilab.cli.v1.Network
-	(*v1.NetworkInterface)(nil),           // 160: pilab.common.v1.NetworkInterface
-	(*VSwitch)(nil),                       // 161: pilab.cli.v1.VSwitch
-	(*PortGroup)(nil),                     // 162: pilab.cli.v1.PortGroup
-	(*PublicIP)(nil),                      // 163: pilab.cli.v1.PublicIP
-	(*SecurityGroup)(nil),                 // 164: pilab.cli.v1.SecurityGroup
-	(*Template)(nil),                      // 165: pilab.cli.v1.Template
-	(*OSTemplate)(nil),                    // 166: pilab.cli.v1.OSTemplate
-	(DatastoreType)(0),                    // 167: pilab.cli.v1.DatastoreType
-	(*Datastore)(nil),                     // 168: pilab.cli.v1.Datastore
-	(*ActivityLog)(nil),                   // 169: pilab.cli.v1.ActivityLog
-	(*emptypb.Empty)(nil),                 // 170: google.protobuf.Empty
-	(*SecurityRule)(nil),                  // 171: pilab.cli.v1.SecurityRule
-	(*GetMetricsResponse)(nil),            // 172: pilab.cli.v1.GetMetricsResponse
-	(*VersionResponse)(nil),               // 173: pilab.cli.v1.VersionResponse
-	(*HostInfo)(nil),                      // 174: pilab.cli.v1.HostInfo
-	(*NetworkConfigResponse)(nil),         // 175: pilab.cli.v1.NetworkConfigResponse
-	(*StorageConfigResponse)(nil),         // 176: pilab.cli.v1.StorageConfigResponse
-	(*HostHealthResponse)(nil),            // 177: pilab.cli.v1.HostHealthResponse
+	(*GetVMHostDevicesRequest)(nil),       // 28: pilab.cli.v1.GetVMHostDevicesRequest
+	(*GetVMHostDevicesResponse)(nil),      // 29: pilab.cli.v1.GetVMHostDevicesResponse
+	(*SetVMHostDevicesRequest)(nil),       // 30: pilab.cli.v1.SetVMHostDevicesRequest
+	(*SetVMHostDevicesResponse)(nil),      // 31: pilab.cli.v1.SetVMHostDevicesResponse
+	(*GetVMResourcesRequest)(nil),         // 32: pilab.cli.v1.GetVMResourcesRequest
+	(*GetVMResourcesResponse)(nil),        // 33: pilab.cli.v1.GetVMResourcesResponse
+	(*CreateDiskRequest)(nil),             // 34: pilab.cli.v1.CreateDiskRequest
+	(*GetDiskRequest)(nil),                // 35: pilab.cli.v1.GetDiskRequest
+	(*ListDisksRequest)(nil),              // 36: pilab.cli.v1.ListDisksRequest
+	(*ListDisksResponse)(nil),             // 37: pilab.cli.v1.ListDisksResponse
+	(*UpdateDiskRequest)(nil),             // 38: pilab.cli.v1.UpdateDiskRequest
+	(*DeleteDiskRequest)(nil),             // 39: pilab.cli.v1.DeleteDiskRequest
+	(*ExtendDiskRequest)(nil),             // 40: pilab.cli.v1.ExtendDiskRequest
+	(*AttachDiskRequest)(nil),             // 41: pilab.cli.v1.AttachDiskRequest
+	(*DetachDiskRequest)(nil),             // 42: pilab.cli.v1.DetachDiskRequest
+	(*GetImageRequest)(nil),               // 43: pilab.cli.v1.GetImageRequest
+	(*ListImagesRequest)(nil),             // 44: pilab.cli.v1.ListImagesRequest
+	(*ListImagesResponse)(nil),            // 45: pilab.cli.v1.ListImagesResponse
+	(*CreateImageRequest)(nil),            // 46: pilab.cli.v1.CreateImageRequest
+	(*UploadImageRequest)(nil),            // 47: pilab.cli.v1.UploadImageRequest
+	(*UploadImageStreamRequest)(nil),      // 48: pilab.cli.v1.UploadImageStreamRequest
+	(*ImageUploadMetadata)(nil),           // 49: pilab.cli.v1.ImageUploadMetadata
+	(*DownloadImageRequest)(nil),          // 50: pilab.cli.v1.DownloadImageRequest
+	(*DownloadImageResponse)(nil),         // 51: pilab.cli.v1.DownloadImageResponse
+	(*DeleteImageRequest)(nil),            // 52: pilab.cli.v1.DeleteImageRequest
+	(*GetSnapshotRequest)(nil),            // 53: pilab.cli.v1.GetSnapshotRequest
+	(*ListSnapshotsRequest)(nil),          // 54: pilab.cli.v1.ListSnapshotsRequest
+	(*ListSnapshotsResponse)(nil),         // 55: pilab.cli.v1.ListSnapshotsResponse
+	(*CreateSnapshotRequest)(nil),         // 56: pilab.cli.v1.CreateSnapshotRequest
+	(*RestoreSnapshotRequest)(nil),        // 57: pilab.cli.v1.RestoreSnapshotRequest
+	(*DeleteSnapshotRequest)(nil),         // 58: pilab.cli.v1.DeleteSnapshotRequest
+	(*SnapshotConsolidateRequest)(nil),    // 59: pilab.cli.v1.SnapshotConsolidateRequest
+	(*GetNetworkRequest)(nil),             // 60: pilab.cli.v1.GetNetworkRequest
+	(*ListNetworksRequest)(nil),           // 61: pilab.cli.v1.ListNetworksRequest
+	(*ListNetworksResponse)(nil),          // 62: pilab.cli.v1.ListNetworksResponse
+	(*UpdateNetworkRequest)(nil),          // 63: pilab.cli.v1.UpdateNetworkRequest
+	(*DeleteNetworkRequest)(nil),          // 64: pilab.cli.v1.DeleteNetworkRequest
+	(*CreateNetworkRequest)(nil),          // 65: pilab.cli.v1.CreateNetworkRequest
+	(*GetNetworkInterfaceRequest)(nil),    // 66: pilab.cli.v1.GetNetworkInterfaceRequest
+	(*ListNetworkInterfacesRequest)(nil),  // 67: pilab.cli.v1.ListNetworkInterfacesRequest
+	(*ListNetworkInterfacesResponse)(nil), // 68: pilab.cli.v1.ListNetworkInterfacesResponse
+	(*AddNetworkInterfaceRequest)(nil),    // 69: pilab.cli.v1.AddNetworkInterfaceRequest
+	(*RemoveNetworkInterfaceRequest)(nil), // 70: pilab.cli.v1.RemoveNetworkInterfaceRequest
+	(*CreateVSwitchRequest)(nil),          // 71: pilab.cli.v1.CreateVSwitchRequest
+	(*GetVSwitchRequest)(nil),             // 72: pilab.cli.v1.GetVSwitchRequest
+	(*ListVSwitchesRequest)(nil),          // 73: pilab.cli.v1.ListVSwitchesRequest
+	(*ListVSwitchesResponse)(nil),         // 74: pilab.cli.v1.ListVSwitchesResponse
+	(*DeleteVSwitchRequest)(nil),          // 75: pilab.cli.v1.DeleteVSwitchRequest
+	(*CreatePortGroupRequest)(nil),        // 76: pilab.cli.v1.CreatePortGroupRequest
+	(*GetPortGroupRequest)(nil),           // 77: pilab.cli.v1.GetPortGroupRequest
+	(*ListPortGroupsRequest)(nil),         // 78: pilab.cli.v1.ListPortGroupsRequest
+	(*ListPortGroupsResponse)(nil),        // 79: pilab.cli.v1.ListPortGroupsResponse
+	(*DeletePortGroupRequest)(nil),        // 80: pilab.cli.v1.DeletePortGroupRequest
+	(*GetPublicIPRequest)(nil),            // 81: pilab.cli.v1.GetPublicIPRequest
+	(*ListPublicIPsRequest)(nil),          // 82: pilab.cli.v1.ListPublicIPsRequest
+	(*ListPublicIPsResponse)(nil),         // 83: pilab.cli.v1.ListPublicIPsResponse
+	(*UpdatePublicIPRequest)(nil),         // 84: pilab.cli.v1.UpdatePublicIPRequest
+	(*AssignPublicIPRequest)(nil),         // 85: pilab.cli.v1.AssignPublicIPRequest
+	(*UnassignPublicIPRequest)(nil),       // 86: pilab.cli.v1.UnassignPublicIPRequest
+	(*CreatePublicIPRequest)(nil),         // 87: pilab.cli.v1.CreatePublicIPRequest
+	(*DeletePublicIPRequest)(nil),         // 88: pilab.cli.v1.DeletePublicIPRequest
+	(*CreateSecurityGroupRequest)(nil),    // 89: pilab.cli.v1.CreateSecurityGroupRequest
+	(*GetSecurityGroupRequest)(nil),       // 90: pilab.cli.v1.GetSecurityGroupRequest
+	(*ListSecurityGroupsRequest)(nil),     // 91: pilab.cli.v1.ListSecurityGroupsRequest
+	(*ListSecurityGroupsResponse)(nil),    // 92: pilab.cli.v1.ListSecurityGroupsResponse
+	(*UpdateSecurityGroupRequest)(nil),    // 93: pilab.cli.v1.UpdateSecurityGroupRequest
+	(*DeleteSecurityGroupRequest)(nil),    // 94: pilab.cli.v1.DeleteSecurityGroupRequest
+	(*AddSecurityRuleRequest)(nil),        // 95: pilab.cli.v1.AddSecurityRuleRequest
+	(*RemoveSecurityRuleRequest)(nil),     // 96: pilab.cli.v1.RemoveSecurityRuleRequest
+	(*CreateTemplateRequest)(nil),         // 97: pilab.cli.v1.CreateTemplateRequest
+	(*GetTemplateRequest)(nil),            // 98: pilab.cli.v1.GetTemplateRequest
+	(*ListTemplatesRequest)(nil),          // 99: pilab.cli.v1.ListTemplatesRequest
+	(*ListTemplatesResponse)(nil),         // 100: pilab.cli.v1.ListTemplatesResponse
+	(*DeleteTemplateRequest)(nil),         // 101: pilab.cli.v1.DeleteTemplateRequest
+	(*ListOSTemplatesRequest)(nil),        // 102: pilab.cli.v1.ListOSTemplatesRequest
+	(*ListOSTemplatesResponse)(nil),       // 103: pilab.cli.v1.ListOSTemplatesResponse
+	(*GetOSTemplateRequest)(nil),          // 104: pilab.cli.v1.GetOSTemplateRequest
+	(*SyncOSTemplatesRequest)(nil),        // 105: pilab.cli.v1.SyncOSTemplatesRequest
+	(*SyncOSTemplatesResponse)(nil),       // 106: pilab.cli.v1.SyncOSTemplatesResponse
+	(*CreateVMFromOSTemplateRequest)(nil), // 107: pilab.cli.v1.CreateVMFromOSTemplateRequest
+	(*CreateOrganizationRequest)(nil),     // 108: pilab.cli.v1.CreateOrganizationRequest
+	(*GetOrganizationRequest)(nil),        // 109: pilab.cli.v1.GetOrganizationRequest
+	(*ListOrganizationsRequest)(nil),      // 110: pilab.cli.v1.ListOrganizationsRequest
+	(*ListOrganizationsResponse)(nil),     // 111: pilab.cli.v1.ListOrganizationsResponse
+	(*UpdateOrganizationRequest)(nil),     // 112: pilab.cli.v1.UpdateOrganizationRequest
+	(*DeleteOrganizationRequest)(nil),     // 113: pilab.cli.v1.DeleteOrganizationRequest
+	(*CreateUserRequest)(nil),             // 114: pilab.cli.v1.CreateUserRequest
+	(*GetUserRequest)(nil),                // 115: pilab.cli.v1.GetUserRequest
+	(*ListUsersRequest)(nil),              // 116: pilab.cli.v1.ListUsersRequest
+	(*ListUsersResponse)(nil),             // 117: pilab.cli.v1.ListUsersResponse
+	(*UpdateUserRequest)(nil),             // 118: pilab.cli.v1.UpdateUserRequest
+	(*DeleteUserRequest)(nil),             // 119: pilab.cli.v1.DeleteUserRequest
+	(*CreateDatastoreRequest)(nil),        // 120: pilab.cli.v1.CreateDatastoreRequest
+	(*GetDatastoreRequest)(nil),           // 121: pilab.cli.v1.GetDatastoreRequest
+	(*ListDatastoresRequest)(nil),         // 122: pilab.cli.v1.ListDatastoresRequest
+	(*ListDatastoresResponse)(nil),        // 123: pilab.cli.v1.ListDatastoresResponse
+	(*DeleteDatastoreRequest)(nil),        // 124: pilab.cli.v1.DeleteDatastoreRequest
+	(*MountDatastoreRequest)(nil),         // 125: pilab.cli.v1.MountDatastoreRequest
+	(*UnmountDatastoreRequest)(nil),       // 126: pilab.cli.v1.UnmountDatastoreRequest
+	(*ConfigureNetworkRequest)(nil),       // 127: pilab.cli.v1.ConfigureNetworkRequest
+	(*GetMetricsRequest)(nil),             // 128: pilab.cli.v1.GetMetricsRequest
+	(*GetActivityRequest)(nil),            // 129: pilab.cli.v1.GetActivityRequest
+	(*GetActivityResponse)(nil),           // 130: pilab.cli.v1.GetActivityResponse
+	nil,                                   // 131: pilab.cli.v1.CreateVMRequest.LabelsEntry
+	nil,                                   // 132: pilab.cli.v1.CreateVMRequest.MetadataEntry
+	nil,                                   // 133: pilab.cli.v1.ListVMsRequest.LabelSelectorEntry
+	nil,                                   // 134: pilab.cli.v1.ListVMsRequest.FieldSelectorEntry
+	nil,                                   // 135: pilab.cli.v1.UpdateVMRequest.LabelsEntry
+	nil,                                   // 136: pilab.cli.v1.UpdateVMRequest.MetadataEntry
+	nil,                                   // 137: pilab.cli.v1.CreateDiskRequest.LabelsEntry
+	nil,                                   // 138: pilab.cli.v1.UpdateDiskRequest.LabelsEntry
+	nil,                                   // 139: pilab.cli.v1.CreateImageRequest.LabelsEntry
+	nil,                                   // 140: pilab.cli.v1.UploadImageRequest.LabelsEntry
+	nil,                                   // 141: pilab.cli.v1.ListSnapshotsRequest.LabelsEntry
+	nil,                                   // 142: pilab.cli.v1.CreateSnapshotRequest.LabelsEntry
+	nil,                                   // 143: pilab.cli.v1.UpdateNetworkRequest.LabelsEntry
+	nil,                                   // 144: pilab.cli.v1.CreateNetworkRequest.LabelsEntry
+	nil,                                   // 145: pilab.cli.v1.CreateVSwitchRequest.ConfigEntry
+	nil,                                   // 146: pilab.cli.v1.UpdatePublicIPRequest.LabelsEntry
+	nil,                                   // 147: pilab.cli.v1.CreatePublicIPRequest.LabelsEntry
+	nil,                                   // 148: pilab.cli.v1.CreateSecurityGroupRequest.LabelsEntry
+	nil,                                   // 149: pilab.cli.v1.UpdateSecurityGroupRequest.LabelsEntry
+	nil,                                   // 150: pilab.cli.v1.CreateTemplateRequest.LabelsEntry
+	nil,                                   // 151: pilab.cli.v1.CreateTemplateRequest.MetadataEntry
+	nil,                                   // 152: pilab.cli.v1.CreateVMFromOSTemplateRequest.LabelsEntry
+	nil,                                   // 153: pilab.cli.v1.CreateVMFromOSTemplateRequest.MetadataEntry
+	nil,                                   // 154: pilab.cli.v1.CreateDatastoreRequest.ConnectionInfoEntry
+	(*User)(nil),                          // 155: pilab.cli.v1.User
+	(*Organization)(nil),                  // 156: pilab.cli.v1.Organization
+	(*timestamppb.Timestamp)(nil),         // 157: google.protobuf.Timestamp
+	(*v1.VM)(nil),                         // 158: pilab.common.v1.VM
+	(*v11.HostDevice)(nil),                // 159: pilab.hades.v1.HostDevice
+	(*v1.Disk)(nil),                       // 160: pilab.common.v1.Disk
+	(*Image)(nil),                         // 161: pilab.cli.v1.Image
+	(*durationpb.Duration)(nil),           // 162: google.protobuf.Duration
+	(*v1.Snapshot)(nil),                   // 163: pilab.common.v1.Snapshot
+	(*Network)(nil),                       // 164: pilab.cli.v1.Network
+	(*v1.NetworkInterface)(nil),           // 165: pilab.common.v1.NetworkInterface
+	(*VSwitch)(nil),                       // 166: pilab.cli.v1.VSwitch
+	(*PortGroup)(nil),                     // 167: pilab.cli.v1.PortGroup
+	(*PublicIP)(nil),                      // 168: pilab.cli.v1.PublicIP
+	(*SecurityGroup)(nil),                 // 169: pilab.cli.v1.SecurityGroup
+	(*Template)(nil),                      // 170: pilab.cli.v1.Template
+	(*OSTemplate)(nil),                    // 171: pilab.cli.v1.OSTemplate
+	(DatastoreType)(0),                    // 172: pilab.cli.v1.DatastoreType
+	(*Datastore)(nil),                     // 173: pilab.cli.v1.Datastore
+	(*ActivityLog)(nil),                   // 174: pilab.cli.v1.ActivityLog
+	(*emptypb.Empty)(nil),                 // 175: google.protobuf.Empty
+	(*SecurityRule)(nil),                  // 176: pilab.cli.v1.SecurityRule
+	(*GetMetricsResponse)(nil),            // 177: pilab.cli.v1.GetMetricsResponse
+	(*VersionResponse)(nil),               // 178: pilab.cli.v1.VersionResponse
+	(*HostInfo)(nil),                      // 179: pilab.cli.v1.HostInfo
+	(*NetworkConfigResponse)(nil),         // 180: pilab.cli.v1.NetworkConfigResponse
+	(*StorageConfigResponse)(nil),         // 181: pilab.cli.v1.StorageConfigResponse
+	(*HostHealthResponse)(nil),            // 182: pilab.cli.v1.HostHealthResponse
 }
 var file_pilab_cli_v1_cli_service_proto_depIdxs = []int32{
-	151, // 0: pilab.cli.v1.LoginResponse.user:type_name -> pilab.cli.v1.User
-	152, // 1: pilab.cli.v1.LoginResponse.organization:type_name -> pilab.cli.v1.Organization
-	153, // 2: pilab.cli.v1.LoginResponse.expires_at:type_name -> google.protobuf.Timestamp
-	151, // 3: pilab.cli.v1.PollDeviceAuthResponse.user:type_name -> pilab.cli.v1.User
-	152, // 4: pilab.cli.v1.PollDeviceAuthResponse.organization:type_name -> pilab.cli.v1.Organization
-	153, // 5: pilab.cli.v1.PollDeviceAuthResponse.expires_at:type_name -> google.protobuf.Timestamp
-	127, // 6: pilab.cli.v1.CreateVMRequest.labels:type_name -> pilab.cli.v1.CreateVMRequest.LabelsEntry
-	128, // 7: pilab.cli.v1.CreateVMRequest.metadata:type_name -> pilab.cli.v1.CreateVMRequest.MetadataEntry
-	129, // 8: pilab.cli.v1.ListVMsRequest.label_selector:type_name -> pilab.cli.v1.ListVMsRequest.LabelSelectorEntry
-	130, // 9: pilab.cli.v1.ListVMsRequest.field_selector:type_name -> pilab.cli.v1.ListVMsRequest.FieldSelectorEntry
-	154, // 10: pilab.cli.v1.ListVMsResponse.vms:type_name -> pilab.common.v1.VM
-	131, // 11: pilab.cli.v1.UpdateVMRequest.labels:type_name -> pilab.cli.v1.UpdateVMRequest.LabelsEntry
-	132, // 12: pilab.cli.v1.UpdateVMRequest.metadata:type_name -> pilab.cli.v1.UpdateVMRequest.MetadataEntry
-	154, // 13: pilab.cli.v1.LinkedCloneVMResponse.vm:type_name -> pilab.common.v1.VM
-	154, // 14: pilab.cli.v1.UpdateVMResourcesResponse.vm:type_name -> pilab.common.v1.VM
-	133, // 15: pilab.cli.v1.CreateDiskRequest.labels:type_name -> pilab.cli.v1.CreateDiskRequest.LabelsEntry
-	155, // 16: pilab.cli.v1.ListDisksResponse.disks:type_name -> pilab.common.v1.Disk
-	134, // 17: pilab.cli.v1.UpdateDiskRequest.labels:type_name -> pilab.cli.v1.UpdateDiskRequest.LabelsEntry
-	156, // 18: pilab.cli.v1.ListImagesResponse.images:type_name -> pilab.cli.v1.Image
-	135, // 19: pilab.cli.v1.CreateImageRequest.labels:type_name -> pilab.cli.v1.CreateImageRequest.LabelsEntry
-	136, // 20: pilab.cli.v1.UploadImageRequest.labels:type_name -> pilab.cli.v1.UploadImageRequest.LabelsEntry
-	45,  // 21: pilab.cli.v1.UploadImageStreamRequest.metadata:type_name -> pilab.cli.v1.ImageUploadMetadata
-	156, // 22: pilab.cli.v1.DownloadImageResponse.image:type_name -> pilab.cli.v1.Image
-	157, // 23: pilab.cli.v1.ListSnapshotsRequest.older_than:type_name -> google.protobuf.Duration
-	137, // 24: pilab.cli.v1.ListSnapshotsRequest.labels:type_name -> pilab.cli.v1.ListSnapshotsRequest.LabelsEntry
-	158, // 25: pilab.cli.v1.ListSnapshotsResponse.snapshots:type_name -> pilab.common.v1.Snapshot
-	138, // 26: pilab.cli.v1.CreateSnapshotRequest.labels:type_name -> pilab.cli.v1.CreateSnapshotRequest.LabelsEntry
-	157, // 27: pilab.cli.v1.CreateSnapshotRequest.auto_delete_after:type_name -> google.protobuf.Duration
-	159, // 28: pilab.cli.v1.ListNetworksResponse.networks:type_name -> pilab.cli.v1.Network
-	139, // 29: pilab.cli.v1.UpdateNetworkRequest.labels:type_name -> pilab.cli.v1.UpdateNetworkRequest.LabelsEntry
-	140, // 30: pilab.cli.v1.CreateNetworkRequest.labels:type_name -> pilab.cli.v1.CreateNetworkRequest.LabelsEntry
-	160, // 31: pilab.cli.v1.ListNetworkInterfacesResponse.network_interfaces:type_name -> pilab.common.v1.NetworkInterface
-	141, // 32: pilab.cli.v1.CreateVSwitchRequest.config:type_name -> pilab.cli.v1.CreateVSwitchRequest.ConfigEntry
-	161, // 33: pilab.cli.v1.ListVSwitchesResponse.vswitches:type_name -> pilab.cli.v1.VSwitch
-	162, // 34: pilab.cli.v1.ListPortGroupsResponse.port_groups:type_name -> pilab.cli.v1.PortGroup
-	163, // 35: pilab.cli.v1.ListPublicIPsResponse.public_ips:type_name -> pilab.cli.v1.PublicIP
-	142, // 36: pilab.cli.v1.UpdatePublicIPRequest.labels:type_name -> pilab.cli.v1.UpdatePublicIPRequest.LabelsEntry
-	143, // 37: pilab.cli.v1.CreatePublicIPRequest.labels:type_name -> pilab.cli.v1.CreatePublicIPRequest.LabelsEntry
-	144, // 38: pilab.cli.v1.CreateSecurityGroupRequest.labels:type_name -> pilab.cli.v1.CreateSecurityGroupRequest.LabelsEntry
-	164, // 39: pilab.cli.v1.ListSecurityGroupsResponse.security_groups:type_name -> pilab.cli.v1.SecurityGroup
-	145, // 40: pilab.cli.v1.UpdateSecurityGroupRequest.labels:type_name -> pilab.cli.v1.UpdateSecurityGroupRequest.LabelsEntry
-	146, // 41: pilab.cli.v1.CreateTemplateRequest.labels:type_name -> pilab.cli.v1.CreateTemplateRequest.LabelsEntry
-	147, // 42: pilab.cli.v1.CreateTemplateRequest.metadata:type_name -> pilab.cli.v1.CreateTemplateRequest.MetadataEntry
-	165, // 43: pilab.cli.v1.ListTemplatesResponse.templates:type_name -> pilab.cli.v1.Template
-	166, // 44: pilab.cli.v1.ListOSTemplatesResponse.templates:type_name -> pilab.cli.v1.OSTemplate
-	153, // 45: pilab.cli.v1.SyncOSTemplatesResponse.synced_at:type_name -> google.protobuf.Timestamp
-	148, // 46: pilab.cli.v1.CreateVMFromOSTemplateRequest.labels:type_name -> pilab.cli.v1.CreateVMFromOSTemplateRequest.LabelsEntry
-	149, // 47: pilab.cli.v1.CreateVMFromOSTemplateRequest.metadata:type_name -> pilab.cli.v1.CreateVMFromOSTemplateRequest.MetadataEntry
-	152, // 48: pilab.cli.v1.ListOrganizationsResponse.organizations:type_name -> pilab.cli.v1.Organization
-	151, // 49: pilab.cli.v1.ListUsersResponse.users:type_name -> pilab.cli.v1.User
-	167, // 50: pilab.cli.v1.CreateDatastoreRequest.type:type_name -> pilab.cli.v1.DatastoreType
-	150, // 51: pilab.cli.v1.CreateDatastoreRequest.connection_info:type_name -> pilab.cli.v1.CreateDatastoreRequest.ConnectionInfoEntry
-	167, // 52: pilab.cli.v1.ListDatastoresRequest.type:type_name -> pilab.cli.v1.DatastoreType
-	168, // 53: pilab.cli.v1.ListDatastoresResponse.datastores:type_name -> pilab.cli.v1.Datastore
-	153, // 54: pilab.cli.v1.GetMetricsRequest.start_time:type_name -> google.protobuf.Timestamp
-	153, // 55: pilab.cli.v1.GetMetricsRequest.end_time:type_name -> google.protobuf.Timestamp
-	169, // 56: pilab.cli.v1.GetActivityResponse.entries:type_name -> pilab.cli.v1.ActivityLog
-	0,   // 57: pilab.cli.v1.AuthService.Login:input_type -> pilab.cli.v1.LoginRequest
-	2,   // 58: pilab.cli.v1.AuthService.InitiateDeviceAuth:input_type -> pilab.cli.v1.InitiateDeviceAuthRequest
-	4,   // 59: pilab.cli.v1.AuthService.PollDeviceAuth:input_type -> pilab.cli.v1.PollDeviceAuthRequest
-	6,   // 60: pilab.cli.v1.AuthService.Logout:input_type -> pilab.cli.v1.LogoutRequest
-	170, // 61: pilab.cli.v1.AuthService.GetCurrentUser:input_type -> google.protobuf.Empty
-	7,   // 62: pilab.cli.v1.VMService.CreateVM:input_type -> pilab.cli.v1.CreateVMRequest
-	8,   // 63: pilab.cli.v1.VMService.GetVM:input_type -> pilab.cli.v1.GetVMRequest
-	9,   // 64: pilab.cli.v1.VMService.ListVMs:input_type -> pilab.cli.v1.ListVMsRequest
-	11,  // 65: pilab.cli.v1.VMService.UpdateVM:input_type -> pilab.cli.v1.UpdateVMRequest
-	12,  // 66: pilab.cli.v1.VMService.DeleteVM:input_type -> pilab.cli.v1.DeleteVMRequest
-	14,  // 67: pilab.cli.v1.VMService.StartVM:input_type -> pilab.cli.v1.StartVMRequest
-	15,  // 68: pilab.cli.v1.VMService.StopVM:input_type -> pilab.cli.v1.StopVMRequest
-	16,  // 69: pilab.cli.v1.VMService.RestartVM:input_type -> pilab.cli.v1.RestartVMRequest
-	17,  // 70: pilab.cli.v1.VMService.PauseVM:input_type -> pilab.cli.v1.PauseVMRequest
-	18,  // 71: pilab.cli.v1.VMService.UnpauseVM:input_type -> pilab.cli.v1.UnpauseVMRequest
-	19,  // 72: pilab.cli.v1.VMService.MigrateVM:input_type -> pilab.cli.v1.MigrateVMRequest
-	20,  // 73: pilab.cli.v1.VMService.RebuildVM:input_type -> pilab.cli.v1.RebuildVMRequest
-	21,  // 74: pilab.cli.v1.VMService.CloneVM:input_type -> pilab.cli.v1.CloneVMRequest
-	22,  // 75: pilab.cli.v1.VMService.LinkedCloneVM:input_type -> pilab.cli.v1.LinkedCloneVMRequest
-	24,  // 76: pilab.cli.v1.VMService.GetVMConsole:input_type -> pilab.cli.v1.GetVMConsoleRequest
-	26,  // 77: pilab.cli.v1.VMService.UpdateVMResources:input_type -> pilab.cli.v1.UpdateVMResourcesRequest
-	28,  // 78: pilab.cli.v1.VMService.GetVMResources:input_type -> pilab.cli.v1.GetVMResourcesRequest
-	13,  // 79: pilab.cli.v1.VMService.AdoptVM:input_type -> pilab.cli.v1.AdoptVMRequest
-	30,  // 80: pilab.cli.v1.DiskService.CreateDisk:input_type -> pilab.cli.v1.CreateDiskRequest
-	31,  // 81: pilab.cli.v1.DiskService.GetDisk:input_type -> pilab.cli.v1.GetDiskRequest
-	32,  // 82: pilab.cli.v1.DiskService.ListDisks:input_type -> pilab.cli.v1.ListDisksRequest
-	34,  // 83: pilab.cli.v1.DiskService.UpdateDisk:input_type -> pilab.cli.v1.UpdateDiskRequest
-	35,  // 84: pilab.cli.v1.DiskService.DeleteDisk:input_type -> pilab.cli.v1.DeleteDiskRequest
-	36,  // 85: pilab.cli.v1.DiskService.ExtendDisk:input_type -> pilab.cli.v1.ExtendDiskRequest
-	37,  // 86: pilab.cli.v1.DiskService.AttachDisk:input_type -> pilab.cli.v1.AttachDiskRequest
-	38,  // 87: pilab.cli.v1.DiskService.DetachDisk:input_type -> pilab.cli.v1.DetachDiskRequest
-	39,  // 88: pilab.cli.v1.ImageService.GetImage:input_type -> pilab.cli.v1.GetImageRequest
-	40,  // 89: pilab.cli.v1.ImageService.ListImages:input_type -> pilab.cli.v1.ListImagesRequest
-	42,  // 90: pilab.cli.v1.ImageService.CreateImage:input_type -> pilab.cli.v1.CreateImageRequest
-	43,  // 91: pilab.cli.v1.ImageService.UploadImage:input_type -> pilab.cli.v1.UploadImageRequest
-	44,  // 92: pilab.cli.v1.ImageService.UploadImageStream:input_type -> pilab.cli.v1.UploadImageStreamRequest
-	46,  // 93: pilab.cli.v1.ImageService.DownloadImage:input_type -> pilab.cli.v1.DownloadImageRequest
-	48,  // 94: pilab.cli.v1.ImageService.DeleteImage:input_type -> pilab.cli.v1.DeleteImageRequest
-	49,  // 95: pilab.cli.v1.SnapshotService.GetSnapshot:input_type -> pilab.cli.v1.GetSnapshotRequest
-	50,  // 96: pilab.cli.v1.SnapshotService.ListSnapshots:input_type -> pilab.cli.v1.ListSnapshotsRequest
-	52,  // 97: pilab.cli.v1.SnapshotService.CreateSnapshot:input_type -> pilab.cli.v1.CreateSnapshotRequest
-	53,  // 98: pilab.cli.v1.SnapshotService.RestoreSnapshot:input_type -> pilab.cli.v1.RestoreSnapshotRequest
-	54,  // 99: pilab.cli.v1.SnapshotService.DeleteSnapshot:input_type -> pilab.cli.v1.DeleteSnapshotRequest
-	55,  // 100: pilab.cli.v1.SnapshotService.ConsolidateSnapshot:input_type -> pilab.cli.v1.SnapshotConsolidateRequest
-	61,  // 101: pilab.cli.v1.NetworkService.CreateNetwork:input_type -> pilab.cli.v1.CreateNetworkRequest
-	56,  // 102: pilab.cli.v1.NetworkService.GetNetwork:input_type -> pilab.cli.v1.GetNetworkRequest
-	57,  // 103: pilab.cli.v1.NetworkService.ListNetworks:input_type -> pilab.cli.v1.ListNetworksRequest
-	59,  // 104: pilab.cli.v1.NetworkService.UpdateNetwork:input_type -> pilab.cli.v1.UpdateNetworkRequest
-	60,  // 105: pilab.cli.v1.NetworkService.DeleteNetwork:input_type -> pilab.cli.v1.DeleteNetworkRequest
-	62,  // 106: pilab.cli.v1.NetworkService.GetNetworkInterface:input_type -> pilab.cli.v1.GetNetworkInterfaceRequest
-	63,  // 107: pilab.cli.v1.NetworkService.ListNetworkInterfaces:input_type -> pilab.cli.v1.ListNetworkInterfacesRequest
-	65,  // 108: pilab.cli.v1.NetworkService.AddNetworkInterface:input_type -> pilab.cli.v1.AddNetworkInterfaceRequest
-	66,  // 109: pilab.cli.v1.NetworkService.RemoveNetworkInterface:input_type -> pilab.cli.v1.RemoveNetworkInterfaceRequest
-	67,  // 110: pilab.cli.v1.NetworkService.CreateVSwitch:input_type -> pilab.cli.v1.CreateVSwitchRequest
-	68,  // 111: pilab.cli.v1.NetworkService.GetVSwitch:input_type -> pilab.cli.v1.GetVSwitchRequest
-	69,  // 112: pilab.cli.v1.NetworkService.ListVSwitches:input_type -> pilab.cli.v1.ListVSwitchesRequest
-	71,  // 113: pilab.cli.v1.NetworkService.DeleteVSwitch:input_type -> pilab.cli.v1.DeleteVSwitchRequest
-	72,  // 114: pilab.cli.v1.NetworkService.CreatePortGroup:input_type -> pilab.cli.v1.CreatePortGroupRequest
-	73,  // 115: pilab.cli.v1.NetworkService.GetPortGroup:input_type -> pilab.cli.v1.GetPortGroupRequest
-	74,  // 116: pilab.cli.v1.NetworkService.ListPortGroups:input_type -> pilab.cli.v1.ListPortGroupsRequest
-	76,  // 117: pilab.cli.v1.NetworkService.DeletePortGroup:input_type -> pilab.cli.v1.DeletePortGroupRequest
-	83,  // 118: pilab.cli.v1.PublicIPService.CreatePublicIP:input_type -> pilab.cli.v1.CreatePublicIPRequest
-	77,  // 119: pilab.cli.v1.PublicIPService.GetPublicIP:input_type -> pilab.cli.v1.GetPublicIPRequest
-	78,  // 120: pilab.cli.v1.PublicIPService.ListPublicIPs:input_type -> pilab.cli.v1.ListPublicIPsRequest
-	80,  // 121: pilab.cli.v1.PublicIPService.UpdatePublicIP:input_type -> pilab.cli.v1.UpdatePublicIPRequest
-	84,  // 122: pilab.cli.v1.PublicIPService.DeletePublicIP:input_type -> pilab.cli.v1.DeletePublicIPRequest
-	81,  // 123: pilab.cli.v1.PublicIPService.AssignPublicIP:input_type -> pilab.cli.v1.AssignPublicIPRequest
-	82,  // 124: pilab.cli.v1.PublicIPService.UnassignPublicIP:input_type -> pilab.cli.v1.UnassignPublicIPRequest
-	85,  // 125: pilab.cli.v1.SecurityService.CreateSecurityGroup:input_type -> pilab.cli.v1.CreateSecurityGroupRequest
-	86,  // 126: pilab.cli.v1.SecurityService.GetSecurityGroup:input_type -> pilab.cli.v1.GetSecurityGroupRequest
-	87,  // 127: pilab.cli.v1.SecurityService.ListSecurityGroups:input_type -> pilab.cli.v1.ListSecurityGroupsRequest
-	89,  // 128: pilab.cli.v1.SecurityService.UpdateSecurityGroup:input_type -> pilab.cli.v1.UpdateSecurityGroupRequest
-	90,  // 129: pilab.cli.v1.SecurityService.DeleteSecurityGroup:input_type -> pilab.cli.v1.DeleteSecurityGroupRequest
-	91,  // 130: pilab.cli.v1.SecurityService.AddSecurityRule:input_type -> pilab.cli.v1.AddSecurityRuleRequest
-	92,  // 131: pilab.cli.v1.SecurityService.RemoveSecurityRule:input_type -> pilab.cli.v1.RemoveSecurityRuleRequest
-	93,  // 132: pilab.cli.v1.TemplateService.CreateTemplate:input_type -> pilab.cli.v1.CreateTemplateRequest
-	94,  // 133: pilab.cli.v1.TemplateService.GetTemplate:input_type -> pilab.cli.v1.GetTemplateRequest
-	95,  // 134: pilab.cli.v1.TemplateService.ListTemplates:input_type -> pilab.cli.v1.ListTemplatesRequest
-	97,  // 135: pilab.cli.v1.TemplateService.DeleteTemplate:input_type -> pilab.cli.v1.DeleteTemplateRequest
-	98,  // 136: pilab.cli.v1.TemplateService.ListOSTemplates:input_type -> pilab.cli.v1.ListOSTemplatesRequest
-	100, // 137: pilab.cli.v1.TemplateService.GetOSTemplate:input_type -> pilab.cli.v1.GetOSTemplateRequest
-	101, // 138: pilab.cli.v1.TemplateService.SyncOSTemplates:input_type -> pilab.cli.v1.SyncOSTemplatesRequest
-	103, // 139: pilab.cli.v1.TemplateService.CreateVMFromOSTemplate:input_type -> pilab.cli.v1.CreateVMFromOSTemplateRequest
-	124, // 140: pilab.cli.v1.MonitoringService.GetMetrics:input_type -> pilab.cli.v1.GetMetricsRequest
-	125, // 141: pilab.cli.v1.MonitoringService.GetActivity:input_type -> pilab.cli.v1.GetActivityRequest
-	104, // 142: pilab.cli.v1.AdminService.CreateOrganization:input_type -> pilab.cli.v1.CreateOrganizationRequest
-	105, // 143: pilab.cli.v1.AdminService.GetOrganization:input_type -> pilab.cli.v1.GetOrganizationRequest
-	106, // 144: pilab.cli.v1.AdminService.ListOrganizations:input_type -> pilab.cli.v1.ListOrganizationsRequest
-	108, // 145: pilab.cli.v1.AdminService.UpdateOrganization:input_type -> pilab.cli.v1.UpdateOrganizationRequest
-	109, // 146: pilab.cli.v1.AdminService.DeleteOrganization:input_type -> pilab.cli.v1.DeleteOrganizationRequest
-	110, // 147: pilab.cli.v1.AdminService.CreateUser:input_type -> pilab.cli.v1.CreateUserRequest
-	111, // 148: pilab.cli.v1.AdminService.GetUser:input_type -> pilab.cli.v1.GetUserRequest
-	112, // 149: pilab.cli.v1.AdminService.ListUsers:input_type -> pilab.cli.v1.ListUsersRequest
-	114, // 150: pilab.cli.v1.AdminService.UpdateUser:input_type -> pilab.cli.v1.UpdateUserRequest
-	115, // 151: pilab.cli.v1.AdminService.DeleteUser:input_type -> pilab.cli.v1.DeleteUserRequest
-	170, // 152: pilab.cli.v1.SystemService.GetVersion:input_type -> google.protobuf.Empty
-	116, // 153: pilab.cli.v1.SystemService.CreateDatastore:input_type -> pilab.cli.v1.CreateDatastoreRequest
-	117, // 154: pilab.cli.v1.SystemService.GetDatastore:input_type -> pilab.cli.v1.GetDatastoreRequest
-	118, // 155: pilab.cli.v1.SystemService.ListDatastores:input_type -> pilab.cli.v1.ListDatastoresRequest
-	120, // 156: pilab.cli.v1.SystemService.DeleteDatastore:input_type -> pilab.cli.v1.DeleteDatastoreRequest
-	121, // 157: pilab.cli.v1.SystemService.MountDatastore:input_type -> pilab.cli.v1.MountDatastoreRequest
-	122, // 158: pilab.cli.v1.SystemService.UnmountDatastore:input_type -> pilab.cli.v1.UnmountDatastoreRequest
-	170, // 159: pilab.cli.v1.SystemService.GetHostInfo:input_type -> google.protobuf.Empty
-	170, // 160: pilab.cli.v1.SystemService.GetNetworkConfig:input_type -> google.protobuf.Empty
-	170, // 161: pilab.cli.v1.SystemService.GetStorageConfig:input_type -> google.protobuf.Empty
-	170, // 162: pilab.cli.v1.SystemService.GetHostHealth:input_type -> google.protobuf.Empty
-	123, // 163: pilab.cli.v1.SystemService.ConfigureNetwork:input_type -> pilab.cli.v1.ConfigureNetworkRequest
-	1,   // 164: pilab.cli.v1.AuthService.Login:output_type -> pilab.cli.v1.LoginResponse
-	3,   // 165: pilab.cli.v1.AuthService.InitiateDeviceAuth:output_type -> pilab.cli.v1.InitiateDeviceAuthResponse
-	5,   // 166: pilab.cli.v1.AuthService.PollDeviceAuth:output_type -> pilab.cli.v1.PollDeviceAuthResponse
-	170, // 167: pilab.cli.v1.AuthService.Logout:output_type -> google.protobuf.Empty
-	151, // 168: pilab.cli.v1.AuthService.GetCurrentUser:output_type -> pilab.cli.v1.User
-	154, // 169: pilab.cli.v1.VMService.CreateVM:output_type -> pilab.common.v1.VM
-	154, // 170: pilab.cli.v1.VMService.GetVM:output_type -> pilab.common.v1.VM
-	10,  // 171: pilab.cli.v1.VMService.ListVMs:output_type -> pilab.cli.v1.ListVMsResponse
-	154, // 172: pilab.cli.v1.VMService.UpdateVM:output_type -> pilab.common.v1.VM
-	170, // 173: pilab.cli.v1.VMService.DeleteVM:output_type -> google.protobuf.Empty
-	170, // 174: pilab.cli.v1.VMService.StartVM:output_type -> google.protobuf.Empty
-	170, // 175: pilab.cli.v1.VMService.StopVM:output_type -> google.protobuf.Empty
-	170, // 176: pilab.cli.v1.VMService.RestartVM:output_type -> google.protobuf.Empty
-	170, // 177: pilab.cli.v1.VMService.PauseVM:output_type -> google.protobuf.Empty
-	170, // 178: pilab.cli.v1.VMService.UnpauseVM:output_type -> google.protobuf.Empty
-	170, // 179: pilab.cli.v1.VMService.MigrateVM:output_type -> google.protobuf.Empty
-	154, // 180: pilab.cli.v1.VMService.RebuildVM:output_type -> pilab.common.v1.VM
-	154, // 181: pilab.cli.v1.VMService.CloneVM:output_type -> pilab.common.v1.VM
-	154, // 182: pilab.cli.v1.VMService.LinkedCloneVM:output_type -> pilab.common.v1.VM
-	25,  // 183: pilab.cli.v1.VMService.GetVMConsole:output_type -> pilab.cli.v1.GetVMConsoleResponse
-	27,  // 184: pilab.cli.v1.VMService.UpdateVMResources:output_type -> pilab.cli.v1.UpdateVMResourcesResponse
-	29,  // 185: pilab.cli.v1.VMService.GetVMResources:output_type -> pilab.cli.v1.GetVMResourcesResponse
-	154, // 186: pilab.cli.v1.VMService.AdoptVM:output_type -> pilab.common.v1.VM
-	155, // 187: pilab.cli.v1.DiskService.CreateDisk:output_type -> pilab.common.v1.Disk
-	155, // 188: pilab.cli.v1.DiskService.GetDisk:output_type -> pilab.common.v1.Disk
-	33,  // 189: pilab.cli.v1.DiskService.ListDisks:output_type -> pilab.cli.v1.ListDisksResponse
-	155, // 190: pilab.cli.v1.DiskService.UpdateDisk:output_type -> pilab.common.v1.Disk
-	170, // 191: pilab.cli.v1.DiskService.DeleteDisk:output_type -> google.protobuf.Empty
-	155, // 192: pilab.cli.v1.DiskService.ExtendDisk:output_type -> pilab.common.v1.Disk
-	170, // 193: pilab.cli.v1.DiskService.AttachDisk:output_type -> google.protobuf.Empty
-	170, // 194: pilab.cli.v1.DiskService.DetachDisk:output_type -> google.protobuf.Empty
-	156, // 195: pilab.cli.v1.ImageService.GetImage:output_type -> pilab.cli.v1.Image
-	41,  // 196: pilab.cli.v1.ImageService.ListImages:output_type -> pilab.cli.v1.ListImagesResponse
-	156, // 197: pilab.cli.v1.ImageService.CreateImage:output_type -> pilab.cli.v1.Image
-	156, // 198: pilab.cli.v1.ImageService.UploadImage:output_type -> pilab.cli.v1.Image
-	156, // 199: pilab.cli.v1.ImageService.UploadImageStream:output_type -> pilab.cli.v1.Image
-	47,  // 200: pilab.cli.v1.ImageService.DownloadImage:output_type -> pilab.cli.v1.DownloadImageResponse
-	170, // 201: pilab.cli.v1.ImageService.DeleteImage:output_type -> google.protobuf.Empty
-	158, // 202: pilab.cli.v1.SnapshotService.GetSnapshot:output_type -> pilab.common.v1.Snapshot
-	51,  // 203: pilab.cli.v1.SnapshotService.ListSnapshots:output_type -> pilab.cli.v1.ListSnapshotsResponse
-	158, // 204: pilab.cli.v1.SnapshotService.CreateSnapshot:output_type -> pilab.common.v1.Snapshot
-	170, // 205: pilab.cli.v1.SnapshotService.RestoreSnapshot:output_type -> google.protobuf.Empty
-	170, // 206: pilab.cli.v1.SnapshotService.DeleteSnapshot:output_type -> google.protobuf.Empty
-	170, // 207: pilab.cli.v1.SnapshotService.ConsolidateSnapshot:output_type -> google.protobuf.Empty
-	159, // 208: pilab.cli.v1.NetworkService.CreateNetwork:output_type -> pilab.cli.v1.Network
-	159, // 209: pilab.cli.v1.NetworkService.GetNetwork:output_type -> pilab.cli.v1.Network
-	58,  // 210: pilab.cli.v1.NetworkService.ListNetworks:output_type -> pilab.cli.v1.ListNetworksResponse
-	159, // 211: pilab.cli.v1.NetworkService.UpdateNetwork:output_type -> pilab.cli.v1.Network
-	170, // 212: pilab.cli.v1.NetworkService.DeleteNetwork:output_type -> google.protobuf.Empty
-	160, // 213: pilab.cli.v1.NetworkService.GetNetworkInterface:output_type -> pilab.common.v1.NetworkInterface
-	64,  // 214: pilab.cli.v1.NetworkService.ListNetworkInterfaces:output_type -> pilab.cli.v1.ListNetworkInterfacesResponse
-	160, // 215: pilab.cli.v1.NetworkService.AddNetworkInterface:output_type -> pilab.common.v1.NetworkInterface
-	170, // 216: pilab.cli.v1.NetworkService.RemoveNetworkInterface:output_type -> google.protobuf.Empty
-	161, // 217: pilab.cli.v1.NetworkService.CreateVSwitch:output_type -> pilab.cli.v1.VSwitch
-	161, // 218: pilab.cli.v1.NetworkService.GetVSwitch:output_type -> pilab.cli.v1.VSwitch
-	70,  // 219: pilab.cli.v1.NetworkService.ListVSwitches:output_type -> pilab.cli.v1.ListVSwitchesResponse
-	170, // 220: pilab.cli.v1.NetworkService.DeleteVSwitch:output_type -> google.protobuf.Empty
-	162, // 221: pilab.cli.v1.NetworkService.CreatePortGroup:output_type -> pilab.cli.v1.PortGroup
-	162, // 222: pilab.cli.v1.NetworkService.GetPortGroup:output_type -> pilab.cli.v1.PortGroup
-	75,  // 223: pilab.cli.v1.NetworkService.ListPortGroups:output_type -> pilab.cli.v1.ListPortGroupsResponse
-	170, // 224: pilab.cli.v1.NetworkService.DeletePortGroup:output_type -> google.protobuf.Empty
-	163, // 225: pilab.cli.v1.PublicIPService.CreatePublicIP:output_type -> pilab.cli.v1.PublicIP
-	163, // 226: pilab.cli.v1.PublicIPService.GetPublicIP:output_type -> pilab.cli.v1.PublicIP
-	79,  // 227: pilab.cli.v1.PublicIPService.ListPublicIPs:output_type -> pilab.cli.v1.ListPublicIPsResponse
-	163, // 228: pilab.cli.v1.PublicIPService.UpdatePublicIP:output_type -> pilab.cli.v1.PublicIP
-	170, // 229: pilab.cli.v1.PublicIPService.DeletePublicIP:output_type -> google.protobuf.Empty
-	170, // 230: pilab.cli.v1.PublicIPService.AssignPublicIP:output_type -> google.protobuf.Empty
-	170, // 231: pilab.cli.v1.PublicIPService.UnassignPublicIP:output_type -> google.protobuf.Empty
-	164, // 232: pilab.cli.v1.SecurityService.CreateSecurityGroup:output_type -> pilab.cli.v1.SecurityGroup
-	164, // 233: pilab.cli.v1.SecurityService.GetSecurityGroup:output_type -> pilab.cli.v1.SecurityGroup
-	88,  // 234: pilab.cli.v1.SecurityService.ListSecurityGroups:output_type -> pilab.cli.v1.ListSecurityGroupsResponse
-	164, // 235: pilab.cli.v1.SecurityService.UpdateSecurityGroup:output_type -> pilab.cli.v1.SecurityGroup
-	170, // 236: pilab.cli.v1.SecurityService.DeleteSecurityGroup:output_type -> google.protobuf.Empty
-	171, // 237: pilab.cli.v1.SecurityService.AddSecurityRule:output_type -> pilab.cli.v1.SecurityRule
-	170, // 238: pilab.cli.v1.SecurityService.RemoveSecurityRule:output_type -> google.protobuf.Empty
-	165, // 239: pilab.cli.v1.TemplateService.CreateTemplate:output_type -> pilab.cli.v1.Template
-	165, // 240: pilab.cli.v1.TemplateService.GetTemplate:output_type -> pilab.cli.v1.Template
-	96,  // 241: pilab.cli.v1.TemplateService.ListTemplates:output_type -> pilab.cli.v1.ListTemplatesResponse
-	170, // 242: pilab.cli.v1.TemplateService.DeleteTemplate:output_type -> google.protobuf.Empty
-	99,  // 243: pilab.cli.v1.TemplateService.ListOSTemplates:output_type -> pilab.cli.v1.ListOSTemplatesResponse
-	166, // 244: pilab.cli.v1.TemplateService.GetOSTemplate:output_type -> pilab.cli.v1.OSTemplate
-	102, // 245: pilab.cli.v1.TemplateService.SyncOSTemplates:output_type -> pilab.cli.v1.SyncOSTemplatesResponse
-	154, // 246: pilab.cli.v1.TemplateService.CreateVMFromOSTemplate:output_type -> pilab.common.v1.VM
-	172, // 247: pilab.cli.v1.MonitoringService.GetMetrics:output_type -> pilab.cli.v1.GetMetricsResponse
-	126, // 248: pilab.cli.v1.MonitoringService.GetActivity:output_type -> pilab.cli.v1.GetActivityResponse
-	152, // 249: pilab.cli.v1.AdminService.CreateOrganization:output_type -> pilab.cli.v1.Organization
-	152, // 250: pilab.cli.v1.AdminService.GetOrganization:output_type -> pilab.cli.v1.Organization
-	107, // 251: pilab.cli.v1.AdminService.ListOrganizations:output_type -> pilab.cli.v1.ListOrganizationsResponse
-	152, // 252: pilab.cli.v1.AdminService.UpdateOrganization:output_type -> pilab.cli.v1.Organization
-	170, // 253: pilab.cli.v1.AdminService.DeleteOrganization:output_type -> google.protobuf.Empty
-	151, // 254: pilab.cli.v1.AdminService.CreateUser:output_type -> pilab.cli.v1.User
-	151, // 255: pilab.cli.v1.AdminService.GetUser:output_type -> pilab.cli.v1.User
-	113, // 256: pilab.cli.v1.AdminService.ListUsers:output_type -> pilab.cli.v1.ListUsersResponse
-	151, // 257: pilab.cli.v1.AdminService.UpdateUser:output_type -> pilab.cli.v1.User
-	170, // 258: pilab.cli.v1.AdminService.DeleteUser:output_type -> google.protobuf.Empty
-	173, // 259: pilab.cli.v1.SystemService.GetVersion:output_type -> pilab.cli.v1.VersionResponse
-	168, // 260: pilab.cli.v1.SystemService.CreateDatastore:output_type -> pilab.cli.v1.Datastore
-	168, // 261: pilab.cli.v1.SystemService.GetDatastore:output_type -> pilab.cli.v1.Datastore
-	119, // 262: pilab.cli.v1.SystemService.ListDatastores:output_type -> pilab.cli.v1.ListDatastoresResponse
-	170, // 263: pilab.cli.v1.SystemService.DeleteDatastore:output_type -> google.protobuf.Empty
-	170, // 264: pilab.cli.v1.SystemService.MountDatastore:output_type -> google.protobuf.Empty
-	170, // 265: pilab.cli.v1.SystemService.UnmountDatastore:output_type -> google.protobuf.Empty
-	174, // 266: pilab.cli.v1.SystemService.GetHostInfo:output_type -> pilab.cli.v1.HostInfo
-	175, // 267: pilab.cli.v1.SystemService.GetNetworkConfig:output_type -> pilab.cli.v1.NetworkConfigResponse
-	176, // 268: pilab.cli.v1.SystemService.GetStorageConfig:output_type -> pilab.cli.v1.StorageConfigResponse
-	177, // 269: pilab.cli.v1.SystemService.GetHostHealth:output_type -> pilab.cli.v1.HostHealthResponse
-	170, // 270: pilab.cli.v1.SystemService.ConfigureNetwork:output_type -> google.protobuf.Empty
-	164, // [164:271] is the sub-list for method output_type
-	57,  // [57:164] is the sub-list for method input_type
-	57,  // [57:57] is the sub-list for extension type_name
-	57,  // [57:57] is the sub-list for extension extendee
-	0,   // [0:57] is the sub-list for field type_name
+	155, // 0: pilab.cli.v1.LoginResponse.user:type_name -> pilab.cli.v1.User
+	156, // 1: pilab.cli.v1.LoginResponse.organization:type_name -> pilab.cli.v1.Organization
+	157, // 2: pilab.cli.v1.LoginResponse.expires_at:type_name -> google.protobuf.Timestamp
+	155, // 3: pilab.cli.v1.PollDeviceAuthResponse.user:type_name -> pilab.cli.v1.User
+	156, // 4: pilab.cli.v1.PollDeviceAuthResponse.organization:type_name -> pilab.cli.v1.Organization
+	157, // 5: pilab.cli.v1.PollDeviceAuthResponse.expires_at:type_name -> google.protobuf.Timestamp
+	131, // 6: pilab.cli.v1.CreateVMRequest.labels:type_name -> pilab.cli.v1.CreateVMRequest.LabelsEntry
+	132, // 7: pilab.cli.v1.CreateVMRequest.metadata:type_name -> pilab.cli.v1.CreateVMRequest.MetadataEntry
+	133, // 8: pilab.cli.v1.ListVMsRequest.label_selector:type_name -> pilab.cli.v1.ListVMsRequest.LabelSelectorEntry
+	134, // 9: pilab.cli.v1.ListVMsRequest.field_selector:type_name -> pilab.cli.v1.ListVMsRequest.FieldSelectorEntry
+	158, // 10: pilab.cli.v1.ListVMsResponse.vms:type_name -> pilab.common.v1.VM
+	135, // 11: pilab.cli.v1.UpdateVMRequest.labels:type_name -> pilab.cli.v1.UpdateVMRequest.LabelsEntry
+	136, // 12: pilab.cli.v1.UpdateVMRequest.metadata:type_name -> pilab.cli.v1.UpdateVMRequest.MetadataEntry
+	158, // 13: pilab.cli.v1.LinkedCloneVMResponse.vm:type_name -> pilab.common.v1.VM
+	158, // 14: pilab.cli.v1.UpdateVMResourcesResponse.vm:type_name -> pilab.common.v1.VM
+	159, // 15: pilab.cli.v1.GetVMHostDevicesResponse.devices:type_name -> pilab.hades.v1.HostDevice
+	159, // 16: pilab.cli.v1.SetVMHostDevicesRequest.devices:type_name -> pilab.hades.v1.HostDevice
+	158, // 17: pilab.cli.v1.SetVMHostDevicesResponse.vm:type_name -> pilab.common.v1.VM
+	159, // 18: pilab.cli.v1.SetVMHostDevicesResponse.devices:type_name -> pilab.hades.v1.HostDevice
+	137, // 19: pilab.cli.v1.CreateDiskRequest.labels:type_name -> pilab.cli.v1.CreateDiskRequest.LabelsEntry
+	160, // 20: pilab.cli.v1.ListDisksResponse.disks:type_name -> pilab.common.v1.Disk
+	138, // 21: pilab.cli.v1.UpdateDiskRequest.labels:type_name -> pilab.cli.v1.UpdateDiskRequest.LabelsEntry
+	161, // 22: pilab.cli.v1.ListImagesResponse.images:type_name -> pilab.cli.v1.Image
+	139, // 23: pilab.cli.v1.CreateImageRequest.labels:type_name -> pilab.cli.v1.CreateImageRequest.LabelsEntry
+	140, // 24: pilab.cli.v1.UploadImageRequest.labels:type_name -> pilab.cli.v1.UploadImageRequest.LabelsEntry
+	49,  // 25: pilab.cli.v1.UploadImageStreamRequest.metadata:type_name -> pilab.cli.v1.ImageUploadMetadata
+	161, // 26: pilab.cli.v1.DownloadImageResponse.image:type_name -> pilab.cli.v1.Image
+	162, // 27: pilab.cli.v1.ListSnapshotsRequest.older_than:type_name -> google.protobuf.Duration
+	141, // 28: pilab.cli.v1.ListSnapshotsRequest.labels:type_name -> pilab.cli.v1.ListSnapshotsRequest.LabelsEntry
+	163, // 29: pilab.cli.v1.ListSnapshotsResponse.snapshots:type_name -> pilab.common.v1.Snapshot
+	142, // 30: pilab.cli.v1.CreateSnapshotRequest.labels:type_name -> pilab.cli.v1.CreateSnapshotRequest.LabelsEntry
+	162, // 31: pilab.cli.v1.CreateSnapshotRequest.auto_delete_after:type_name -> google.protobuf.Duration
+	164, // 32: pilab.cli.v1.ListNetworksResponse.networks:type_name -> pilab.cli.v1.Network
+	143, // 33: pilab.cli.v1.UpdateNetworkRequest.labels:type_name -> pilab.cli.v1.UpdateNetworkRequest.LabelsEntry
+	144, // 34: pilab.cli.v1.CreateNetworkRequest.labels:type_name -> pilab.cli.v1.CreateNetworkRequest.LabelsEntry
+	165, // 35: pilab.cli.v1.ListNetworkInterfacesResponse.network_interfaces:type_name -> pilab.common.v1.NetworkInterface
+	145, // 36: pilab.cli.v1.CreateVSwitchRequest.config:type_name -> pilab.cli.v1.CreateVSwitchRequest.ConfigEntry
+	166, // 37: pilab.cli.v1.ListVSwitchesResponse.vswitches:type_name -> pilab.cli.v1.VSwitch
+	167, // 38: pilab.cli.v1.ListPortGroupsResponse.port_groups:type_name -> pilab.cli.v1.PortGroup
+	168, // 39: pilab.cli.v1.ListPublicIPsResponse.public_ips:type_name -> pilab.cli.v1.PublicIP
+	146, // 40: pilab.cli.v1.UpdatePublicIPRequest.labels:type_name -> pilab.cli.v1.UpdatePublicIPRequest.LabelsEntry
+	147, // 41: pilab.cli.v1.CreatePublicIPRequest.labels:type_name -> pilab.cli.v1.CreatePublicIPRequest.LabelsEntry
+	148, // 42: pilab.cli.v1.CreateSecurityGroupRequest.labels:type_name -> pilab.cli.v1.CreateSecurityGroupRequest.LabelsEntry
+	169, // 43: pilab.cli.v1.ListSecurityGroupsResponse.security_groups:type_name -> pilab.cli.v1.SecurityGroup
+	149, // 44: pilab.cli.v1.UpdateSecurityGroupRequest.labels:type_name -> pilab.cli.v1.UpdateSecurityGroupRequest.LabelsEntry
+	150, // 45: pilab.cli.v1.CreateTemplateRequest.labels:type_name -> pilab.cli.v1.CreateTemplateRequest.LabelsEntry
+	151, // 46: pilab.cli.v1.CreateTemplateRequest.metadata:type_name -> pilab.cli.v1.CreateTemplateRequest.MetadataEntry
+	170, // 47: pilab.cli.v1.ListTemplatesResponse.templates:type_name -> pilab.cli.v1.Template
+	171, // 48: pilab.cli.v1.ListOSTemplatesResponse.templates:type_name -> pilab.cli.v1.OSTemplate
+	157, // 49: pilab.cli.v1.SyncOSTemplatesResponse.synced_at:type_name -> google.protobuf.Timestamp
+	152, // 50: pilab.cli.v1.CreateVMFromOSTemplateRequest.labels:type_name -> pilab.cli.v1.CreateVMFromOSTemplateRequest.LabelsEntry
+	153, // 51: pilab.cli.v1.CreateVMFromOSTemplateRequest.metadata:type_name -> pilab.cli.v1.CreateVMFromOSTemplateRequest.MetadataEntry
+	156, // 52: pilab.cli.v1.ListOrganizationsResponse.organizations:type_name -> pilab.cli.v1.Organization
+	155, // 53: pilab.cli.v1.ListUsersResponse.users:type_name -> pilab.cli.v1.User
+	172, // 54: pilab.cli.v1.CreateDatastoreRequest.type:type_name -> pilab.cli.v1.DatastoreType
+	154, // 55: pilab.cli.v1.CreateDatastoreRequest.connection_info:type_name -> pilab.cli.v1.CreateDatastoreRequest.ConnectionInfoEntry
+	172, // 56: pilab.cli.v1.ListDatastoresRequest.type:type_name -> pilab.cli.v1.DatastoreType
+	173, // 57: pilab.cli.v1.ListDatastoresResponse.datastores:type_name -> pilab.cli.v1.Datastore
+	157, // 58: pilab.cli.v1.GetMetricsRequest.start_time:type_name -> google.protobuf.Timestamp
+	157, // 59: pilab.cli.v1.GetMetricsRequest.end_time:type_name -> google.protobuf.Timestamp
+	174, // 60: pilab.cli.v1.GetActivityResponse.entries:type_name -> pilab.cli.v1.ActivityLog
+	0,   // 61: pilab.cli.v1.AuthService.Login:input_type -> pilab.cli.v1.LoginRequest
+	2,   // 62: pilab.cli.v1.AuthService.InitiateDeviceAuth:input_type -> pilab.cli.v1.InitiateDeviceAuthRequest
+	4,   // 63: pilab.cli.v1.AuthService.PollDeviceAuth:input_type -> pilab.cli.v1.PollDeviceAuthRequest
+	6,   // 64: pilab.cli.v1.AuthService.Logout:input_type -> pilab.cli.v1.LogoutRequest
+	175, // 65: pilab.cli.v1.AuthService.GetCurrentUser:input_type -> google.protobuf.Empty
+	7,   // 66: pilab.cli.v1.VMService.CreateVM:input_type -> pilab.cli.v1.CreateVMRequest
+	8,   // 67: pilab.cli.v1.VMService.GetVM:input_type -> pilab.cli.v1.GetVMRequest
+	9,   // 68: pilab.cli.v1.VMService.ListVMs:input_type -> pilab.cli.v1.ListVMsRequest
+	11,  // 69: pilab.cli.v1.VMService.UpdateVM:input_type -> pilab.cli.v1.UpdateVMRequest
+	12,  // 70: pilab.cli.v1.VMService.DeleteVM:input_type -> pilab.cli.v1.DeleteVMRequest
+	14,  // 71: pilab.cli.v1.VMService.StartVM:input_type -> pilab.cli.v1.StartVMRequest
+	15,  // 72: pilab.cli.v1.VMService.StopVM:input_type -> pilab.cli.v1.StopVMRequest
+	16,  // 73: pilab.cli.v1.VMService.RestartVM:input_type -> pilab.cli.v1.RestartVMRequest
+	17,  // 74: pilab.cli.v1.VMService.PauseVM:input_type -> pilab.cli.v1.PauseVMRequest
+	18,  // 75: pilab.cli.v1.VMService.UnpauseVM:input_type -> pilab.cli.v1.UnpauseVMRequest
+	19,  // 76: pilab.cli.v1.VMService.MigrateVM:input_type -> pilab.cli.v1.MigrateVMRequest
+	20,  // 77: pilab.cli.v1.VMService.RebuildVM:input_type -> pilab.cli.v1.RebuildVMRequest
+	21,  // 78: pilab.cli.v1.VMService.CloneVM:input_type -> pilab.cli.v1.CloneVMRequest
+	22,  // 79: pilab.cli.v1.VMService.LinkedCloneVM:input_type -> pilab.cli.v1.LinkedCloneVMRequest
+	24,  // 80: pilab.cli.v1.VMService.GetVMConsole:input_type -> pilab.cli.v1.GetVMConsoleRequest
+	26,  // 81: pilab.cli.v1.VMService.UpdateVMResources:input_type -> pilab.cli.v1.UpdateVMResourcesRequest
+	32,  // 82: pilab.cli.v1.VMService.GetVMResources:input_type -> pilab.cli.v1.GetVMResourcesRequest
+	28,  // 83: pilab.cli.v1.VMService.GetVMHostDevices:input_type -> pilab.cli.v1.GetVMHostDevicesRequest
+	30,  // 84: pilab.cli.v1.VMService.SetVMHostDevices:input_type -> pilab.cli.v1.SetVMHostDevicesRequest
+	13,  // 85: pilab.cli.v1.VMService.AdoptVM:input_type -> pilab.cli.v1.AdoptVMRequest
+	34,  // 86: pilab.cli.v1.DiskService.CreateDisk:input_type -> pilab.cli.v1.CreateDiskRequest
+	35,  // 87: pilab.cli.v1.DiskService.GetDisk:input_type -> pilab.cli.v1.GetDiskRequest
+	36,  // 88: pilab.cli.v1.DiskService.ListDisks:input_type -> pilab.cli.v1.ListDisksRequest
+	38,  // 89: pilab.cli.v1.DiskService.UpdateDisk:input_type -> pilab.cli.v1.UpdateDiskRequest
+	39,  // 90: pilab.cli.v1.DiskService.DeleteDisk:input_type -> pilab.cli.v1.DeleteDiskRequest
+	40,  // 91: pilab.cli.v1.DiskService.ExtendDisk:input_type -> pilab.cli.v1.ExtendDiskRequest
+	41,  // 92: pilab.cli.v1.DiskService.AttachDisk:input_type -> pilab.cli.v1.AttachDiskRequest
+	42,  // 93: pilab.cli.v1.DiskService.DetachDisk:input_type -> pilab.cli.v1.DetachDiskRequest
+	43,  // 94: pilab.cli.v1.ImageService.GetImage:input_type -> pilab.cli.v1.GetImageRequest
+	44,  // 95: pilab.cli.v1.ImageService.ListImages:input_type -> pilab.cli.v1.ListImagesRequest
+	46,  // 96: pilab.cli.v1.ImageService.CreateImage:input_type -> pilab.cli.v1.CreateImageRequest
+	47,  // 97: pilab.cli.v1.ImageService.UploadImage:input_type -> pilab.cli.v1.UploadImageRequest
+	48,  // 98: pilab.cli.v1.ImageService.UploadImageStream:input_type -> pilab.cli.v1.UploadImageStreamRequest
+	50,  // 99: pilab.cli.v1.ImageService.DownloadImage:input_type -> pilab.cli.v1.DownloadImageRequest
+	52,  // 100: pilab.cli.v1.ImageService.DeleteImage:input_type -> pilab.cli.v1.DeleteImageRequest
+	53,  // 101: pilab.cli.v1.SnapshotService.GetSnapshot:input_type -> pilab.cli.v1.GetSnapshotRequest
+	54,  // 102: pilab.cli.v1.SnapshotService.ListSnapshots:input_type -> pilab.cli.v1.ListSnapshotsRequest
+	56,  // 103: pilab.cli.v1.SnapshotService.CreateSnapshot:input_type -> pilab.cli.v1.CreateSnapshotRequest
+	57,  // 104: pilab.cli.v1.SnapshotService.RestoreSnapshot:input_type -> pilab.cli.v1.RestoreSnapshotRequest
+	58,  // 105: pilab.cli.v1.SnapshotService.DeleteSnapshot:input_type -> pilab.cli.v1.DeleteSnapshotRequest
+	59,  // 106: pilab.cli.v1.SnapshotService.ConsolidateSnapshot:input_type -> pilab.cli.v1.SnapshotConsolidateRequest
+	65,  // 107: pilab.cli.v1.NetworkService.CreateNetwork:input_type -> pilab.cli.v1.CreateNetworkRequest
+	60,  // 108: pilab.cli.v1.NetworkService.GetNetwork:input_type -> pilab.cli.v1.GetNetworkRequest
+	61,  // 109: pilab.cli.v1.NetworkService.ListNetworks:input_type -> pilab.cli.v1.ListNetworksRequest
+	63,  // 110: pilab.cli.v1.NetworkService.UpdateNetwork:input_type -> pilab.cli.v1.UpdateNetworkRequest
+	64,  // 111: pilab.cli.v1.NetworkService.DeleteNetwork:input_type -> pilab.cli.v1.DeleteNetworkRequest
+	66,  // 112: pilab.cli.v1.NetworkService.GetNetworkInterface:input_type -> pilab.cli.v1.GetNetworkInterfaceRequest
+	67,  // 113: pilab.cli.v1.NetworkService.ListNetworkInterfaces:input_type -> pilab.cli.v1.ListNetworkInterfacesRequest
+	69,  // 114: pilab.cli.v1.NetworkService.AddNetworkInterface:input_type -> pilab.cli.v1.AddNetworkInterfaceRequest
+	70,  // 115: pilab.cli.v1.NetworkService.RemoveNetworkInterface:input_type -> pilab.cli.v1.RemoveNetworkInterfaceRequest
+	71,  // 116: pilab.cli.v1.NetworkService.CreateVSwitch:input_type -> pilab.cli.v1.CreateVSwitchRequest
+	72,  // 117: pilab.cli.v1.NetworkService.GetVSwitch:input_type -> pilab.cli.v1.GetVSwitchRequest
+	73,  // 118: pilab.cli.v1.NetworkService.ListVSwitches:input_type -> pilab.cli.v1.ListVSwitchesRequest
+	75,  // 119: pilab.cli.v1.NetworkService.DeleteVSwitch:input_type -> pilab.cli.v1.DeleteVSwitchRequest
+	76,  // 120: pilab.cli.v1.NetworkService.CreatePortGroup:input_type -> pilab.cli.v1.CreatePortGroupRequest
+	77,  // 121: pilab.cli.v1.NetworkService.GetPortGroup:input_type -> pilab.cli.v1.GetPortGroupRequest
+	78,  // 122: pilab.cli.v1.NetworkService.ListPortGroups:input_type -> pilab.cli.v1.ListPortGroupsRequest
+	80,  // 123: pilab.cli.v1.NetworkService.DeletePortGroup:input_type -> pilab.cli.v1.DeletePortGroupRequest
+	87,  // 124: pilab.cli.v1.PublicIPService.CreatePublicIP:input_type -> pilab.cli.v1.CreatePublicIPRequest
+	81,  // 125: pilab.cli.v1.PublicIPService.GetPublicIP:input_type -> pilab.cli.v1.GetPublicIPRequest
+	82,  // 126: pilab.cli.v1.PublicIPService.ListPublicIPs:input_type -> pilab.cli.v1.ListPublicIPsRequest
+	84,  // 127: pilab.cli.v1.PublicIPService.UpdatePublicIP:input_type -> pilab.cli.v1.UpdatePublicIPRequest
+	88,  // 128: pilab.cli.v1.PublicIPService.DeletePublicIP:input_type -> pilab.cli.v1.DeletePublicIPRequest
+	85,  // 129: pilab.cli.v1.PublicIPService.AssignPublicIP:input_type -> pilab.cli.v1.AssignPublicIPRequest
+	86,  // 130: pilab.cli.v1.PublicIPService.UnassignPublicIP:input_type -> pilab.cli.v1.UnassignPublicIPRequest
+	89,  // 131: pilab.cli.v1.SecurityService.CreateSecurityGroup:input_type -> pilab.cli.v1.CreateSecurityGroupRequest
+	90,  // 132: pilab.cli.v1.SecurityService.GetSecurityGroup:input_type -> pilab.cli.v1.GetSecurityGroupRequest
+	91,  // 133: pilab.cli.v1.SecurityService.ListSecurityGroups:input_type -> pilab.cli.v1.ListSecurityGroupsRequest
+	93,  // 134: pilab.cli.v1.SecurityService.UpdateSecurityGroup:input_type -> pilab.cli.v1.UpdateSecurityGroupRequest
+	94,  // 135: pilab.cli.v1.SecurityService.DeleteSecurityGroup:input_type -> pilab.cli.v1.DeleteSecurityGroupRequest
+	95,  // 136: pilab.cli.v1.SecurityService.AddSecurityRule:input_type -> pilab.cli.v1.AddSecurityRuleRequest
+	96,  // 137: pilab.cli.v1.SecurityService.RemoveSecurityRule:input_type -> pilab.cli.v1.RemoveSecurityRuleRequest
+	97,  // 138: pilab.cli.v1.TemplateService.CreateTemplate:input_type -> pilab.cli.v1.CreateTemplateRequest
+	98,  // 139: pilab.cli.v1.TemplateService.GetTemplate:input_type -> pilab.cli.v1.GetTemplateRequest
+	99,  // 140: pilab.cli.v1.TemplateService.ListTemplates:input_type -> pilab.cli.v1.ListTemplatesRequest
+	101, // 141: pilab.cli.v1.TemplateService.DeleteTemplate:input_type -> pilab.cli.v1.DeleteTemplateRequest
+	102, // 142: pilab.cli.v1.TemplateService.ListOSTemplates:input_type -> pilab.cli.v1.ListOSTemplatesRequest
+	104, // 143: pilab.cli.v1.TemplateService.GetOSTemplate:input_type -> pilab.cli.v1.GetOSTemplateRequest
+	105, // 144: pilab.cli.v1.TemplateService.SyncOSTemplates:input_type -> pilab.cli.v1.SyncOSTemplatesRequest
+	107, // 145: pilab.cli.v1.TemplateService.CreateVMFromOSTemplate:input_type -> pilab.cli.v1.CreateVMFromOSTemplateRequest
+	128, // 146: pilab.cli.v1.MonitoringService.GetMetrics:input_type -> pilab.cli.v1.GetMetricsRequest
+	129, // 147: pilab.cli.v1.MonitoringService.GetActivity:input_type -> pilab.cli.v1.GetActivityRequest
+	108, // 148: pilab.cli.v1.AdminService.CreateOrganization:input_type -> pilab.cli.v1.CreateOrganizationRequest
+	109, // 149: pilab.cli.v1.AdminService.GetOrganization:input_type -> pilab.cli.v1.GetOrganizationRequest
+	110, // 150: pilab.cli.v1.AdminService.ListOrganizations:input_type -> pilab.cli.v1.ListOrganizationsRequest
+	112, // 151: pilab.cli.v1.AdminService.UpdateOrganization:input_type -> pilab.cli.v1.UpdateOrganizationRequest
+	113, // 152: pilab.cli.v1.AdminService.DeleteOrganization:input_type -> pilab.cli.v1.DeleteOrganizationRequest
+	114, // 153: pilab.cli.v1.AdminService.CreateUser:input_type -> pilab.cli.v1.CreateUserRequest
+	115, // 154: pilab.cli.v1.AdminService.GetUser:input_type -> pilab.cli.v1.GetUserRequest
+	116, // 155: pilab.cli.v1.AdminService.ListUsers:input_type -> pilab.cli.v1.ListUsersRequest
+	118, // 156: pilab.cli.v1.AdminService.UpdateUser:input_type -> pilab.cli.v1.UpdateUserRequest
+	119, // 157: pilab.cli.v1.AdminService.DeleteUser:input_type -> pilab.cli.v1.DeleteUserRequest
+	175, // 158: pilab.cli.v1.SystemService.GetVersion:input_type -> google.protobuf.Empty
+	120, // 159: pilab.cli.v1.SystemService.CreateDatastore:input_type -> pilab.cli.v1.CreateDatastoreRequest
+	121, // 160: pilab.cli.v1.SystemService.GetDatastore:input_type -> pilab.cli.v1.GetDatastoreRequest
+	122, // 161: pilab.cli.v1.SystemService.ListDatastores:input_type -> pilab.cli.v1.ListDatastoresRequest
+	124, // 162: pilab.cli.v1.SystemService.DeleteDatastore:input_type -> pilab.cli.v1.DeleteDatastoreRequest
+	125, // 163: pilab.cli.v1.SystemService.MountDatastore:input_type -> pilab.cli.v1.MountDatastoreRequest
+	126, // 164: pilab.cli.v1.SystemService.UnmountDatastore:input_type -> pilab.cli.v1.UnmountDatastoreRequest
+	175, // 165: pilab.cli.v1.SystemService.GetHostInfo:input_type -> google.protobuf.Empty
+	175, // 166: pilab.cli.v1.SystemService.GetNetworkConfig:input_type -> google.protobuf.Empty
+	175, // 167: pilab.cli.v1.SystemService.GetStorageConfig:input_type -> google.protobuf.Empty
+	175, // 168: pilab.cli.v1.SystemService.GetHostHealth:input_type -> google.protobuf.Empty
+	127, // 169: pilab.cli.v1.SystemService.ConfigureNetwork:input_type -> pilab.cli.v1.ConfigureNetworkRequest
+	1,   // 170: pilab.cli.v1.AuthService.Login:output_type -> pilab.cli.v1.LoginResponse
+	3,   // 171: pilab.cli.v1.AuthService.InitiateDeviceAuth:output_type -> pilab.cli.v1.InitiateDeviceAuthResponse
+	5,   // 172: pilab.cli.v1.AuthService.PollDeviceAuth:output_type -> pilab.cli.v1.PollDeviceAuthResponse
+	175, // 173: pilab.cli.v1.AuthService.Logout:output_type -> google.protobuf.Empty
+	155, // 174: pilab.cli.v1.AuthService.GetCurrentUser:output_type -> pilab.cli.v1.User
+	158, // 175: pilab.cli.v1.VMService.CreateVM:output_type -> pilab.common.v1.VM
+	158, // 176: pilab.cli.v1.VMService.GetVM:output_type -> pilab.common.v1.VM
+	10,  // 177: pilab.cli.v1.VMService.ListVMs:output_type -> pilab.cli.v1.ListVMsResponse
+	158, // 178: pilab.cli.v1.VMService.UpdateVM:output_type -> pilab.common.v1.VM
+	175, // 179: pilab.cli.v1.VMService.DeleteVM:output_type -> google.protobuf.Empty
+	175, // 180: pilab.cli.v1.VMService.StartVM:output_type -> google.protobuf.Empty
+	175, // 181: pilab.cli.v1.VMService.StopVM:output_type -> google.protobuf.Empty
+	175, // 182: pilab.cli.v1.VMService.RestartVM:output_type -> google.protobuf.Empty
+	175, // 183: pilab.cli.v1.VMService.PauseVM:output_type -> google.protobuf.Empty
+	175, // 184: pilab.cli.v1.VMService.UnpauseVM:output_type -> google.protobuf.Empty
+	175, // 185: pilab.cli.v1.VMService.MigrateVM:output_type -> google.protobuf.Empty
+	158, // 186: pilab.cli.v1.VMService.RebuildVM:output_type -> pilab.common.v1.VM
+	158, // 187: pilab.cli.v1.VMService.CloneVM:output_type -> pilab.common.v1.VM
+	158, // 188: pilab.cli.v1.VMService.LinkedCloneVM:output_type -> pilab.common.v1.VM
+	25,  // 189: pilab.cli.v1.VMService.GetVMConsole:output_type -> pilab.cli.v1.GetVMConsoleResponse
+	27,  // 190: pilab.cli.v1.VMService.UpdateVMResources:output_type -> pilab.cli.v1.UpdateVMResourcesResponse
+	33,  // 191: pilab.cli.v1.VMService.GetVMResources:output_type -> pilab.cli.v1.GetVMResourcesResponse
+	29,  // 192: pilab.cli.v1.VMService.GetVMHostDevices:output_type -> pilab.cli.v1.GetVMHostDevicesResponse
+	31,  // 193: pilab.cli.v1.VMService.SetVMHostDevices:output_type -> pilab.cli.v1.SetVMHostDevicesResponse
+	158, // 194: pilab.cli.v1.VMService.AdoptVM:output_type -> pilab.common.v1.VM
+	160, // 195: pilab.cli.v1.DiskService.CreateDisk:output_type -> pilab.common.v1.Disk
+	160, // 196: pilab.cli.v1.DiskService.GetDisk:output_type -> pilab.common.v1.Disk
+	37,  // 197: pilab.cli.v1.DiskService.ListDisks:output_type -> pilab.cli.v1.ListDisksResponse
+	160, // 198: pilab.cli.v1.DiskService.UpdateDisk:output_type -> pilab.common.v1.Disk
+	175, // 199: pilab.cli.v1.DiskService.DeleteDisk:output_type -> google.protobuf.Empty
+	160, // 200: pilab.cli.v1.DiskService.ExtendDisk:output_type -> pilab.common.v1.Disk
+	175, // 201: pilab.cli.v1.DiskService.AttachDisk:output_type -> google.protobuf.Empty
+	175, // 202: pilab.cli.v1.DiskService.DetachDisk:output_type -> google.protobuf.Empty
+	161, // 203: pilab.cli.v1.ImageService.GetImage:output_type -> pilab.cli.v1.Image
+	45,  // 204: pilab.cli.v1.ImageService.ListImages:output_type -> pilab.cli.v1.ListImagesResponse
+	161, // 205: pilab.cli.v1.ImageService.CreateImage:output_type -> pilab.cli.v1.Image
+	161, // 206: pilab.cli.v1.ImageService.UploadImage:output_type -> pilab.cli.v1.Image
+	161, // 207: pilab.cli.v1.ImageService.UploadImageStream:output_type -> pilab.cli.v1.Image
+	51,  // 208: pilab.cli.v1.ImageService.DownloadImage:output_type -> pilab.cli.v1.DownloadImageResponse
+	175, // 209: pilab.cli.v1.ImageService.DeleteImage:output_type -> google.protobuf.Empty
+	163, // 210: pilab.cli.v1.SnapshotService.GetSnapshot:output_type -> pilab.common.v1.Snapshot
+	55,  // 211: pilab.cli.v1.SnapshotService.ListSnapshots:output_type -> pilab.cli.v1.ListSnapshotsResponse
+	163, // 212: pilab.cli.v1.SnapshotService.CreateSnapshot:output_type -> pilab.common.v1.Snapshot
+	175, // 213: pilab.cli.v1.SnapshotService.RestoreSnapshot:output_type -> google.protobuf.Empty
+	175, // 214: pilab.cli.v1.SnapshotService.DeleteSnapshot:output_type -> google.protobuf.Empty
+	175, // 215: pilab.cli.v1.SnapshotService.ConsolidateSnapshot:output_type -> google.protobuf.Empty
+	164, // 216: pilab.cli.v1.NetworkService.CreateNetwork:output_type -> pilab.cli.v1.Network
+	164, // 217: pilab.cli.v1.NetworkService.GetNetwork:output_type -> pilab.cli.v1.Network
+	62,  // 218: pilab.cli.v1.NetworkService.ListNetworks:output_type -> pilab.cli.v1.ListNetworksResponse
+	164, // 219: pilab.cli.v1.NetworkService.UpdateNetwork:output_type -> pilab.cli.v1.Network
+	175, // 220: pilab.cli.v1.NetworkService.DeleteNetwork:output_type -> google.protobuf.Empty
+	165, // 221: pilab.cli.v1.NetworkService.GetNetworkInterface:output_type -> pilab.common.v1.NetworkInterface
+	68,  // 222: pilab.cli.v1.NetworkService.ListNetworkInterfaces:output_type -> pilab.cli.v1.ListNetworkInterfacesResponse
+	165, // 223: pilab.cli.v1.NetworkService.AddNetworkInterface:output_type -> pilab.common.v1.NetworkInterface
+	175, // 224: pilab.cli.v1.NetworkService.RemoveNetworkInterface:output_type -> google.protobuf.Empty
+	166, // 225: pilab.cli.v1.NetworkService.CreateVSwitch:output_type -> pilab.cli.v1.VSwitch
+	166, // 226: pilab.cli.v1.NetworkService.GetVSwitch:output_type -> pilab.cli.v1.VSwitch
+	74,  // 227: pilab.cli.v1.NetworkService.ListVSwitches:output_type -> pilab.cli.v1.ListVSwitchesResponse
+	175, // 228: pilab.cli.v1.NetworkService.DeleteVSwitch:output_type -> google.protobuf.Empty
+	167, // 229: pilab.cli.v1.NetworkService.CreatePortGroup:output_type -> pilab.cli.v1.PortGroup
+	167, // 230: pilab.cli.v1.NetworkService.GetPortGroup:output_type -> pilab.cli.v1.PortGroup
+	79,  // 231: pilab.cli.v1.NetworkService.ListPortGroups:output_type -> pilab.cli.v1.ListPortGroupsResponse
+	175, // 232: pilab.cli.v1.NetworkService.DeletePortGroup:output_type -> google.protobuf.Empty
+	168, // 233: pilab.cli.v1.PublicIPService.CreatePublicIP:output_type -> pilab.cli.v1.PublicIP
+	168, // 234: pilab.cli.v1.PublicIPService.GetPublicIP:output_type -> pilab.cli.v1.PublicIP
+	83,  // 235: pilab.cli.v1.PublicIPService.ListPublicIPs:output_type -> pilab.cli.v1.ListPublicIPsResponse
+	168, // 236: pilab.cli.v1.PublicIPService.UpdatePublicIP:output_type -> pilab.cli.v1.PublicIP
+	175, // 237: pilab.cli.v1.PublicIPService.DeletePublicIP:output_type -> google.protobuf.Empty
+	175, // 238: pilab.cli.v1.PublicIPService.AssignPublicIP:output_type -> google.protobuf.Empty
+	175, // 239: pilab.cli.v1.PublicIPService.UnassignPublicIP:output_type -> google.protobuf.Empty
+	169, // 240: pilab.cli.v1.SecurityService.CreateSecurityGroup:output_type -> pilab.cli.v1.SecurityGroup
+	169, // 241: pilab.cli.v1.SecurityService.GetSecurityGroup:output_type -> pilab.cli.v1.SecurityGroup
+	92,  // 242: pilab.cli.v1.SecurityService.ListSecurityGroups:output_type -> pilab.cli.v1.ListSecurityGroupsResponse
+	169, // 243: pilab.cli.v1.SecurityService.UpdateSecurityGroup:output_type -> pilab.cli.v1.SecurityGroup
+	175, // 244: pilab.cli.v1.SecurityService.DeleteSecurityGroup:output_type -> google.protobuf.Empty
+	176, // 245: pilab.cli.v1.SecurityService.AddSecurityRule:output_type -> pilab.cli.v1.SecurityRule
+	175, // 246: pilab.cli.v1.SecurityService.RemoveSecurityRule:output_type -> google.protobuf.Empty
+	170, // 247: pilab.cli.v1.TemplateService.CreateTemplate:output_type -> pilab.cli.v1.Template
+	170, // 248: pilab.cli.v1.TemplateService.GetTemplate:output_type -> pilab.cli.v1.Template
+	100, // 249: pilab.cli.v1.TemplateService.ListTemplates:output_type -> pilab.cli.v1.ListTemplatesResponse
+	175, // 250: pilab.cli.v1.TemplateService.DeleteTemplate:output_type -> google.protobuf.Empty
+	103, // 251: pilab.cli.v1.TemplateService.ListOSTemplates:output_type -> pilab.cli.v1.ListOSTemplatesResponse
+	171, // 252: pilab.cli.v1.TemplateService.GetOSTemplate:output_type -> pilab.cli.v1.OSTemplate
+	106, // 253: pilab.cli.v1.TemplateService.SyncOSTemplates:output_type -> pilab.cli.v1.SyncOSTemplatesResponse
+	158, // 254: pilab.cli.v1.TemplateService.CreateVMFromOSTemplate:output_type -> pilab.common.v1.VM
+	177, // 255: pilab.cli.v1.MonitoringService.GetMetrics:output_type -> pilab.cli.v1.GetMetricsResponse
+	130, // 256: pilab.cli.v1.MonitoringService.GetActivity:output_type -> pilab.cli.v1.GetActivityResponse
+	156, // 257: pilab.cli.v1.AdminService.CreateOrganization:output_type -> pilab.cli.v1.Organization
+	156, // 258: pilab.cli.v1.AdminService.GetOrganization:output_type -> pilab.cli.v1.Organization
+	111, // 259: pilab.cli.v1.AdminService.ListOrganizations:output_type -> pilab.cli.v1.ListOrganizationsResponse
+	156, // 260: pilab.cli.v1.AdminService.UpdateOrganization:output_type -> pilab.cli.v1.Organization
+	175, // 261: pilab.cli.v1.AdminService.DeleteOrganization:output_type -> google.protobuf.Empty
+	155, // 262: pilab.cli.v1.AdminService.CreateUser:output_type -> pilab.cli.v1.User
+	155, // 263: pilab.cli.v1.AdminService.GetUser:output_type -> pilab.cli.v1.User
+	117, // 264: pilab.cli.v1.AdminService.ListUsers:output_type -> pilab.cli.v1.ListUsersResponse
+	155, // 265: pilab.cli.v1.AdminService.UpdateUser:output_type -> pilab.cli.v1.User
+	175, // 266: pilab.cli.v1.AdminService.DeleteUser:output_type -> google.protobuf.Empty
+	178, // 267: pilab.cli.v1.SystemService.GetVersion:output_type -> pilab.cli.v1.VersionResponse
+	173, // 268: pilab.cli.v1.SystemService.CreateDatastore:output_type -> pilab.cli.v1.Datastore
+	173, // 269: pilab.cli.v1.SystemService.GetDatastore:output_type -> pilab.cli.v1.Datastore
+	123, // 270: pilab.cli.v1.SystemService.ListDatastores:output_type -> pilab.cli.v1.ListDatastoresResponse
+	175, // 271: pilab.cli.v1.SystemService.DeleteDatastore:output_type -> google.protobuf.Empty
+	175, // 272: pilab.cli.v1.SystemService.MountDatastore:output_type -> google.protobuf.Empty
+	175, // 273: pilab.cli.v1.SystemService.UnmountDatastore:output_type -> google.protobuf.Empty
+	179, // 274: pilab.cli.v1.SystemService.GetHostInfo:output_type -> pilab.cli.v1.HostInfo
+	180, // 275: pilab.cli.v1.SystemService.GetNetworkConfig:output_type -> pilab.cli.v1.NetworkConfigResponse
+	181, // 276: pilab.cli.v1.SystemService.GetStorageConfig:output_type -> pilab.cli.v1.StorageConfigResponse
+	182, // 277: pilab.cli.v1.SystemService.GetHostHealth:output_type -> pilab.cli.v1.HostHealthResponse
+	175, // 278: pilab.cli.v1.SystemService.ConfigureNetwork:output_type -> google.protobuf.Empty
+	170, // [170:279] is the sub-list for method output_type
+	61,  // [61:170] is the sub-list for method input_type
+	61,  // [61:61] is the sub-list for extension type_name
+	61,  // [61:61] is the sub-list for extension extendee
+	0,   // [0:61] is the sub-list for field type_name
 }
 
 func init() { file_pilab_cli_v1_cli_service_proto_init() }
@@ -10246,11 +10506,11 @@ func file_pilab_cli_v1_cli_service_proto_init() {
 	}
 	file_pilab_cli_v1_cli_common_proto_init()
 	file_pilab_cli_v1_cli_service_proto_msgTypes[26].OneofWrappers = []any{}
-	file_pilab_cli_v1_cli_service_proto_msgTypes[44].OneofWrappers = []any{
+	file_pilab_cli_v1_cli_service_proto_msgTypes[48].OneofWrappers = []any{
 		(*UploadImageStreamRequest_Metadata)(nil),
 		(*UploadImageStreamRequest_Chunk)(nil),
 	}
-	file_pilab_cli_v1_cli_service_proto_msgTypes[47].OneofWrappers = []any{
+	file_pilab_cli_v1_cli_service_proto_msgTypes[51].OneofWrappers = []any{
 		(*DownloadImageResponse_Image)(nil),
 		(*DownloadImageResponse_Chunk)(nil),
 	}
@@ -10260,7 +10520,7 @@ func file_pilab_cli_v1_cli_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pilab_cli_v1_cli_service_proto_rawDesc), len(file_pilab_cli_v1_cli_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   151,
+			NumMessages:   155,
 			NumExtensions: 0,
 			NumServices:   12,
 		},

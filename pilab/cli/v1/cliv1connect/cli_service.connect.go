@@ -109,6 +109,12 @@ const (
 	// VMServiceGetVMResourcesProcedure is the fully-qualified name of the VMService's GetVMResources
 	// RPC.
 	VMServiceGetVMResourcesProcedure = "/pilab.cli.v1.VMService/GetVMResources"
+	// VMServiceGetVMHostDevicesProcedure is the fully-qualified name of the VMService's
+	// GetVMHostDevices RPC.
+	VMServiceGetVMHostDevicesProcedure = "/pilab.cli.v1.VMService/GetVMHostDevices"
+	// VMServiceSetVMHostDevicesProcedure is the fully-qualified name of the VMService's
+	// SetVMHostDevices RPC.
+	VMServiceSetVMHostDevicesProcedure = "/pilab.cli.v1.VMService/SetVMHostDevices"
 	// VMServiceAdoptVMProcedure is the fully-qualified name of the VMService's AdoptVM RPC.
 	VMServiceAdoptVMProcedure = "/pilab.cli.v1.VMService/AdoptVM"
 	// DiskServiceCreateDiskProcedure is the fully-qualified name of the DiskService's CreateDisk RPC.
@@ -543,6 +549,13 @@ type VMServiceClient interface {
 	GetVMConsole(context.Context, *connect.Request[v1.GetVMConsoleRequest]) (*connect.Response[v1.GetVMConsoleResponse], error)
 	UpdateVMResources(context.Context, *connect.Request[v1.UpdateVMResourcesRequest]) (*connect.Response[v1.UpdateVMResourcesResponse], error)
 	GetVMResources(context.Context, *connect.Request[v1.GetVMResourcesRequest]) (*connect.Response[v1.GetVMResourcesResponse], error)
+	// GetVMHostDevices lists a VM's PCI/GPU/USB passthrough devices.
+	// Operator only: host devices are never exposed to tenants.
+	GetVMHostDevices(context.Context, *connect.Request[v1.GetVMHostDevicesRequest]) (*connect.Response[v1.GetVMHostDevicesResponse], error)
+	// SetVMHostDevices replaces a VM's passthrough devices. Operator only.
+	// PCI devices (GPUs included) change only while the VM is stopped; USB
+	// devices are hot-plugged into a running VM.
+	SetVMHostDevices(context.Context, *connect.Request[v1.SetVMHostDevicesRequest]) (*connect.Response[v1.SetVMHostDevicesResponse], error)
 	// AdoptVM takes a quarantined VM (one a node reported that the director did
 	// not create) under management and places it in a tenancy namespace.
 	AdoptVM(context.Context, *connect.Request[v1.AdoptVMRequest]) (*connect.Response[v11.VM], error)
@@ -661,6 +674,18 @@ func NewVMServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...c
 			connect.WithSchema(vMServiceMethods.ByName("GetVMResources")),
 			connect.WithClientOptions(opts...),
 		),
+		getVMHostDevices: connect.NewClient[v1.GetVMHostDevicesRequest, v1.GetVMHostDevicesResponse](
+			httpClient,
+			baseURL+VMServiceGetVMHostDevicesProcedure,
+			connect.WithSchema(vMServiceMethods.ByName("GetVMHostDevices")),
+			connect.WithClientOptions(opts...),
+		),
+		setVMHostDevices: connect.NewClient[v1.SetVMHostDevicesRequest, v1.SetVMHostDevicesResponse](
+			httpClient,
+			baseURL+VMServiceSetVMHostDevicesProcedure,
+			connect.WithSchema(vMServiceMethods.ByName("SetVMHostDevices")),
+			connect.WithClientOptions(opts...),
+		),
 		adoptVM: connect.NewClient[v1.AdoptVMRequest, v11.VM](
 			httpClient,
 			baseURL+VMServiceAdoptVMProcedure,
@@ -689,6 +714,8 @@ type vMServiceClient struct {
 	getVMConsole      *connect.Client[v1.GetVMConsoleRequest, v1.GetVMConsoleResponse]
 	updateVMResources *connect.Client[v1.UpdateVMResourcesRequest, v1.UpdateVMResourcesResponse]
 	getVMResources    *connect.Client[v1.GetVMResourcesRequest, v1.GetVMResourcesResponse]
+	getVMHostDevices  *connect.Client[v1.GetVMHostDevicesRequest, v1.GetVMHostDevicesResponse]
+	setVMHostDevices  *connect.Client[v1.SetVMHostDevicesRequest, v1.SetVMHostDevicesResponse]
 	adoptVM           *connect.Client[v1.AdoptVMRequest, v11.VM]
 }
 
@@ -777,6 +804,16 @@ func (c *vMServiceClient) GetVMResources(ctx context.Context, req *connect.Reque
 	return c.getVMResources.CallUnary(ctx, req)
 }
 
+// GetVMHostDevices calls pilab.cli.v1.VMService.GetVMHostDevices.
+func (c *vMServiceClient) GetVMHostDevices(ctx context.Context, req *connect.Request[v1.GetVMHostDevicesRequest]) (*connect.Response[v1.GetVMHostDevicesResponse], error) {
+	return c.getVMHostDevices.CallUnary(ctx, req)
+}
+
+// SetVMHostDevices calls pilab.cli.v1.VMService.SetVMHostDevices.
+func (c *vMServiceClient) SetVMHostDevices(ctx context.Context, req *connect.Request[v1.SetVMHostDevicesRequest]) (*connect.Response[v1.SetVMHostDevicesResponse], error) {
+	return c.setVMHostDevices.CallUnary(ctx, req)
+}
+
 // AdoptVM calls pilab.cli.v1.VMService.AdoptVM.
 func (c *vMServiceClient) AdoptVM(ctx context.Context, req *connect.Request[v1.AdoptVMRequest]) (*connect.Response[v11.VM], error) {
 	return c.adoptVM.CallUnary(ctx, req)
@@ -801,6 +838,13 @@ type VMServiceHandler interface {
 	GetVMConsole(context.Context, *connect.Request[v1.GetVMConsoleRequest]) (*connect.Response[v1.GetVMConsoleResponse], error)
 	UpdateVMResources(context.Context, *connect.Request[v1.UpdateVMResourcesRequest]) (*connect.Response[v1.UpdateVMResourcesResponse], error)
 	GetVMResources(context.Context, *connect.Request[v1.GetVMResourcesRequest]) (*connect.Response[v1.GetVMResourcesResponse], error)
+	// GetVMHostDevices lists a VM's PCI/GPU/USB passthrough devices.
+	// Operator only: host devices are never exposed to tenants.
+	GetVMHostDevices(context.Context, *connect.Request[v1.GetVMHostDevicesRequest]) (*connect.Response[v1.GetVMHostDevicesResponse], error)
+	// SetVMHostDevices replaces a VM's passthrough devices. Operator only.
+	// PCI devices (GPUs included) change only while the VM is stopped; USB
+	// devices are hot-plugged into a running VM.
+	SetVMHostDevices(context.Context, *connect.Request[v1.SetVMHostDevicesRequest]) (*connect.Response[v1.SetVMHostDevicesResponse], error)
 	// AdoptVM takes a quarantined VM (one a node reported that the director did
 	// not create) under management and places it in a tenancy namespace.
 	AdoptVM(context.Context, *connect.Request[v1.AdoptVMRequest]) (*connect.Response[v11.VM], error)
@@ -915,6 +959,18 @@ func NewVMServiceHandler(svc VMServiceHandler, opts ...connect.HandlerOption) (s
 		connect.WithSchema(vMServiceMethods.ByName("GetVMResources")),
 		connect.WithHandlerOptions(opts...),
 	)
+	vMServiceGetVMHostDevicesHandler := connect.NewUnaryHandler(
+		VMServiceGetVMHostDevicesProcedure,
+		svc.GetVMHostDevices,
+		connect.WithSchema(vMServiceMethods.ByName("GetVMHostDevices")),
+		connect.WithHandlerOptions(opts...),
+	)
+	vMServiceSetVMHostDevicesHandler := connect.NewUnaryHandler(
+		VMServiceSetVMHostDevicesProcedure,
+		svc.SetVMHostDevices,
+		connect.WithSchema(vMServiceMethods.ByName("SetVMHostDevices")),
+		connect.WithHandlerOptions(opts...),
+	)
 	vMServiceAdoptVMHandler := connect.NewUnaryHandler(
 		VMServiceAdoptVMProcedure,
 		svc.AdoptVM,
@@ -957,6 +1013,10 @@ func NewVMServiceHandler(svc VMServiceHandler, opts ...connect.HandlerOption) (s
 			vMServiceUpdateVMResourcesHandler.ServeHTTP(w, r)
 		case VMServiceGetVMResourcesProcedure:
 			vMServiceGetVMResourcesHandler.ServeHTTP(w, r)
+		case VMServiceGetVMHostDevicesProcedure:
+			vMServiceGetVMHostDevicesHandler.ServeHTTP(w, r)
+		case VMServiceSetVMHostDevicesProcedure:
+			vMServiceSetVMHostDevicesHandler.ServeHTTP(w, r)
 		case VMServiceAdoptVMProcedure:
 			vMServiceAdoptVMHandler.ServeHTTP(w, r)
 		default:
@@ -1034,6 +1094,14 @@ func (UnimplementedVMServiceHandler) UpdateVMResources(context.Context, *connect
 
 func (UnimplementedVMServiceHandler) GetVMResources(context.Context, *connect.Request[v1.GetVMResourcesRequest]) (*connect.Response[v1.GetVMResourcesResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.cli.v1.VMService.GetVMResources is not implemented"))
+}
+
+func (UnimplementedVMServiceHandler) GetVMHostDevices(context.Context, *connect.Request[v1.GetVMHostDevicesRequest]) (*connect.Response[v1.GetVMHostDevicesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.cli.v1.VMService.GetVMHostDevices is not implemented"))
+}
+
+func (UnimplementedVMServiceHandler) SetVMHostDevices(context.Context, *connect.Request[v1.SetVMHostDevicesRequest]) (*connect.Response[v1.SetVMHostDevicesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.cli.v1.VMService.SetVMHostDevices is not implemented"))
 }
 
 func (UnimplementedVMServiceHandler) AdoptVM(context.Context, *connect.Request[v1.AdoptVMRequest]) (*connect.Response[v11.VM], error) {

@@ -295,6 +295,8 @@ const (
 	VMService_GetVMConsole_FullMethodName      = "/pilab.cli.v1.VMService/GetVMConsole"
 	VMService_UpdateVMResources_FullMethodName = "/pilab.cli.v1.VMService/UpdateVMResources"
 	VMService_GetVMResources_FullMethodName    = "/pilab.cli.v1.VMService/GetVMResources"
+	VMService_GetVMHostDevices_FullMethodName  = "/pilab.cli.v1.VMService/GetVMHostDevices"
+	VMService_SetVMHostDevices_FullMethodName  = "/pilab.cli.v1.VMService/SetVMHostDevices"
 	VMService_AdoptVM_FullMethodName           = "/pilab.cli.v1.VMService/AdoptVM"
 )
 
@@ -319,6 +321,13 @@ type VMServiceClient interface {
 	GetVMConsole(ctx context.Context, in *GetVMConsoleRequest, opts ...grpc.CallOption) (*GetVMConsoleResponse, error)
 	UpdateVMResources(ctx context.Context, in *UpdateVMResourcesRequest, opts ...grpc.CallOption) (*UpdateVMResourcesResponse, error)
 	GetVMResources(ctx context.Context, in *GetVMResourcesRequest, opts ...grpc.CallOption) (*GetVMResourcesResponse, error)
+	// GetVMHostDevices lists a VM's PCI/GPU/USB passthrough devices.
+	// Operator only: host devices are never exposed to tenants.
+	GetVMHostDevices(ctx context.Context, in *GetVMHostDevicesRequest, opts ...grpc.CallOption) (*GetVMHostDevicesResponse, error)
+	// SetVMHostDevices replaces a VM's passthrough devices. Operator only.
+	// PCI devices (GPUs included) change only while the VM is stopped; USB
+	// devices are hot-plugged into a running VM.
+	SetVMHostDevices(ctx context.Context, in *SetVMHostDevicesRequest, opts ...grpc.CallOption) (*SetVMHostDevicesResponse, error)
 	// AdoptVM takes a quarantined VM (one a node reported that the director did
 	// not create) under management and places it in a tenancy namespace.
 	AdoptVM(ctx context.Context, in *AdoptVMRequest, opts ...grpc.CallOption) (*v1.VM, error)
@@ -502,6 +511,26 @@ func (c *vMServiceClient) GetVMResources(ctx context.Context, in *GetVMResources
 	return out, nil
 }
 
+func (c *vMServiceClient) GetVMHostDevices(ctx context.Context, in *GetVMHostDevicesRequest, opts ...grpc.CallOption) (*GetVMHostDevicesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetVMHostDevicesResponse)
+	err := c.cc.Invoke(ctx, VMService_GetVMHostDevices_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vMServiceClient) SetVMHostDevices(ctx context.Context, in *SetVMHostDevicesRequest, opts ...grpc.CallOption) (*SetVMHostDevicesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetVMHostDevicesResponse)
+	err := c.cc.Invoke(ctx, VMService_SetVMHostDevices_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *vMServiceClient) AdoptVM(ctx context.Context, in *AdoptVMRequest, opts ...grpc.CallOption) (*v1.VM, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.VM)
@@ -533,6 +562,13 @@ type VMServiceServer interface {
 	GetVMConsole(context.Context, *GetVMConsoleRequest) (*GetVMConsoleResponse, error)
 	UpdateVMResources(context.Context, *UpdateVMResourcesRequest) (*UpdateVMResourcesResponse, error)
 	GetVMResources(context.Context, *GetVMResourcesRequest) (*GetVMResourcesResponse, error)
+	// GetVMHostDevices lists a VM's PCI/GPU/USB passthrough devices.
+	// Operator only: host devices are never exposed to tenants.
+	GetVMHostDevices(context.Context, *GetVMHostDevicesRequest) (*GetVMHostDevicesResponse, error)
+	// SetVMHostDevices replaces a VM's passthrough devices. Operator only.
+	// PCI devices (GPUs included) change only while the VM is stopped; USB
+	// devices are hot-plugged into a running VM.
+	SetVMHostDevices(context.Context, *SetVMHostDevicesRequest) (*SetVMHostDevicesResponse, error)
 	// AdoptVM takes a quarantined VM (one a node reported that the director did
 	// not create) under management and places it in a tenancy namespace.
 	AdoptVM(context.Context, *AdoptVMRequest) (*v1.VM, error)
@@ -596,6 +632,12 @@ func (UnimplementedVMServiceServer) UpdateVMResources(context.Context, *UpdateVM
 }
 func (UnimplementedVMServiceServer) GetVMResources(context.Context, *GetVMResourcesRequest) (*GetVMResourcesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetVMResources not implemented")
+}
+func (UnimplementedVMServiceServer) GetVMHostDevices(context.Context, *GetVMHostDevicesRequest) (*GetVMHostDevicesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetVMHostDevices not implemented")
+}
+func (UnimplementedVMServiceServer) SetVMHostDevices(context.Context, *SetVMHostDevicesRequest) (*SetVMHostDevicesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetVMHostDevices not implemented")
 }
 func (UnimplementedVMServiceServer) AdoptVM(context.Context, *AdoptVMRequest) (*v1.VM, error) {
 	return nil, status.Error(codes.Unimplemented, "method AdoptVM not implemented")
@@ -927,6 +969,42 @@ func _VMService_GetVMResources_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VMService_GetVMHostDevices_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetVMHostDevicesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VMServiceServer).GetVMHostDevices(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VMService_GetVMHostDevices_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VMServiceServer).GetVMHostDevices(ctx, req.(*GetVMHostDevicesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VMService_SetVMHostDevices_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetVMHostDevicesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VMServiceServer).SetVMHostDevices(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VMService_SetVMHostDevices_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VMServiceServer).SetVMHostDevices(ctx, req.(*SetVMHostDevicesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _VMService_AdoptVM_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AdoptVMRequest)
 	if err := dec(in); err != nil {
@@ -1019,6 +1097,14 @@ var VMService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetVMResources",
 			Handler:    _VMService_GetVMResources_Handler,
+		},
+		{
+			MethodName: "GetVMHostDevices",
+			Handler:    _VMService_GetVMHostDevices_Handler,
+		},
+		{
+			MethodName: "SetVMHostDevices",
+			Handler:    _VMService_SetVMHostDevices_Handler,
 		},
 		{
 			MethodName: "AdoptVM",

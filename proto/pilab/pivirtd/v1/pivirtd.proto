@@ -36,6 +36,12 @@ service PivirtdService {
   // display served on a node-local unix socket). FailedPrecondition while
   // the VM runs: QEMU's device set is fixed at launch.
   rpc SetVMDisplay(SetVMDisplayRequest) returns (VMResponse);
+  // SetVMHostDevices replaces a VM's host (PCI/USB) passthrough devices and
+  // persists them. PCI changes need the VM stopped (FailedPrecondition
+  // otherwise); USB changes are hot-plugged into a running VM. A PCI device
+  // is bound to vfio-pci when the VM starts and handed back to its host
+  // driver when removed. A device another VM on the node uses is refused.
+  rpc SetVMHostDevices(SetVMHostDevicesRequest) returns (VMResponse);
   
   // QMP Passthrough
   rpc ExecuteQMP(ExecuteQMPRequest) returns (ExecuteQMPResponse);
@@ -206,6 +212,12 @@ message UpdateVMCpuRequest {
 message SetVMDisplayRequest {
   string name = 1;
   bool enabled = 2;
+}
+
+message SetVMHostDevicesRequest {
+  string name = 1;
+  // Devices is the complete new list; an empty list removes every device.
+  repeated pilab.hades.v1.HostDevice devices = 2;
 }
 
 message GetVMRequest {

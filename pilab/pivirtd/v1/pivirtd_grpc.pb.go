@@ -34,6 +34,7 @@ const (
 	PivirtdService_UpdateVMMemory_FullMethodName        = "/pilab.pivirtd.v1.PivirtdService/UpdateVMMemory"
 	PivirtdService_UpdateVMCpu_FullMethodName           = "/pilab.pivirtd.v1.PivirtdService/UpdateVMCpu"
 	PivirtdService_SetVMDisplay_FullMethodName          = "/pilab.pivirtd.v1.PivirtdService/SetVMDisplay"
+	PivirtdService_SetVMHostDevices_FullMethodName      = "/pilab.pivirtd.v1.PivirtdService/SetVMHostDevices"
 	PivirtdService_ExecuteQMP_FullMethodName            = "/pilab.pivirtd.v1.PivirtdService/ExecuteQMP"
 	PivirtdService_StreamQMPEvents_FullMethodName       = "/pilab.pivirtd.v1.PivirtdService/StreamQMPEvents"
 	PivirtdService_CreateSnapshot_FullMethodName        = "/pilab.pivirtd.v1.PivirtdService/CreateSnapshot"
@@ -118,6 +119,12 @@ type PivirtdServiceClient interface {
 	// display served on a node-local unix socket). FailedPrecondition while
 	// the VM runs: QEMU's device set is fixed at launch.
 	SetVMDisplay(ctx context.Context, in *SetVMDisplayRequest, opts ...grpc.CallOption) (*VMResponse, error)
+	// SetVMHostDevices replaces a VM's host (PCI/USB) passthrough devices and
+	// persists them. PCI changes need the VM stopped (FailedPrecondition
+	// otherwise); USB changes are hot-plugged into a running VM. A PCI device
+	// is bound to vfio-pci when the VM starts and handed back to its host
+	// driver when removed. A device another VM on the node uses is refused.
+	SetVMHostDevices(ctx context.Context, in *SetVMHostDevicesRequest, opts ...grpc.CallOption) (*VMResponse, error)
 	// QMP Passthrough
 	ExecuteQMP(ctx context.Context, in *ExecuteQMPRequest, opts ...grpc.CallOption) (*ExecuteQMPResponse, error)
 	StreamQMPEvents(ctx context.Context, in *StreamQMPRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[QMPEvent], error)
@@ -354,6 +361,16 @@ func (c *pivirtdServiceClient) SetVMDisplay(ctx context.Context, in *SetVMDispla
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(VMResponse)
 	err := c.cc.Invoke(ctx, PivirtdService_SetVMDisplay_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *pivirtdServiceClient) SetVMHostDevices(ctx context.Context, in *SetVMHostDevicesRequest, opts ...grpc.CallOption) (*VMResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VMResponse)
+	err := c.cc.Invoke(ctx, PivirtdService_SetVMHostDevices_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -955,6 +972,12 @@ type PivirtdServiceServer interface {
 	// display served on a node-local unix socket). FailedPrecondition while
 	// the VM runs: QEMU's device set is fixed at launch.
 	SetVMDisplay(context.Context, *SetVMDisplayRequest) (*VMResponse, error)
+	// SetVMHostDevices replaces a VM's host (PCI/USB) passthrough devices and
+	// persists them. PCI changes need the VM stopped (FailedPrecondition
+	// otherwise); USB changes are hot-plugged into a running VM. A PCI device
+	// is bound to vfio-pci when the VM starts and handed back to its host
+	// driver when removed. A device another VM on the node uses is refused.
+	SetVMHostDevices(context.Context, *SetVMHostDevicesRequest) (*VMResponse, error)
 	// QMP Passthrough
 	ExecuteQMP(context.Context, *ExecuteQMPRequest) (*ExecuteQMPResponse, error)
 	StreamQMPEvents(*StreamQMPRequest, grpc.ServerStreamingServer[QMPEvent]) error
@@ -1081,6 +1104,9 @@ func (UnimplementedPivirtdServiceServer) UpdateVMCpu(context.Context, *UpdateVMC
 }
 func (UnimplementedPivirtdServiceServer) SetVMDisplay(context.Context, *SetVMDisplayRequest) (*VMResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetVMDisplay not implemented")
+}
+func (UnimplementedPivirtdServiceServer) SetVMHostDevices(context.Context, *SetVMHostDevicesRequest) (*VMResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetVMHostDevices not implemented")
 }
 func (UnimplementedPivirtdServiceServer) ExecuteQMP(context.Context, *ExecuteQMPRequest) (*ExecuteQMPResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ExecuteQMP not implemented")
@@ -1527,6 +1553,24 @@ func _PivirtdService_SetVMDisplay_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(PivirtdServiceServer).SetVMDisplay(ctx, req.(*SetVMDisplayRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PivirtdService_SetVMHostDevices_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetVMHostDevicesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PivirtdServiceServer).SetVMHostDevices(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PivirtdService_SetVMHostDevices_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PivirtdServiceServer).SetVMHostDevices(ctx, req.(*SetVMHostDevicesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2569,6 +2613,10 @@ var PivirtdService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SetVMDisplay",
 			Handler:    _PivirtdService_SetVMDisplay_Handler,
+		},
+		{
+			MethodName: "SetVMHostDevices",
+			Handler:    _PivirtdService_SetVMHostDevices_Handler,
 		},
 		{
 			MethodName: "ExecuteQMP",

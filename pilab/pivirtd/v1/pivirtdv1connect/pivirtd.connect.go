@@ -68,6 +68,9 @@ const (
 	// PivirtdServiceSetVMDisplayProcedure is the fully-qualified name of the PivirtdService's
 	// SetVMDisplay RPC.
 	PivirtdServiceSetVMDisplayProcedure = "/pilab.pivirtd.v1.PivirtdService/SetVMDisplay"
+	// PivirtdServiceSetVMHostDevicesProcedure is the fully-qualified name of the PivirtdService's
+	// SetVMHostDevices RPC.
+	PivirtdServiceSetVMHostDevicesProcedure = "/pilab.pivirtd.v1.PivirtdService/SetVMHostDevices"
 	// PivirtdServiceExecuteQMPProcedure is the fully-qualified name of the PivirtdService's ExecuteQMP
 	// RPC.
 	PivirtdServiceExecuteQMPProcedure = "/pilab.pivirtd.v1.PivirtdService/ExecuteQMP"
@@ -255,6 +258,12 @@ type PivirtdServiceClient interface {
 	// display served on a node-local unix socket). FailedPrecondition while
 	// the VM runs: QEMU's device set is fixed at launch.
 	SetVMDisplay(context.Context, *connect.Request[v1.SetVMDisplayRequest]) (*connect.Response[v1.VMResponse], error)
+	// SetVMHostDevices replaces a VM's host (PCI/USB) passthrough devices and
+	// persists them. PCI changes need the VM stopped (FailedPrecondition
+	// otherwise); USB changes are hot-plugged into a running VM. A PCI device
+	// is bound to vfio-pci when the VM starts and handed back to its host
+	// driver when removed. A device another VM on the node uses is refused.
+	SetVMHostDevices(context.Context, *connect.Request[v1.SetVMHostDevicesRequest]) (*connect.Response[v1.VMResponse], error)
 	// QMP Passthrough
 	ExecuteQMP(context.Context, *connect.Request[v1.ExecuteQMPRequest]) (*connect.Response[v1.ExecuteQMPResponse], error)
 	StreamQMPEvents(context.Context, *connect.Request[v1.StreamQMPRequest]) (*connect.ServerStreamForClient[v1.QMPEvent], error)
@@ -428,6 +437,12 @@ func NewPivirtdServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			httpClient,
 			baseURL+PivirtdServiceSetVMDisplayProcedure,
 			connect.WithSchema(pivirtdServiceMethods.ByName("SetVMDisplay")),
+			connect.WithClientOptions(opts...),
+		),
+		setVMHostDevices: connect.NewClient[v1.SetVMHostDevicesRequest, v1.VMResponse](
+			httpClient,
+			baseURL+PivirtdServiceSetVMHostDevicesProcedure,
+			connect.WithSchema(pivirtdServiceMethods.ByName("SetVMHostDevices")),
 			connect.WithClientOptions(opts...),
 		),
 		executeQMP: connect.NewClient[v1.ExecuteQMPRequest, v1.ExecuteQMPResponse](
@@ -780,6 +795,7 @@ type pivirtdServiceClient struct {
 	updateVMMemory        *connect.Client[v1.UpdateVMMemoryRequest, v1.VMResponse]
 	updateVMCpu           *connect.Client[v1.UpdateVMCpuRequest, v1.VMResponse]
 	setVMDisplay          *connect.Client[v1.SetVMDisplayRequest, v1.VMResponse]
+	setVMHostDevices      *connect.Client[v1.SetVMHostDevicesRequest, v1.VMResponse]
 	executeQMP            *connect.Client[v1.ExecuteQMPRequest, v1.ExecuteQMPResponse]
 	streamQMPEvents       *connect.Client[v1.StreamQMPRequest, v1.QMPEvent]
 	createSnapshot        *connect.Client[v1.CreateSnapshotRequest, v1.SnapshotResponse]
@@ -912,6 +928,11 @@ func (c *pivirtdServiceClient) UpdateVMCpu(ctx context.Context, req *connect.Req
 // SetVMDisplay calls pilab.pivirtd.v1.PivirtdService.SetVMDisplay.
 func (c *pivirtdServiceClient) SetVMDisplay(ctx context.Context, req *connect.Request[v1.SetVMDisplayRequest]) (*connect.Response[v1.VMResponse], error) {
 	return c.setVMDisplay.CallUnary(ctx, req)
+}
+
+// SetVMHostDevices calls pilab.pivirtd.v1.PivirtdService.SetVMHostDevices.
+func (c *pivirtdServiceClient) SetVMHostDevices(ctx context.Context, req *connect.Request[v1.SetVMHostDevicesRequest]) (*connect.Response[v1.VMResponse], error) {
+	return c.setVMHostDevices.CallUnary(ctx, req)
 }
 
 // ExecuteQMP calls pilab.pivirtd.v1.PivirtdService.ExecuteQMP.
@@ -1212,6 +1233,12 @@ type PivirtdServiceHandler interface {
 	// display served on a node-local unix socket). FailedPrecondition while
 	// the VM runs: QEMU's device set is fixed at launch.
 	SetVMDisplay(context.Context, *connect.Request[v1.SetVMDisplayRequest]) (*connect.Response[v1.VMResponse], error)
+	// SetVMHostDevices replaces a VM's host (PCI/USB) passthrough devices and
+	// persists them. PCI changes need the VM stopped (FailedPrecondition
+	// otherwise); USB changes are hot-plugged into a running VM. A PCI device
+	// is bound to vfio-pci when the VM starts and handed back to its host
+	// driver when removed. A device another VM on the node uses is refused.
+	SetVMHostDevices(context.Context, *connect.Request[v1.SetVMHostDevicesRequest]) (*connect.Response[v1.VMResponse], error)
 	// QMP Passthrough
 	ExecuteQMP(context.Context, *connect.Request[v1.ExecuteQMPRequest]) (*connect.Response[v1.ExecuteQMPResponse], error)
 	StreamQMPEvents(context.Context, *connect.Request[v1.StreamQMPRequest], *connect.ServerStream[v1.QMPEvent]) error
@@ -1381,6 +1408,12 @@ func NewPivirtdServiceHandler(svc PivirtdServiceHandler, opts ...connect.Handler
 		PivirtdServiceSetVMDisplayProcedure,
 		svc.SetVMDisplay,
 		connect.WithSchema(pivirtdServiceMethods.ByName("SetVMDisplay")),
+		connect.WithHandlerOptions(opts...),
+	)
+	pivirtdServiceSetVMHostDevicesHandler := connect.NewUnaryHandler(
+		PivirtdServiceSetVMHostDevicesProcedure,
+		svc.SetVMHostDevices,
+		connect.WithSchema(pivirtdServiceMethods.ByName("SetVMHostDevices")),
 		connect.WithHandlerOptions(opts...),
 	)
 	pivirtdServiceExecuteQMPHandler := connect.NewUnaryHandler(
@@ -1745,6 +1778,8 @@ func NewPivirtdServiceHandler(svc PivirtdServiceHandler, opts ...connect.Handler
 			pivirtdServiceUpdateVMCpuHandler.ServeHTTP(w, r)
 		case PivirtdServiceSetVMDisplayProcedure:
 			pivirtdServiceSetVMDisplayHandler.ServeHTTP(w, r)
+		case PivirtdServiceSetVMHostDevicesProcedure:
+			pivirtdServiceSetVMHostDevicesHandler.ServeHTTP(w, r)
 		case PivirtdServiceExecuteQMPProcedure:
 			pivirtdServiceExecuteQMPHandler.ServeHTTP(w, r)
 		case PivirtdServiceStreamQMPEventsProcedure:
@@ -1922,6 +1957,10 @@ func (UnimplementedPivirtdServiceHandler) UpdateVMCpu(context.Context, *connect.
 
 func (UnimplementedPivirtdServiceHandler) SetVMDisplay(context.Context, *connect.Request[v1.SetVMDisplayRequest]) (*connect.Response[v1.VMResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.pivirtd.v1.PivirtdService.SetVMDisplay is not implemented"))
+}
+
+func (UnimplementedPivirtdServiceHandler) SetVMHostDevices(context.Context, *connect.Request[v1.SetVMHostDevicesRequest]) (*connect.Response[v1.VMResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("pilab.pivirtd.v1.PivirtdService.SetVMHostDevices is not implemented"))
 }
 
 func (UnimplementedPivirtdServiceHandler) ExecuteQMP(context.Context, *connect.Request[v1.ExecuteQMPRequest]) (*connect.Response[v1.ExecuteQMPResponse], error) {
